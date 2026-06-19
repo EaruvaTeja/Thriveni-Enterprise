@@ -1,5 +1,5 @@
 /* ============================================
-   THRIVENI ENTERPRISE — PREMIUM SCRIPTS
+   THRIVENI ENTERPRISE — PREMIUM SCRIPTS (UPDATED)
    ============================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -61,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const updateCounter = () => {
               current += increment;
               if (current < target) {
-                // Show appropriate decimal places if target is float
                 counter.textContent =
                   target % 1 !== 0 ? current.toFixed(1) : Math.floor(current);
                 requestAnimationFrame(updateCounter);
@@ -85,21 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- 4. FAQ ACCORDION ----------
   function initFaqAccordion() {
     const faqItems = document.querySelectorAll(".faq-item");
-
     if (!faqItems.length) return;
 
     faqItems.forEach((item) => {
       const question = item.querySelector(".faq-question");
-
       if (!question) return;
 
       question.addEventListener("click", () => {
         faqItems.forEach((other) => {
           const otherQuestion = other.querySelector(".faq-question");
-
           if (other !== item) {
             other.classList.remove("active");
-
             if (otherQuestion) {
               otherQuestion.setAttribute("aria-expanded", "false");
             }
@@ -107,14 +102,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const isExpanded = question.getAttribute("aria-expanded") === "true";
-
         question.setAttribute("aria-expanded", !isExpanded);
-
         item.classList.toggle("active");
       });
     });
   }
-
   initFaqAccordion();
 
   // ---------- 5. TESTIMONIAL SLIDER (Autoplay + Dots) ----------
@@ -136,7 +128,6 @@ document.addEventListener("DOMContentLoaded", () => {
       goToSlide(currentIndex);
     }
 
-    // Create dots
     dotsContainer.innerHTML = "";
     for (let i = 0; i < cards.length; i++) {
       const dot = document.createElement("span");
@@ -149,7 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function goToSlide(index) {
       currentIndex = index;
       track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-      // Update dots
       const dots = dotsContainer.querySelectorAll(".dot");
       dots.forEach((d, i) => {
         d.classList.toggle("active", i === index);
@@ -170,15 +160,12 @@ document.addEventListener("DOMContentLoaded", () => {
       clearInterval(autoPlayInterval);
     }
 
-    // Initial position and autoplay
     goToSlide(0);
     startAutoPlay();
 
-    // Pause on hover
     slider.addEventListener("mouseenter", stopAutoPlay);
     slider.addEventListener("mouseleave", startAutoPlay);
 
-    // Handle touch swipe
     let touchStartX = 0;
     track.addEventListener(
       "touchstart",
@@ -199,11 +186,9 @@ document.addEventListener("DOMContentLoaded", () => {
       startAutoPlay();
     });
 
-    // Update card width on resize
     window.addEventListener("resize", updateCardWidth);
   }
 
-  // Initialize both sliders if present
   if (document.getElementById("testimonialSlider")) {
     initSlider("testimonialSlider", "testimonialTrack", "testimonialDots");
   }
@@ -249,9 +234,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: "smooth" });
-        // Close mobile menu if open
         const navMenu = document.getElementById("navMenu");
+        const hamburger = document.getElementById("hamburger");
         if (navMenu) navMenu.classList.remove("active");
+        if (hamburger) hamburger.classList.remove("active");
       }
     });
   });
@@ -296,28 +282,44 @@ document.addEventListener("DOMContentLoaded", () => {
       updateSliderBackground(rateSlider);
     }
 
-    // Initial calculation and background
     calculate();
-
     unitsSlider.addEventListener("input", calculate);
     rateSlider.addEventListener("input", calculate);
   }
   initSolarCalculator();
 
-  // ---------- 10. MOBILE HAMBURGER MENU ----------
+  // ---------- 10. MOBILE HAMBURGER MENU ENGINE (RE-BUILT FOR LEFT-SIDE ALIGNMENT) ----------
   const hamburger = document.getElementById("hamburger");
   const navMenu = document.getElementById("navMenu");
+  
   if (hamburger && navMenu) {
-    hamburger.addEventListener("click", () => {
+    hamburger.addEventListener("click", (e) => {
+      e.stopPropagation(); // Prevents instant closing triggers
+      hamburger.classList.toggle("active");
       navMenu.classList.toggle("active");
     });
-    // Close when clicking a nav link
+
+    // Clean Close Trigger when clicking anywhere outside menu bounds
+    document.addEventListener("click", (e) => {
+      if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+      }
+    });
+
+    // Clean link active reset
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
         navMenu.classList.remove("active");
       });
     });
   }
+
+
+  // document.getElementById("year").textContent =
+  // new Date().getFullYear();
+
   // ---------- 11. CONTACT FORM SUCCESS MESSAGE ----------
   const leadForm = document.getElementById("leadForm");
   const formStatus = document.getElementById("formStatus");
@@ -348,7 +350,6 @@ document.addEventListener("DOMContentLoaded", () => {
         formStatus.className = "form-status success";
         formStatus.textContent =
           "Thank you! Your enquiry has been submitted successfully.";
-
         leadForm.reset();
       }, 1500);
     });

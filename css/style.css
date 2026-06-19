@@ -18,6 +18,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden; /* Prevent horizontal scroll / zoom-out bug */
+  max-width: 100%;
 }
 
 body {
@@ -27,6 +29,7 @@ body {
   color: var(--text-primary);
   background-color: var(--light-surface);
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,6 +37,7 @@ body {
 img {
   max-width: 100%;
   display: block;
+  height: auto;
 }
 
 a {
@@ -305,6 +309,7 @@ p {
   border-bottom-left-radius: var(--radius-sm);
   border-bottom-right-radius: var(--radius-sm);
   transition: var(--transition);
+  overflow: visible;
 }
 
 .navbar.scrolled {
@@ -325,7 +330,7 @@ p {
 }
 
 .navbar.scrolled .hamburger span {
-  background: var(--text-primary);
+  background: #000000;
 }
 
 .nav-container {
@@ -1962,10 +1967,13 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
 }
 
 .overview-image-frame img {
   border-radius: var(--radius-md);
+  max-width: 100%;
+  height: auto;
 }
 
 .overview-feature-list {
@@ -2595,6 +2603,17 @@ p {
   background-size: 32px 32px;
 }
 
+.service-detail-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+.service-detail-visual-col {
+  max-width: 100%;
+}
+
 /* Feature rows (why-choose on About) */
 .feature-rows {
   display: grid;
@@ -3117,13 +3136,19 @@ p {
 
   .hamburger {
     display: flex;
+    order: 1; /* Mobile hamburger on the left */
+  }
+
+  .logo {
+    order: 2; /* Mobile logo on the right */
   }
 
   .nav-menu {
+    order: 3;
     position: fixed;
-    top: 90px; left: 0;
+    top: 80px; left: 0;
     width: 100%;
-    height: calc(100vh - 90px);
+    height: calc(100vh - 80px);
     background: var(--white);
     flex-direction: column;
     justify-content: flex-start;
@@ -3178,9 +3203,7 @@ p {
     order: 0;
   }
 
-  /* ── CRITICAL: Content FIRST, aside animation BELOW ──
-     On mobile the visual/aside columns go BELOW the text content.
-     We use order:-1 to lift text; visuals naturally fall last. */
+  /* ── CRITICAL: Content FIRST, aside animation BELOW ── */
   .hero-visual-col,
   .about-hero-visual-col,
   .services-hero-visual-col,
@@ -3229,6 +3252,21 @@ p {
   .story-timeline-item:nth-child(even) .story-timeline-marker {
     left: 8px;
     right: auto;
+  }
+
+  /* BUG FIX 2: Services mobile stacking order — force text first, image second */
+  .service-detail-content {
+    order: 1 !important;
+  }
+  .service-detail-visual-col {
+    order: 2 !important;
+  }
+  /* Override any reverse class that would swap */
+  .service-detail-grid-reverse .service-detail-content {
+    order: 1 !important;
+  }
+  .service-detail-grid-reverse .service-detail-visual-col {
+    order: 2 !important;
   }
 }
 
@@ -3345,6 +3383,11 @@ p {
   .contact-strip-grid {
     text-align: left;
   }
+
+  /* BUG FIX 1: Home hero left-edge indentation */
+  .hero-content-col {
+    padding-left: 20px;
+  }
 }
 
 
@@ -3359,7 +3402,7 @@ p {
      A. GENERAL CONTAINER & SPACING
   ───────────────────────────────────────────── */
   .container {
-    padding: 0 16px;
+    padding: 0 20px; /* Edge-touching indentation (20px gutter) */
   }
 
   .faq-question {
@@ -3389,21 +3432,21 @@ p {
 
   /* ─────────────────────────────────────────────
      B. HOME HERO — Widget Stack (4 Floating Cards)
-     Scale down and re-stack for mobile. Widgets
-     are kept proportional with lighter animations.
+     Scale down and re-stack for mobile.
   ───────────────────────────────────────────── */
   .hero-widget-stack {
     height: 360px;
     position: relative;
+    overflow: hidden;
   }
 
   .dashboard-card {
     width: 200px;
     padding: 14px;
     border-radius: var(--radius-md);
+    max-width: 100%;
   }
 
-  /* Tighter, proportional absolute positions */
   .widget-analytics {
     top: 0;
     left: 0;
@@ -3431,7 +3474,6 @@ p {
     animation: widgetFloat1 7.5s ease-in-out infinite;
   }
 
-  /* Fluid, light, continuous 3D float — reduced amplitude */
   @keyframes widgetFloat1 {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50%       { transform: translateY(-7px) rotate(0.5deg); }
@@ -3445,15 +3487,13 @@ p {
     50%       { transform: translateY(-5px) rotate(0.3deg); }
   }
 
-  /* Hide pills on mobile to reduce clutter */
   .floating-widget-pill {
     display: none;
   }
 
   /* ─────────────────────────────────────────────
      C. HOME OVERVIEW — Favicon Image Re-ordering
-     Image column comes AFTER the overview content
-     column by using flexbox column ordering.
+     Image column after content column.
   ───────────────────────────────────────────── */
   .overview-grid {
     display: flex;
@@ -3461,17 +3501,14 @@ p {
     gap: 32px;
   }
 
-  /* Content col renders first (top) */
   .overview-content-col {
     order: 1;
   }
 
-  /* Image col (favicon.png) renders after content */
   .overview-image-col {
     order: 2;
   }
 
-  /* Scale down the frame and image */
   .overview-image-frame {
     padding: 16px;
     max-width: 260px;
@@ -3487,8 +3524,7 @@ p {
   }
 
   /* ─────────────────────────────────────────────
-     D. ABOUT HERO VISUAL — Downscale bounding box
-     Compress vertical height, tighten node labels
+     D. ABOUT HERO VISUAL — Downscale
   ───────────────────────────────────────────── */
   .about-hero-visual {
     height: 300px;
@@ -3512,7 +3548,6 @@ p {
     padding: 8px 14px;
   }
 
-  /* Tighter node positions for small viewport */
   .since      { top: 8%;  left: 6%; }
   .innovation { top: 18%; right: 3%; }
   .trust      { top: 55%; left: 2%; }
@@ -3535,7 +3570,6 @@ p {
     gap: 10px;
   }
 
-  /* Reduced Z-depth for mobile processors */
   @keyframes pulseMatrix {
     0%, 100% {
       transform: translateZ(0px);
@@ -3573,7 +3607,6 @@ p {
     height: 62px;
   }
 
-  /* Recalculate stacked positions for smaller deck */
   .card-message  { top: 0px; }
   .card-whatsapp { top: 76px; }
   .card-phone    { top: 152px; }
@@ -3592,7 +3625,6 @@ p {
 
   /* ─────────────────────────────────────────────
      G. PAGE HERO TOP PADDING COMPRESSION
-     Inner pages: reduce excessive whitespace
   ───────────────────────────────────────────── */
   .about-hero,
   .services-hero,
@@ -3609,6 +3641,17 @@ p {
     gap: 32px;
   }
 
+  /* BUG FIX 3: Services image aspect-ratio distortion */
+  .service-detail-visual {
+    height: auto;
+  }
+
+  .service-detail-visual img {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-fit: cover;
+  }
 }
 
 

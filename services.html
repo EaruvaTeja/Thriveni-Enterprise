@@ -2,31 +2,35 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Explore Thriveni Enterprise's services: residential solar power, construction, AutoCAD design and drafting, Tally Prime accounting, and website development.">
-  <meta property="og:title" content="Our Services | Thriveni Enterprise">
+    content="Explore Thriveni Enterprise's services: residential solar power, construction, AutoCAD design and drafting, Tally Prime accounting, and website development." />
+  <meta property="og:title" content="Our Services | Thriveni Enterprise" />
   <meta property="og:description"
-    content="Complete solutions for homes, businesses, and growing enterprises — solar, construction, design, accounting, and technology.">
-  <meta property="og:image" content="images/favicon.png">
-  <meta property="og:url" content="https://www.thrivenienterprise.com/services.html">
-  <meta name="twitter:card" content="summary_large_image">
+    content="Complete solutions for homes, businesses, and growing enterprises — solar, construction, design, accounting, and technology." />
+  <meta property="og:image" content="images/favicon.png" />
+  <meta property="og:url" content="https://www.thrivenienterprise.com/services.html" />
+  <link rel="canonical" href="https://www.thrivenienterprise.com/services.html">
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Our Services | Thriveni Enterprise</title>
-  <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
-  <!-- Navbar -->
+  <!-- =========================================================
+       NAVBAR — Fixed header with glassmorphism, responsive hamburger
+       ========================================================= -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
+        <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40" />
         <span class="logo-text">Thriveni Enterprise</span>
       </a>
       <nav class="nav-menu" id="navMenu">
@@ -47,10 +51,14 @@
   </header>
 
   <main>
-
-    <!-- 1. Services Hero Section -->
+    <!-- =========================================================
+         SECTION 1 — SERVICES HERO
+         Dark gradient hero with isometric matrix animation visual.
+         Content (title, description, CTA) appears first on mobile.
+         ========================================================= -->
     <section class="services-hero">
       <div class="container services-hero-grid">
+        <!-- Hero text content — order: 1 on mobile -->
         <div class="services-hero-content reveal reveal-delay-1">
           <span class="section-eyebrow services-hero-badge">OUR SERVICES</span>
           <h1 class="services-hero-title">Complete Solutions For Homes, Businesses &amp; Growing Enterprises</h1>
@@ -65,37 +73,30 @@
           </div>
         </div>
 
-        <!-- --------------------------------------------- -->
-
+        <!-- Hero visual (isometric matrix) — order: 2 on mobile -->
         <aside class="services-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
-  <div class="services-hero-visual">
-
-    <div class="services-bg-glow"></div>
-
-    <div class="matrix-grid">
-      
-      <div class="matrix-bar bar-1"></div>
-      <div class="matrix-bar bar-2"></div>
-      <div class="matrix-bar bar-3"></div>
-      <div class="matrix-bar bar-4"></div>
-      
-      <div class="matrix-bar bar-5 active-node"></div> 
-      
-      <div class="matrix-bar bar-6"></div>
-      <div class="matrix-bar bar-7"></div>
-      <div class="matrix-bar bar-8"></div>
-      <div class="matrix-bar bar-9"></div>
-      
-    </div>
-
-  </div>
-</aside>
-
-        <!-- -------------------------------------------- -->
+          <div class="services-hero-visual">
+            <div class="services-bg-glow"></div>
+            <div class="matrix-grid">
+              <div class="matrix-bar bar-1"></div>
+              <div class="matrix-bar bar-2"></div>
+              <div class="matrix-bar bar-3"></div>
+              <div class="matrix-bar bar-4"></div>
+              <div class="matrix-bar bar-5 active-node"></div>
+              <div class="matrix-bar bar-6"></div>
+              <div class="matrix-bar bar-7"></div>
+              <div class="matrix-bar bar-8"></div>
+              <div class="matrix-bar bar-9"></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- 2. Services Overview Section -->
+    <!-- =========================================================
+         SECTION 2 — SERVICE OVERVIEW (5 Core Service Areas)
+         Grid of service cards with icon, features list, and link.
+         ========================================================= -->
     <section class="section service-overview" id="service-overview">
       <div class="container">
         <div class="section-header reveal">
@@ -104,6 +105,7 @@
           <p>Each service area is backed by a dedicated team, clear pricing, and a track record of on-time delivery.</p>
         </div>
         <div class="services-grid">
+          <!-- Solar -->
           <article class="service-card reveal reveal-delay-1">
             <div class="icon-box" aria-hidden="true"></div>
             <h3>Residential Solar Power</h3>
@@ -115,6 +117,7 @@
             </ul>
             <a href="#solar-section" class="card-link">Learn More</a>
           </article>
+          <!-- Construction -->
           <article class="service-card reveal reveal-delay-2">
             <div class="icon-box" aria-hidden="true"></div>
             <h3>Residential Construction</h3>
@@ -126,6 +129,7 @@
             </ul>
             <a href="#construction-section" class="card-link">Learn More</a>
           </article>
+          <!-- AutoCAD -->
           <article class="service-card reveal reveal-delay-3">
             <div class="icon-box" aria-hidden="true"></div>
             <h3>AutoCAD Design &amp; Drafting</h3>
@@ -137,6 +141,7 @@
             </ul>
             <a href="#autocad-section" class="card-link">Learn More</a>
           </article>
+          <!-- Tally -->
           <article class="service-card reveal reveal-delay-4">
             <div class="icon-box" aria-hidden="true"></div>
             <h3>Tally Prime Accounting</h3>
@@ -148,6 +153,7 @@
             </ul>
             <a href="#tally-section" class="card-link">Learn More</a>
           </article>
+          <!-- Web Development -->
           <article class="service-card reveal reveal-delay-1">
             <div class="icon-box" aria-hidden="true"></div>
             <h3>Website Design &amp; Development</h3>
@@ -163,11 +169,17 @@
       </div>
     </section>
 
-    <!-- 3. Detailed Service Sections -->
+    <!-- =========================================================
+         SECTION 3 — DETAILED SERVICE SECTIONS (5 vertical blocks)
+         Each block uses a 2‑column grid: text + image.
+         Alternating layout (text-left/image-right, then reverse).
+         Images are set to cover the container for a polished look.
+         ========================================================= -->
 
-    <!-- Solar Section -->
+    <!-- 3.1 — SOLAR POWER (text left, image right) -->
     <section class="section service-detail-section bg-light" id="solar-section">
       <div class="container service-detail-grid">
+        <!-- Text content -->
         <div class="service-detail-content reveal reveal-left">
           <span class="section-eyebrow">Solar Energy</span>
           <h2>Residential Solar Power Solutions</h2>
@@ -181,22 +193,27 @@
           </ul>
           <a href="contact.html" class="btn btn-primary">Get Solar Quote</a>
         </div>
+        <!-- Image visual — fills the container with cover sizing -->
         <div class="service-detail-visual-col reveal reveal-right" aria-hidden="true">
-          <div class="service-detail-visual">
-            <img src="images/services/services-hero.jpg" alt="Solar Panel Installation" width="590" height="360">
+          <div class="service-detail-visual" style="display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="images/services/services-hero.jpg" alt="Solar Panel Installation" width="590" height="360"
+              style="width:100%; height:100%; object-fit:cover;" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Construction Section -->
+    <!-- 3.2 — CONSTRUCTION (image left, text right) -->
     <section class="section service-detail-section" id="construction-section">
       <div class="container service-detail-grid service-detail-grid-reverse">
+        <!-- Image visual -->
         <div class="service-detail-visual-col reveal reveal-left" aria-hidden="true">
-          <div class="service-detail-visual">
-            <img src="images/services/Construction.png" alt="Construction" width="590" height="360">
+          <div class="service-detail-visual" style="display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="images/services/Construction.png" alt="Construction" width="590" height="360"
+              style="width:100%; height:100%; object-fit:cover;" />
           </div>
         </div>
+        <!-- Text content -->
         <div class="service-detail-content reveal reveal-right">
           <span class="section-eyebrow">Construction</span>
           <h2>Residential Construction Services</h2>
@@ -213,9 +230,10 @@
       </div>
     </section>
 
-    <!-- AutoCAD Section -->
+    <!-- 3.3 — AUTOCAD (text left, image right) -->
     <section class="section service-detail-section bg-light" id="autocad-section">
       <div class="container service-detail-grid">
+        <!-- Text content -->
         <div class="service-detail-content reveal reveal-left">
           <span class="section-eyebrow">Design &amp; Drafting</span>
           <h2>AutoCAD Design &amp; Drafting Services</h2>
@@ -229,23 +247,27 @@
           </ul>
           <a href="contact.html" class="btn btn-primary">Request Drafting Service</a>
         </div>
+        <!-- Image visual -->
         <div class="service-detail-visual-col reveal reveal-right" aria-hidden="true">
-          <div class="service-detail-visual">
-            <img src="images/services/AutoCAD.png" alt="AutoCAD Design" width="590" height="360">
-
+          <div class="service-detail-visual" style="display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="images/services/AutoCAD.png" alt="AutoCAD Design" width="590" height="360"
+              style="width:100%; height:100%; object-fit:cover;" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tally Section -->
+    <!-- 3.4 — TALLY (image left, text right) -->
     <section class="section service-detail-section" id="tally-section">
       <div class="container service-detail-grid service-detail-grid-reverse">
+        <!-- Image visual -->
         <div class="service-detail-visual-col reveal reveal-left" aria-hidden="true">
-          <div class="service-detail-visual">
-            <img src="images/services/Tally.png" alt="Tally Prime" width="590" height="360">
+          <div class="service-detail-visual" style="display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="images/services/Tally.png" alt="Tally Prime" width="590" height="360"
+              style="width:100%; height:100%; object-fit:cover;" />
           </div>
         </div>
+        <!-- Text content -->
         <div class="service-detail-content reveal reveal-right">
           <span class="section-eyebrow">Accounting</span>
           <h2>Tally Prime Accounting Services</h2>
@@ -262,9 +284,10 @@
       </div>
     </section>
 
-    <!-- Web Development Section -->
+    <!-- 3.5 — WEB DEVELOPMENT (text left, image right) -->
     <section class="section service-detail-section bg-light" id="web-section">
       <div class="container service-detail-grid">
+        <!-- Text content -->
         <div class="service-detail-content reveal reveal-left">
           <span class="section-eyebrow">Technology</span>
           <h2>Website Design &amp; Development</h2>
@@ -278,15 +301,21 @@
           </ul>
           <a href="contact.html" class="btn btn-primary">Start Website Project</a>
         </div>
+        <!-- Image visual -->
         <div class="service-detail-visual-col reveal reveal-right" aria-hidden="true">
-          <div class="service-detail-visual">
-            <img src="images/services/Webdevelopment.png" alt="Website Development" width="590" height="360">
+          <div class="service-detail-visual" style="display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <img src="images/services/Webdevelopment.png" alt="Website Development" width="590" height="360"
+              style="width:100%; height:100%; object-fit:cover;" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Why Choose Thriveni Section -->
+    <!-- =========================================================
+         SECTION 4 — WHY CHOOSE THRIVENI
+         6 benefit cards in a 3‑column grid on desktop,
+         stacking to 1 column on mobile.
+         ========================================================= -->
     <section class="section why-choose-section">
       <div class="container">
         <div class="section-header reveal">
@@ -328,7 +357,10 @@
       </div>
     </section>
 
-    <!-- 5. Project Delivery Process -->
+    <!-- =========================================================
+         SECTION 5 — PROJECT DELIVERY PROCESS
+         6‑step numbered process in a responsive grid.
+         ========================================================= -->
     <section class="section process-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -370,7 +402,10 @@
       </div>
     </section>
 
-    <!-- 6. Industries We Serve -->
+    <!-- =========================================================
+         SECTION 6 — INDUSTRIES WE SERVE
+         6 industries in a 3‑column grid.
+         ========================================================= -->
     <section class="section industries-section">
       <div class="container">
         <div class="section-header reveal">
@@ -406,7 +441,10 @@
       </div>
     </section>
 
-    <!-- 7. Project Impact Section -->
+    <!-- =========================================================
+         SECTION 7 — PROJECT IMPACT (dark glass cards)
+         3 impact metrics in a dark gradient background.
+         ========================================================= -->
     <section class="section impact-section bg-dark-section">
       <div class="container">
         <div class="section-header reveal">
@@ -433,7 +471,10 @@
       </div>
     </section>
 
-    <!-- 8. Testimonials Section -->
+    <!-- =========================================================
+         SECTION 8 — TESTIMONIALS
+         3 client testimonials in a 3‑column grid.
+         ========================================================= -->
     <section class="section testimonials-section">
       <div class="container">
         <div class="section-header reveal">
@@ -466,7 +507,10 @@
       </div>
     </section>
 
-    <!-- 9. FAQ Section -->
+    <!-- =========================================================
+         SECTION 9 — FAQ ACCORDION
+         Expandable Q&A items. Only one open at a time via JS.
+         ========================================================= -->
     <section class="section faq-section">
       <div class="container">
         <div class="section-header reveal">
@@ -474,6 +518,7 @@
           <h2>Frequently Asked Questions</h2>
         </div>
         <div class="faq-accordion">
+          <!-- FAQ 1 -->
           <article class="faq-item reveal reveal-delay-1">
             <button class="faq-question" aria-expanded="false">
               <span>Which services do you provide?</span>
@@ -484,6 +529,7 @@
                 Tally Prime accounting, and website design and development.</p>
             </div>
           </article>
+          <!-- FAQ 2 -->
           <article class="faq-item reveal reveal-delay-2">
             <button class="faq-question" aria-expanded="false">
               <span>Do you offer turnkey construction?</span>
@@ -494,6 +540,7 @@
                 execution and handover.</p>
             </div>
           </article>
+          <!-- FAQ 3 -->
           <article class="faq-item reveal reveal-delay-3">
             <button class="faq-question" aria-expanded="false">
               <span>Can you handle complete solar installation?</span>
@@ -504,6 +551,7 @@
                 ongoing maintenance.</p>
             </div>
           </article>
+          <!-- FAQ 4 -->
           <article class="faq-item reveal reveal-delay-4">
             <button class="faq-question" aria-expanded="false">
               <span>How quickly can AutoCAD drawings be delivered?</span>
@@ -514,6 +562,7 @@
                 completed within a few days.</p>
             </div>
           </article>
+          <!-- FAQ 5 -->
           <article class="faq-item reveal reveal-delay-1">
             <button class="faq-question" aria-expanded="false">
               <span>Do you provide website maintenance?</span>
@@ -523,6 +572,7 @@
               <p>Yes. We offer ongoing maintenance, updates, and support after your website is launched.</p>
             </div>
           </article>
+          <!-- FAQ 6 -->
           <article class="faq-item reveal reveal-delay-2">
             <button class="faq-question" aria-expanded="false">
               <span>How can I request a quote?</span>
@@ -537,7 +587,10 @@
       </div>
     </section>
 
-    <!-- 10. Lead Generation Section -->
+    <!-- =========================================================
+         SECTION 10 — LEAD GENERATION (dark CTA)
+         Final call-to-action with buttons for quote, contact, WhatsApp.
+         ========================================================= -->
     <section class="section lead-section bg-dark-section">
       <div class="container lead-section-content reveal">
         <h2>Ready To Start Your Project?</h2>
@@ -552,7 +605,10 @@
       </div>
     </section>
 
-    <!-- 11. Contact Strip -->
+    <!-- =========================================================
+         SECTION 11 — CONTACT STRIP (quick info bar)
+         Phone, Email, Location, Hours — dark navy background.
+         ========================================================= -->
     <section class="contact-strip">
       <div class="container contact-strip-grid">
         <div class="contact-strip-item">
@@ -573,34 +629,42 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
+  <!-- =========================================================
+       FOOTER — Multi-column footer with logo, links, social icons,
+       newsletter signup, and copyright bar.
+       ========================================================= -->
   <footer class="footer">
     <div class="container footer-grid">
+      <!-- Column 1: Brand + Social -->
       <div class="footer-col">
         <div class="footer-logo">
-          <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48">
+          <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48" />
           <span>Thriveni Enterprise</span>
         </div>
         <p>Your trusted partner for solar, construction, design, and technology services. Quality delivered.</p>
         <div class="social-icons">
-          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a href="#" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg></a>
-          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2">
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
               <circle cx="12" cy="12" r="4" />
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-            </svg></a>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+            </svg>
+          </a>
         </div>
       </div>
+      <!-- Column 2: Quick Links -->
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
@@ -610,6 +674,7 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+      <!-- Column 3: Our Services -->
       <div class="footer-col">
         <h4>Our Services</h4>
         <ul>
@@ -620,6 +685,7 @@
           <li><a href="services.html#web-section">Web Development</a></li>
         </ul>
       </div>
+      <!-- Column 4: Resources -->
       <div class="footer-col">
         <h4>Resources</h4>
         <ul>
@@ -629,6 +695,7 @@
           <li><a href="contact.html">Get a Quote</a></li>
         </ul>
       </div>
+      <!-- Column 5: Contact Info + Newsletter -->
       <div class="footer-col">
         <h4>Contact Info</h4>
         <ul class="contact-info">
@@ -638,11 +705,12 @@
         </ul>
         <form class="footer-newsletter" aria-label="Newsletter signup">
           <label for="newsletterEmail" class="sr-only">Email address</label>
-          <input type="email" id="newsletterEmail" placeholder="Email Address">
+          <input type="email" id="newsletterEmail" placeholder="Email Address" />
           <button type="button" class="btn btn-primary btn-block">Subscribe</button>
         </form>
       </div>
     </div>
+    <!-- Copyright bar -->
     <div class="footer-bottom">
       <div class="container">
         <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
@@ -650,7 +718,12 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- =========================================================
+       FLOATING UI ELEMENTS
+       - WhatsApp float button (fixed position, bottom-right)
+       - Back-to-top button (fixed position, bottom-left)
+       ========================================================= -->
+  <!-- WhatsApp -->
   <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
     target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
@@ -661,7 +734,7 @@
     </svg>
   </a>
 
-  <!-- Back to Top Button -->
+  <!-- Back to Top -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="12" y1="19" x2="12" y2="5" />
