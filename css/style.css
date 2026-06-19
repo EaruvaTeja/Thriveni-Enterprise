@@ -1,11 +1,12 @@
-/* ====================================================
+/* ============================================================
    THRIVENI ENTERPRISE — MASTER STYLESHEET
-   Enterprise SaaS / Healthonomix-inspired design system
-   ==================================================== */
+   Optimized, Dead-Code-Free, Mobile-First Production Build
+   ============================================================ */
 
-/* ====================================================
+
+/* ============================================================
    1. RESET & BASE
-   ==================================================== */
+   ============================================================ */
 
 *,
 *::before,
@@ -64,33 +65,11 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-h1 {
-  font-size: 48px;
-  line-height: 1.05;
-}
-
-h2 {
-  font-size: 42px;
-  line-height: 1.1;
-}
-
-h3 {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-h4 {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-h5, h6 {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-}
+h1 { font-size: 48px; line-height: 1.05; }
+h2 { font-size: 42px; line-height: 1.1; }
+h3 { font-size: 24px; font-weight: 700; line-height: 1.3; }
+h4 { font-size: 19px; font-weight: 700; line-height: 1.35; }
+h5, h6 { font-size: 16px; font-weight: 700; line-height: 1.4; }
 
 p {
   color: var(--text-secondary);
@@ -109,178 +88,85 @@ p {
   border: 0;
 }
 
-/* ====================================================
-   2. DESIGN TOKENS
-   ==================================================== */
+
+/* ============================================================
+   2. DESIGN TOKENS (CSS Custom Properties)
+   ============================================================ */
 
 :root {
-
-  /* =========================================
-     PREMIUM EMERALD & MINT SUITE
-     Luxury Solar + Construction Theme
-  ========================================= */
-
   /* Brand Colors */
-  --primary: #1B4332;
-  --secondary: #2D6A4F;
-  --accent: #40916C;
+  --primary:        #1B4332;
+  --secondary:      #2D6A4F;
+  --accent:         #40916C;
+  --mint:           #52B788;
+  --mint-light:     #74C69D;
+  --celadon:        #95D5B2;
+  --celadon-light:  #B7E4C7;
+  --frosted-mint:   #D8F3DC;
 
-  /* Supporting Colors */
-  --mint: #52B788;
-  --mint-light: #74C69D;
-
-  /* Light Shades */
-  --celadon: #95D5B2;
-  --celadon-light: #B7E4C7;
-  --frosted-mint: #D8F3DC;
-
-  /* Neutral Colors */
-  --black: #081C15;
-  --white: #FFFFFF;
-
-  /* Dark Surfaces */
-  --dark-navy: #081C15;
-  --dark-surface: #102A21;
-
-  /* Light Surfaces */
-  --light-surface: #F8FCF9;
-  --card-bg: #FFFFFF;
-
-  /* Borders */
-  --border: #DDEEE3;
+  /* Neutrals */
+  --black:          #081C15;
+  --white:          #FFFFFF;
+  --dark-navy:      #081C15;
+  --dark-surface:   #102A21;
+  --light-surface:  #F8FCF9;
+  --card-bg:        #FFFFFF;
+  --border:         #DDEEE3;
 
   /* Text */
-  --text-primary: #173528;
+  --text-primary:   #173528;
   --text-secondary: #5D766A;
 
   /* Status */
   --success: #52B788;
-  --error: #E74C3C;
+  --error:   #E74C3C;
 
-  /* =========================================
-     GLASS SYSTEM
-  ========================================= */
+  /* Glass */
+  --glass-bg:           rgba(255, 255, 255, 0.08);
+  --glass-bg-light:     rgba(255, 255, 255, 0.78);
+  --glass-border:       rgba(255, 255, 255, 0.20);
+  --glass-border-dark:  rgba(27, 67, 50, 0.08);
 
-  --glass-bg: rgba(255,255,255,0.08);
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0e0e0e 0%, #2bc17f 100%);
+  --gradient-accent:  linear-gradient(135deg, #0f200f 0%, #74C69D 100%);
+  --gradient-hero:    linear-gradient(135deg, #081C15 0%, #1B4332 45%, #2D6A4F 100%);
+  --gradient-dark:    linear-gradient(160deg, #081C15 0%, #102A21 100%);
+  --gradient-text:    linear-gradient(135deg, #1B4332 0%, #40916C 50%, #74C69D 100%);
 
-  --glass-bg-light: rgba(255,255,255,0.78);
-
-  --glass-border: rgba(255,255,255,0.20);
-
-  --glass-border-dark: rgba(27,67,50,0.08);
-
-  /* =========================================
-     PREMIUM GRADIENTS
-  ========================================= */
-
-  --gradient-primary:
-    linear-gradient(
-      135deg,
-      #0e0e0e 0%,
-      #2bc17f 100%
-    );
-
-  --gradient-accent:
-    linear-gradient(
-      135deg,
-      #0f200f 0%,
-      #74C69D 100%
-    );
-
-  --gradient-hero:
-    linear-gradient(
-      135deg,
-      #081C15 0%,
-      #1B4332 45%,
-      #2D6A4F 100%
-    );
-
-  --gradient-dark:
-    linear-gradient(
-      160deg,
-      #081C15 0%,
-      #102A21 100%
-    );
-
-  --gradient-text:
-    linear-gradient(
-      135deg,
-      #1B4332 0%,
-      #40916C 50%,
-      #74C69D 100%
-    );
-
-  /* =========================================
-     TYPOGRAPHY
-  ========================================= */
-
+  /* Typography */
   --font-display: 'Syne', 'Inter', sans-serif;
+  --font-body:    'Inter', sans-serif;
 
-  --font-body: 'Inter', sans-serif;
+  /* Spacing */
+  --section-padding:        80px 0;
+  --section-padding-mobile: 60px 0;
+  --container-width:        1280px;
 
-  /* =========================================
-     SPACING
-  ========================================= */
+  /* Shadows */
+  --shadow-sm:      0 2px 8px rgba(27, 67, 50, 0.08);
+  --shadow-md:      0 8px 24px rgba(27, 67, 50, 0.12);
+  --shadow-lg:      0 20px 48px rgba(27, 67, 50, 0.16);
+  --shadow-glow:    3px 4px 20px rgb(0 255 136 / 26%);
+  --shadow-glow-lg: 0 24px 60px rgba(82, 183, 136, 0.30);
 
-  --section-padding: 80px 0;
-
-  --section-padding-mobile: 80px 0;
-
-  --container-width: 1280px;
-
-  /* =========================================
-     SHADOWS
-  ========================================= */
-
-  --shadow-sm:
-    0 2px 8px rgba(27,67,50,0.08);
-
-  --shadow-md:
-    0 8px 24px rgba(27,67,50,0.12);
-
-  --shadow-lg:
-    0 20px 48px rgba(27,67,50,0.16);
-
-  --shadow-glow:
-    3px 4px 20px rgb(0 255 136 / 26%);
-
-  --shadow-glow-lg:
-    0 24px 60px rgba(82,183,136,0.30);
-
-  /* =========================================
-     RADIUS
-  ========================================= */
-
-  --radius-sm: 10px;
-
-  --radius-md: 16px;
-
-  --radius-lg: 24px;
-
-  --radius-xl: 32px;
-
+  /* Radius */
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
   --radius-full: 999px;
 
-  /* =========================================
-     TRANSITIONS
-  ========================================= */
-
-  --transition: all 0.35s ease;
-
-  --transition-fast: all 0.2s ease;
-
-  --transition-bounce:
-    all 0.4s cubic-bezier(
-      0.34,
-      1.56,
-      0.64,
-      1
-    );
+  /* Transitions */
+  --transition:        all 0.35s ease;
+  --transition-fast:   all 0.2s ease;
+  --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ====================================================
-   3. LAYOUT / GLOBAL
-   ==================================================== */
+
+/* ============================================================
+   3. LAYOUT & GLOBAL UTILITIES
+   ============================================================ */
 
 .container {
   max-width: var(--container-width);
@@ -354,7 +240,7 @@ p {
   color: transparent;
 }
 
-/* Generic icon box used across cards */
+/* Generic Icon Box */
 .icon-box {
   width: 56px;
   height: 56px;
@@ -399,9 +285,10 @@ p {
   height: 28px;
 }
 
-/* ====================================================
+
+/* ============================================================
    4. NAVBAR
-   ==================================================== */
+   ============================================================ */
 
 .navbar {
   position: fixed;
@@ -412,27 +299,13 @@ p {
   display: flex;
   align-items: center;
   z-index: 1000;
-
-  /* Transparent glass background over hero; becomes solid on scroll */
   background: rgba(255, 255, 255, 0);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-
   border-bottom-left-radius: var(--radius-sm);
   border-bottom-right-radius: var(--radius-sm);
-
   transition: var(--transition);
 }
-
-/* chatgpt added */
-.navbar.scrolled .logo-text {
-  color: var(--text-primary);
-}
-
-.navbar.scrolled .nav-link {
-  color: var(--text-primary);
-}
-/* chatgpt added end */
 
 .navbar.scrolled {
   height: 76px;
@@ -441,6 +314,18 @@ p {
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+}
+
+.navbar.scrolled .logo-text {
+  color: var(--text-primary);
+}
+
+.navbar.scrolled .nav-link {
+  color: var(--text-primary);
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--text-primary);
 }
 
 .nav-container {
@@ -466,7 +351,6 @@ p {
   font-size: 19px;
   color: #ffffff;
   transition: all 0.3s ease;
-
 }
 
 .nav-menu {
@@ -497,7 +381,6 @@ p {
   bottom: -2px;
   left: 14px;
   right: 14px;
-  width: auto;
   height: 2px;
   background: var(--mint-light);
   transform: scaleX(0);
@@ -513,7 +396,6 @@ p {
   transform: scaleX(1);
 }
 
-/* Active nav item — emerald pill, visible on both transparent and scrolled navbar */
 .nav-link.active {
   color: var(--white);
   background: var(--gradient-primary);
@@ -556,11 +438,6 @@ p {
   border-radius: 2px;
   transition: var(--transition-fast);
 }
-/* chatgpt added */
-.navbar.scrolled .hamburger span {
-  background: var(--text-primary);
-}
-/* chatgpt added end */
 
 .hamburger.active span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -574,9 +451,10 @@ p {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ====================================================
+
+/* ============================================================
    5. BUTTON SYSTEM
-   ==================================================== */
+   ============================================================ */
 
 .btn {
   display: inline-flex;
@@ -650,14 +528,17 @@ p {
   width: 100%;
 }
 
-/* ====================================================
-   6. REVEAL / ANIMATION SYSTEM
-   ==================================================== */
+
+/* ============================================================
+   6. REVEAL / SCROLL ANIMATION SYSTEM
+   ============================================================ */
 
 .reveal {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .reveal.revealed {
@@ -700,13 +581,16 @@ p {
   }
 }
 
-/* ====================================================
-   7. CARD SYSTEM (shared across services, values, FAQ,
-      testimonials, industries, process, benefits)
-   ==================================================== */
 
+/* ============================================================
+   7. CARD SYSTEM
+   (Service cards, stat cards, value/why-choose/industry cards,
+    contact cards, feature cards, impact/confidence cards)
+   ============================================================ */
+
+/* ── Glass Card ── */
 .card-glass {
-  background: rgb(107 153 200 / 10%);;
+  background: rgb(107 153 200 / 10%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border-dark);
@@ -720,13 +604,14 @@ p {
   box-shadow: none;
 }
 
-/* Service cards */
+/* ── Service Grid ── */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
 
+/* ── Service / Enquiry Cards ── */
 .card-service,
 .service-card,
 .service-enquiry-card {
@@ -737,7 +622,10 @@ p {
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -796,6 +684,7 @@ p {
   flex-grow: 1;
 }
 
+/* ── Card Link ── */
 .card-link {
   display: inline-flex;
   align-items: center;
@@ -816,6 +705,7 @@ p {
   transform: translateX(6px);
 }
 
+/* ── Features List (inside cards) ── */
 .features-list {
   margin: 12px 0 20px;
   display: flex;
@@ -838,7 +728,7 @@ p {
   font-weight: 700;
 }
 
-/* Generic stat cards */
+/* ── Stat Cards ── */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -885,7 +775,13 @@ p {
   color: var(--text-secondary);
 }
 
-/* Generic value/specialization/why-choose/industry/impact/confidence cards */
+/* Counter number */
+.counter {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* ── Multi-col Grids (Values / Specialization / Why-Choose / Industries / Impact / Confidence / Contact Cards) ── */
 .values-grid,
 .specialization-grid,
 .why-choose-grid,
@@ -898,6 +794,7 @@ p {
   gap: 28px;
 }
 
+/* ── Generic Card Styles ── */
 .value-card,
 .card-specialization,
 .why-choose-card,
@@ -924,6 +821,7 @@ p {
   border-color: transparent;
 }
 
+/* Highlight variant for specialization */
 .card-specialization-highlight {
   background: var(--gradient-primary);
   border-color: transparent;
@@ -953,7 +851,7 @@ p {
   margin-bottom: 10px;
 }
 
-/* Contact cards — emerald top accent */
+/* ── Contact Cards (top-accent) ── */
 .contact-card {
   text-align: center;
   border-top: 4px solid var(--primary);
@@ -982,7 +880,7 @@ p {
   font-size: 13px;
 }
 
-/* Impact / confidence cards (glass, dark or light) */
+/* ── Impact / Confidence Cards ── */
 .impact-card,
 .confidence-card {
   text-align: center;
@@ -1003,7 +901,7 @@ p {
   transform: translateY(-8px);
 }
 
-/* Feature cards (about page who-we-are) */
+/* ── Feature Cards (about page who-we-are) ── */
 .who-we-are-features {
   display: flex;
   flex-direction: column;
@@ -1014,7 +912,7 @@ p {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 24px 24px;
+  padding: 24px;
 }
 
 .feature-card:hover {
@@ -1036,18 +934,13 @@ p {
   font-size: 14px;
 }
 
-.feature-card h4 {
-  margin-bottom: 4px;
-}
-
-.feature-card p {
-  font-size: 14px;
-}
+.feature-card h4 { margin-bottom: 4px; }
+.feature-card p  { font-size: 14px; }
 
 
-/* ====================================================
+/* ============================================================
    8. FORM SYSTEM
-   ==================================================== */
+   ============================================================ */
 
 .form-wrapper {
   padding: 48px;
@@ -1147,7 +1040,7 @@ p {
   color: var(--error);
 }
 
-/* Footer newsletter input */
+/* ── Footer Newsletter Input ── */
 .footer-newsletter {
   display: flex;
   flex-direction: column;
@@ -1175,9 +1068,9 @@ p {
 }
 
 
-/* ====================================================
-   9. HERO SECTION (Home) — Healthonomix-inspired
-   ==================================================== */
+/* ============================================================
+   9. HOME HERO SECTION
+   ============================================================ */
 
 .hero {
   position: relative;
@@ -1189,6 +1082,7 @@ p {
   overflow: hidden;
 }
 
+/* ── Mesh / Blobs ── */
 .hero-mesh {
   position: absolute;
   inset: 0;
@@ -1204,44 +1098,38 @@ p {
 }
 
 .blob-1 {
-  width: 480px;
-  height: 480px;
+  width: 480px; height: 480px;
   background: var(--secondary);
-  top: -8%;
-  left: -8%;
+  top: -8%; left: -8%;
   animation: float1 18s ease-in-out infinite alternate;
 }
 
 .blob-2 {
-  width: 560px;
-  height: 560px;
+  width: 560px; height: 560px;
   background: var(--accent);
-  top: 15%;
-  right: -14%;
+  top: 15%; right: -14%;
   animation: float2 22s ease-in-out infinite alternate;
 }
 
 .blob-3 {
-  width: 420px;
-  height: 420px;
+  width: 420px; height: 420px;
   background: var(--primary);
-  bottom: -10%;
-  left: 28%;
+  bottom: -10%; left: 28%;
   animation: float3 20s ease-in-out infinite alternate;
 }
 
 @keyframes float1 {
-  0% { transform: translate(0, 0) scale(1); }
+  0%   { transform: translate(0, 0) scale(1); }
   100% { transform: translate(70px, 50px) scale(1.15); }
 }
 
 @keyframes float2 {
-  0% { transform: translate(0, 0) scale(1); }
+  0%   { transform: translate(0, 0) scale(1); }
   100% { transform: translate(-50px, 40px) scale(0.92); }
 }
 
 @keyframes float3 {
-  0% { transform: translate(0, 0) scale(1); }
+  0%   { transform: translate(0, 0) scale(1); }
   100% { transform: translate(40px, -40px) scale(1.1); }
 }
 
@@ -1265,6 +1153,7 @@ p {
   .mesh-blob { animation: none; }
 }
 
+/* ── Hero Grid ── */
 .hero-grid {
   position: relative;
   z-index: 2;
@@ -1279,6 +1168,7 @@ p {
   color: var(--white);
 }
 
+/* ── Trust Badge ── */
 .trust-badge {
   display: inline-flex;
   align-items: center;
@@ -1301,6 +1191,7 @@ p {
   box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.25);
 }
 
+/* ── Hero Typography ── */
 .hero-title {
   font-size: 64px;
   color: var(--white);
@@ -1320,6 +1211,7 @@ p {
   margin-bottom: 48px;
 }
 
+/* ── Hero Trust Row ── */
 .hero-trust-row {
   display: flex;
   align-items: center;
@@ -1349,7 +1241,7 @@ p {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* Hero visual — floating dashboard widgets */
+/* ── Hero Visual — Floating Widget Stack ── */
 .hero-visual-col {
   position: relative;
 }
@@ -1394,23 +1286,24 @@ p {
 
 @keyframes widgetFloat1 {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  50%       { transform: translateY(-12px); }
 }
 
 @keyframes widgetFloat2 {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
+  50%       { transform: translateY(10px); }
 }
 
 @keyframes widgetFloat3 {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50%       { transform: translateY(-8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dashboard-card { animation: none; }
 }
 
+/* ── Dashboard Card Inner Elements ── */
 .dashboard-card-header {
   display: flex;
   align-items: center;
@@ -1420,9 +1313,7 @@ p {
   border-bottom: 1px solid var(--glass-border);
 }
 
-.dashboard-card-icon {
-  font-size: 18px;
-}
+.dashboard-card-icon  { font-size: 18px; }
 
 .dashboard-card-title {
   font-size: 13px;
@@ -1498,6 +1389,7 @@ p {
 .blueprint-line:nth-child(2) { width: 70%; }
 .blueprint-line:nth-child(3) { width: 85%; }
 
+/* ── Floating Widget Pills ── */
 .floating-widget-pill {
   position: absolute;
   display: flex;
@@ -1515,15 +1407,15 @@ p {
   box-shadow: var(--shadow-md);
 }
 
+.widget-pill-icon { font-size: 14px; }
+
 .widget-pill-1 {
-  top: 15%;
-  left: -4%;
+  top: 15%; left: -4%;
   animation: widgetFloat2 6s ease-in-out infinite;
 }
 
 .widget-pill-2 {
-  bottom: 83%;
-  right: -2%;
+  bottom: 83%; right: -2%;
   animation: widgetFloat3 7s ease-in-out infinite;
 }
 
@@ -1532,10 +1424,9 @@ p {
 }
 
 
-/* ====================================================
+/* ============================================================
    10. PAGE HEROES (About / Services / Contact)
-   Lighter variant of the home hero, shared pattern
-   ==================================================== */
+   ============================================================ */
 
 .about-hero,
 .services-hero,
@@ -1580,6 +1471,13 @@ p {
   align-items: center;
 }
 
+.about-hero-content,
+.services-hero-content,
+.contact-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
 .about-hero-badge,
 .services-hero-badge,
 .contact-hero-badge {
@@ -1612,6 +1510,7 @@ p {
   gap: 16px;
 }
 
+/* ── Shared visual frame (glass shell) ── */
 .about-hero-visual,
 .services-hero-visual,
 .contact-hero-visual {
@@ -1631,14 +1530,12 @@ p {
 .contact-hero-visual::before {
   content: '';
   position: absolute;
-  width: 200px;
-  height: 200px;
+  width: 200px; height: 200px;
   border-radius: 50%;
   background: var(--gradient-accent);
   filter: blur(60px);
   opacity: 0.5;
-  top: 20%;
-  left: 20%;
+  top: 20%; left: 20%;
 }
 
 .about-hero-visual::after,
@@ -1646,604 +1543,412 @@ p {
 .contact-hero-visual::after {
   content: '';
   position: absolute;
-  width: 160px;
-  height: 160px;
+  width: 160px; height: 160px;
   border-radius: 50%;
   background: var(--primary);
   filter: blur(50px);
   opacity: 0.45;
-  bottom: 15%;
-  right: 15%;
+  bottom: 15%; right: 15%;
 }
 
-/* =========================================
-    CONTACT HERO VISUAL
-========================================= */
 
-/* ==========================================
-   1. VISUAL CANVAS STAGE
-========================================== */
+/* ============================================================
+   10A. CONTACT HERO VISUAL — 3D Card Deck
+   ============================================================ */
+
 .contact-hero-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 560px;
-    max-width: 550px;
-    margin: 0 auto;
-    perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 560px;
+  max-width: 550px;
+  margin: 0 auto;
+  perspective: 1200px;
 }
 
 .deck-glow-aura {
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(circle, rgba(37, 252, 102, 0.15) 0%, transparent 70%);
-    filter: blur(60px);
-    pointer-events: none;
+  position: absolute;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(37, 252, 102, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
 }
 
-/* ==========================================
-   2. THE HORIZON PANEL CONTAINER (3D VIEW)
-========================================== */
 .contact-card-deck {
-    position: relative;
-    width: 300px;
-    height: 380px;
-    transform-style: preserve-3d;
-    transform: rotateX(24deg) rotateY(-18deg) rotateZ(4deg);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  width: 300px; height: 380px;
+  transform-style: preserve-3d;
+  transform: rotateX(24deg) rotateY(-18deg) rotateZ(4deg);
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Subtly re-aligns the deck angle on hover for an immersive 3D response */
 .contact-card-deck:hover {
-    transform: rotateX(20deg) rotateY(-10deg) rotateZ(2deg);
+  transform: rotateX(20deg) rotateY(-10deg) rotateZ(2deg);
 }
 
-/* ==========================================
-   3. INDIVIDUAL GLASS PANELS
-========================================== */
 .contact-deck-card {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 80px;
-    border-radius: 14px;
-    
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    
-    transform-style: preserve-3d;
-    /* Maintained smooth transition timing across layout changes */
-    transition: border-color 0.4s ease, box-shadow 0.4s ease, top 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.1s step-end;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    top 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    z-index 0.1s step-end;
 }
 
 .card-content {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    height: 100%;
-    padding: 0 18px;
-    background: rgba(12, 12, 12, 0.55);
-    border-radius: 13px;
-    transition: background 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 0 18px;
+  background: rgba(12, 12, 12, 0.55);
+  border-radius: 13px;
+  transition: background 0.4s ease;
 }
 
 .card-icon-wrapper {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255, 255, 255, 0.8);
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.card-icon {
-    width: 18px;
-    height: 18px;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Typography Layout Rules */
+.card-icon { width: 18px; height: 18px; }
+
 .card-text-group {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
+
 .card-title {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #ffffff;
 }
+
 .card-desc {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.4);
-    font-weight: 400;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
 }
 
-/* ==========================================
-   4. STEPPED PLACEMENTS & CONTINUOUS FLOATING
-========================================== */
-.card-message {
-    top: 0px;
-    z-index: 4;
-    animation: elasticFloatAlpha 6s ease-in-out infinite alternate;
-}
-.card-whatsapp {
-    top: 100px;
-    z-index: 3;
-    animation: elasticFloatBeta 6s ease-in-out infinite alternate;
-    animation-delay: -1.5s;
-}
-.card-phone {
-    top: 200px;
-    z-index: 2;
-    animation: elasticFloatGamma 6s ease-in-out infinite alternate;
-    animation-delay: -3s;
-}
-.card-email {
-    top: 300px;
-    z-index: 1;
-    animation: elasticFloatDelta 6s ease-in-out infinite alternate;
-    animation-delay: -4.5s;
-}
+/* Stacked positions & floating animations */
+.card-message  { top: 0px;   z-index: 4; animation: elasticFloatAlpha 6s ease-in-out infinite alternate; }
+.card-whatsapp { top: 100px; z-index: 3; animation: elasticFloatBeta  6s ease-in-out infinite alternate; animation-delay: -1.5s; }
+.card-phone    { top: 200px; z-index: 2; animation: elasticFloatGamma 6s ease-in-out infinite alternate; animation-delay: -3s; }
+.card-email    { top: 300px; z-index: 1; animation: elasticFloatDelta 6s ease-in-out infinite alternate; animation-delay: -4.5s; }
 
-/* ==========================================
-   5. FLOATING KEYFRAMES
-========================================== */
 @keyframes elasticFloatAlpha {
-    0% { transform: translate3d(0, 0, 40px); }
-    100% { transform: translate3d(-8px, -4px, 50px); }
+  0%   { transform: translate3d(0,    0, 40px); }
+  100% { transform: translate3d(-8px, -4px, 50px); }
 }
 @keyframes elasticFloatBeta {
-    0% { transform: translate3d(6px, 0, 20px); }
-    100% { transform: translate3d(-2px, 2px, 30px); }
+  0%   { transform: translate3d(6px,  0, 20px); }
+  100% { transform: translate3d(-2px, 2px, 30px); }
 }
 @keyframes elasticFloatGamma {
-    0% { transform: translate3d(12px, 0, -10px); }
-    100% { transform: translate3d(2px, 4px, 0px); }
+  0%   { transform: translate3d(12px, 0, -10px); }
+  100% { transform: translate3d(2px,  4px,  0px); }
 }
 @keyframes elasticFloatDelta {
-    0% { transform: translate3d(18px, 0, -40px); }
-    100% { transform: translate3d(6px, 6px, -30px); }
+  0%   { transform: translate3d(18px, 0, -40px); }
+  100% { transform: translate3d(6px,  6px, -30px); }
 }
 
-/* ==========================================
-   6. FIX: GLOBAL DECK ACCORDION SPACING
-========================================== */
+/* Deck expanded hover positions */
 .contact-card-deck:hover .card-message  { top: -20px; }
-.contact-card-deck:hover .card-whatsapp { top: 90px; }
+.contact-card-deck:hover .card-whatsapp { top: 90px;  }
 .contact-card-deck:hover .card-phone    { top: 200px; }
 .contact-card-deck:hover .card-email    { top: 310px; }
 
 .contact-card-deck:hover .contact-deck-card {
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* ==========================================
-   7. FIX: SPECIFIC SINGLE-CARD MICRO HOVER OVERRIDES
-========================================== */
-/* Bringing the directly active card to the foreground layer to prevent underlying clipping */
 .contact-card-deck .contact-deck-card:hover {
-    z-index: 50 !important; 
-    border-color: rgba(37, 252, 102, 0.4);
-    box-shadow: 0 15px 40px rgba(37, 252, 102, 0.15);
+  z-index: 50 !important;
+  border-color: rgba(37, 252, 102, 0.4);
+  box-shadow: 0 15px 40px rgba(37, 252, 102, 0.15);
 }
 
 .contact-card-deck .contact-deck-card:hover .card-content {
-    background: rgba(37, 252, 102, 0.03);
+  background: rgba(37, 252, 102, 0.03);
 }
 
 .contact-card-deck .contact-deck-card:hover .card-icon-wrapper {
-    color: #25fc66;
-    border-color: rgba(37, 252, 102, 0.4);
-    background: rgba(37, 252, 102, 0.1);
-    transform: scale(1.05) translateZ(30px); /* Pushes icon cleanly into the third dimension */
+  color: #25fc66;
+  border-color: rgba(37, 252, 102, 0.4);
+  background: rgba(37, 252, 102, 0.1);
+  transform: scale(1.05) translateZ(30px);
 }
 
-/* ==========================================
-   8. RESPONSIVE SCALE TUNING
-========================================== */
-@media (max-width: 600px) {
-    .contact-hero-visual { height: 440px; }
-    .contact-card-deck {
-        width: 240px;
-        height: 310px;
-        transform: rotateX(15deg) rotateY(-12deg) rotateZ(2deg);
-    }
-    .contact-card-deck:hover {
-        transform: rotateX(12deg) rotateY(-8deg) rotateZ(1deg);
-    }
-    
-    .contact-deck-card { height: 66px; }
-    .card-message { top: 0px; }
-    .card-whatsapp { top: 80px; }
-    .card-phone { top: 160px; }
-    .card-email { top: 240px; }
 
-    .contact-card-deck:hover .card-message  { top: -10px; }
-    .contact-card-deck:hover .card-whatsapp { top: 75px; }
-    .contact-card-deck:hover .card-phone    { top: 160px; }
-    .contact-card-deck:hover .card-email    { top: 245px; }
-    
-    .card-content { padding: 0 14px; gap: 12px; }
-    .card-icon-wrapper { width: 34px; height: 34px; }
-    .card-icon { width: 16px; height: 16px; }
-    .card-title { font-size: 10px; letter-spacing: 1px; }
-    .card-desc { display: none; }
-}
+/* ============================================================
+   10B. SERVICES HERO VISUAL — Isometric Matrix Grid
+   ============================================================ */
 
-/* =========================================
-   CONTACT END HERO VISUAL
-========================================= */
-
-
-/* =========================================
-   SERVICES HERO VISUAL
-========================================= */
-
-
-/* ==========================================
-   1. ISOMETRIC STAGE CANVAS
-========================================== */
 .services-hero-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 420px;
-    max-width: 550px;
-    margin: 0 auto;
-    perspective: 1500px;
-    overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 420px;
+  max-width: 550px;
+  margin: 0 auto;
+  perspective: 1500px;
+  overflow: hidden;
 }
 
-/* Subtle background tech glow */
 .services-bg-glow {
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, rgba(37, 252, 102, 0.08) 0%, transparent 70%);
-    filter: blur(40px);
-    pointer-events: none;
+  position: absolute;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(37, 252, 102, 0.08) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
 }
 
-/* ==========================================
-   2. MATRIX GRID ENGINE (THE 3D PERSPECTIVE)
-========================================== */
 .matrix-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    width: 340px;
-    height: 340px;
-    /* This creates the premium engineering isometric projection angle */
-    transform: rotateX(60deg) rotateZ(-45deg);
-    transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 340px; height: 340px;
+  transform: rotateX(60deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
 }
 
-/* ==========================================
-   3. THE ELEMENTS (KINETIC TOWERS)
-========================================== */
 .matrix-bar {
-    position: relative;
-    background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    transform-style: preserve-3d;
-    height: 100%;
-    width: 100%;
-    
-    /* The core animation: Staggered 3D growth waves instead of floating */
-    animation: pulseMatrix 4s ease-in-out infinite;
+  position: relative;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  height: 100%; width: 100%;
+  animation: pulseMatrix 4s ease-in-out infinite;
 }
 
-/* Futuristic Glowing Top Caps on each bar */
 .matrix-bar::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    transform: translateZ(10px); /* Pushes the cap into structural 3D height */
-    transition: background 0.3s ease;
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  transform: translateZ(10px);
+  transition: background 0.3s ease;
 }
 
-/* Highlighted "Active Service" Hub in the center */
 .active-node {
-    background: linear-gradient(to top, rgba(11, 61, 26, 0.4), rgba(37, 252, 102, 0.2)) !important;
-    border-color: rgba(37, 252, 102, 0.4) !important;
-    box-shadow: 0 0 30px rgba(37, 252, 102, 0.2);
+  background: linear-gradient(to top, rgba(11, 61, 26, 0.4), rgba(37, 252, 102, 0.2)) !important;
+  border-color: rgba(37, 252, 102, 0.4) !important;
+  box-shadow: 0 0 30px rgba(37, 252, 102, 0.2);
 }
+
 .active-node::before {
-    background: rgba(37, 252, 102, 0.6) !important;
-    box-shadow: 0 0 15px rgba(37, 252, 102, 0.8);
+  background: rgba(37, 252, 102, 0.6) !important;
+  box-shadow: 0 0 15px rgba(37, 252, 102, 0.8);
 }
 
-/* ==========================================
-   4. SEQUENTIAL MATRIX STAGGER (DIAGONAL WAVE EFFECT)
-========================================== */
-/* Offsetting delays ensures they rise and fall in a computational pattern */
-.bar-1 { animation-delay: 0.0s; }
-.bar-2, .bar-4 { animation-delay: 0.3s; }
+/* Staggered diagonal wave delays */
+.bar-1               { animation-delay: 0.0s; }
+.bar-2, .bar-4       { animation-delay: 0.3s; }
 .bar-3, .bar-5, .bar-7 { animation-delay: 0.6s; }
-.bar-6, .bar-8 { animation-delay: 0.9s; }
-.bar-9 { animation-delay: 1.2s; }
+.bar-6, .bar-8       { animation-delay: 0.9s; }
+.bar-9               { animation-delay: 1.2s; }
 
-/* ==========================================
-   5. PREMIUM KINETIC KEYFRAMES
-========================================== */
 @keyframes pulseMatrix {
-    0%, 100% {
-        transform: translateZ(0px);
-        background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-    50% {
-        /* Extrudes the element upward vertically in 3D space */
-        transform: translateZ(45px); 
-        background: linear-gradient(to top, rgba(37, 252, 102, 0.1), rgba(255, 255, 255, 0.2));
-        border-color: rgba(37, 252, 102, 0.3);
-    }
-}
-
-/* ==========================================
-   6. RESPONSIVE SCALE
-========================================== */
-@media (max-width: 600px) {
-    .services-hero-visual { height: 400px; }
-    .matrix-grid {
-        width: 240px;
-        height: 240px;
-        gap: 12px;
-    }
-    @keyframes pulseMatrix {
-        0%, 100% { transform: translateZ(0px); }
-        50% { transform: translateZ(30px); } /* Tamer depth translation for mobile processors */
-    }
+  0%, 100% {
+    transform: translateZ(0px);
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    transform: translateZ(45px);
+    background: linear-gradient(to top, rgba(37, 252, 102, 0.1), rgba(255, 255, 255, 0.2));
+    border-color: rgba(37, 252, 102, 0.3);
+  }
 }
 
 
-/* =========================================
-   SERVICES END HERO VISUAL
-========================================= */
+/* ============================================================
+   10C. ABOUT HERO VISUAL — Typographic Brand Orbit
+   ============================================================ */
 
-
-/* css for about hero visual */
-/* =========================================
-   ABOUT HERO VISUAL
-========================================= */
-
-/* ==========================================
-   1. CORE CANVAS WRAPPER
-========================================== */
 .about-hero-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 420px; /* Maintains the bounding canvas space */
-    max-width: 550px;
-    margin: 0 auto;
-    perspective: 1000px;
-    transform-style: preserve-3d;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 420px;
+  max-width: 550px;
+  margin: 0 auto;
+  perspective: 1000px;
+  transform-style: preserve-3d;
 }
 
-/* Cinematic Ambient Backlight */
 .visual-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-}
-.glow-orb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 320px;
-    height: 320px;
-    background: radial-gradient(circle, rgba(37, 252, 102, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
-    filter: blur(50px);
-    animation: ambientBreathe 10s ease-in-out infinite alternate;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* ==========================================
-   2. PERFECTLY CENTERED TYPOGRAPHIC BRAND
-========================================== */
+.glow-orb {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(37, 252, 102, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(50px);
+  animation: ambientBreathe 10s ease-in-out infinite alternate;
+}
+
 .center-brand {
-    position: absolute; /* Changed to absolute to lock into central coordinates */
-    top: 50%;
-    left: 50%;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    pointer-events: none;
-    width: max-content;
-    
-    /* Anchors it to absolute center, plus handling 3D parallax stack */
-    transform: translate(-50%, -50%) translateZ(30px); 
-    animation: typographyFloat Center 6s ease-in-out infinite;
+  position: absolute;
+  top: 50%; left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  width: max-content;
+  transform: translate(-50%, -50%) translateZ(30px);
+  animation: typographyFloatCenter 6s ease-in-out infinite;
 }
 
 .brand-text {
-    font-size: 44px;
-    font-weight: 800;
-    letter-spacing: 8px;
-    color: #ffffff;
-    line-height: 1.1;
-    background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.5) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #ffffff;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
 .brand-sub {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 5px;
-    color: #25fc66; 
-    text-transform: uppercase;
-    margin-top: 10px;
-    opacity: 0.9;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #25fc66;
+  text-transform: uppercase;
+  margin-top: 10px;
+  opacity: 0.9;
 }
 
-/* ==========================================
-   3. KINETIC VALUE NODES (GLASS CAPSULES)
-========================================== */
+/* Value Node Capsules */
 .value-node {
-    position: absolute;
-    z-index: 5;
-    padding: 12px 24px;
-    border-radius: 100px; 
-    color: #ffffff;
-    font-weight: 500;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-    
-    /* Clean glassmorphic borders */
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    
-    transform-style: preserve-3d;
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  position: absolute;
+  z-index: 5;
+  padding: 12px 24px;
+  border-radius: 100px;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Subtle continuous micro-shimmer line inside pills */
 .value-node::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 100px;
-    padding: 1px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-/* Smooth Interactive Hover */
 .value-node:hover {
-    cursor: pointer;
-    background: rgba(37, 252, 102, 0.08);
-    border-color: rgba(37, 252, 102, 0.3);
-    box-shadow: 0 15px 30px rgba(37, 252, 102, 0.15);
-    transform: scale(1.05) translateZ(50px) !important;
+  cursor: pointer;
+  background: rgba(37, 252, 102, 0.08);
+  border-color: rgba(37, 252, 102, 0.3);
+  box-shadow: 0 15px 30px rgba(37, 252, 102, 0.15);
+  transform: scale(1.05) translateZ(50px) !important;
 }
 
-/* ==========================================
-   4. ASYMMETRICAL FLOATING PATHS
-========================================== */
-.since {
-    top: 15%; left: 15%;
-    animation: orbitAlpha 8s ease-in-out infinite;
-}
+/* Node positions */
+.since      { top: 15%; left: 15%;  animation: orbitAlpha   8s ease-in-out infinite; }
+.innovation { top: 20%; right: 10%; animation: orbitBeta    9s ease-in-out infinite; }
+.trust      { top: 55%; left: 5%;   animation: orbitGamma  10s ease-in-out infinite; }
+.quality    { bottom: 12%; left: 40%;   animation: orbitDelta   7.5s ease-in-out infinite; }
+.integrity  { bottom: 25%; right: 8%; animation: orbitEpsilon 8.5s ease-in-out infinite; }
 
-.innovation {
-    top: 20%; right: 10%;
-    animation: orbitBeta 9s ease-in-out infinite;
-}
-
-.trust {
-    top: 55%; left: 5%;
-    animation: orbitGamma 10s ease-in-out infinite;
-}
-
-.quality {
-    bottom: 12%; left: 40%;
-    animation: orbitDelta 7.5s ease-in-out infinite;
-}
-
-.integrity {
-    bottom: 25%; right: 8%;
-    animation: orbitEpsilon 8.5s ease-in-out infinite;
-}
-
-/* ==========================================
-   5. PREMIUM TRENDING KEYFRAMES
-========================================== */
-
-/* Typography Float Keyframe adjusted to respect Centered Origin Translate */
+/* About visual keyframes */
 @keyframes typographyFloatCenter {
-    0%, 100% { transform: translate(-50%, -50%) translateZ(30px) translateY(0); }
-    50% { transform: translate(-50%, -50%) translateZ(45px) translateY(-8px); }
+  0%, 100% { transform: translate(-50%, -50%) translateZ(30px) translateY(0); }
+  50%       { transform: translate(-50%, -50%) translateZ(45px) translateY(-8px); }
 }
 
-/* Ambient Glow Pulse */
 @keyframes ambientBreathe {
-    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
-    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  0%   { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 }
 
-/* Floating vectors */
 @keyframes orbitAlpha {
-    0%, 100% { transform: translate(0, 0) translateZ(10px); }
-    50% { transform: translate(15px, -10px) translateZ(25px); }
+  0%, 100% { transform: translate(0, 0) translateZ(10px); }
+  50%       { transform: translate(15px, -10px) translateZ(25px); }
 }
 
 @keyframes orbitBeta {
-    0%, 100% { transform: translate(0, 0) translateZ(25px); }
-    50% { transform: translate(-12px, 15px) translateZ(10px); }
+  0%, 100% { transform: translate(0, 0) translateZ(25px); }
+  50%       { transform: translate(-12px, 15px) translateZ(10px); }
 }
 
 @keyframes orbitGamma {
-    0%, 100% { transform: translate(0, 0) translateZ(15px); }
-    50% { transform: translate(10px, -15px) translateZ(30px); }
+  0%, 100% { transform: translate(0, 0) translateZ(15px); }
+  50%       { transform: translate(10px, -15px) translateZ(30px); }
 }
 
 @keyframes orbitDelta {
-    0%, 100% { transform: translate(0, 0) translateZ(20px); }
-    50% { transform: translate(-15px, -8px) translateZ(15px); }
+  0%, 100% { transform: translate(0, 0) translateZ(20px); }
+  50%       { transform: translate(-15px, -8px) translateZ(15px); }
 }
 
 @keyframes orbitEpsilon {
-    0%, 100% { transform: translate(0, 0) translateZ(12px); }
-    50% { transform: translate(8px, 12px) translateZ(28px); }
-}
-
-/* ==========================================
-   6. MOBILE RESPONSIVE TUNING
-========================================== */
-@media (max-width: 600px) {
-    .about-hero-visual { height: 420px; }
-    .brand-text { font-size: 34px; letter-spacing: 5px; }
-    .brand-sub { font-size: 9px; margin-top: 6px; letter-spacing: 4px; }
-    .value-node { font-size: 12px; padding: 10px 18px; }
-    
-    /* Reposition nodes slightly tighter on smaller viewports */
-    .since { top: 10%; left: 8%; }
-    .innovation { top: 20%; right: 4%; }
-    .trust { top: 55%; left: 2%; }
-    .quality { bottom: 10%; left: 35%; }
-    .integrity { bottom: 22%; right: 2%; }
+  0%, 100% { transform: translate(0, 0) translateZ(12px); }
+  50%       { transform: translate(8px, 12px) translateZ(28px); }
 }
 
 
-
-
-/* ====================================================
+/* ============================================================
    11. COMPANY OVERVIEW (Home)
-   ==================================================== */
+   ============================================================ */
 
 .overview-grid {
   display: grid;
@@ -2282,9 +1987,19 @@ p {
   margin-bottom: 16px;
 }
 
-/* ====================================================
+.overview-image-col,
+.lead-form-col {
+  width: 100%;
+}
+
+.contact-form-wrapper {
+  width: 100%;
+}
+
+
+/* ============================================================
    12. WHO WE ARE (About)
-   ==================================================== */
+   ============================================================ */
 
 .who-we-are-grid {
   display: grid;
@@ -2297,9 +2012,10 @@ p {
   margin-bottom: 16px;
 }
 
-/* ====================================================
+
+/* ============================================================
    13. STORY TIMELINE (About)
-   ==================================================== */
+   ============================================================ */
 
 .story-timeline {
   position: relative;
@@ -2312,8 +2028,7 @@ p {
   content: '';
   position: absolute;
   left: 50%;
-  top: 0;
-  bottom: 0;
+  top: 0; bottom: 0;
   width: 2px;
   background: var(--border);
   transform: translateX(-50%);
@@ -2339,20 +2054,14 @@ p {
 .story-timeline-marker {
   position: absolute;
   top: 6px;
-  width: 16px;
-  height: 16px;
+  width: 16px; height: 16px;
   border-radius: 50%;
   background: var(--gradient-primary);
   box-shadow: 0 0 0 5px rgba(64, 145, 108, 0.15);
 }
 
-.story-timeline-item:nth-child(odd) .story-timeline-marker {
-  right: -8px;
-}
-
-.story-timeline-item:nth-child(even) .story-timeline-marker {
-  left: -8px;
-}
+.story-timeline-item:nth-child(odd)  .story-timeline-marker { right: -8px; }
+.story-timeline-item:nth-child(even) .story-timeline-marker { left: -8px; }
 
 .story-timeline-content {
   background: var(--card-bg);
@@ -2366,9 +2075,10 @@ p {
   margin-bottom: 8px;
 }
 
-/* ====================================================
+
+/* ============================================================
    14. PROCESS TIMELINE / STEPS
-   ==================================================== */
+   ============================================================ */
 
 .process-timeline,
 .process-grid {
@@ -2395,8 +2105,7 @@ p {
 }
 
 .process-step-number {
-  width: 48px;
-  height: 48px;
+  width: 48px; height: 48px;
   border-radius: 50%;
   background: var(--gradient-primary);
   color: var(--white);
@@ -2409,19 +2118,15 @@ p {
 }
 
 .process-step h3,
-.process-card h3 {
-  margin-bottom: 8px;
-}
+.process-card h3 { margin-bottom: 8px; }
 
 .process-step p,
-.process-card p {
-  font-size: 14px;
-}
+.process-card p  { font-size: 14px; }
 
 
-/* ====================================================
+/* ============================================================
    15. SOLAR BENEFITS
-   ==================================================== */
+   ============================================================ */
 
 .benefits-grid {
   display: grid;
@@ -2449,13 +2154,8 @@ p {
   margin-bottom: 12px;
 }
 
-.benefit-item h4 {
-  margin-bottom: 8px;
-}
-
-.benefit-item p {
-  font-size: 14px;
-}
+.benefit-item h4  { margin-bottom: 8px; }
+.benefit-item p   { font-size: 14px; }
 
 .benefits-list {
   display: flex;
@@ -2475,10 +2175,8 @@ p {
 .benefits-list li::before {
   content: '✓';
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 22px;
-  height: 22px;
+  left: 0; top: 0;
+  width: 22px; height: 22px;
   border-radius: 50%;
   background: var(--gradient-primary);
   color: var(--white);
@@ -2488,9 +2186,10 @@ p {
   justify-content: center;
 }
 
-/* ====================================================
+
+/* ============================================================
    16. SOLAR SAVINGS CALCULATOR
-   ==================================================== */
+   ============================================================ */
 
 .calculator-card {
   max-width: 880px;
@@ -2527,14 +2226,19 @@ p {
   width: 100%;
   height: 6px;
   border-radius: var(--radius-full);
-  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--fill, 50%), rgba(255, 255, 255, 0.15) var(--fill, 50%), rgba(255, 255, 255, 0.15) 100%);
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill, 50%),
+    rgba(255, 255, 255, 0.15) var(--fill, 50%),
+    rgba(255, 255, 255, 0.15) 100%
+  );
   outline: none;
 }
 
 .range-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
+  width: 26px; height: 26px;
   border-radius: 50%;
   background: var(--white);
   border: 4px solid var(--primary);
@@ -2553,8 +2257,7 @@ p {
 }
 
 .range-slider::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
+  width: 26px; height: 26px;
   border-radius: 50%;
   background: var(--white);
   border: 4px solid var(--primary);
@@ -2602,9 +2305,10 @@ p {
   font-family: var(--font-display);
 }
 
-/* ====================================================
+
+/* ============================================================
    17. TEAM SECTION (About)
-   ==================================================== */
+   ============================================================ */
 
 .team-grid {
   display: grid;
@@ -2628,8 +2332,7 @@ p {
 }
 
 .team-avatar-placeholder {
-  width: 84px;
-  height: 84px;
+  width: 84px; height: 84px;
   border-radius: 50%;
   background: var(--gradient-primary);
   margin: 0 auto 20px;
@@ -2644,18 +2347,13 @@ p {
   background: rgba(255, 255, 255, 0.25);
 }
 
-.team-card h3 {
-  font-size: 17px;
-  margin-bottom: 8px;
-}
+.team-card h3 { font-size: 17px; margin-bottom: 8px; }
+.team-card p  { font-size: 14px; }
 
-.team-card p {
-  font-size: 14px;
-}
 
-/* ====================================================
+/* ============================================================
    18. TESTIMONIALS
-   ==================================================== */
+   ============================================================ */
 
 .testimonial-slider {
   position: relative;
@@ -2692,8 +2390,7 @@ p {
 .testimonial-card::before {
   content: '"';
   position: absolute;
-  top: 16px;
-  right: 28px;
+  top: 16px; right: 28px;
   font-family: var(--font-display);
   font-size: 64px;
   font-weight: 800;
@@ -2729,8 +2426,7 @@ p {
 }
 
 .author-avatar {
-  width: 44px;
-  height: 44px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   background: var(--gradient-primary);
   color: var(--white);
@@ -2756,10 +2452,7 @@ p {
   display: block;
 }
 
-.testimonial-card h4 {
-  font-size: 16px;
-  margin-bottom: 2px;
-}
+.testimonial-card h4 { font-size: 16px; margin-bottom: 2px; }
 
 .testimonial-dots {
   display: flex;
@@ -2770,8 +2463,7 @@ p {
 
 .testimonial-dots span,
 .testimonial-dots button {
-  width: 10px;
-  height: 10px;
+  width: 10px; height: 10px;
   border-radius: 50%;
   background: var(--border);
   cursor: pointer;
@@ -2786,9 +2478,9 @@ p {
 }
 
 
-/* ====================================================
+/* ============================================================
    19. LEAD FORM SECTION (Home) & CONTACT MAIN (Contact)
-   ==================================================== */
+   ============================================================ */
 
 .lead-form-grid,
 .contact-main-grid {
@@ -2817,18 +2509,9 @@ p {
   padding: 24px;
 }
 
-.info-card-icon {
-  font-size: 24px;
-  flex-shrink: 0;
-}
-
-.info-card h4 {
-  margin-bottom: 4px;
-}
-
-.info-card p {
-  font-size: 14px;
-}
+.info-card-icon { font-size: 24px; flex-shrink: 0; }
+.info-card h4   { margin-bottom: 4px; }
+.info-card p    { font-size: 14px; }
 
 .trust-indicator-row {
   display: flex;
@@ -2857,9 +2540,10 @@ p {
   color: var(--text-secondary);
 }
 
-/* ====================================================
-   20. SERVICES PAGE — Service Detail Sections
-   ==================================================== */
+
+/* ============================================================
+   20. SERVICES PAGE — Service Detail & Enquiry
+   ============================================================ */
 
 .service-detail-grid {
   display: grid;
@@ -2893,14 +2577,12 @@ p {
 .service-detail-visual::before {
   content: '';
   position: absolute;
-  width: 180px;
-  height: 180px;
+  width: 180px; height: 180px;
   border-radius: 50%;
   background: var(--gradient-primary);
   filter: blur(50px);
   opacity: 0.25;
-  top: 15%;
-  left: 15%;
+  top: 15%; left: 15%;
 }
 
 .service-detail-visual::after {
@@ -2913,7 +2595,7 @@ p {
   background-size: 32px 32px;
 }
 
-/* Feature rows (About — why choose) */
+/* Feature rows (why-choose on About) */
 .feature-rows {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2934,16 +2616,10 @@ p {
   box-shadow: var(--shadow-sm);
 }
 
-.feature-row h3 {
-  font-size: 17px;
-  margin-bottom: 6px;
-}
+.feature-row h3 { font-size: 17px; margin-bottom: 6px; }
+.feature-row p  { font-size: 14px; }
 
-.feature-row p {
-  font-size: 14px;
-}
-
-/* Contact strip (Services page) */
+/* Contact Strip (Services page) */
 .contact-strip {
   background: var(--dark-navy);
   padding: 36px 0;
@@ -2977,7 +2653,7 @@ p {
   font-size: 15px;
 }
 
-/* Lead generation section (Services page) */
+/* Lead Section (Services page) */
 .lead-section-content {
   text-align: center;
   max-width: 720px;
@@ -2995,9 +2671,17 @@ p {
   flex-wrap: wrap;
 }
 
-/* ====================================================
+/* Service Enquiry Grid */
+.service-enquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+
+/* ============================================================
    21. FAQ ACCORDION
-   ==================================================== */
+   ============================================================ */
 
 .faq-accordion {
   max-width: 820px;
@@ -3045,8 +2729,7 @@ p {
 
 .faq-icon {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 32px; height: 32px;
   border-radius: 50%;
   background: rgba(27, 67, 50, 0.08);
   color: var(--primary);
@@ -3068,7 +2751,9 @@ p {
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0 28px;
 }
 
@@ -3077,31 +2762,12 @@ p {
   padding: 0 28px 24px;
 }
 
-.faq-answer p {
-  font-size: 15px;
-  line-height: 1.7;
-}
+.faq-answer p { font-size: 15px; line-height: 1.7; }
 
-@media (max-width: 576px) {
-  .faq-question {
-    padding: 18px 20px;
-    font-size: 15px;
-  }
 
-  .faq-item.active .faq-answer,
-  .faq-answer {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .faq-item.active .faq-answer {
-    padding-bottom: 20px;
-  }
-}
-
-/* ====================================================
+/* ============================================================
    22. CTA BANNER
-   ==================================================== */
+   ============================================================ */
 
 .cta-banner {
   position: relative;
@@ -3157,9 +2823,10 @@ p {
   transform: translateY(-3px);
 }
 
-/* ====================================================
+
+/* ============================================================
    23. FOOTER
-   ==================================================== */
+   ============================================================ */
 
 .footer {
   background: var(--dark-navy);
@@ -3181,9 +2848,7 @@ p {
   margin-bottom: 16px;
 }
 
-.footer-logo img {
-  border-radius: 8px;
-}
+.footer-logo img { border-radius: 8px; }
 
 .footer-logo span {
   font-family: var(--font-display);
@@ -3222,20 +2887,13 @@ p {
   padding-left: 4px;
 }
 
-.contact-info li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .social-icons {
   display: flex;
   gap: 12px;
 }
 
 .social-icons a {
-  width: 38px;
-  height: 38px;
+  width: 38px; height: 38px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   display: flex;
@@ -3261,16 +2919,15 @@ p {
   text-align: center;
 }
 
-/* ====================================================
-   24. WHATSAPP FLOAT & BACK TO TOP
-   ==================================================== */
+
+/* ============================================================
+   24. WHATSAPP FLOAT & BACK-TO-TOP
+   ============================================================ */
 
 .whatsapp-float {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 60px;
-  height: 60px;
+  bottom: 28px; right: 28px;
+  width: 60px; height: 60px;
   background: #25D366;
   border-radius: 50%;
   display: flex;
@@ -3288,8 +2945,8 @@ p {
 }
 
 @keyframes whatsappPulse {
-  0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.5); }
-  50% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0); }
+  0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4), 0 0 0 0  rgba(37, 211, 102, 0.5); }
+  50%       { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3298,10 +2955,8 @@ p {
 
 .back-to-top {
   position: fixed;
-  bottom: 28px;
-  left: 28px;
-  width: 52px;
-  height: 52px;
+  bottom: 28px; left: 28px;
+  width: 52px; height: 52px;
   border-radius: 50%;
   background: var(--glass-bg-light);
   backdrop-filter: blur(16px);
@@ -3328,21 +2983,80 @@ p {
 .back-to-top:hover {
   background: var(--gradient-primary);
   color: var(--white);
-  border-color:  #356947eb;
+  border-color: #356947eb;
   box-shadow: var(--shadow-glow);
   transform: translateY(-4px);
 }
 
 
-/* ====================================================
-   25. RESPONSIVE DESIGN
-   ==================================================== */
+/* ============================================================
+   25. SECTION WRAPPER ALIASES
+   (Semantic section classes sharing .section behavior)
+   ============================================================ */
+
+.company-overview,
+.services-preview,
+.why-us,
+.solar-benefits,
+.calculator,
+.testimonials,
+.lead-form-section,
+.specialization,
+.process,
+.stats-section,
+.who-we-are,
+.story-section,
+.values-section,
+.why-choose-section,
+.industries-section,
+.process-section,
+.team-section,
+.impact-section,
+.faq-section,
+.service-overview,
+.service-detail-section,
+.testimonials-section,
+.lead-section,
+.confidence-section,
+.consultation-process,
+.location-section,
+.contact-cards,
+.contact-main,
+.service-enquiry-section {
+  position: relative;
+}
+
+.location-section {
+  padding: var(--section-padding);
+}
+
+/* ── Map ── */
+.map-container {
+  width: 100%;
+  height: 450px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-top: -24px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+}
+
+
+/* ============================================================
+   26. RESPONSIVE — 1400px
+   ============================================================ */
 
 @media (max-width: 1400px) {
   .container {
     max-width: 1140px;
   }
 }
+
+
+/* ============================================================
+   27. RESPONSIVE — 1200px
+   ============================================================ */
 
 @media (max-width: 1200px) {
   .container {
@@ -3380,13 +3094,23 @@ p {
   .contact-strip-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .service-enquiry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
+
+
+/* ============================================================
+   28. RESPONSIVE — 992px (Tablet breakpoint, Mobile nav)
+   ============================================================ */
 
 @media (max-width: 992px) {
   h2 {
     font-size: 34px;
   }
 
+  /* ── Mobile Nav ── */
   .navbar .nav-cta {
     display: none;
   }
@@ -3397,8 +3121,7 @@ p {
 
   .nav-menu {
     position: fixed;
-    top: 90px;
-    left: 0;
+    top: 90px; left: 0;
     width: 100%;
     height: calc(100vh - 90px);
     background: var(--white);
@@ -3435,6 +3158,7 @@ p {
     display: inline-flex;
   }
 
+  /* ── Grid collapse to single column ── */
   .hero-grid,
   .about-hero-grid,
   .services-hero-grid,
@@ -3448,32 +3172,43 @@ p {
     gap: 48px;
   }
 
+  /* ── Service detail reverse order reset ── */
   .service-detail-grid-reverse .service-detail-content,
   .service-detail-grid-reverse .service-detail-visual-col {
     order: 0;
   }
 
+  /* ── CRITICAL: Content FIRST, aside animation BELOW ──
+     On mobile the visual/aside columns go BELOW the text content.
+     We use order:-1 to lift text; visuals naturally fall last. */
   .hero-visual-col,
   .about-hero-visual-col,
   .services-hero-visual-col,
   .contact-hero-visual-col {
-    order: -1;
+    order: 2;
+  }
+
+  .hero-content-col {
+    order: 1;
   }
 
   .hero-widget-stack {
     height: 420px;
   }
 
+  /* ── Calculator ── */
   .calculator-input-area,
   .results-box,
   .calculator-results-area {
     grid-template-columns: 1fr;
   }
 
+  /* ── Footer ── */
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* ── Story Timeline ── */
   .story-timeline::before {
     left: 16px;
   }
@@ -3490,15 +3225,24 @@ p {
     margin: 0;
   }
 
-  .story-timeline-item:nth-child(odd) .story-timeline-marker,
+  .story-timeline-item:nth-child(odd)  .story-timeline-marker,
   .story-timeline-item:nth-child(even) .story-timeline-marker {
     left: 8px;
     right: auto;
   }
 }
 
+
+/* ============================================================
+   29. RESPONSIVE — 768px (Mobile)
+   ============================================================ */
+
 @media (max-width: 768px) {
   .section {
+    padding: var(--section-padding-mobile);
+  }
+
+  .location-section {
     padding: var(--section-padding-mobile);
   }
 
@@ -3520,6 +3264,7 @@ p {
     margin-bottom: 44px;
   }
 
+  /* ── CTA Buttons Full-Width ── */
   .hero-cta,
   .about-hero-cta,
   .services-hero-cta,
@@ -3544,6 +3289,7 @@ p {
     gap: 16px;
   }
 
+  /* ── All multi-col grids → single column ── */
   .services-grid,
   .stats-grid.four-col,
   .values-grid,
@@ -3581,56 +3327,58 @@ p {
   }
 
   .whatsapp-float {
-    bottom: 20px;
-    right: 16px;
-    width: 52px;
-    height: 52px;
+    bottom: 20px; right: 16px;
+    width: 52px; height: 52px;
   }
 
   .back-to-top {
-    bottom: 20px;
-    left: 16px;
-    width: 46px;
-    height: 46px;
+    bottom: 20px; left: 16px;
+    width: 46px; height: 46px;
+  }
+
+  /* ── Service enquiry ── */
+  .service-enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Contact strip ── */
+  .contact-strip-grid {
+    text-align: left;
   }
 }
 
-@media (max-width: 576px) {
+
+/* ============================================================
+   30. RESPONSIVE — 600px / 576px
+       Mobile-specific layout fixes & visual downscaling
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+  /* ─────────────────────────────────────────────
+     A. GENERAL CONTAINER & SPACING
+  ───────────────────────────────────────────── */
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
-  .hero-widget-stack {
-    height: auto;
+  .faq-question {
+    padding: 18px 20px;
+    font-size: 15px;
   }
 
-  .dashboard-card {
-    position: relative;
-    width: 100%;
-    margin-bottom: 16px;
-    animation: none !important;
+  .faq-item.active .faq-answer,
+  .faq-answer {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
-  .widget-analytics,
-  .widget-solar,
-  .widget-construction,
-  .widget-autocad {
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-  }
-
-  .floating-widget-pill {
-    display: none;
+  .faq-item.active .faq-answer {
+    padding-bottom: 20px;
   }
 
   .calculator-card {
     padding: 28px 20px;
-  }
-
-  .contact-strip-grid {
-    text-align: left;
   }
 
   .nav-cta,
@@ -3638,114 +3386,249 @@ p {
     width: 100%;
     text-align: center;
   }
-}
 
-
-/* ====================================================
-   26. SECTION WRAPPER ALIASES & MISC GAP FILLS
-   (semantic section classes that share .section behavior,
-   plus a few structural elements with no card styling)
-   ==================================================== */
-
-.company-overview,
-.services-preview,
-.why-us,
-.solar-benefits,
-.calculator,
-.testimonials,
-.lead-form-section,
-.specialization,
-.process,
-.stats-section,
-.who-we-are,
-.story-section,
-.values-section,
-.why-choose-section,
-.industries-section,
-.process-section,
-.team-section,
-.impact-section,
-.faq-section,
-.service-overview,
-.service-detail-section,
-.why-choose-section,
-.testimonials-section,
-.lead-section,
-.confidence-section,
-.consultation-process,
-.location-section,
-.contact-cards,
-.contact-main,
-.service-enquiry-section {
-  position: relative;
-}
-
-/* Fix: location-section previously had no section padding,
-   causing the map to touch the CTA banner below it. */
-.location-section {
-  padding: var(--section-padding);
-}
-
-@media (max-width: 768px) {
-  .location-section {
-    padding: var(--section-padding-mobile);
+  /* ─────────────────────────────────────────────
+     B. HOME HERO — Widget Stack (4 Floating Cards)
+     Scale down and re-stack for mobile. Widgets
+     are kept proportional with lighter animations.
+  ───────────────────────────────────────────── */
+  .hero-widget-stack {
+    height: 360px;
+    position: relative;
   }
-}
 
-.about-hero-content,
-.services-hero-content,
-.contact-hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-.overview-image-col,
-.lead-form-col {
-  width: 100%;
-}
-
-.contact-form-wrapper {
-  width: 100%;
-}
-
-.service-enquiry-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-/* Counter number styling (stat numbers driven by JS data-target) */
-.counter {
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-
-.widget-pill-icon {
-  font-size: 14px;
-}
-
-@media (max-width: 1200px) {
-  .service-enquiry-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .dashboard-card {
+    width: 200px;
+    padding: 14px;
+    border-radius: var(--radius-md);
   }
-}
 
-@media (max-width: 768px) {
-  .service-enquiry-grid {
-    grid-template-columns: 1fr;
+  /* Tighter, proportional absolute positions */
+  .widget-analytics {
+    top: 0;
+    left: 0;
+    animation: widgetFloat1 7s ease-in-out infinite;
   }
+
+  .widget-solar {
+    top: 0%;
+    right: 0;
+    animation: widgetFloat2 8s ease-in-out infinite;
+  }
+
+  .widget-construction {
+    top: 50%;
+    left: 0;
+    bottom: auto;
+    animation: widgetFloat3 9s ease-in-out infinite;
+  }
+
+  .widget-autocad {
+    bottom: 0;
+    right: 0;
+    width: 180px;
+    top: auto;
+    animation: widgetFloat1 7.5s ease-in-out infinite;
+  }
+
+  /* Fluid, light, continuous 3D float — reduced amplitude */
+  @keyframes widgetFloat1 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(-7px) rotate(0.5deg); }
+  }
+  @keyframes widgetFloat2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(6px) rotate(-0.5deg); }
+  }
+  @keyframes widgetFloat3 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(-5px) rotate(0.3deg); }
+  }
+
+  /* Hide pills on mobile to reduce clutter */
+  .floating-widget-pill {
+    display: none;
+  }
+
+  /* ─────────────────────────────────────────────
+     C. HOME OVERVIEW — Favicon Image Re-ordering
+     Image column comes AFTER the overview content
+     column by using flexbox column ordering.
+  ───────────────────────────────────────────── */
+  .overview-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Content col renders first (top) */
+  .overview-content-col {
+    order: 1;
+  }
+
+  /* Image col (favicon.png) renders after content */
+  .overview-image-col {
+    order: 2;
+  }
+
+  /* Scale down the frame and image */
+  .overview-image-frame {
+    padding: 16px;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .overview-image-frame img {
+    width: 180px;
+    height: 180px;
+    max-width: 180px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  /* ─────────────────────────────────────────────
+     D. ABOUT HERO VISUAL — Downscale bounding box
+     Compress vertical height, tighten node labels
+  ───────────────────────────────────────────── */
+  .about-hero-visual {
+    height: 300px;
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .brand-text {
+    font-size: 28px;
+    letter-spacing: 4px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+    margin-top: 6px;
+    letter-spacing: 3px;
+  }
+
+  .value-node {
+    font-size: 11px;
+    padding: 8px 14px;
+  }
+
+  /* Tighter node positions for small viewport */
+  .since      { top: 8%;  left: 6%; }
+  .innovation { top: 18%; right: 3%; }
+  .trust      { top: 55%; left: 2%; }
+  .quality    { bottom: 8%; left: 30%; }
+  .integrity  { bottom: 20%; right: 2%; }
+
+  /* ─────────────────────────────────────────────
+     E. SERVICES HERO VISUAL — Isometric Matrix
+     Compress canvas height, reduce grid & depth
+  ───────────────────────────────────────────── */
+  .services-hero-visual {
+    height: 280px;
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .matrix-grid {
+    width: 200px;
+    height: 200px;
+    gap: 10px;
+  }
+
+  /* Reduced Z-depth for mobile processors */
+  @keyframes pulseMatrix {
+    0%, 100% {
+      transform: translateZ(0px);
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    50% {
+      transform: translateZ(22px);
+      background: linear-gradient(to top, rgba(37, 252, 102, 0.1), rgba(255, 255, 255, 0.2));
+      border-color: rgba(37, 252, 102, 0.3);
+    }
+  }
+
+  /* ─────────────────────────────────────────────
+     F. CONTACT HERO VISUAL — 3D Card Deck
+     Compact, centralized, clean frame footprint
+  ───────────────────────────────────────────── */
+  .contact-hero-visual {
+    height: 360px;
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .contact-card-deck {
+    width: 240px;
+    height: 295px;
+    transform: rotateX(15deg) rotateY(-12deg) rotateZ(2deg);
+  }
+
+  .contact-card-deck:hover {
+    transform: rotateX(12deg) rotateY(-8deg) rotateZ(1deg);
+  }
+
+  .contact-deck-card {
+    height: 62px;
+  }
+
+  /* Recalculate stacked positions for smaller deck */
+  .card-message  { top: 0px; }
+  .card-whatsapp { top: 76px; }
+  .card-phone    { top: 152px; }
+  .card-email    { top: 228px; }
+
+  .contact-card-deck:hover .card-message  { top: -10px; }
+  .contact-card-deck:hover .card-whatsapp { top: 72px; }
+  .contact-card-deck:hover .card-phone    { top: 154px; }
+  .contact-card-deck:hover .card-email    { top: 236px; }
+
+  .card-content      { padding: 0 12px; gap: 10px; }
+  .card-icon-wrapper { width: 32px; height: 32px; }
+  .card-icon         { width: 15px; height: 15px; }
+  .card-title        { font-size: 10px; letter-spacing: 1px; }
+  .card-desc         { display: none; }
+
+  /* ─────────────────────────────────────────────
+     G. PAGE HERO TOP PADDING COMPRESSION
+     Inner pages: reduce excessive whitespace
+  ───────────────────────────────────────────── */
+  .about-hero,
+  .services-hero,
+  .contact-hero {
+    padding: 110px 0 60px;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+
+  .hero-grid {
+    padding: 40px 0 32px;
+    gap: 32px;
+  }
+
 }
 
 
-/* map styles */
+/* ============================================================
+   31. ACCESSIBILITY — Reduced Motion (global guard)
+   ============================================================ */
 
-.map-container {
-  width: 100%;
-  height: 450px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  margin-top: -24px;
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blob,
+  .dashboard-card,
+  .floating-widget-pill,
+  .whatsapp-float {
+    animation: none !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
 }
