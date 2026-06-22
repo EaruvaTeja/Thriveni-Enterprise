@@ -354,4 +354,96 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 1500);
     });
   }
+
+/* ==========================================
+   FLOATING CONTACT POPUP
+========================================== */
+
+const popup =
+document.getElementById("contactPopup");
+
+const openBtn =
+document.getElementById("openContactPopup");
+
+const closeBtn =
+document.getElementById("closeContactPopup");
+
+const floatingForm =
+document.getElementById("floatingLeadForm");
+
+const popupStatus =
+document.getElementById("popupStatus");
+
+if (popup && openBtn) {
+
+    // Open popup
+    openBtn.addEventListener("click", () => {
+        popup.classList.add("active");
+    });
+
+    // Close popup
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+            popup.classList.remove("active");
+        });
+    }
+
+    // Close on outside click
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) {
+            popup.classList.remove("active");
+        }
+    });
+
+    // Auto popup on Home + Contact pages
+    const page =
+        window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    if (
+        page === "" ||
+        page === "index.html" ||
+        page === "contact.html"
+    ) {
+
+        setTimeout(() => {
+            popup.classList.add("active");
+        }, 1500);
+
+    }
+
+    // Success message
+    if (floatingForm && popupStatus) {
+
+        floatingForm.addEventListener(
+            "submit",
+            () => {
+
+                popupStatus.className =
+                    "popup-status success";
+
+                popupStatus.textContent =
+                    "Submitting your enquiry...";
+
+                setTimeout(() => {
+
+                    popupStatus.textContent =
+                        "Thank you! Your enquiry has been submitted successfully.";
+
+                    floatingForm.reset();
+
+                    setTimeout(() => {
+                        popup.classList.remove("active");
+                    }, 2000);
+
+                }, 1500);
+
+            }
+        );
+
+    }
+}
+
 });

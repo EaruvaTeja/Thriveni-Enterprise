@@ -23,6 +23,119 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
+<!-- Floating Contact Button -->
+<div class="floating-contact-btn" id="openContactPopup">
+  <span>💬</span>
+</div>
+
+<!-- Contact Popup -->
+<div class="contact-popup-overlay" id="contactPopup">
+
+  <div class="contact-popup-card">
+
+    <button class="popup-close-btn" id="closeContactPopup">
+      &times;
+    </button>
+
+    <h3>Get Free Consultation</h3>
+    <p>Fill the form and our team will contact you shortly.</p>
+
+    <form id="floatingLeadForm" class="contact-form" method="POST"
+      action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
+      target="popup_iframe">
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="popupCustomerName">Full Name *</label>
+        <input type="text" id="popupCustomerName" name="fullName" placeholder="Enter your full name" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="popupCustomerPhone">Phone Number *</label>
+        <input type="tel" id="popupCustomerPhone" name="phoneNumber" placeholder="10-digit mobile number" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="popupCustomerEmail">Email Address *</label>
+        <input type="email" id="popupCustomerEmail" name="email" placeholder="your@email.com" required>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label for="popupCustomerLocation">Location / City *</label>
+        <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required>
+      </div>
+
+      <!-- Service -->
+      <div class="form-group">
+        <label for="popupServiceRequired">Service Required *</label>
+
+        <select id="popupServiceRequired" name="requirementService" required>
+
+          <option value="" disabled selected>
+            Select a service
+          </option>
+
+          <option>
+            Residential Solar Power Solutions
+          </option>
+
+          <option>
+            Residential Construction Services
+          </option>
+
+          <option>
+            AutoCAD Design & Drafting Services
+          </option>
+
+          <option>
+            Tally Prime Accounting Services
+          </option>
+
+          <option>
+            Website Design & Development Services
+          </option>
+
+          <option>
+            Other / General Inquiry
+          </option>
+
+        </select>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label for="popupCustomerMessage">Message *</label>
+
+        <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..."
+          required></textarea>
+      </div>
+
+      <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+
+      <div style="display:none;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+
+        Request Consultation
+
+      </button>
+
+      <p class="popup-status" id="popupStatus"></p>
+
+    </form>
+
+    <iframe name="popup_iframe" style="display:none;">
+    </iframe>
+
+  </div>
+
+</div>
+
 <body>
   <!-- Navbar -->
   <header class="navbar" id="navbar">
@@ -373,7 +486,8 @@
             </svg>
           </div>
           <h3>Reduce Costs</h3>
-          <p>Transparent, itemized pricing and bulk-sourcing advantages mean better value without compromising quality.</p>
+          <p>Transparent, itemized pricing and bulk-sourcing advantages mean better value without compromising quality.
+          </p>
         </article>
         <article class="card-specialization reveal reveal-delay-3">
           <div class="icon-box">
@@ -467,8 +581,8 @@
       <div class="calculator-card card-glass reveal">
         <div class="calculator-input-area">
           <div class="slider-group">
-            <label for="monthlyUnits" class="slider-label">Monthly Electricity Units <span
-                id="unitsValue">300</span> </label>
+            <label for="monthlyUnits" class="slider-label">Monthly Electricity Units <span id="unitsValue">300</span>
+            </label>
             <input type="range" id="monthlyUnits" class="range-slider" min="50" max="2000" step="10" value="300"
               style="--fill: 16%;">
           </div>
