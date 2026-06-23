@@ -1,6 +1,7 @@
 /* ============================================================
    THRIVENI ENTERPRISE — MASTER STYLESHEET
    Optimized, Dead-Code-Free, Mobile-First Production Build
+   (Updated with responsive fixes for navbar, forms, etc.)
    ============================================================ */
 
 
@@ -3678,7 +3679,7 @@ p {
 
 
 /* =====================================================
-    32. FLOATING CONTACT POPUP (COMPACT & OPTIMIZED)
+   32. FLOATING CONTACT POPUP (COMPACT & OPTIMIZED)
 ===================================================== */
 
 .floating-contact-btn {
@@ -3864,3 +3865,236 @@ p {
         font-size: 22px;
     }
 }
+
+
+/* ============================================================
+   RESPONSIVE FIXES — NAVBAR, FORMS, TESTIMONIALS, REVEAL
+   (Added to resolve the 5 specified issues)
+   ============================================================ */
+
+/* ─────────────────────────────────────────────
+   ISSUE 1: Navbar Layout Adaptation & Collision Prevention
+   (Extreme Mobile Screens ≤ 412px)
+   ───────────────────────────────────────────── */
+@media (max-width: 412px) {
+  /* Let the nav container wrap so logo can drop to next line */
+  .nav-container {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start; /* hamburger stays left, logo will wrap below */
+  }
+
+  /* Ensure hamburger stays in top line */
+  .hamburger {
+    order: 1;
+    align-self: flex-start;
+    margin-right: 12px; /* some breathing room */
+  }
+
+  /* Logo takes full width on second line, centered */
+  .logo {
+    order: 2;
+    flex: 1 1 100%; /* force to new line */
+    justify-content: center;
+    margin-top: 6px; /* slight gap from hamburger line */
+  }
+
+  /* Adjust logo text size and spacing for extreme narrow screens */
+  .logo-text {
+    font-size: clamp(14px, 4.5vw, 18px);
+    white-space: nowrap;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* The nav-menu (slide-in) remains unaffected */
+  .nav-menu {
+    order: 3;
+    /* existing styles for slide-in remain */
+  }
+
+  /* Ensure the nav container doesn't overflow horizontally */
+  .nav-container {
+    overflow: visible; /* allow wrap */
+  }
+
+  /* For scrolled state, keep same wrap logic */
+  .navbar.scrolled .nav-container {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ─────────────────────────────────────────────
+   ISSUE 2: Home Page Lead Form Section Breakage
+   ISSUE 3: Contact Page Main Grid & Form Grid
+   (Combined fix for .lead-form-col and .contact-form-wrapper)
+   ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Home lead form */
+  .lead-form-col {
+    width: 100%;
+    padding: 0;
+  }
+
+  .lead-form-col .form-wrapper {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm); /* Ensure shadows don't clip */
+    overflow: hidden; /* contain shadows */
+    background: var(--white);
+  }
+
+  /* Contact main form */
+  .contact-form-wrapper {
+    width: 100%;
+    padding: 0;
+  }
+
+  .contact-form-wrapper .form-wrapper {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  /* Both forms: make inputs and selects fill width, and reduce font size for better fit */
+  .lead-form-col .form-group input,
+  .lead-form-col .form-group select,
+  .lead-form-col .form-group textarea,
+  .contact-form-wrapper .form-group input,
+  .contact-form-wrapper .form-group select,
+  .contact-form-wrapper .form-group textarea {
+    font-size: 15px; /* slightly smaller to prevent zoom on iOS */
+    padding: 12px 16px;
+    height: 50px; /* reduce height for compactness */
+  }
+
+  .lead-form-col .form-group textarea,
+  .contact-form-wrapper .form-group textarea {
+    height: auto;
+    min-height: 100px;
+  }
+
+  /* Ensure .lead-form-section and .contact-main section have no overflow */
+  .lead-form-section,
+  .contact-main {
+    overflow: hidden;
+  }
+
+  /* Trust indicator row stack on very small */
+  .trust-indicator-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Adjust grid gap for contact main */
+  .contact-main-grid {
+    gap: 32px;
+  }
+}
+
+/* Additional safety for extremely narrow (320px) */
+@media (max-width: 380px) {
+  .lead-form-col .form-wrapper,
+  .contact-form-wrapper .form-wrapper {
+    padding: 20px 12px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 14px;
+    padding: 10px 12px;
+    height: 44px;
+  }
+
+  .form-group textarea {
+    min-height: 80px;
+  }
+}
+
+
+/* ─────────────────────────────────────────────
+   ISSUE 4: Sliding Reviews Section Responsive Optimization
+   (Prevent unwanted horizontal scrollbars)
+   ───────────────────────────────────────────── */
+/* Ensure testimonial slider container does not cause overflow */
+.testimonial-slider {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* The track itself should not exceed container width */
+.testimonial-track {
+  display: flex;
+  gap: 28px;
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+/* On mobile, each card takes full width and gap is reduced */
+@media (max-width: 768px) {
+  .testimonial-track {
+    gap: 16px;
+  }
+  .testimonial-card {
+    flex: 0 0 calc(100% - 16px);
+    margin: 0 8px;
+  }
+}
+
+/* Ensure body and html have overflow-x hidden (already set, but reinforce) */
+html, body {
+  overflow-x: hidden;
+}
+
+/* For any .container that might have overflow, keep it hidden */
+.container {
+  overflow-x: visible; /* default, but if needed we can hide */
+}
+
+/* ─────────────────────────────────────────────
+   ISSUE 5: Universal Scroll Animation Sync
+   (Prevent horizontal layout break on mobile)
+   ───────────────────────────────────────────── */
+/* Ensure revealed elements don't cause horizontal overflow */
+.reveal,
+.reveal-left,
+.reveal-right {
+  max-width: 100%;
+  will-change: transform, opacity;
+}
+
+/* On mobile, reduce translation distance for left/right to avoid edge clipping */
+@media (max-width: 768px) {
+  .reveal-left {
+    transform: translateX(-20px);
+  }
+  .reveal-left.revealed {
+    transform: translateX(0);
+  }
+  .reveal-right {
+    transform: translateX(20px);
+  }
+  .reveal-right.revealed {
+    transform: translateX(0);
+  }
+  /* Keep translateY as is */
+}
+
+/* Also ensure that any parent container does not clip or hide overflow unnecessarily */
+.section {
+  overflow: visible; /* but we may set overflow-x hidden on individual sections if needed */
+}
+/* For sections that might cause overflow, allow content to be visible */
+.hero, .about-hero, .services-hero, .contact-hero {
+  overflow: hidden; /* Already set for decorative blobs */
+}
+
+/* End of responsive fixes */
