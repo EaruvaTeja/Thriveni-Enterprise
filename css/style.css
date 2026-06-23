@@ -946,14 +946,23 @@ p {
 
 /* ============================================================
    8. FORM SYSTEM
+   ------------------------------------------------------------
+   Sub-components: .form-wrapper, .contact-form, .form-row,
+                    .form-group, input/select/textarea, .form-status
+   Scope: Base (desktop) rules — now using fluid clamp() units so
+   the SAME visual proportions (padding, field height, radius,
+   glass styling) scale smoothly down to mobile without needing
+   device-specific overrides. See Issue 1 fix.
    ============================================================ */
 
 .form-wrapper {
-  padding: 48px;
+  /* Fluid padding: scales smoothly between mobile and desktop
+     instead of jumping between hard-coded breakpoint values. */
+  padding: clamp(24px, 5vw, 48px);
 }
 
 .form-wrapper h2 {
-  font-size: 28px;
+  font-size: clamp(22px, 4vw, 28px);
   margin-bottom: 8px;
 }
 
@@ -988,19 +997,26 @@ p {
 .form-group input,
 .form-group select,
 .form-group textarea {
-  height: 60px;
-  padding: 0 20px;
+  /* Fluid height/padding — identical look on every device,
+     no separate "mobile-only" sizing rules needed. */
+  height: clamp(50px, 4.5vw + 38px, 60px);
+  padding: 0 clamp(16px, 3vw, 20px);
   border: 2px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--white);
   color: var(--text-primary);
+  /* Locked at 16px so iOS Safari never auto-zooms the page on
+     focus — auto-zoom on tap is a common cause of "broken"
+     mobile form interactions (mis-taps on the submit button
+     after the viewport jumps). This must stay >= 16px. */
+  font-size: 16px;
   transition: var(--transition-fast);
 }
 
 .form-group textarea {
   height: auto;
-  min-height: 140px;
-  padding: 16px 20px;
+  min-height: clamp(110px, 18vw, 140px);
+  padding: clamp(14px, 3vw, 16px) clamp(16px, 3vw, 20px);
   border-radius: var(--radius-lg);
   resize: vertical;
 }
@@ -1020,6 +1036,7 @@ p {
   background-position: right 20px center;
   padding-right: 48px;
 }
+
 
 .form-status {
   font-size: 14px;
@@ -3872,58 +3889,75 @@ p {
    (Added to resolve the 5 specified issues)
    ============================================================ */
 
-/* ─────────────────────────────────────────────
-   ISSUE 1: Navbar Layout Adaptation & Collision Prevention
-   (Extreme Mobile Screens ≤ 412px)
-   ───────────────────────────────────────────── */
+/* ============================================================
+   MODULE: NAVBAR — Mobile Header Space Optimization
+   Sub-components: .nav-container, .hamburger, .logo, .logo img,
+                   .logo-text, .nav-menu
+   Breakpoint: max-width: 412px (extreme narrow mobile)
+   ------------------------------------------------------------
+   FIX (Issue 2): Previously the nav-container was allowed to
+   flex-wrap, which forced the logo block onto a second line
+   below the hamburger whenever horizontal space ran out. This
+   produced an ugly two-row header on small phones.
+
+   New behavior: the row NEVER wraps. The logo IMAGE is hidden
+   entirely to reclaim horizontal space, the business-name text
+   is kept, and the row lays out as a single, vertically centered
+   horizontal line:
+        [Hamburger Icon] → [small gap] → [Business Name]
+   ============================================================ */
 @media (max-width: 412px) {
-  /* Let the nav container wrap so logo can drop to next line */
+
+  /* ── Row container: force single line, align left, small gap ── */
   .nav-container {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start; /* hamburger stays left, logo will wrap below */
+    flex-wrap: nowrap;            /* never drop to a second row */
+    align-items: center;          /* vertical centering of icon + text */
+    justify-content: flex-start;  /* hamburger anchors left */
+    gap: 12px;                    /* small gap between hamburger and name */
+    overflow: visible;
   }
 
-  /* Ensure hamburger stays in top line */
+  /* ── Hamburger: stays first, fixed width, no shrink ── */
   .hamburger {
     order: 1;
-    align-self: flex-start;
-    margin-right: 12px; /* some breathing room */
+    flex-shrink: 0;
+    margin-right: 0; /* spacing now handled by .nav-container gap */
   }
 
-  /* Logo takes full width on second line, centered */
+  /* ── Logo block: business name only, sits right next to hamburger ── */
   .logo {
     order: 2;
-    flex: 1 1 100%; /* force to new line */
-    justify-content: center;
-    margin-top: 6px; /* slight gap from hamburger line */
+    flex: 0 1 auto;          /* shrink/grow naturally, no forced full-width */
+    justify-content: flex-start;
+    gap: 0;                  /* no gap needed once the image is removed */
+    min-width: 0;            /* allow text-overflow ellipsis to work */
+    margin-top: 0;           /* no second-line offset anymore */
   }
 
-  /* Adjust logo text size and spacing for extreme narrow screens */
-  .logo-text {
-    font-size: clamp(14px, 4.5vw, 18px);
-    white-space: nowrap;
-  }
-
+  /* ── Logo image: hidden on extreme-narrow screens to save space ── */
   .logo img {
-    width: 32px;
-    height: 32px;
+    display: none;
   }
 
-  /* The nav-menu (slide-in) remains unaffected */
+  /* ── Business name: fluid sizing, single line, no overlap/wrap ── */
+  .logo-text {
+    font-size: clamp(14px, 4.2vw, 18px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80vw; /* keeps long business names from colliding with menu area */
+  }
+
+  /* ── Nav menu (full-screen slide-in) is positioned fixed already;
+       order kept for source-clarity only, layout unaffected ── */
   .nav-menu {
     order: 3;
-    /* existing styles for slide-in remain */
   }
 
-  /* Ensure the nav container doesn't overflow horizontally */
-  .nav-container {
-    overflow: visible; /* allow wrap */
-  }
-
-  /* For scrolled state, keep same wrap logic */
+  /* ── Scrolled state: same single-row, non-wrapping rule applies ── */
   .navbar.scrolled .nav-container {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: center;
   }
 }
 
