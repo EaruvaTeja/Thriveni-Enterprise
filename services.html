@@ -1,45 +1,76 @@
+<!-- ============================================================
+     THRIVENI ENTERPRISE — SERVICES PAGE
+     Production-Ready HTML with comprehensive comments
+     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+  <!-- ============================================================
+       META TAGS — Essential for SEO, social sharing, and responsiveness
+       ============================================================ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary description for search engines -->
   <meta name="description"
     content="Explore Thriveni Enterprise's services: residential solar power, construction, AutoCAD design and drafting, Tally Prime accounting, and website development." />
+  
+  <!-- Open Graph tags for social sharing (Facebook, LinkedIn, etc.) -->
   <meta property="og:title" content="Our Services | Thriveni Enterprise" />
   <meta property="og:description"
     content="Complete solutions for homes, businesses, and growing enterprises — solar, construction, design, accounting, and technology." />
   <meta property="og:image" content="images/favicon.png" />
   <meta property="og:url" content="https://www.thrivenienterprise.com/services.html" />
-  <link rel="canonical" href="https://www.thrivenienterprise.com/services.html">
+  
+  <!-- Canonical URL to avoid duplicate content issues -->
+  <link rel="canonical" href="https://www.thrivenienterprise.com/services.html" />
+  
+  <!-- Twitter Card for Twitter sharing -->
   <meta name="twitter:card" content="summary_large_image" />
+  
   <title>Our Services | Thriveni Enterprise</title>
+  
+  <!-- Favicon and Apple Touch Icon -->
   <link rel="icon" href="images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="images/favicon.png" type="image/png" />
+  
+  <!-- Preconnect for performance (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
+  
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
-<!-- Floating Contact Button -->
+<!-- ============================================================
+     FLOATING CONTACT BUTTON & POPUP (Shared across pages)
+     This component is placed outside <body> for clarity; 
+     it will be positioned fixed. It includes a form that submits
+     to Google Apps Script.
+     ============================================================ -->
+
+<!-- Floating action button to open the popup -->
 <div class="floating-contact-btn" id="openContactPopup">
-  <span>💬</span>
+  <span>💬</span> <!-- Speech bubble icon -->
 </div>
 
-<!-- Contact Popup -->
+<!-- The popup overlay (hidden by default) -->
 <div class="contact-popup-overlay" id="contactPopup">
 
   <div class="contact-popup-card">
 
+    <!-- Close button -->
     <button class="popup-close-btn" id="closeContactPopup">
-      &times;
+      &times; <!-- Multiplication sign as close icon -->
     </button>
 
     <h3>Get Free Consultation</h3>
     <p>Fill the form and our team will contact you shortly.</p>
 
+    <!-- Floating form that submits to the same Google Apps Script endpoint -->
     <form id="floatingLeadForm"
           class="contact-form"
           method="POST"
@@ -90,50 +121,40 @@
           required>
       </div>
 
-      <!-- Service -->
+      <!-- Service selection -->
       <div class="form-group">
         <label for="popupServiceRequired">Service Required *</label>
-
         <select
           id="popupServiceRequired"
           name="requirementService"
           required>
-
           <option value="" disabled selected>
             Select a service
           </option>
-
           <option>
             Residential Solar Power Solutions
           </option>
-
           <option>
             Residential Construction Services
           </option>
-
           <option>
             AutoCAD Design & Drafting Services
           </option>
-
           <option>
             Tally Prime Accounting Services
           </option>
-
           <option>
             Website Design & Development Services
           </option>
-
           <option>
             Other / General Inquiry
           </option>
-
         </select>
       </div>
 
       <!-- Message -->
       <div class="form-group">
         <label for="popupCustomerMessage">Message *</label>
-
         <textarea
           id="popupCustomerMessage"
           name="message"
@@ -142,37 +163,43 @@
           required></textarea>
       </div>
 
-      <button
-        type="submit"
-        class="btn btn-primary btn-block">
+      <!-- Hidden fields for security and anti-spam -->
+      <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+      <!-- Honeypot field (hidden from users) -->
+      <div style="display:none;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
 
+      <button type="submit" class="btn btn-primary btn-block">
         Request Consultation
-
       </button>
-
-      <p class="popup-status" id="popupStatus"></p>
-
+      <p class="popup-status" id="popupStatus"></p> <!-- Status message placeholder -->
     </form>
 
-    <iframe
-      name="popup_iframe"
-      style="display:none;">
+    <!-- Invisible iframe to receive the form submission response -->
+    <iframe name="popup_iframe" style="display:none;">
     </iframe>
 
   </div>
 
 </div>
 
+<!-- ============================================================
+     BODY STARTS HERE
+     ============================================================ -->
 <body>
-  <!-- =========================================================
-       NAVBAR — Fixed header with glassmorphism, responsive hamburger
-       ========================================================= -->
+  <!-- ============================================================
+       NAVBAR — Fixed header with glassmorphism and hamburger menu
+       ============================================================ -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
+      <!-- Logo -->
       <a href="index.html" class="logo">
         <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40" />
         <span class="logo-text">Thriveni Enterprise</span>
       </a>
+      
+      <!-- Navigation menu -->
       <nav class="nav-menu" id="navMenu">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -180,8 +207,11 @@
           <li><a href="services.html" class="nav-link">Services</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
+        <!-- Primary CTA in navbar (visible on desktop) -->
         <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
       </nav>
+      
+      <!-- Mobile hamburger button (visible on smaller screens) -->
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span>
         <span></span>
@@ -190,12 +220,15 @@
     </div>
   </header>
 
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
   <main>
-    <!-- =========================================================
-         SECTION 1 — SERVICES HERO
-         Dark gradient hero with isometric matrix animation visual.
+    <!-- ==========================================================
+         1. SERVICES HERO SECTION
+         Dark gradient hero with an isometric matrix animation visual.
          Content (title, description, CTA) appears first on mobile.
-         ========================================================= -->
+         ========================================================== -->
     <section class="services-hero">
       <div class="container services-hero-grid">
         <!-- Hero text content — order: 1 on mobile -->
@@ -233,10 +266,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 2 — SERVICE OVERVIEW (5 Core Service Areas)
+    <!-- ==========================================================
+         2. SERVICE OVERVIEW (5 Core Service Areas)
          Grid of service cards with icon, features list, and link.
-         ========================================================= -->
+         ========================================================== -->
     <section class="section service-overview" id="service-overview">
       <div class="container">
         <div class="section-header reveal">
@@ -309,12 +342,12 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 3 — DETAILED SERVICE SECTIONS (5 vertical blocks)
+    <!-- ==========================================================
+         3. DETAILED SERVICE SECTIONS (5 vertical blocks)
          Each block uses a 2‑column grid: text + image.
          Alternating layout (text-left/image-right, then reverse).
          Images are set to cover the container for a polished look.
-         ========================================================= -->
+         ========================================================== -->
 
     <!-- 3.1 — SOLAR POWER (text left, image right) -->
     <section class="section service-detail-section bg-light" id="solar-section">
@@ -456,11 +489,11 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 4 — WHY CHOOSE THRIVENI
+    <!-- ==========================================================
+         4. WHY CHOOSE THRIVENI
          6 benefit cards in a 3‑column grid on desktop,
          stacking to 1 column on mobile.
-         ========================================================= -->
+         ========================================================== -->
     <section class="section why-choose-section">
       <div class="container">
         <div class="section-header reveal">
@@ -502,10 +535,9 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 5 — PROJECT DELIVERY PROCESS
-         6‑step numbered process in a responsive grid.
-         ========================================================= -->
+    <!-- ==========================================================
+         5. PROJECT DELIVERY PROCESS (6-step numbered process)
+         ========================================================== -->
     <section class="section process-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -547,10 +579,9 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 6 — INDUSTRIES WE SERVE
-         6 industries in a 3‑column grid.
-         ========================================================= -->
+    <!-- ==========================================================
+         6. INDUSTRIES WE SERVE (6 industry cards)
+         ========================================================== -->
     <section class="section industries-section">
       <div class="container">
         <div class="section-header reveal">
@@ -586,10 +617,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 7 — PROJECT IMPACT (dark glass cards)
+    <!-- ==========================================================
+         7. PROJECT IMPACT (dark glass cards)
          3 impact metrics in a dark gradient background.
-         ========================================================= -->
+         ========================================================== -->
     <section class="section impact-section bg-dark-section">
       <div class="container">
         <div class="section-header reveal">
@@ -616,10 +647,9 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 8 — TESTIMONIALS
-         3 client testimonials in a 3‑column grid.
-         ========================================================= -->
+    <!-- ==========================================================
+         8. TESTIMONIALS (3 client testimonials)
+         ========================================================== -->
     <section class="section testimonials-section">
       <div class="container">
         <div class="section-header reveal">
@@ -652,10 +682,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 9 — FAQ ACCORDION
-         Expandable Q&A items. Only one open at a time via JS.
-         ========================================================= -->
+    <!-- ==========================================================
+         9. FAQ ACCORDION (Expandable Q&A)
+         Only one open at a time via JavaScript.
+         ========================================================== -->
     <section class="section faq-section">
       <div class="container">
         <div class="section-header reveal">
@@ -732,10 +762,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 10 — LEAD GENERATION (dark CTA)
+    <!-- ==========================================================
+         10. LEAD GENERATION (dark CTA)
          Final call-to-action with buttons for quote, contact, WhatsApp.
-         ========================================================= -->
+         ========================================================== -->
     <section class="section lead-section bg-dark-section">
       <div class="container lead-section-content reveal">
         <h2>Ready To Start Your Project?</h2>
@@ -750,10 +780,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 11 — CONTACT STRIP (quick info bar)
+    <!-- ==========================================================
+         11. CONTACT STRIP (quick info bar)
          Phone, Email, Location, Hours — dark navy background.
-         ========================================================= -->
+         ========================================================== -->
     <section class="contact-strip">
       <div class="container contact-strip-grid">
         <div class="contact-strip-item">
@@ -776,10 +806,10 @@
     </section>
   </main>
 
-  <!-- =========================================================
+  <!-- ============================================================
        FOOTER — Multi-column footer with logo, links, social icons,
-       newsletter signup, and copyright bar.
-       ========================================================= -->
+       newsletter signup, and copyright.
+       ============================================================ -->
   <footer class="footer">
     <div class="container footer-grid">
       <!-- Column 1: Brand + Social -->
@@ -864,12 +894,10 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       FLOATING UI ELEMENTS
-       - WhatsApp float button (fixed position, bottom-right)
-       - Back-to-top button (fixed position, bottom-left)
-       ========================================================= -->
-  <!-- WhatsApp -->
+  <!-- ============================================================
+       FLOATING UI ELEMENTS (WhatsApp & Back-to-top)
+       ============================================================ -->
+  <!-- WhatsApp floating button (fixed) -->
   <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
     target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
@@ -880,7 +908,7 @@
     </svg>
   </a>
 
-  <!-- Back to Top -->
+  <!-- Back-to-top button (fixed) -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="12" y1="19" x2="12" y2="5" />
@@ -888,6 +916,9 @@
     </svg>
   </button>
 
+  <!-- ============================================================
+       JAVASCRIPT — Main script bundle
+       ============================================================ -->
   <script src="js/script.js"></script>
 </body>
 

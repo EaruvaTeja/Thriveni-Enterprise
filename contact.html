@@ -1,49 +1,79 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     THRIVENI ENTERPRISE — CONTACT PAGE
+     Production-Ready HTML with comprehensive comments
+     ============================================================ -->
 <html lang="en">
 
 <head>
+  <!-- ============================================================
+       META TAGS — Essential for SEO, social sharing, and responsiveness
+       ============================================================ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary description for search engines -->
   <meta name="description"
     content="Contact Thriveni Enterprise for residential solar power, construction, AutoCAD design, Tally Prime accounting, and website development. Get a free consultation today.">
+  
+  <!-- Open Graph tags for social media sharing (Facebook, LinkedIn, etc.) -->
   <meta property="og:title" content="Contact Us | Thriveni Enterprise">
   <meta property="og:description"
     content="Let's discuss your next project. Reach Thriveni Enterprise by phone, email, WhatsApp, or our contact form.">
   <meta property="og:image" content="images/favicon.png">
   <meta property="og:url" content="https://www.thrivenienterprise.com/contact.html">
+  
+  <!-- Canonical URL to avoid duplicate content issues -->
   <link rel="canonical" href="https://www.thrivenienterprise.com/contact.html">
+  
+  <!-- Twitter Card for Twitter sharing -->
   <meta name="twitter:card" content="summary_large_image">
+  
   <title>Contact Us | Thriveni Enterprise</title>
+  
+  <!-- Favicon and Apple Touch Icon -->
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
+  
+  <!-- Preconnect for performance (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet">
+  
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- Floating Contact Button -->
+<!-- ============================================================
+     FLOATING CONTACT BUTTON & POPUP (Shared across pages)
+     This component is placed outside <body> for clarity; 
+     it will be positioned fixed. It includes a form that submits
+     to Google Apps Script.
+     ============================================================ -->
+
+<!-- Floating action button to open the popup -->
 <div class="floating-contact-btn" id="openContactPopup">
-  <span>💬</span>
+  <span>💬</span> <!-- Speech bubble icon -->
 </div>
 
-<!-- Contact Popup -->
+<!-- The popup overlay (hidden by default) -->
 <div class="contact-popup-overlay" id="contactPopup">
-
   <div class="contact-popup-card">
-
+    
+    <!-- Close button -->
     <button class="popup-close-btn" id="closeContactPopup">
-      &times;
+      &times; <!-- Multiplication sign as close icon -->
     </button>
 
     <h3>Get Free Consultation</h3>
     <p>Fill the form and our team will contact you shortly.</p>
 
+    <!-- Floating form that submits to the same Google Apps Script endpoint -->
     <form id="floatingLeadForm" class="contact-form" method="POST"
       action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
       target="popup_iframe">
-
+      
       <!-- Full Name -->
       <div class="form-group">
         <label for="popupCustomerName">Full Name *</label>
@@ -68,82 +98,59 @@
         <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required>
       </div>
 
-      <!-- Service -->
+      <!-- Service selection -->
       <div class="form-group">
         <label for="popupServiceRequired">Service Required *</label>
-
         <select id="popupServiceRequired" name="requirementService" required>
-
-          <option value="" disabled selected>
-            Select a service
-          </option>
-
-          <option>
-            Residential Solar Power Solutions
-          </option>
-
-          <option>
-            Residential Construction Services
-          </option>
-
-          <option>
-            AutoCAD Design & Drafting Services
-          </option>
-
-          <option>
-            Tally Prime Accounting Services
-          </option>
-
-          <option>
-            Website Design & Development Services
-          </option>
-
-          <option>
-            Other / General Inquiry
-          </option>
-
+          <option value="" disabled selected>Select a service</option>
+          <option>Residential Solar Power Solutions</option>
+          <option>Residential Construction Services</option>
+          <option>AutoCAD Design & Drafting Services</option>
+          <option>Tally Prime Accounting Services</option>
+          <option>Website Design & Development Services</option>
+          <option>Other / General Inquiry</option>
         </select>
       </div>
 
       <!-- Message -->
       <div class="form-group">
         <label for="popupCustomerMessage">Message *</label>
-
         <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..."
           required></textarea>
       </div>
 
+      <!-- Hidden fields for security and anti-spam -->
       <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
-
+      <!-- Honeypot field (hidden from users) -->
       <div style="display:none;">
         <input type="text" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <button type="submit" class="btn btn-primary btn-block">
-
-        Request Consultation
-
-      </button>
-
-      <p class="popup-status" id="popupStatus"></p>
-
+      <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
+      <p class="popup-status" id="popupStatus"></p> <!-- Status message placeholder -->
     </form>
 
-    <iframe name="popup_iframe" style="display:none;">
-    </iframe>
-
+    <!-- Invisible iframe to receive the form submission response -->
+    <iframe name="popup_iframe" style="display:none;"></iframe>
   </div>
-
 </div>
 
+<!-- ============================================================
+     BODY STARTS HERE
+     ============================================================ -->
 <body>
-  <!-- Navbar -->
+  <!-- ============================================================
+       NAVBAR — Fixed header with glassmorphism and hamburger menu
+       ============================================================ -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
+      <!-- Logo -->
       <a href="index.html" class="logo">
         <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
         <span class="logo-text">Thriveni Enterprise</span>
       </a>
+      
+      <!-- Navigation menu -->
       <nav class="nav-menu" id="navMenu">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -151,8 +158,11 @@
           <li><a href="services.html" class="nav-link">Services</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
+        <!-- Primary CTA in navbar (visible on desktop) -->
         <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
       </nav>
+      
+      <!-- Mobile hamburger button (visible on smaller screens) -->
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span>
         <span></span>
@@ -161,11 +171,19 @@
     </div>
   </header>
 
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
   <main>
 
-    <!-- 1. Contact Hero Section -->
+    <!-- ==========================================================
+         1. CONTACT HERO SECTION
+         Dark gradient hero with a 3D card deck visual and CTA.
+         ========================================================== -->
     <section class="contact-hero">
       <div class="container contact-hero-grid">
+        
+        <!-- Left column: text content -->
         <div class="contact-hero-content reveal reveal-delay-1">
           <span class="section-eyebrow contact-hero-badge">CONTACT US</span>
           <h1 class="contact-hero-title">Let's Discuss Your Next Project</h1>
@@ -180,15 +198,12 @@
           </div>
         </div>
 
-        <!-- ---------------------------------- -->
-
+        <!-- Right column: visual 3D card deck (interactive) -->
         <aside class="contact-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
           <div class="contact-hero-visual">
-
-            <div class="deck-glow-aura"></div>
-
+            <div class="deck-glow-aura"></div> <!-- Glow effect -->
             <div class="contact-card-deck">
-
+              <!-- Each card represents a contact method; the deck tilts on hover -->
               <div class="contact-deck-card card-message">
                 <div class="card-content">
                   <div class="card-icon-wrapper">
@@ -202,13 +217,11 @@
                   </div>
                 </div>
               </div>
-
               <div class="contact-deck-card card-whatsapp">
                 <div class="card-content">
                   <div class="card-icon-wrapper">
                     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path
-                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                     </svg>
                   </div>
                   <div class="card-text-group">
@@ -217,13 +230,11 @@
                   </div>
                 </div>
               </div>
-
               <div class="contact-deck-card card-phone">
                 <div class="card-content">
                   <div class="card-icon-wrapper">
                     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path
-                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                   </div>
                   <div class="card-text-group">
@@ -232,7 +243,6 @@
                   </div>
                 </div>
               </div>
-
               <div class="contact-deck-card card-email">
                 <div class="card-content">
                   <div class="card-icon-wrapper">
@@ -247,21 +257,21 @@
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </aside>
-
-        <!-- ---------------------------------------------------------- -->
-
       </div>
     </section>
 
-    <!-- 2. Main Contact Section -->
+    <!-- ==========================================================
+         2. MAIN CONTACT SECTION (Form + Info)
+         Two‑column layout: left = benefits/trust indicators,
+         right = contact form.
+         ========================================================== -->
     <section class="section contact-main" id="contact-main">
       <div class="container contact-main-grid">
 
-        <!-- LEFT SIDE -->
+        <!-- LEFT SIDE: Why contact us & trust indicators -->
         <div class="contact-info reveal reveal-left">
           <span class="section-eyebrow">Get In Touch</span>
           <h2>Why Contact Thriveni Enterprise?</h2>
@@ -289,14 +299,18 @@
           </div>
         </div>
 
-        <!-- RIGHT SIDE — EXISTING WORKING FORM (unchanged) -->
+        <!-- RIGHT SIDE: Contact Form (submits to Google Apps Script via iframe) -->
         <div class="contact-form-wrapper reveal reveal-right">
           <div class="form-wrapper card-glass">
             <h2>Send Us a Message</h2>
             <p>We'll get back to you within 24 hours.</p>
+            
+            <!-- Main contact form -->
             <form id="leadForm" class="contact-form" method="POST"
               action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
               target="hidden_iframe">
+              
+              <!-- Row 1: Name & Phone -->
               <div class="form-row">
                 <div class="form-group">
                   <label for="customerName">Full Name *</label>
@@ -307,6 +321,8 @@
                   <input type="tel" id="customerPhone" name="phoneNumber" placeholder="10-digit mobile number" required>
                 </div>
               </div>
+              
+              <!-- Row 2: Email & Location -->
               <div class="form-row">
                 <div class="form-group">
                   <label for="customerEmail">Email Address *</label>
@@ -317,6 +333,8 @@
                   <input type="text" id="customerLocation" name="location" placeholder="Your city" required>
                 </div>
               </div>
+              
+              <!-- Service selection -->
               <div class="form-group">
                 <label for="serviceRequired">Service Required *</label>
                 <select id="serviceRequired" name="requirementService" required>
@@ -329,28 +347,42 @@
                   <option>Other / General Inquiry</option>
                 </select>
               </div>
+              
+              <!-- Message -->
               <div class="form-group">
                 <label for="customerMessage">Message *</label>
                 <textarea id="customerMessage" name="message" rows="4" placeholder="Tell us about your project..."
                   required></textarea>
               </div>
-              <button type="submit" id="submitLeadBtn" class="btn btn-primary btn-block">Send Message <svg width="18"
-                  height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+              <!-- Hidden fields for security -->
+              <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+              <!-- Honeypot field -->
+              <div style="display:none;">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" id="submitLeadBtn" class="btn btn-primary btn-block">
+                Send Message
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg></button>
-              <div id="formStatus" class="form-status"></div>
+                </svg>
+              </button>
+              <div id="formStatus" class="form-status"></div> <!-- Status messages -->
             </form>
 
-            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;">
-            </iframe>
+            <!-- Invisible iframe for form submission -->
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- 3. Quick Contact Cards -->
+    <!-- ==========================================================
+         3. QUICK CONTACT CARDS (Phone, Email, WhatsApp, Hours)
+         ========================================================== -->
     <section class="section contact-cards bg-light">
       <div class="container contact-cards-grid">
         <article class="contact-card reveal reveal-delay-1">
@@ -381,7 +413,9 @@
       </div>
     </section>
 
-    <!-- 4. Services Enquiry Section -->
+    <!-- ==========================================================
+         4. SERVICES ENQUIRY SECTION (Quick preview of services)
+         ========================================================== -->
     <section class="section service-enquiry-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -424,7 +458,9 @@
       </div>
     </section>
 
-    <!-- 5. Consultation Process -->
+    <!-- ==========================================================
+         5. CONSULTATION PROCESS (6-step numbered process)
+         ========================================================== -->
     <section class="section consultation-process">
       <div class="container">
         <div class="section-header reveal">
@@ -466,7 +502,9 @@
       </div>
     </section>
 
-    <!-- 6. FAQ Section -->
+    <!-- ==========================================================
+         6. FAQ SECTION (Accordion)
+         ========================================================== -->
     <section class="section faq-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -536,7 +574,9 @@
       </div>
     </section>
 
-    <!-- 7. Client Confidence Section -->
+    <!-- ==========================================================
+         7. CLIENT CONFIDENCE SECTION (Trust signals)
+         ========================================================== -->
     <section class="section confidence-section">
       <div class="container">
         <div class="section-header reveal">
@@ -563,7 +603,9 @@
       </div>
     </section>
 
-    <!-- 8. Map / Location Placeholder -->
+    <!-- ==========================================================
+         8. MAP / LOCATION (Google Maps iframe)
+         ========================================================== -->
     <section class="location-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -581,8 +623,9 @@
       </div>
     </section>
 
-
-    <!-- 9. Final CTA Section -->
+    <!-- ==========================================================
+         9. FINAL CTA BANNER (Call to action)
+         ========================================================== -->
     <section class="cta-banner">
       <div class="container cta-content reveal">
         <h2>Ready To Start Your Project?</h2>
@@ -599,9 +642,13 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- ============================================================
+       FOOTER — Multi-column footer with logo, links, social icons,
+       newsletter signup, and copyright.
+       ============================================================ -->
   <footer class="footer">
     <div class="container footer-grid">
+      <!-- Column 1: Brand + Social -->
       <div class="footer-col">
         <div class="footer-logo">
           <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48">
@@ -624,6 +671,7 @@
             </svg></a>
         </div>
       </div>
+      <!-- Column 2: Quick Links -->
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
@@ -633,6 +681,7 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+      <!-- Column 3: Our Services -->
       <div class="footer-col">
         <h4>Our Services</h4>
         <ul>
@@ -643,6 +692,7 @@
           <li><a href="services.html#web-section">Web Development</a></li>
         </ul>
       </div>
+      <!-- Column 4: Resources -->
       <div class="footer-col">
         <h4>Resources</h4>
         <ul>
@@ -652,6 +702,7 @@
           <li><a href="contact.html">Get a Quote</a></li>
         </ul>
       </div>
+      <!-- Column 5: Contact Info + Newsletter -->
       <div class="footer-col">
         <h4>Contact Info</h4>
         <ul class="contact-info">
@@ -666,6 +717,7 @@
         </form>
       </div>
     </div>
+    <!-- Copyright bar -->
     <div class="footer-bottom">
       <div class="container">
         <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
@@ -673,7 +725,10 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- ============================================================
+       FLOATING UI ELEMENTS (WhatsApp & Back-to-top)
+       ============================================================ -->
+  <!-- WhatsApp floating button (fixed) -->
   <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
     target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
@@ -684,7 +739,7 @@
     </svg>
   </a>
 
-  <!-- Back to Top Button -->
+  <!-- Back-to-top button (fixed) -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="12" y1="19" x2="12" y2="5" />
@@ -692,6 +747,9 @@
     </svg>
   </button>
 
+  <!-- ============================================================
+       JAVASCRIPT — Main script bundle
+       ============================================================ -->
   <script src="js/script.js"></script>
 </body>
 

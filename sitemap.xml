@@ -1,21 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<!-- ============================================================
+     SITEMAP.XML — Thriveni Enterprise
+     Helps search engines discover and index all pages.
+     Last updated: 2026-06-23
+     ============================================================ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-<url>
-<loc>https://www.thrivenienterprise.com/</loc>
-</url>
+  <!-- Home Page -->
+  <url>
+    <loc>https://www.thrivenienterprise.com/</loc>
+    <lastmod>2026-06-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
 
-<url>
-<loc>https://www.thrivenienterprise.com/about.html</loc>
-</url>
+  <!-- About Page -->
+  <url>
+    <loc>https://www.thrivenienterprise.com/about.html</loc>
+    <lastmod>2026-06-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
-<url>
-<loc>https://www.thrivenienterprise.com/services.html</loc>
-</url>
+  <!-- Services Page -->
+  <url>
+    <loc>https://www.thrivenienterprise.com/services.html</loc>
+    <lastmod>2026-06-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
-<url>
-<loc>https://www.thrivenienterprise.com/contact.html</loc>
-</url>
+  <!-- Contact Page -->
+  <url>
+    <loc>https://www.thrivenienterprise.com/contact.html</loc>
+    <lastmod>2026-06-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
 </urlset>

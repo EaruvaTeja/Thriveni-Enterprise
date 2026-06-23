@@ -1,49 +1,79 @@
+<!-- ============================================================
+     THRIVENI ENTERPRISE — ABOUT PAGE
+     Production-Ready HTML with comprehensive comments
+     ============================================================ -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+  <!-- ============================================================
+       META TAGS — Essential for SEO, social sharing, and responsiveness
+       ============================================================ -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary description for search engines -->
   <meta name="description"
     content="Learn about Thriveni Enterprise — 12+ years of expertise across solar power, construction, AutoCAD design, Tally accounting, and web development.">
+  
+  <!-- Open Graph tags for social sharing (Facebook, LinkedIn, etc.) -->
   <meta property="og:title" content="About Thriveni Enterprise | Building Sustainable Futures">
   <meta property="og:description"
     content="A multi-service enterprise delivering solar, construction, design, accounting, and technology solutions with transparency and trust.">
   <meta property="og:image" content="images/favicon.png">
   <meta property="og:url" content="https://www.thrivenienterprise.com/about.html">
+  
+  <!-- Canonical URL to avoid duplicate content issues -->
   <link rel="canonical" href="https://www.thrivenienterprise.com/about.html">
+  
+  <!-- Twitter Card for Twitter sharing -->
   <meta name="twitter:card" content="summary_large_image">
+  
   <title>About Us | Thriveni Enterprise</title>
+  
+  <!-- Favicon and Apple Touch Icon -->
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
+  
+  <!-- Preconnect for performance (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet">
+  
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- Floating Contact Button -->
+<!-- ============================================================
+     FLOATING CONTACT BUTTON & POPUP (Shared across pages)
+     This component is placed outside <body> for clarity; 
+     it will be positioned fixed. It includes a form that submits
+     to Google Apps Script.
+     ============================================================ -->
+
+<!-- Floating action button to open the popup -->
 <div class="floating-contact-btn" id="openContactPopup">
-  <span>💬</span>
+  <span>💬</span> <!-- Speech bubble icon -->
 </div>
 
-<!-- Contact Popup -->
+<!-- The popup overlay (hidden by default) -->
 <div class="contact-popup-overlay" id="contactPopup">
-
   <div class="contact-popup-card">
-
+    
+    <!-- Close button -->
     <button class="popup-close-btn" id="closeContactPopup">
-      &times;
+      &times; <!-- Multiplication sign as close icon -->
     </button>
 
     <h3>Get Free Consultation</h3>
     <p>Fill the form and our team will contact you shortly.</p>
 
+    <!-- Floating form that submits to the same Google Apps Script endpoint -->
     <form id="floatingLeadForm" class="contact-form" method="POST"
       action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
       target="popup_iframe">
-
+      
       <!-- Full Name -->
       <div class="form-group">
         <label for="popupCustomerName">Full Name *</label>
@@ -68,82 +98,59 @@
         <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required>
       </div>
 
-      <!-- Service -->
+      <!-- Service selection -->
       <div class="form-group">
         <label for="popupServiceRequired">Service Required *</label>
-
         <select id="popupServiceRequired" name="requirementService" required>
-
-          <option value="" disabled selected>
-            Select a service
-          </option>
-
-          <option>
-            Residential Solar Power Solutions
-          </option>
-
-          <option>
-            Residential Construction Services
-          </option>
-
-          <option>
-            AutoCAD Design & Drafting Services
-          </option>
-
-          <option>
-            Tally Prime Accounting Services
-          </option>
-
-          <option>
-            Website Design & Development Services
-          </option>
-
-          <option>
-            Other / General Inquiry
-          </option>
-
+          <option value="" disabled selected>Select a service</option>
+          <option>Residential Solar Power Solutions</option>
+          <option>Residential Construction Services</option>
+          <option>AutoCAD Design & Drafting Services</option>
+          <option>Tally Prime Accounting Services</option>
+          <option>Website Design & Development Services</option>
+          <option>Other / General Inquiry</option>
         </select>
       </div>
 
       <!-- Message -->
       <div class="form-group">
         <label for="popupCustomerMessage">Message *</label>
-
         <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..."
           required></textarea>
       </div>
 
+      <!-- Hidden fields for security and anti-spam -->
       <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
-
+      <!-- Honeypot field (hidden from users) -->
       <div style="display:none;">
         <input type="text" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <button type="submit" class="btn btn-primary btn-block">
-
-        Request Consultation
-
-      </button>
-
-      <p class="popup-status" id="popupStatus"></p>
-
+      <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
+      <p class="popup-status" id="popupStatus"></p> <!-- Status message placeholder -->
     </form>
 
-    <iframe name="popup_iframe" style="display:none;">
-    </iframe>
-
+    <!-- Invisible iframe to receive the form submission response -->
+    <iframe name="popup_iframe" style="display:none;"></iframe>
   </div>
-
 </div>
 
+<!-- ============================================================
+     BODY STARTS HERE
+     ============================================================ -->
 <body>
-  <!-- Navbar -->
+  <!-- ============================================================
+       NAVBAR — Fixed header with glassmorphism and hamburger menu
+       ============================================================ -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
+      <!-- Logo -->
       <a href="index.html" class="logo">
         <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
         <span class="logo-text">Thriveni Enterprise</span>
       </a>
+      
+      <!-- Navigation menu -->
       <nav class="nav-menu" id="navMenu">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -151,8 +158,11 @@
           <li><a href="services.html" class="nav-link">Services</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
+        <!-- Primary CTA in navbar (visible on desktop) -->
         <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
       </nav>
+      
+      <!-- Mobile hamburger button (visible on smaller screens) -->
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span>
         <span></span>
@@ -161,11 +171,19 @@
     </div>
   </header>
 
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
   <main>
 
-    <!-- 1. Page Hero Section -->
+    <!-- ==========================================================
+         1. ABOUT HERO SECTION
+         Dark gradient hero with a visual brand orbit and CTA.
+         ========================================================== -->
     <section class="about-hero">
       <div class="container about-hero-grid">
+        
+        <!-- Left column: text content -->
         <div class="about-hero-content reveal reveal-delay-1">
           <span class="section-eyebrow about-hero-badge">ABOUT THRIVENI ENTERPRISE</span>
           <h1 class="about-hero-title">Building Sustainable Futures Through Innovation &amp; Expertise</h1>
@@ -181,58 +199,65 @@
           </div>
         </div>
 
+        <!-- Right column: visual brand orbit (decorative) -->
         <aside class="about-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
           <div class="about-hero-visual">
-            <!-- Decorative background elements (optional, but adds to "amazing" without being complex) -->
+            <!-- Decorative background elements -->
             <div class="visual-bg">
-              <div class="glow-orb"></div>
+              <div class="glow-orb"></div> <!-- Animated glow orb -->
             </div>
 
+            <!-- Center brand text -->
             <div class="center-brand">
               <span class="brand-text">ABOUT</span>
               <span class="brand-sub">EST. 2010</span>
             </div>
 
+            <!-- Floating value nodes (animated capsules) -->
             <div class="value-node innovation">✦ Innovation</div>
             <div class="value-node trust">◆ Trust</div>
             <div class="value-node quality">● Quality</div>
             <div class="value-node integrity">▲ Integrity</div>
-            <!-- Note: Moved "Since" into the center or removed it to make it cleaner, but the prompt implies keeping the same nodes. I will keep all 5. -->
-            <!-- Actually, "Since 2010" is a node. I'll keep it exactly as requested. -->
             <div class="value-node since">Since 2010</div>
           </div>
         </aside>
-
       </div>
     </section>
 
-    <!-- 2. Trust Metrics Section -->
+    <!-- ==========================================================
+         2. TRUST METRICS SECTION (Stats)
+         Four key metrics with animated counters.
+         ========================================================== -->
     <section class="section stats-section bg-light">
       <div class="container">
         <div class="stats-grid four-col">
           <article class="card-stat reveal reveal-delay-1">
-            <h3 class="counter" data-target="12">0</h3>
+            <h3 class="counter" data-target="12">0</h3> <!-- Counter will animate to 12 -->
             <p>Years Experience</p>
           </article>
           <article class="card-stat reveal reveal-delay-2">
-            <h3 class="counter" data-target="350">0</h3>
+            <h3 class="counter" data-target="350">0</h3> <!-- Counter will animate to 350 -->
             <p>Projects Completed</p>
           </article>
           <article class="card-stat reveal reveal-delay-3">
-            <h3 class="counter" data-target="98">0</h3>
+            <h3 class="counter" data-target="98">0</h3> <!-- Counter will animate to 98 -->
             <p>Client Satisfaction %</p>
           </article>
           <article class="card-stat reveal reveal-delay-4">
-            <h3 class="counter" data-target="5">0</h3>
+            <h3 class="counter" data-target="5">0</h3> <!-- Counter will animate to 5 -->
             <p>Service Categories</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Who We Are Section -->
+    <!-- ==========================================================
+         3. WHO WE ARE SECTION
+         Two‑column layout: left text, right feature cards.
+         ========================================================== -->
     <section class="section who-we-are">
       <div class="container who-we-are-grid">
+        <!-- Left column: description -->
         <div class="who-we-are-content reveal reveal-left">
           <span class="section-eyebrow">Our Identity</span>
           <h2>Who We Are</h2>
@@ -252,6 +277,7 @@
             accounting keeps a project financially healthy from day one.
           </p>
         </div>
+        <!-- Right column: feature cards -->
         <div class="who-we-are-features reveal reveal-right">
           <article class="feature-card">
             <span class="feature-check" aria-hidden="true">✓</span>
@@ -285,7 +311,10 @@
       </div>
     </section>
 
-    <!-- 4. Company Story Section -->
+    <!-- ==========================================================
+         4. COMPANY STORY TIMELINE
+         Alternating timeline items with markers.
+         ========================================================== -->
     <section class="section story-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -294,6 +323,7 @@
           <p>A decade of growth, built one project at a time.</p>
         </div>
         <div class="story-timeline">
+          <!-- Timeline item 1 -->
           <article class="story-timeline-item reveal reveal-left reveal-delay-1">
             <div class="story-timeline-marker" aria-hidden="true"></div>
             <div class="story-timeline-content">
@@ -302,6 +332,7 @@
                 across Hyderabad with a commitment to honest pricing and reliable delivery.</p>
             </div>
           </article>
+          <!-- Timeline item 2 -->
           <article class="story-timeline-item reveal reveal-right reveal-delay-2">
             <div class="story-timeline-marker" aria-hidden="true"></div>
             <div class="story-timeline-content">
@@ -310,6 +341,7 @@
                 design and drafting, allowing clients to manage entire projects with one partner.</p>
             </div>
           </article>
+          <!-- Timeline item 3 -->
           <article class="story-timeline-item reveal reveal-left reveal-delay-3">
             <div class="story-timeline-marker" aria-hidden="true"></div>
             <div class="story-timeline-content">
@@ -318,6 +350,7 @@
                 reinforcing our reputation for quality and transparency.</p>
             </div>
           </article>
+          <!-- Timeline item 4 -->
           <article class="story-timeline-item reveal reveal-right reveal-delay-4">
             <div class="story-timeline-marker" aria-hidden="true"></div>
             <div class="story-timeline-content">
@@ -326,6 +359,7 @@
                 manage not just their physical projects but their digital and financial operations too.</p>
             </div>
           </article>
+          <!-- Timeline item 5 -->
           <article class="story-timeline-item reveal reveal-left reveal-delay-1">
             <div class="story-timeline-marker" aria-hidden="true"></div>
             <div class="story-timeline-content">
@@ -338,7 +372,10 @@
       </div>
     </section>
 
-    <!-- 5. Our Core Values Section -->
+    <!-- ==========================================================
+         5. CORE VALUES SECTION
+         6 values in a responsive grid.
+         ========================================================== -->
     <section class="section values-section">
       <div class="container">
         <div class="section-header reveal">
@@ -381,7 +418,9 @@
       </div>
     </section>
 
-    <!-- 6. Why Clients Choose Us -->
+    <!-- ==========================================================
+         6. WHY CLIENTS CHOOSE US (Feature rows)
+         ========================================================== -->
     <section class="section why-choose-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -418,7 +457,10 @@
       </div>
     </section>
 
-    <!-- 7. Industries We Serve -->
+    <!-- ==========================================================
+         7. INDUSTRIES WE SERVE
+         6 industry cards in a grid.
+         ========================================================== -->
     <section class="section industries-section">
       <div class="container">
         <div class="section-header reveal">
@@ -454,7 +496,9 @@
       </div>
     </section>
 
-    <!-- 8. Process Section -->
+    <!-- ==========================================================
+         8. PROCESS SECTION (6-step numbered process)
+         ========================================================== -->
     <section class="section process-section bg-light">
       <div class="container">
         <div class="section-header reveal">
@@ -496,7 +540,9 @@
       </div>
     </section>
 
-    <!-- 9. Leadership / Team Section -->
+    <!-- ==========================================================
+         9. LEADERSHIP / TEAM SECTION
+         ========================================================== -->
     <section class="section team-section">
       <div class="container">
         <div class="section-header reveal">
@@ -528,7 +574,9 @@
       </div>
     </section>
 
-    <!-- 10. Company Impact Section -->
+    <!-- ==========================================================
+         10. COMPANY IMPACT SECTION (Dark glass cards)
+         ========================================================== -->
     <section class="section impact-section bg-dark-section">
       <div class="container">
         <div class="section-header reveal">
@@ -555,69 +603,9 @@
       </div>
     </section>
 
-    <!-- 11. FAQ Section -->
-    <!-- <section class="section faq-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Questions</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-accordion">
-          <article class="faq-item reveal reveal-delay-1">
-            <button class="faq-question" aria-expanded="false">
-              <span>What services do you provide?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>We provide residential solar power, residential construction, AutoCAD design and drafting,
-                Tally Prime accounting, and website design and development — all managed by one team.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-2">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does your consultation process work?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>We begin with a free consultation to understand your requirements, site conditions, and budget,
-                then provide a tailored recommendation and quote.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-3">
-            <button class="faq-question" aria-expanded="false">
-              <span>Do you handle turnkey projects?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. For construction and solar projects, we manage everything from design and approvals through
-                to final execution and handover.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-4">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can you manage both design and execution?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. Our AutoCAD design team works directly with our construction and engineering teams, so
-                drawings translate smoothly into on-site execution.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-1">
-            <button class="faq-question" aria-expanded="false">
-              <span>Do you offer post-project support?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. We remain available after delivery for maintenance, troubleshooting, and any follow-up
-                requirements related to your project.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- 12. Final CTA Section -->
+    <!-- ==========================================================
+         11. FINAL CTA BANNER
+         ========================================================== -->
     <section class="cta-banner">
       <div class="container cta-content reveal">
         <h2>Let's Build Something Exceptional Together</h2>
@@ -631,9 +619,13 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- ============================================================
+       FOOTER — Multi-column footer with logo, links, social icons,
+       newsletter signup, and copyright.
+       ============================================================ -->
   <footer class="footer">
     <div class="container footer-grid">
+      <!-- Column 1: Brand + Social -->
       <div class="footer-col">
         <div class="footer-logo">
           <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48">
@@ -656,6 +648,7 @@
             </svg></a>
         </div>
       </div>
+      <!-- Column 2: Quick Links -->
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
@@ -665,6 +658,7 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
+      <!-- Column 3: Our Services -->
       <div class="footer-col">
         <h4>Our Services</h4>
         <ul>
@@ -675,6 +669,7 @@
           <li><a href="services.html">Web Development</a></li>
         </ul>
       </div>
+      <!-- Column 4: Resources -->
       <div class="footer-col">
         <h4>Resources</h4>
         <ul>
@@ -684,6 +679,7 @@
           <li><a href="contact.html">Get a Quote</a></li>
         </ul>
       </div>
+      <!-- Column 5: Contact Info + Newsletter -->
       <div class="footer-col">
         <h4>Contact Info</h4>
         <ul class="contact-info">
@@ -698,6 +694,7 @@
         </form>
       </div>
     </div>
+    <!-- Copyright bar -->
     <div class="footer-bottom">
       <div class="container">
         <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
@@ -705,7 +702,10 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- ============================================================
+       FLOATING UI ELEMENTS (WhatsApp & Back-to-top)
+       ============================================================ -->
+  <!-- WhatsApp floating button (fixed) -->
   <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
     target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
@@ -716,7 +716,7 @@
     </svg>
   </a>
 
-  <!-- Back to Top Button -->
+  <!-- Back-to-top button (fixed) -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="12" y1="19" x2="12" y2="5" />
@@ -724,6 +724,9 @@
     </svg>
   </button>
 
+  <!-- ============================================================
+       JAVASCRIPT — Main script bundle
+       ============================================================ -->
   <script src="js/script.js"></script>
 </body>
 
