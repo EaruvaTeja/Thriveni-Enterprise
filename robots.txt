@@ -7,4 +7,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.thrivenienterprise.com/sitemap.xml
+Sitemap: https://thrivenienterprise.com/sitemap.xml
