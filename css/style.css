@@ -398,16 +398,28 @@ p {
   background: rgba(2, 27, 15, 0.04);
 }
 
-/* High-contrast Pill Navigation State Active Markers */
-.nav-link.active {
-  color: var(--white) !important;
-  background: var(--gradient-primary) !important;
-  box-shadow: var(--shadow-sm);
-  font-weight: 600;
+/* ==========================================================
+   ACTIVE NAVIGATION
+========================================================== */
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: var(--white) !important;
+    background: var(--gradient-primary) !important;
+    box-shadow: var(--shadow-sm) !important;
+    font-weight: 600 !important;
 }
 
-.navbar.scrolled .nav-link.active {
-  background: var(--gradient-primary) !important;
+.navbar.scrolled .nav-link.active,
+.navbar.scrolled .nav-link[aria-current="page"] {
+    color: var(--white) !important;
+    background: var(--gradient-primary) !important;
+}
+
+.nav-link.active:hover,
+.nav-link[aria-current="page"]:hover {
+    color: var(--white) !important;
+    background: var(--gradient-primary) !important;
 }
 
 /* Advanced Mobile Drawer Menu Trigger */
@@ -4687,8 +4699,9 @@ p {
     color: var(--text-primary);
   }
 
-  .nav-menu .nav-link.active {
-    color: var(--white);
+  .nav-menu .nav-link.active,
+  .nav-menu .nav-link[aria-current="page"] {
+    color: var(--white) !important;
   }
 
   .nav-links {
