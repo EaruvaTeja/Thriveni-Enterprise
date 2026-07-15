@@ -110,10 +110,10 @@ p {
   --frosted-mint:   #D8F3DC;
 
   /* Neutrals */
-  --black:          #081C15;
+  /* --black:          #081C15; */
   --white:          #FFFFFF;
   --dark-navy:      #081C15;
-  --dark-surface:   #102A21;
+  /* --dark-surface:   #102A21; */
   --light-surface:  #F8FCF9;
   --card-bg:        #FFFFFF;
   --border:         #DDEEE3;
@@ -129,19 +129,26 @@ p {
   /* Glass */
   --glass-bg:           rgba(255, 255, 255, 0.08);
   --glass-bg-light:     rgba(255, 255, 255, 0.78);
+  --glass-bg-dark:      rgba(8, 28, 21, 0.78);
   --glass-border:       rgba(255, 255, 255, 0.20);
   --glass-border-dark:  rgba(27, 67, 50, 0.08);
+  --border-light:       rgba(255, 255, 255, 0.15);
+  --border-dark:        rgba(27, 67, 50, 0.08);
+  --glass-blur:         18px;
+
+  /* Text Display */
+  --text-display:       #081C15;
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #0e0e0e 0%, #2bc17f 100%);
   --gradient-accent:  linear-gradient(135deg, #0f200f 0%, #74C69D 100%);
-  --gradient-hero:    linear-gradient(135deg, #081C15 0%, #1B4332 45%, #2D6A4F 100%);
+  /* --gradient-hero:    linear-gradient(135deg, #081C15 0%, #1B4332 45%, #2D6A4F 100%); */
   --gradient-dark:    linear-gradient(160deg, #081C15 0%, #102A21 100%);
   --gradient-text:    linear-gradient(135deg, #1B4332 0%, #40916C 50%, #74C69D 100%);
 
-  /* Typography */
-  --font-display: 'Syne', 'Inter', sans-serif;
-  --font-body:    'Inter', sans-serif;
+  /* Modern Sans-Serif Typographic Pairings */
+  --font-display:        'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body:           'Inter', system-ui, -apple-system, sans-serif;
 
   /* Spacing */
   --section-padding:        80px 0;
@@ -300,38 +307,28 @@ p {
   top: 0;
   left: 0;
   width: 100%;
-  height: 80px;
+  height: 100px;
   display: flex;
   align-items: center;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-bottom-left-radius: var(--radius-sm);
-  border-bottom-right-radius: var(--radius-sm);
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   transition: var(--transition);
-  overflow: visible;
 }
 
+/* Floating Glass-Satin Transformation State */
 .navbar.scrolled {
-  height: 76px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  height: 80px;
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
 }
 
-.navbar.scrolled .logo-text {
-  color: var(--text-primary);
-}
-
-.navbar.scrolled .nav-link {
-  color: var(--text-primary);
-}
-
-.navbar.scrolled .hamburger span {
-  background: #000000;
+.navbar.scrolled.nav-dark-override {
+  background: var(--glass-bg-dark);
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .nav-container {
@@ -344,117 +341,156 @@ p {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .logo img {
+  height: 44px;
+  width: auto;
   border-radius: 8px;
 }
 
 .logo-text {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 19px;
-  color: #ffffff;
-  transition: all 0.3s ease;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.navbar.scrolled .logo-text {
+  color: var(--text-display);
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 44px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 6px;
 }
 
 .nav-link {
   font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
-  position: relative;
-  padding: 8px 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 20px;
   border-radius: var(--radius-full);
-  transition: var(--transition-fast);
+  position: relative;
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 14px;
-  right: 14px;
-  height: 2px;
-  background: var(--mint-light);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: var(--transition-fast);
+.navbar.scrolled .nav-link {
+  color: var(--text-primary);
 }
 
 .nav-link:hover {
-  color: var(--mint-light);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.nav-link:hover::after {
-  transform: scaleX(1);
+.navbar.scrolled .nav-link:hover {
+  color: var(--primary);
+  background: rgba(2, 27, 15, 0.04);
 }
 
+/* High-contrast Pill Navigation State Active Markers */
 .nav-link.active {
-  color: var(--white);
-  background: var(--gradient-primary);
-  box-shadow: var(--shadow-glow);
-  font-weight: 700;
-}
-
-.nav-link.active::after {
-  display: none;
-}
-
-.nav-link.active:hover {
-  color: var(--white);
+  color: var(--white) !important;
+  background: var(--gradient-primary) !important;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
 }
 
 .navbar.scrolled .nav-link.active {
-  color: var(--white);
+  background: var(--gradient-primary) !important;
 }
 
-.nav-cta {
-  padding: 12px 24px;
-  font-size: 14px;
-}
-
+/* Advanced Mobile Drawer Menu Trigger */
 .hamburger {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 32px;
-  height: 32px;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
   z-index: 1001;
+  transition: var(--transition-fast);
+}
+
+.navbar.scrolled .hamburger {
+  background: rgba(2, 27, 15, 0.04);
 }
 
 .hamburger span {
   display: block;
   width: 100%;
   height: 2px;
-  background: #ffffff;
-  border-radius: 2px;
+  background: var(--white);
+  border-radius: var(--radius-full);
   transition: var(--transition-fast);
 }
 
-.hamburger.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+.navbar.scrolled .hamburger span {
+  background: var(--text-display);
 }
 
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+@media (max-width: 991px) {
+  .hamburger { display: flex; }
+  
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 360px;
+    height: 100vh;
+    background: var(--white);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 120px 48px 48px;
+    gap: 40px;
+    box-shadow: var(--shadow-lg);
+    transition: cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+    z-index: 1000;
+  }
+  
+  .nav-menu.active {
+    right: 0;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 16px;
+  }
+  
+  .nav-link {
+    width: 100%;
+    padding: 14px 24px;
+    color: var(--text-primary) !important;
+  }
+  
+  .nav-link:hover {
+    background: rgba(2, 27, 15, 0.04);
+  }
+  
+  .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  
+  .hamburger.active span {
+    background: var(--text-display) !important;
+  }
 }
 
 
@@ -596,7 +632,7 @@ p {
 
 /* ── Glass Card ── */
 .card-glass {
-  background: rgb(107 153 200 / 10%);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border-dark);
@@ -958,6 +994,8 @@ p {
 .form-wrapper {
   /* Fluid padding: scales smoothly between mobile and desktop
      instead of jumping between hard-coded breakpoint values. */
+  width: 100%;
+  max-width: 100%;
   padding: clamp(24px, 5vw, 48px);
 }
 
@@ -978,14 +1016,32 @@ p {
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
+  min-width: 0;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
+  max-width: 400px;   /* keeps a single field neat on wide screens */
+  margin: 0 auto;     /* centers a standalone field inside a wider column */
+  min-width: 0;       /* lets the field shrink below its input's intrinsic min-content width */
+}
+
+/* Paired fields inside .form-row already sit in their own grid
+   column, so the 400px cap never needs to fight that column width. */
+.form-row .form-group {
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .form-group {
+    max-width: 100%;  /* full width on mobile, no centering gap */
+  }
 }
 
 .form-group label {
@@ -1005,6 +1061,9 @@ p {
   border-radius: var(--radius-md);
   background: var(--white);
   color: var(--text-primary);
+  width: 100%;
+  min-width: 0; /* overrides the browser's default input min-content width so it can shrink inside a narrow grid column instead of overflowing it */
+  box-sizing: border-box;
   /* Locked at 16px so iOS Safari never auto-zooms the page on
      focus — auto-zoom on tap is a common cause of "broken"
      mobile form interactions (mis-taps on the submit button
@@ -1063,36 +1122,22 @@ p {
   color: var(--error);
 }
 
-/* ── Footer Newsletter Input ── */
-.footer-newsletter {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.footer-newsletter input {
-  height: 50px;
-  padding: 0 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--white);
-}
-
-.footer-newsletter input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.footer-newsletter input:focus {
-  outline: none;
-  border-color: var(--mint);
-  box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.25);
-}
-
-
 /* ============================================================
-   9. HOME HERO SECTION
+   9. HOME HERO SECTION — Premium Presentation Edition
+   ============================================================
+   Structure recap (see hero.html):
+     .hero
+       .hero-bg-elements        → ambient background only
+       .container.hero-grid
+         .hero-content-col      → left: business copy (unchanged)
+         .hero-visual-col
+           .apple-monitor-assembly   → THE ONLY element that floats/tilts
+             .monitor-bezel
+               .monitor-screen       → clipping mask; ALL story motion lives inside here
+                 .screen-scene[data-scene] × 5 (boot + 4 story scenes)
+               .scene-progress-dots
+             .monitor-stand
+             .monitor-shadow
    ============================================================ */
 
 .hero {
@@ -1105,67 +1150,87 @@ p {
   overflow: hidden;
 }
 
-/* ── Mesh / Blobs ── */
-.hero-mesh {
+/* ------------------------------------------------------------
+   9.1 AMBIENT BACKGROUND (outside the monitor — kept deliberately
+   minimal so all visual focus stays on the screen)
+   ------------------------------------------------------------ */
+.hero-bg-elements {
   position: absolute;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
 }
 
-.mesh-blob {
+.bg-aurora {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.45;
+  filter: blur(100px);
+  opacity: 0.35;
   will-change: transform;
 }
 
-.blob-1 {
-  width: 480px; height: 480px;
+.aurora-1 {
+  width: 520px;
+  height: 520px;
   background: var(--secondary);
-  top: -8%; left: -8%;
-  animation: float1 18s ease-in-out infinite alternate;
+  top: -12%;
+  left: -10%;
+  animation: auroraDrift1 24s ease-in-out infinite alternate;
 }
 
-.blob-2 {
-  width: 560px; height: 560px;
+.aurora-2 {
+  width: 480px;
+  height: 480px;
   background: var(--accent);
-  top: 15%; right: -14%;
-  animation: float2 22s ease-in-out infinite alternate;
+  bottom: -14%;
+  right: -8%;
+  animation: auroraDrift2 28s ease-in-out infinite alternate;
 }
 
-.blob-3 {
-  width: 420px; height: 420px;
-  background: var(--primary);
-  bottom: -10%; left: 28%;
-  animation: float3 20s ease-in-out infinite alternate;
-}
-
-@keyframes float1 {
+@keyframes auroraDrift1 {
   0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(70px, 50px) scale(1.15); }
+  100% { transform: translate(60px, 40px) scale(1.12); }
 }
 
-@keyframes float2 {
+@keyframes auroraDrift2 {
   0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-50px, 40px) scale(0.92); }
+  100% { transform: translate(-40px, -30px) scale(0.94); }
 }
 
-@keyframes float3 {
-  0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -40px) scale(1.1); }
-}
-
-.mesh-grid {
+/* Soft engineering grid — a subtle nod to the AutoCAD theme, outside the screen */
+.bg-engineering-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 30% 40%, black, transparent 70%);
 }
 
-.mesh-noise {
+/* Ambient particles — implemented as a repeating radial-gradient field,
+   NOT individual DOM nodes, so JS never has to create/remove anything */
+.bg-particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(2px 2px at 70% 60%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.18), transparent),
+    radial-gradient(1.5px 1.5px at 85% 20%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.15), transparent);
+  background-repeat: repeat;
+  background-size: 100% 100%;
+  animation: particleDrift 40s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes particleDrift {
+  0%   { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 40px 60px, -50px 30px, 30px -40px, -30px -50px, 20px 20px; }
+}
+
+.bg-noise {
   position: absolute;
   inset: 0;
   opacity: 0.025;
@@ -1173,10 +1238,15 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mesh-blob { animation: none; }
+  .bg-aurora,
+  .bg-particles {
+    animation: none;
+  }
 }
 
-/* ── Hero Grid ── */
+/* ------------------------------------------------------------
+   9.2 HERO GRID + LEFT COLUMN (business content — unchanged design)
+   ------------------------------------------------------------ */
 .hero-grid {
   position: relative;
   z-index: 2;
@@ -1191,7 +1261,6 @@ p {
   color: var(--white);
 }
 
-/* ── Trust Badge ── */
 .trust-badge {
   display: inline-flex;
   align-items: center;
@@ -1214,7 +1283,6 @@ p {
   box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.25);
 }
 
-/* ── Hero Typography ── */
 .hero-title {
   font-size: 64px;
   color: var(--white);
@@ -1234,7 +1302,6 @@ p {
   margin-bottom: 48px;
 }
 
-/* ── Hero Trust Row ── */
 .hero-trust-row {
   display: flex;
   align-items: center;
@@ -1264,188 +1331,853 @@ p {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* ── Hero Visual — Floating Widget Stack ── */
+/* ============================================================
+   9.3 THE APPLE MONITOR ASSEMBLY
+   This whole block is the ONLY thing that floats and tilts.
+   --tiltX / --tiltY are written by JS (mouse parallax);
+   default to 0 so the monitor sits still with no JS/motion.
+   ============================================================ */
 .hero-visual-col {
   position: relative;
+  display: flex;
+  justify-content: center;
 }
 
-.hero-widget-stack {
+.apple-monitor-assembly {
+  --tiltX: 0deg;
+  --tiltY: 0deg;
   position: relative;
-  height: 560px;
+  width: min(100%, 560px);
+  perspective: 1400px;
+  animation: monitorFloat 7s ease-in-out infinite;
 }
 
-.dashboard-card {
-  position: absolute;
-  width: 260px;
-  padding: 20px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-}
-
-.widget-analytics {
-  top: -16%;
-  left: 10%;
-  animation: widgetFloat1 7s ease-in-out infinite;
-}
-
-.widget-solar {
-  top: 15%;
-  right: 0;
-  animation: widgetFloat2 8s ease-in-out infinite;
-}
-
-.widget-construction {
-  bottom: 50%;
-  left: 0;
-  animation: widgetFloat3 9s ease-in-out infinite;
-}
-
-.widget-autocad {
-  bottom: 22%;
-  right: 8%;
-  width: 230px;
-  animation: widgetFloat1 7.5s ease-in-out infinite;
-}
-
-@keyframes widgetFloat1 {
+/* Gentle, constant idle float — independent of the parallax tilt */
+@keyframes monitorFloat {
   0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-12px); }
-}
-
-@keyframes widgetFloat2 {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(10px); }
-}
-
-@keyframes widgetFloat3 {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-8px); }
+  50%      { transform: translateY(-10px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-card { animation: none; }
+  .apple-monitor-assembly {
+    animation: none;
+  }
 }
 
-/* ── Dashboard Card Inner Elements ── */
-.dashboard-card-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--glass-border);
+/* ------------------------------------------------------------
+   9.4 MONITOR BEZEL (the chassis around the screen)
+   ------------------------------------------------------------ */
+.monitor-bezel {
+  position: relative;
+  background: linear-gradient(155deg, #3a3d42 0%, #202226 55%, #131417 100%);
+  border-radius: 18px;
+  padding: 18px 18px 26px;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.55),
+    0 10px 25px -10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* Mouse-parallax tilt applied here so the bezel/screen tilt together as one unit */
+  transform: rotateX(var(--tiltX)) rotateY(var(--tiltY));
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
 }
 
-.dashboard-card-icon  { font-size: 18px; }
-
-.dashboard-card-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.dashboard-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dashboard-stat-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.dashboard-stat-label {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.dashboard-stat-value {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.dashboard-mini-chart {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 50px;
-}
-
-.chart-bar {
-  flex: 1;
-  background: var(--gradient-accent);
-  border-radius: 4px 4px 0 0;
-  min-height: 8px;
-}
-
-.dashboard-progress-track {
-  width: 100%;
+.monitor-camera-dot {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
   height: 6px;
+  border-radius: 50%;
+  background: #0a0a0c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Static premium glass sheen — always present, never moves */
+.monitor-glass-glare {
+  position: absolute;
+  inset: 18px 18px 26px;
+  border-radius: 8px;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 25%,
+    transparent 45%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* One-shot reflection sweep, triggered by JS via .sweep-once on power-on */
+.monitor-glass-sweep {
+  position: absolute;
+  inset: 18px 18px 26px;
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.monitor-glass-sweep.sweep-once::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  transform: rotate(12deg);
+  animation: glassSweep 1.1s ease-out 1;
+}
+
+@keyframes glassSweep {
+  0%   { left: -60%; }
+  100% { left: 130%; }
+}
+
+/* ------------------------------------------------------------
+   9.5 MONITOR SCREEN (clipping mask — every scene lives here)
+   ------------------------------------------------------------ */
+.monitor-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  background: #0b0d10;
+  overflow: hidden; /* hard clip — nothing escapes the screen bounds */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Base state for every scene: stacked, invisible, non-interactive.
+   JS only ever toggles .is-active / .is-entering / .is-booted-out —
+   all motion/opacity/transform logic lives here. */
+.screen-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s;
+}
+
+.screen-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* Brief overshoot while a scene is crossfading in, for a touch of cinematic weight */
+.screen-scene.is-entering {
+  transform: scale(1.015);
+}
+
+/* ------------------------------------------------------------
+   9.6 SCENE 0 — BOOT
+   ------------------------------------------------------------ */
+.scene-boot {
+  flex-direction: column;
+  gap: 22px;
+  background: radial-gradient(circle at 50% 40%, #14171b 0%, #0b0d10 70%);
+}
+
+.scene-boot.is-booted-out {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+.boot-logo-wrapper {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boot-logo-shape {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient-accent);
+  animation: bootPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes bootPulse {
+  0%, 100% { transform: scale(1);   opacity: 1;   }
+  50%      { transform: scale(0.9); opacity: 0.75; }
+}
+
+.boot-progress-track {
+  width: 160px;
+  height: 4px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 
-.dashboard-progress-fill {
+/* Width is driven by JS (0% → 100%) as an inline style — CSS only styles the fill look */
+.boot-progress-fill {
   height: 100%;
+  width: 0%;
   background: var(--gradient-accent);
   border-radius: var(--radius-full);
+  transition: width 0.1s linear;
 }
 
-.blueprint-grid {
+.boot-status-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------
+   9.7 SCENE 1 — AUTOCAD WORKSPACE
+   ------------------------------------------------------------ */
+.scene-autocad {
+  flex-direction: column;
+  align-items: stretch;
+  background: #1b1e23;
+}
+
+.autocad-ui {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 10px;
+  height: 100%;
 }
 
-.blueprint-line {
-  height: 2px;
-  background: rgba(116, 198, 157, 0.45);
-  border-radius: 2px;
-}
-
-.blueprint-line:nth-child(1) { width: 100%; }
-.blueprint-line:nth-child(2) { width: 70%; }
-.blueprint-line:nth-child(3) { width: 85%; }
-
-/* ── Floating Widget Pills ── */
-.floating-widget-pill {
-  position: absolute;
+.autocad-toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 8px 12px;
+  background: #14171b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tool-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.autocad-filename {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: monospace;
+}
+
+.autocad-workspace {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.autocad-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(116, 198, 157, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 198, 157, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.autocad-drawing {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each drawn element starts hidden/undrawn; JS adds .is-drawn in sequence.
+   Lines "draw themselves" via a clip-path/scale reveal rather than just fading,
+   to read as an engineer actively drafting rather than a generic fade-in. */
+.blueprint-line {
+  position: absolute;
+  background: rgba(116, 198, 157, 0.7);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s ease;
+}
+
+.blueprint-line[data-draw].is-drawn {
+  transform: scaleX(1);
+}
+
+.hl-1 { top: 30%; left: 15%; width: 55%; height: 2px; }
+.hl-2 { top: 62%; left: 20%; width: 45%; height: 2px; }
+.vl-1 { top: 30%; left: 15%; width: 2px; height: 32%; transform-origin: top center; }
+.vl-2 { top: 30%; left: 70%; width: 2px; height: 32%; transform-origin: top center; }
+
+.vl-1[data-draw].is-drawn,
+.vl-2[data-draw].is-drawn {
+  transform: scaleY(1);
+}
+
+.vl-1, .vl-2 {
+  transform: scaleY(0);
+  transition: transform 0.5s ease;
+}
+
+.blueprint-arc {
+  position: absolute;
+  top: 55%;
+  left: 55%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(116, 198, 157, 0.55);
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.8);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.blueprint-arc[data-draw].is-drawn {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.dimension-line {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.dimension-line[data-draw].is-drawn {
+  opacity: 1;
+}
+
+.dim-1 { top: 26%; left: 15%; width: 55%; }
+.dim-2 { top: 66%; left: 20%; width: 45%; }
+
+.dim-text {
+  position: absolute;
+  top: -14px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  background: #1b1e23;
+  padding: 0 4px;
+  font-family: monospace;
+}
+
+/* Crosshair position is driven by JS via --cx / --cy custom properties */
+.autocad-crosshair {
+  --cx: 20%;
+  --cy: 25%;
+  position: absolute;
+  top: var(--cy);
+  left: var(--cx);
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  transition: top 0.9s ease, left 0.9s ease;
+  pointer-events: none;
+}
+
+.autocad-crosshair::before,
+.autocad-crosshair::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+
+.autocad-crosshair::before { top: 50%; left: 0; width: 100%; height: 1px; }
+.autocad-crosshair::after  { left: 50%; top: 0; height: 100%; width: 1px; }
+
+/* ------------------------------------------------------------
+   9.8 SCENE 2 — SOLAR ENERGY
+   ------------------------------------------------------------ */
+.scene-solar {
+  background: linear-gradient(160deg, #16221c 0%, #0f1713 100%);
+}
+
+.solar-environment {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sunlight-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 220, 140, 0.12) 45%,
+    transparent 60%
+  );
+  animation: sunlightSweep 5s ease-in-out infinite;
+}
+
+@keyframes sunlightSweep {
+  0%, 100% { transform: translateX(-20%); }
+  50%      { transform: translateX(20%); }
+}
+
+.solar-panel-grid {
+  position: absolute;
+  inset: 12% 10%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 14px;
+  transform: perspective(700px) rotateX(18deg);
+}
+
+.solar-panel {
+  position: relative;
+  border-radius: 6px;
+  background: #0d2a20;
+  border: 1px solid rgba(116, 198, 157, 0.35);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: panelAssemble 0.6s ease forwards;
+  /* stagger each of the 4 panels using the --i custom property set inline in HTML */
+  animation-delay: calc(var(--i, 0) * 0.15s);
+}
+
+@keyframes panelAssemble {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-cells {
+  position: absolute;
+  inset: 4px;
+  background-image:
+    linear-gradient(rgba(116, 198, 157, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 198, 157, 0.25) 1px, transparent 1px);
+  background-size: 33% 33%;
+}
+
+.energy-flow-line {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: energyFlow 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s + 0.6s);
+}
+
+@keyframes energyFlow {
+  0%   { height: 0; opacity: 0.8; }
+  70%  { height: 26px; opacity: 1; }
+  100% { height: 26px; opacity: 0; }
+}
+
+.solar-metrics-overlay {
+  position: absolute;
+  bottom: 8%;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric-bar {
+  --fill: 0%;
+  position: relative;
+  flex: 1;
+  height: 6px;
   border-radius: var(--radius-full);
-  background: rgb(0 95 133 / 12%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--white);
-  box-shadow: var(--shadow-md);
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
 }
 
-.widget-pill-icon { font-size: 14px; }
-
-.widget-pill-1 {
-  top: 15%; left: -4%;
-  animation: widgetFloat2 6s ease-in-out infinite;
+.metric-fill {
+  position: absolute;
+  inset: 0;
+  width: var(--fill);
+  background: var(--gradient-accent);
+  border-radius: var(--radius-full);
+  transition: width 1.2s ease;
 }
 
-.widget-pill-2 {
-  bottom: 83%; right: -2%;
-  animation: widgetFloat3 7s ease-in-out infinite;
+.metric-readout {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .floating-widget-pill { animation: none; }
+/* ------------------------------------------------------------
+   9.9 SCENE 3 — WEBSITE DESIGN
+   ------------------------------------------------------------ */
+.scene-web-design {
+  background: #eef1f4;
 }
 
+.browser-window {
+  width: 88%;
+  height: 82%;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #f2f3f5;
+  border-bottom: 1px solid #e2e4e8;
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 5px;
+}
+
+.traffic-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tl-red    { background: #ff5f56; }
+.tl-yellow { background: #ffbd2e; }
+.tl-green  { background: #27c93f; }
+
+.browser-address-bar {
+  flex: 1;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  font-size: 9px;
+  color: #9aa0a8;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.browser-body {
+  flex: 1;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.web-mock-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.mock-logo {
+  width: 40px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--primary);
+}
+
+.mock-links {
+  display: flex;
+  gap: 8px;
+}
+
+.mock-links span {
+  width: 24px;
+  height: 6px;
+  border-radius: 2px;
+  background: #d5d9de;
+}
+
+.web-mock-hero {
+  text-align: center;
+  padding: 18px 0;
+  margin-bottom: 14px;
+}
+
+.mock-h1 {
+  width: 60%;
+  height: 12px;
+  margin: 0 auto 8px;
+  border-radius: 3px;
+  background: #333;
+}
+
+.mock-p {
+  width: 45%;
+  height: 6px;
+  margin: 0 auto 12px;
+  border-radius: 2px;
+  background: #ccc;
+}
+
+.mock-btn {
+  width: 70px;
+  height: 16px;
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Pressed state triggered briefly by JS while the virtual cursor "clicks" it */
+.mock-btn.is-pressed {
+  transform: scale(0.92);
+  box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.25);
+}
+
+.web-mock-cards {
+  display: flex;
+  gap: 10px;
+}
+
+.mock-card {
+  flex: 1;
+  height: 40px;
+  border-radius: 5px;
+  background: #f4f5f7;
+  border: 1px solid #e2e4e8;
+}
+
+/* Virtual cursor: position via --cx/--cy written by JS; visibility via classes */
+.virtual-cursor {
+  --cx: 50%;
+  --cy: 50%;
+  position: absolute;
+  top: var(--cy);
+  left: var(--cx);
+  transform: translate(-10%, -10%) scale(0.9);
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: top 1.1s ease, left 1.1s ease, opacity 0.3s ease, transform 0.15s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.virtual-cursor.is-visible {
+  opacity: 1;
+}
+
+.virtual-cursor.is-clicking {
+  transform: translate(-10%, -10%) scale(0.75);
+}
+
+/* ------------------------------------------------------------
+   9.10 SCENE 4 — CONSTRUCTION / ARCHITECTURAL VIS
+   ------------------------------------------------------------ */
+.scene-construction {
+  background: linear-gradient(180deg, #2a2f36 0%, #191c20 100%);
+}
+
+.construction-site {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient-vis-lighting {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.08), transparent 60%);
+}
+
+.building-structure {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  display: flex;
+  flex-direction: column-reverse; /* foundation at bottom, roof stacks on top visually */
+}
+
+/* Every structural piece starts collapsed/invisible; JS reveals them in order via .is-built */
+.building-foundation,
+.building-floor,
+.building-roof {
+  opacity: 0;
+  transform: translateY(16px) scaleY(0.85);
+  transform-origin: bottom center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-build].is-built {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+}
+
+.building-foundation {
+  height: 8px;
+  background: #454b52;
+  border-radius: 2px 2px 0 0;
+}
+
+.building-floor {
+  position: relative;
+  height: 46px;
+  background: #383e45;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.columns-wrap {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  height: 100%;
+}
+
+.columns-wrap span {
+  width: 4px;
+  background: #2c3137;
+}
+
+.windows-wrap {
+  position: absolute;
+  inset: 8px 14px;
+  background-image: linear-gradient(90deg, rgba(255, 210, 120, 0.35) 0 40%, transparent 40%);
+  background-size: 20% 100%;
+  background-repeat: repeat-x;
+  opacity: 0.8;
+}
+
+.building-roof {
+  height: 14px;
+  background: #4c545c;
+  border-radius: 3px 3px 0 0;
+}
+
+/* ------------------------------------------------------------
+   9.11 SCENE PROGRESS DOTS (status strip on the bezel)
+   ------------------------------------------------------------ */
+.scene-progress-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 7;
+}
+
+.scene-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.scene-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+/* ------------------------------------------------------------
+   9.12 MONITOR STAND + SHADOW
+   ------------------------------------------------------------ */
+/* .monitor-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+} */
+
+.stand-neck {
+  width: 46px;
+  height: 34px;
+  background: linear-gradient(180deg, #4a4d52, #2b2d31);
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.stand-neck-highlight {
+  width: 2px;
+  height: 100%;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stand-base {
+  width: 150px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, #4a4d52, #2b2d31);
+}
+
+.stand-base-highlight {
+  width: 60%;
+  height: 2px;
+  margin: 2px auto 0;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.monitor-shadow {
+  width: 70%;
+  height: 22px;
+  margin: 10px auto 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  filter: blur(14px);
+}
+
+/* ------------------------------------------------------------
+   9.13 RESPONSIVE — monitor scales down, stacks under content
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-trust-row {
+    justify-content: center;
+  }
+
+  .hero-visual-col {
+    margin-top: 40px;
+  }
+
+  .apple-monitor-assembly {
+    width: min(100%, 460px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 40px; }
+  .hero-subtitle { font-size: 16px; }
+
+  .apple-monitor-assembly {
+    width: min(100%, 340px);
+  }
+
+  .stand-base { width: 110px; }
+}
 
 /* ============================================================
    10. PAGE HEROES (About / Services / Contact)
@@ -1455,7 +2187,10 @@ p {
 .services-hero,
 .contact-hero {
   position: relative;
-  padding: 160px 0 100px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 100px;
   background: var(--gradient-dark);
   overflow: hidden;
 }
@@ -1483,6 +2218,7 @@ p {
   background-size: 48px 48px;
 }
 
+/* Shifted all inner elements slightly down uniformly across pages */
 .about-hero-grid,
 .services-hero-grid,
 .contact-hero-grid {
@@ -1492,6 +2228,8 @@ p {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 60px;
   align-items: center;
+  width: 100%;
+  margin-top: 40px; 
 }
 
 .about-hero-content,
@@ -1533,287 +2271,242 @@ p {
   gap: 16px;
 }
 
-/* ── Shared visual frame (glass shell) ── */
-.about-hero-visual,
-.services-hero-visual,
-.contact-hero-visual {
-  width: 100%;
-  height: 420px;
-  border-radius: var(--radius-xl);
-  background: rgb(255 255 255 / 0%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  position: relative;
-  overflow: hidden;
-}
-
-.about-hero-visual::before,
-.services-hero-visual::before,
-.contact-hero-visual::before {
-  content: '';
-  position: absolute;
-  width: 200px; height: 200px;
-  border-radius: 50%;
-  background: var(--gradient-accent);
-  filter: blur(60px);
-  opacity: 0.5;
-  top: 20%; left: 20%;
-}
-
-.about-hero-visual::after,
-.services-hero-visual::after,
-.contact-hero-visual::after {
-  content: '';
-  position: absolute;
-  width: 160px; height: 160px;
-  border-radius: 50%;
-  background: var(--primary);
-  filter: blur(50px);
-  opacity: 0.45;
-  bottom: 15%; right: 15%;
-}
-
 
 /* ============================================================
-   10A. CONTACT HERO VISUAL — 3D Card Deck
+   10A. CONTACT HERO VISUAL — 3D Holographic Card Deck
    ============================================================ */
 
 .contact-hero-visual {
+  width: 100%;
+  height: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 560px;
-  max-width: 550px;
-  margin: 0 auto;
-  perspective: 1200px;
+  perspective: 1500px;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .deck-glow-aura {
   position: absolute;
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(37, 252, 102, 0.15) 0%, transparent 70%);
+  width: clamp(250px, 30vw, 400px);
+  height: clamp(250px, 30vw, 400px);
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.15) 0%, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
 }
 
 .contact-card-deck {
   position: relative;
-  width: 300px; height: 380px;
+  width: clamp(260px, 30vw, 320px);
+  height: clamp(320px, 40vw, 400px);
   transform-style: preserve-3d;
-  transform: rotateX(24deg) rotateY(-18deg) rotateZ(4deg);
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: rotateX(20deg) rotateY(-15deg) rotateZ(3deg);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .contact-card-deck:hover {
-  transform: rotateX(20deg) rotateY(-10deg) rotateZ(2deg);
+  transform: rotateX(15deg) rotateY(-5deg) rotateZ(1deg);
 }
 
 .contact-deck-card {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 80px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  height: 88px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(2, 27, 15, 0.4) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform-style: preserve-3d;
-  transition:
-    border-color 0.4s ease,
-    box-shadow 0.4s ease,
-    top 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-    z-index 0.1s step-end;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .card-content {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   width: 100%;
   height: 100%;
-  padding: 0 18px;
-  background: rgba(12, 12, 12, 0.55);
-  border-radius: 13px;
+  padding: 0 20px;
+  border-radius: 15px;
   transition: background 0.4s ease;
 }
 
 .card-icon-wrapper {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--white);
+  font-size: 20px;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
-
-.card-icon { width: 18px; height: 18px; }
 
 .card-text-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .card-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #ffffff;
+  color: var(--white);
+  text-transform: uppercase;
 }
 
 .card-desc {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
-  font-weight: 400;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
 }
 
-/* Stacked positions & floating animations */
-.card-message  { top: 0px;   z-index: 4; animation: elasticFloatAlpha 6s ease-in-out infinite alternate; }
-.card-whatsapp { top: 100px; z-index: 3; animation: elasticFloatBeta  6s ease-in-out infinite alternate; animation-delay: -1.5s; }
-.card-phone    { top: 200px; z-index: 2; animation: elasticFloatGamma 6s ease-in-out infinite alternate; animation-delay: -3s; }
-.card-email    { top: 300px; z-index: 1; animation: elasticFloatDelta 6s ease-in-out infinite alternate; animation-delay: -4.5s; }
+/* Staggered Vertical Spacing */
+.card-message  { top: 0px;   z-index: 4; animation: floatIso1 6s ease-in-out infinite alternate; }
+.card-whatsapp { top: 110px; z-index: 3; animation: floatIso2 6s ease-in-out infinite alternate; animation-delay: -1.5s; }
+.card-phone    { top: 220px; z-index: 2; animation: floatIso3 6s ease-in-out infinite alternate; animation-delay: -3s; }
+.card-email    { top: 330px; z-index: 1; animation: floatIso4 6s ease-in-out infinite alternate; animation-delay: -4.5s; }
 
-@keyframes elasticFloatAlpha {
-  0%   { transform: translate3d(0,    0, 40px); }
-  100% { transform: translate3d(-8px, -4px, 50px); }
-}
-@keyframes elasticFloatBeta {
-  0%   { transform: translate3d(6px,  0, 20px); }
-  100% { transform: translate3d(-2px, 2px, 30px); }
-}
-@keyframes elasticFloatGamma {
-  0%   { transform: translate3d(12px, 0, -10px); }
-  100% { transform: translate3d(2px,  4px,  0px); }
-}
-@keyframes elasticFloatDelta {
-  0%   { transform: translate3d(18px, 0, -40px); }
-  100% { transform: translate3d(6px,  6px, -30px); }
+@media (max-width: 480px) {
+  .card-whatsapp { top: 100px; }
+  .card-phone    { top: 200px; }
+  .card-email    { top: 300px; }
 }
 
-/* Deck expanded hover positions */
+@keyframes floatIso1 { 0% { transform: translate3d(0, 0, 50px); } 100% { transform: translate3d(-10px, -5px, 60px); } }
+@keyframes floatIso2 { 0% { transform: translate3d(8px, 0, 30px); } 100% { transform: translate3d(-2px, 5px, 40px); } }
+@keyframes floatIso3 { 0% { transform: translate3d(16px, 0, 10px); } 100% { transform: translate3d(6px, 10px, 20px); } }
+@keyframes floatIso4 { 0% { transform: translate3d(24px, 0, -10px); } 100% { transform: translate3d(14px, 15px, 0px); } }
+
+/* Hover Expansions */
 .contact-card-deck:hover .card-message  { top: -20px; }
-.contact-card-deck:hover .card-whatsapp { top: 90px;  }
-.contact-card-deck:hover .card-phone    { top: 200px; }
-.contact-card-deck:hover .card-email    { top: 310px; }
-
-.contact-card-deck:hover .contact-deck-card {
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-}
+.contact-card-deck:hover .card-whatsapp { top: 100px; }
+.contact-card-deck:hover .card-phone    { top: 220px; }
+.contact-card-deck:hover .card-email    { top: 340px; }
 
 .contact-card-deck .contact-deck-card:hover {
   z-index: 50 !important;
-  border-color: rgba(37, 252, 102, 0.4);
-  box-shadow: 0 15px 40px rgba(37, 252, 102, 0.15);
+  border-color: rgba(0, 230, 118, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 230, 118, 0.2), inset 0 1px 0 rgba(0, 230, 118, 0.3);
 }
 
 .contact-card-deck .contact-deck-card:hover .card-content {
-  background: rgba(37, 252, 102, 0.03);
+  background: rgba(0, 230, 118, 0.05);
 }
 
 .contact-card-deck .contact-deck-card:hover .card-icon-wrapper {
-  color: #25fc66;
-  border-color: rgba(37, 252, 102, 0.4);
-  background: rgba(37, 252, 102, 0.1);
-  transform: scale(1.05) translateZ(30px);
+  color: #79ffc4;
+  border-color: rgba(0, 230, 118, 0.5);
+  background: rgba(0, 230, 118, 0.1);
+  transform: scale(1.1) translateZ(20px);
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
 }
 
 
 /* ============================================================
-   10B. SERVICES HERO VISUAL — Isometric Matrix Grid
+   10B. SERVICES HERO VISUAL — Tech Forest Matrix
    ============================================================ */
 
 .services-hero-visual {
-  position: relative;
+  width: 100%;
+  height: 420px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 420px;
-  max-width: 550px;
-  margin: 0 auto;
-  perspective: 1500px;
-  overflow: hidden;
+  perspective: 1200px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
 }
 
 .services-bg-glow {
   position: absolute;
-  width: 350px; height: 350px;
-  background: radial-gradient(circle, rgba(37, 252, 102, 0.08) 0%, transparent 70%);
-  filter: blur(40px);
+  width: clamp(200px, 30vw, 380px);
+  height: clamp(200px, 30vw, 380px);
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.1) 0%, transparent 70%);
+  filter: blur(50px);
   pointer-events: none;
 }
 
 .matrix-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  width: 340px; height: 340px;
-  transform: rotateX(60deg) rotateZ(-45deg);
+  gap: clamp(16px, 2vw, 24px);
+  width: clamp(240px, 30vw, 360px);
+  height: clamp(240px, 30vw, 360px);
+  transform: rotateX(55deg) rotateZ(-45deg);
   transform-style: preserve-3d;
 }
 
 .matrix-bar {
   position: relative;
   background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
   transform-style: preserve-3d;
   height: 100%; width: 100%;
-  animation: pulseMatrix 4s ease-in-out infinite;
+  animation: pulseMatrix 4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .matrix-bar::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
-  transform: translateZ(10px);
-  transition: background 0.3s ease;
+  border-radius: 7px;
+  transform: translateZ(12px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .active-node {
-  background: linear-gradient(to top, rgba(11, 61, 26, 0.4), rgba(37, 252, 102, 0.2)) !important;
-  border-color: rgba(37, 252, 102, 0.4) !important;
-  box-shadow: 0 0 30px rgba(37, 252, 102, 0.2);
+  background: linear-gradient(to top, rgba(2, 27, 15, 0.6), rgba(0, 230, 118, 0.2)) !important;
+  border-color: rgba(0, 230, 118, 0.4) !important;
+  box-shadow: 0 0 40px rgba(0, 230, 118, 0.15) !important;
 }
 
 .active-node::before {
-  background: rgba(37, 252, 102, 0.6) !important;
-  box-shadow: 0 0 15px rgba(37, 252, 102, 0.8);
+  background: rgba(0, 230, 118, 0.5) !important;
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.6), inset 0 0 10px var(--white);
+  transform: translateZ(24px);
 }
 
-/* Staggered diagonal wave delays */
-.bar-1               { animation-delay: 0.0s; }
-.bar-2, .bar-4       { animation-delay: 0.3s; }
-.bar-3, .bar-5, .bar-7 { animation-delay: 0.6s; }
-.bar-6, .bar-8       { animation-delay: 0.9s; }
-.bar-9               { animation-delay: 1.2s; }
+.bar-1 { animation-delay: 0.0s; }
+.bar-2, .bar-4 { animation-delay: 0.2s; }
+.bar-3, .bar-5, .bar-7 { animation-delay: 0.4s; }
+.bar-6, .bar-8 { animation-delay: 0.6s; }
+.bar-9 { animation-delay: 0.8s; }
 
 @keyframes pulseMatrix {
   0%, 100% {
     transform: translateZ(0px);
-    background: linear-gradient(to top, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.05);
   }
   50% {
-    transform: translateZ(45px);
-    background: linear-gradient(to top, rgba(37, 252, 102, 0.1), rgba(255, 255, 255, 0.2));
-    border-color: rgba(37, 252, 102, 0.3);
+    transform: translateZ(30px);
+    border-color: rgba(0, 230, 118, 0.2);
   }
 }
 
 
 /* ============================================================
-   10C. ABOUT HERO VISUAL — Typographic Brand Orbit
+   10C. ABOUT HERO VISUAL — "Quantum Isometric Matrix"
    ============================================================ */
 
 .about-hero-visual {
@@ -1822,11 +2515,15 @@ p {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 420px;
-  max-width: 550px;
+  height: 500px;
+  max-width: 600px;
   margin: 0 auto;
-  perspective: 1000px;
+  perspective: 1000px; /* Strong depth perspective */
   transform-style: preserve-3d;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .visual-bg {
@@ -1836,16 +2533,50 @@ p {
   pointer-events: none;
 }
 
+/* ── Deep Ambient Backdrop ── */
 .glow-orb {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 320px; height: 320px;
-  background: radial-gradient(circle, rgba(37, 252, 102, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+  width: 400px; height: 300px;
+  background: radial-gradient(ellipse, rgba(37, 252, 102, 0.15) 0%, rgba(0, 95, 133, 0.1) 50%, transparent 75%);
   filter: blur(50px);
-  animation: ambientBreathe 10s ease-in-out infinite alternate;
+  animation: matrixBreathe 8s ease-in-out infinite alternate;
 }
 
+@keyframes matrixBreathe {
+  0%   { opacity: 0.4; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* ── The Isometric Laser Floor (Replaces Gyro Rings) ── */
+.about-hero-visual::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 500px; height: 500px;
+  margin-top: -200px; margin-left: -250px;
+  background-image: 
+    linear-gradient(rgba(37, 252, 102, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 252, 102, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+  border: 1px solid rgba(37, 252, 102, 0.3);
+  box-shadow: 0 0 40px rgba(37, 252, 102, 0.1), inset 0 0 40px rgba(10, 25, 18, 0.8);
+  /* The Isometric Tilt */
+  transform: rotateX(65deg) rotateZ(-35deg) translateZ(-80px);
+  transform-style: preserve-3d;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: gridPulse 4s linear infinite;
+}
+
+/* Scanning wave across the floor */
+@keyframes gridPulse {
+  0%   { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* ── Center Brand — The Monolith ── */
 .center-brand {
   position: absolute;
   top: 50%; left: 50%;
@@ -1857,115 +2588,135 @@ p {
   text-align: center;
   pointer-events: none;
   width: max-content;
-  transform: translate(-50%, -50%) translateZ(30px);
-  animation: typographyFloatCenter 6s ease-in-out infinite;
+  /* Floating upright above the tilted floor */
+  transform: translate(-50%, -50%) translateZ(20px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brand-text {
-  font-size: 44px;
-  font-weight: 800;
-  letter-spacing: 8px;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 4px;
   color: #ffffff;
-  line-height: 1.1;
-  background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.5) 100%);
+  line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.7));
 }
 
 .brand-sub {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-top: 12px;
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  color: #25fc66;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #101010;
+  background: #00c93c;
+  border-radius: 4px;
   text-transform: uppercase;
-  margin-top: 10px;
-  opacity: 0.9;
+  box-shadow: 0 0 15px rgba(37, 252, 102, 0.5);
 }
 
-/* Value Node Capsules */
+/* ── Value Node Blocks — System Modules ── */
 .value-node {
   position: absolute;
-  z-index: 5;
-  padding: 12px 24px;
-  border-radius: 100px;
+  z-index: 15;
+  padding: 12px 20px;
+  border-radius: 6px; /* Squared geometric edges, not rounded pills */
   color: #ffffff;
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(16, 25, 15, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 3px solid #25fc66; /* High-tech module accent */
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
   transform-style: preserve-3d;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Vertical Laser Tether (Hidden until hover) */
 .value-node::after {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  padding: 1px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  bottom: -40px; left: 10px;
+  width: 2px; height: 40px;
+  background: linear-gradient(to bottom, #25fc66, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease, height 0.3s ease;
   pointer-events: none;
 }
 
+/* Fixed Grid Coordinates (No Orbiting) */
+.since      { top: 22%; left: 10%;  transform: translateZ(10px); animation: hoverLevitate 4s ease-in-out infinite alternate; }
+.innovation { top: 21%; right: 8%;  transform: translateZ(30px); animation: hoverLevitate 5s ease-in-out infinite alternate-reverse; }
+.trust      { bottom: 25%; left: 6%;  transform: translateZ(20px); animation: hoverLevitate 4.5s ease-in-out infinite alternate; }
+.quality    { bottom: 12%; right: 36%; transform: translateZ(40px); animation: hoverLevitate 5.5s ease-in-out infinite alternate-reverse; }
+.integrity  { top: 65%; right: 4%;  transform: translateZ(15px); animation: hoverLevitate 6s ease-in-out infinite alternate; }
+
+/* Subtle independent vertical hovering */
+@keyframes hoverLevitate {
+  0%   { transform: translateY(0px) translateZ(20px); }
+  100% { transform: translateY(-10px) translateZ(35px); border-color: rgba(37, 252, 102, 0.4); }
+}
+
+/* ── NEW Interactive Hover Effects — Magnetic Levitation ── */
+
+/* 1. Container Hover: The grid floor illuminates and drops deeper, pushing blocks up */
+.about-hero-visual:hover::before {
+  transform: rotateX(65deg) rotateZ(-35deg) translateZ(-120px) scale(1.05);
+  border-color: rgba(37, 252, 102, 0.6);
+  box-shadow: 0 0 60px rgba(37, 252, 102, 0.2), inset 0 0 60px rgba(37, 252, 102, 0.2);
+  background-color: rgba(37, 252, 102, 0.02);
+}
+
+/* Center brand pushes forward toward the user */
+.about-hero-visual:hover .center-brand {
+  transform: translate(-50%, -50%) translateZ(60px) scale(1.05);
+}
+
+/* All nodes elevate magnetically */
+.about-hero-visual:hover .value-node {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* 2. Individual Node Hover: Lock-in & Laser Tether */
 .value-node:hover {
   cursor: pointer;
-  background: rgba(37, 252, 102, 0.08);
-  border-color: rgba(37, 252, 102, 0.3);
-  box-shadow: 0 15px 30px rgba(37, 252, 102, 0.15);
-  transform: scale(1.05) translateZ(50px) !important;
+  animation-play-state: paused !important;
+  background: rgba(10, 30, 20, 0.95) !important;
+  border-color: #ffffff !important;
+  border-left-width: 6px !important;
+  color: #25fc66 !important;
+  box-shadow: 0 0 30px rgba(37, 252, 102, 0.5), 0 20px 40px rgba(0,0,0,0.9) !important;
+  /* Snap forward and lift dramatically */
+  transform: translateY(-5px) translateZ(80px) scale(1.15) !important;
+  z-index: 100;
 }
 
-/* Node positions */
-.since      { top: 15%; left: 15%;  animation: orbitAlpha   8s ease-in-out infinite; }
-.innovation { top: 20%; right: 10%; animation: orbitBeta    9s ease-in-out infinite; }
-.trust      { top: 55%; left: 5%;   animation: orbitGamma  10s ease-in-out infinite; }
-.quality    { bottom: 12%; left: 40%;   animation: orbitDelta   7.5s ease-in-out infinite; }
-.integrity  { bottom: 25%; right: 8%; animation: orbitEpsilon 8.5s ease-in-out infinite; }
-
-/* About visual keyframes */
-@keyframes typographyFloatCenter {
-  0%, 100% { transform: translate(-50%, -50%) translateZ(30px) translateY(0); }
-  50%       { transform: translate(-50%, -50%) translateZ(45px) translateY(-8px); }
+/* Fire the vertical laser tether down to the grid floor */
+.value-node:hover::after {
+  opacity: 1;
+  height: 80px;
+  bottom: -80px;
 }
 
-@keyframes ambientBreathe {
-  0%   { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
-  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-}
-
-@keyframes orbitAlpha {
-  0%, 100% { transform: translate(0, 0) translateZ(10px); }
-  50%       { transform: translate(15px, -10px) translateZ(25px); }
-}
-
-@keyframes orbitBeta {
-  0%, 100% { transform: translate(0, 0) translateZ(25px); }
-  50%       { transform: translate(-12px, 15px) translateZ(10px); }
-}
-
-@keyframes orbitGamma {
-  0%, 100% { transform: translate(0, 0) translateZ(15px); }
-  50%       { transform: translate(10px, -15px) translateZ(30px); }
-}
-
-@keyframes orbitDelta {
-  0%, 100% { transform: translate(0, 0) translateZ(20px); }
-  50%       { transform: translate(-15px, -8px) translateZ(15px); }
-}
-
-@keyframes orbitEpsilon {
-  0%, 100% { transform: translate(0, 0) translateZ(12px); }
-  50%       { transform: translate(8px, 12px) translateZ(28px); }
+/* Accessibility / Performance Fallback */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-visual::before,
+  .glow-orb,
+  .value-node {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 
@@ -2305,7 +3056,7 @@ p {
 
 .result-card {
   background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  border: 0px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 24px;
   display: flex;
@@ -2389,7 +3140,9 @@ p {
 .testimonial-track {
   display: flex;
   gap: 28px;
-  transition: transform 0.5s ease;
+  align-items: stretch;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .testimonials-grid {
@@ -2399,13 +3152,15 @@ p {
 }
 
 .testimonial-card {
-  flex: 0 0 calc(33.333% - 19px);
+  flex: 0 0 calc((100% - 56px) / 3);
+  min-width: 0;
+  box-sizing: border-box;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 36px 28px;
   box-shadow: var(--shadow-sm);
-  transition: var(--transition);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
 
@@ -2505,22 +3260,34 @@ p {
 
 
 /* ============================================================
+
+/* ============================================================
    19. LEAD FORM SECTION (Home) & CONTACT MAIN (Contact)
    ============================================================ */
 
 .lead-form-grid,
 .contact-main-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 56px;
   align-items: start;
+  min-width: 0;
+}
+
+.lead-form-info-col,
+.contact-info,
+.lead-form-col,
+.contact-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .lead-form-info-col,
 .contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  width: 100%;
 }
 
 .lead-form-info-col h2,
@@ -2578,17 +3345,9 @@ p {
   align-items: center;
 }
 
-.service-detail-grid-reverse .service-detail-content {
-  order: 2;
-}
-
-.service-detail-grid-reverse .service-detail-visual-col {
-  order: 1;
-}
-
-.service-detail-content p {
-  margin-bottom: 8px;
-}
+.service-detail-grid-reverse .service-detail-content { order: 2; }
+.service-detail-grid-reverse .service-detail-visual-col { order: 1; }
+.service-detail-content p { margin-bottom: 8px; }
 
 .service-detail-visual {
   width: 100%;
@@ -2628,11 +3387,8 @@ p {
   max-width: 100%;
 }
 
-.service-detail-visual-col {
-  max-width: 100%;
-}
+.service-detail-visual-col { max-width: 100%; }
 
-/* Feature rows (why-choose on About) */
 .feature-rows {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2645,7 +3401,7 @@ p {
   border-left: 4px solid var(--primary);
   border-radius: var(--radius-md);
   padding: 24px 28px;
-  transition: var(--transition);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .feature-row:hover {
@@ -2656,59 +3412,6 @@ p {
 .feature-row h3 { font-size: 17px; margin-bottom: 6px; }
 .feature-row p  { font-size: 14px; }
 
-/* Contact Strip (Services page) */
-.contact-strip {
-  background: var(--dark-navy);
-  padding: 36px 0;
-}
-
-.contact-strip-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  text-align: center;
-}
-
-.contact-strip-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.contact-strip-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.5);
-  font-weight: 700;
-}
-
-.contact-strip-item a,
-.contact-strip-item span:not(.contact-strip-label) {
-  color: var(--white);
-  font-weight: 600;
-  font-size: 15px;
-}
-
-/* Lead Section (Services page) */
-.lead-section-content {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.lead-section-content p {
-  margin: 16px 0 32px;
-}
-
-.lead-section-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* Service Enquiry Grid */
 .service-enquiry-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2717,7 +3420,443 @@ p {
 
 
 /* ============================================================
-   21. FAQ ACCORDION
+   21. CTA BANNER, LEAD SECTION & CONTACT STRIP
+   Cinematic Shared Background System
+   ------------------------------------------------------------
+   Used by: .cta-banner (Home / About / Contact) and
+            .lead-section (Services) and .contact-strip (Services)
+   All three share one premium, GPU-accelerated animated
+   background so they read as a single, unmistakable visual
+   language across every page.
+   ============================================================ */
+
+.cta-banner,
+.lead-section,
+.contact-strip {
+  background: #020c09;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bg-dark-section.cta-banner,
+.bg-dark-section.lead-section,
+.bg-dark-section.contact-strip {
+  background: #020c09;
+}
+
+.cta-banner,
+.lead-section {
+  padding: 100px 0;
+}
+
+.contact-strip {
+  padding: 60px 0;
+}
+
+/* --- 1. CINEMATIC VIGNETTE (adds depth without new markup) --- */
+.cta-banner::after,
+.lead-section::after,
+.contact-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 20%, rgba(16, 185, 129, 0.10), transparent 60%),
+              radial-gradient(140% 120% at 50% 100%, rgba(0, 0, 0, 0.55), transparent 65%);
+}
+
+/* --- 2. DYNAMIC LIQUID ORBS BACKGROUND --- */
+.bg-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: saturate(0.55) blur(2px);
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.orb-1 {
+  width: 50vmax; height: 50vmax;
+  background: radial-gradient(circle at 35% 35%, #34d399, #10b981 55%, transparent 75%);
+  opacity: 0.38;
+  top: -12%; left: -12%;
+  animation: floatOrb1 26s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 60vmax; height: 60vmax;
+  background: radial-gradient(circle at 60% 40%, #10b981, #059669 55%, transparent 75%);
+  opacity: 0.45;
+  bottom: -22%; right: -16%;
+  animation: floatOrb2 32s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 40vmax; height: 40vmax;
+  background: radial-gradient(circle at 50% 50%, #047857, #065f46 60%, transparent 78%);
+  opacity: 0.55;
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: floatOrb3 36s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(16vw, 12vh) scale(1.1); }
+  100% { transform: translate(30vw, 24vh) scale(1.22); }
+}
+
+@keyframes floatOrb2 {
+  0%   { transform: translate(0, 0) scale(1.08); }
+  50%  { transform: translate(-14vw, -10vh) scale(0.96); }
+  100% { transform: translate(-26vw, -19vh) scale(0.88); }
+}
+
+@keyframes floatOrb3 {
+  0%   { transform: translate(-50%, -50%) scale(0.92); }
+  50%  { transform: translate(-42%, -58%) scale(1.12); }
+  100% { transform: translate(-32%, -62%) scale(1.28); }
+}
+
+/* --- 3. DIAGONAL LIGHT BEAMS (Scanner Effect) --- */
+.bg-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  height: 220%;
+  width: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.14), transparent);
+  transform: rotate(35deg) translateY(-50%);
+  will-change: transform;
+}
+
+.beam-1 {
+  left: -10%;
+  animation: beamSweep 16s linear infinite;
+}
+
+.beam-2 {
+  left: 32%;
+  width: 180px;
+  background: linear-gradient(to bottom, transparent, rgba(5, 150, 105, 0.09), transparent);
+  animation: beamSweep 22s linear infinite;
+  animation-delay: -8s;
+}
+
+@keyframes beamSweep {
+  0%   { transform: rotate(35deg) translateY(-50%); }
+  100% { transform: rotate(35deg) translateY(50%); }
+}
+
+/* --- PC VIEW OVERRIDES (Contact Strip & Lead Section) --- */
+
+/* Issue 1: Contact Strip (Remove Orbs & Update Beam Colors) */
+.contact-strip .bg-orbs {
+  display: none; /* Hides orb-1, orb-2, orb-3 completely on PC */
+}
+
+.contact-strip .beam-1 {
+  background: linear-gradient(to bottom, transparent, rgb(0 255 171 / 24%), transparent);
+}
+
+.contact-strip .beam-2 {
+  background: linear-gradient(to bottom, transparent, rgb(0 224 155 / 21%), transparent);
+}
+
+/* Issue 2: Lead Section (Remove Beams) */
+.lead-section .bg-beams {
+  display: none; /* Hides beam-1 and beam-2 completely on PC */
+}
+
+/* --- 4. CONTENT & TYPOGRAPHY --- */
+.cta-content,
+.lead-section-content {
+  position: relative;
+  z-index: 2; 
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cta-content h2,
+.lead-section-content h2 {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 30px rgba(16, 185, 129, 0.4);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cta-content p,
+.lead-section-content p {
+  font-size: clamp(16px, 2vw, 20px);
+  color: #a7f3d0;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- 5. PREMIUM BUTTONS --- */
+.cta-buttons,
+.lead-section-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-buttons .btn,
+.lead-section-buttons .btn {
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              background 0.4s ease,
+              color 0.3s ease,
+              border-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.cta-buttons .btn:focus-visible,
+.lead-section-buttons .btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Primary Button (Lead Section) */
+.lead-section-buttons .btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 0 solid transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+}
+
+.lead-section-buttons .btn-primary:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 20px 50px rgba(16, 185, 129, 0.5);
+  background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+/* Outline White Button */
+.cta-buttons .btn-outline-white,
+.lead-section-buttons .btn-outline-white {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cta-buttons .btn-outline-white:hover,
+.lead-section-buttons .btn-outline-white:hover {
+  background: #ffffff;
+  color: #020c09;
+  border-color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+}
+
+/* WhatsApp Button */
+.cta-buttons .btn-whatsapp,
+.lead-section-buttons .btn-whatsapp {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border: 0 solid transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+}
+
+.cta-buttons .btn-whatsapp:hover,
+.lead-section-buttons .btn-whatsapp:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 20px 50px rgba(37, 211, 102, 0.5);
+  background: linear-gradient(135deg, #2be071, #159e8d);
+}
+
+/* Shine sweep on hover */
+.cta-buttons .btn::before,
+.lead-section-buttons .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.cta-buttons .btn:hover::before,
+.lead-section-buttons .btn:hover::before {
+  left: 100%;
+}
+
+
+/* ============================================================
+   22. CONTACT STRIP (Glassmorphic Items)
+   ============================================================ */
+
+.contact-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+  position: relative;
+  z-index: 2; 
+}
+
+.contact-strip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              background 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.contact-strip-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.contact-strip-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #10b981;
+  font-weight: 700;
+}
+
+.contact-strip-item a,
+.contact-strip-item span:not(.contact-strip-label) {
+  color: #e2e8f0;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-strip-item a:hover {
+  color: #34d399;
+}
+
+
+/* ============================================================
+   23. RESPONSIVE — CTA BANNER / LEAD SECTION / CONTACT STRIP
+   ============================================================ */
+
+@media (max-width: 992px) {
+  .contact-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-banner,
+  .lead-section {
+    padding: 80px 0;
+  }
+
+  .contact-strip {
+    padding: 40px 0;
+  }
+
+  .cta-buttons,
+  .lead-section-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .cta-buttons .btn,
+  .lead-section-buttons .btn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .contact-strip-grid {
+    text-align: center;
+  }
+
+  /* --- MOBILE OPTIMIZATIONS & CUSTOM COLOR FIXES --- */
+
+  /* Issue 1: Contact Strip Mobile */
+  .contact-strip .bg-orbs {
+    display: none; /* Completely removes heavy orbs on mobile */
+  }
+  .contact-strip .bg-beams .beam-2 {
+    background: linear-gradient(to bottom, transparent, rgb(0 255 176 / 31%), transparent);
+  }
+
+  /* Issue 2: Lead Section Mobile */
+  .lead-section .bg-orbs {
+    display: none; /* Completely removes heavy orbs on mobile */
+  }
+  .lead-section .bg-beams .beam-2 {
+    background: linear-gradient(to bottom, transparent, rgb(0 255 176 / 31%), transparent);
+  }
+
+  /* Issue 3: CTA Banner Mobile */
+  .cta-banner .bg-orbs {
+    display: none; /* Completely removes heavy orbs on mobile */
+  }
+  .cta-banner .bg-beams .beam-2 {
+    background: linear-gradient(to bottom, transparent, rgb(5 150 105 / 69%), transparent);
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   24. FAQ ACCORDION
    ============================================================ */
 
 .faq-accordion {
@@ -2803,162 +3942,520 @@ p {
 
 
 /* ============================================================
-   22. CTA BANNER
-   ============================================================ */
-
-.cta-banner {
-  position: relative;
-  padding: 100px 0;
-  background: var(--gradient-primary);
-  overflow: hidden;
-  text-align: center;
-}
-
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.12), transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1), transparent 45%);
-}
-
-.cta-content {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.cta-content h2 {
-  color: var(--white);
-  font-size: 38px;
-  margin-bottom: 16px;
-}
-
-.cta-content p {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 17px;
-  margin-bottom: 32px;
-}
-
-.cta-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.cta-buttons .btn-primary {
-  background: var(--white);
-  color: var(--primary);
-  box-shadow: var(--shadow-lg);
-}
-
-.cta-buttons .btn-primary:hover {
-  background: var(--white);
-  transform: translateY(-3px);
-}
-
-
-/* ============================================================
-   23. FOOTER
-   ============================================================ */
+   25. FOOTER
+   Premium Dark Footer with Animated Gradient Accents
+============================================================ */
 
 .footer {
-  background: var(--dark-navy);
-  padding: 80px 0 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #0a0a0f;
   color: rgba(255, 255, 255, 0.7);
+
+  padding: 100px 0 0;
+
+  border-top: 1px solid rgba(16, 185, 129, 0.15);
 }
+
+/* ------------------------------------------------------------
+   Background Effects
+------------------------------------------------------------ */
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(59, 130, 246, 0.05), transparent);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+  background-size: 32px 32px;
+
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-grid,
+.footer-newsletter,
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   Grid Layout
+------------------------------------------------------------ */
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr 1.1fr;
-  gap: 40px;
-  padding-bottom: 60px;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+
+  padding-bottom: 64px;
+}
+
+/* ------------------------------------------------------------
+   Logo & Brand
+------------------------------------------------------------ */
+
+.footer-brand {
+  max-width: 320px;
 }
 
 .footer-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 20px;
+  text-decoration: none;
 }
 
-.footer-logo img { border-radius: 8px; }
+.footer-logo img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+}
 
 .footer-logo span {
-  font-family: var(--font-display);
+  font-family: var(--font-display, sans-serif);
+  font-size: 22px;
   font-weight: 800;
-  font-size: 18px;
-  color: var(--white);
+  letter-spacing: -0.03em;
+  color: #fff;
 }
 
-.footer-col p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 20px;
+.footer-brand > p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 28px;
 }
+
+/* ------------------------------------------------------------
+   Newsletter
+------------------------------------------------------------ */
+
+.footer-newsletter {
+  margin-top: 8px;
+}
+
+.footer-newsletter p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  max-width: 300px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 16px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+
+  color: #fff;
+  font-size: 14px;
+
+  outline: none;
+
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.newsletter-form input:focus {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.newsletter-form button {
+  padding: 12px 20px;
+
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 0 8px 8px 0;
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+}
+
+.newsletter-form button:active {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------
+   Typography
+------------------------------------------------------------ */
 
 .footer-col h4 {
-  color: var(--white);
-  font-size: 15px;
-  margin-bottom: 20px;
-  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  position: relative;
+  padding-bottom: 12px;
 }
+
+.footer-col h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 24px;
+  height: 2px;
+
+  background: linear-gradient(90deg, #10b981, transparent);
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------
+   Links
+------------------------------------------------------------ */
 
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
 }
 
 .footer-col ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  text-decoration: none;
+
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-  transition: var(--transition-fast);
+  line-height: 1.5;
+
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-col ul li a::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: #10b981;
+  transition: width 0.3s ease;
 }
 
 .footer-col ul li a:hover {
-  color: var(--accent);
-  padding-left: 4px;
+  color: #fff;
+  transform: translateX(4px);
 }
+
+.footer-col ul li a:hover::before {
+  width: 12px;
+}
+
+/* ------------------------------------------------------------
+   Social Icons
+------------------------------------------------------------ */
 
 .social-icons {
   display: flex;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 24px;
 }
 
 .social-icons a {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  width: 42px;
+  height: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
-  transition: var(--transition);
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .social-icons a:hover {
-  background: var(--gradient-primary);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #10b981;
   transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.15);
 }
 
+/* ------------------------------------------------------------
+   Divider
+------------------------------------------------------------ */
+
+.footer-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0.08) 80%, transparent);
+  margin: 0;
+  border: none;
+}
+
+/* ------------------------------------------------------------
+   Bottom
+------------------------------------------------------------ */
+
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 24px 0;
+  padding: 28px 0;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .footer-bottom p {
+  margin: 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-bottom p a {
+  color: #10b981;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-bottom p a:hover {
+  color: #34d399;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-bottom-links li a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-bottom-links li a:hover {
+  color: #fff;
+}
+
+/* ============================================================
+   Responsive — Tablet (≤1024px)
+============================================================ */
+
+@media (max-width: 1024px) {
+
+  .footer {
+    padding: 80px 0 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+}
+
+/* ============================================================
+   Responsive — Mobile Large (≤768px)
+============================================================ */
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 64px 0 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 18px;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom-links {
+    justify-content: center;
+  }
+
+}
+
+/* ============================================================
+   Responsive — Mobile Small (≤480px)
+============================================================ */
+
+@media (max-width: 480px) {
+
+  .footer {
+    padding: 48px 0 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+
+  .footer-brand {
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-col {
+    text-align: center;
+  }
+
+  .footer-col h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-col ul li a {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .newsletter-form {
+    max-width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter-form input {
+    border-radius: 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .newsletter-form button {
+    border-radius: 8px;
+    padding: 14px 20px;
+  }
+
+  .footer-bottom-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+}
+
+/* ============================================================
+   Accessibility
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer-col ul li a,
+  .footer-col ul li a::before,
+  .social-icons a,
+  .newsletter-form button {
+    transition: none !important;
+    transform: none !important;
+  }
+
+}
+
+/* Focus visible for keyboard navigation */
+.footer-col ul li a:focus-visible,
+.social-icons a:focus-visible,
+.newsletter-form button:focus-visible,
+.newsletter-form input:focus-visible,
+.footer-bottom-links li a:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 
 /* ============================================================
-   24. WHATSAPP FLOAT & BACK-TO-TOP
+   26. WHATSAPP FLOAT & BACK-TO-TOP
    ============================================================ */
 
 .whatsapp-float {
@@ -2974,6 +4471,7 @@ p {
   z-index: 999;
   transition: var(--transition-bounce);
   animation: whatsappPulse 2.5s ease-in-out infinite;
+  will-change: transform, box-shadow;
 }
 
 .whatsapp-float:hover {
@@ -2987,7 +4485,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-float { animation: none; }
+  .whatsapp-float { animation: none !important; }
 }
 
 .back-to-top {
@@ -3027,7 +4525,7 @@ p {
 
 
 /* ============================================================
-   25. SECTION WRAPPER ALIASES
+   27. SECTION WRAPPER ALIASES
    (Semantic section classes sharing .section behavior)
    ============================================================ */
 
@@ -3081,7 +4579,7 @@ p {
 
 
 /* ============================================================
-   26. RESPONSIVE — 1400px
+   28. RESPONSIVE — 1400px
    ============================================================ */
 
 @media (max-width: 1400px) {
@@ -3092,12 +4590,16 @@ p {
 
 
 /* ============================================================
-   27. RESPONSIVE — 1200px
+   29. RESPONSIVE — 1200px
    ============================================================ */
 
 @media (max-width: 1200px) {
   .container {
     max-width: 960px;
+  }
+
+  .testimonial-card {
+    flex-basis: calc((100% - 28px) / 2);
   }
 
   .hero-title {
@@ -3127,8 +4629,7 @@ p {
   .testimonials-grid,
   .process-timeline,
   .process-grid,
-  .feature-rows,
-  .contact-strip-grid {
+  .feature-rows {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -3139,7 +4640,7 @@ p {
 
 
 /* ============================================================
-   28. RESPONSIVE — 992px (Tablet breakpoint, Mobile nav)
+   30. RESPONSIVE — 992px (Tablet breakpoint, Mobile nav)
    ============================================================ */
 
 @media (max-width: 992px) {
@@ -3244,11 +4745,6 @@ p {
     grid-template-columns: 1fr;
   }
 
-  /* ── Footer ── */
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   /* ── Story Timeline ── */
   .story-timeline::before {
     left: 16px;
@@ -3272,14 +4768,13 @@ p {
     right: auto;
   }
 
-  /* BUG FIX 2: Services mobile stacking order — force text first, image second */
+  /* Services mobile stacking order — force text first, image second */
   .service-detail-content {
     order: 1 !important;
   }
   .service-detail-visual-col {
     order: 2 !important;
   }
-  /* Override any reverse class that would swap */
   .service-detail-grid-reverse .service-detail-content {
     order: 1 !important;
   }
@@ -3288,14 +4783,76 @@ p {
   }
 }
 
+/* ── Navbar: extreme-narrow phones (<= 412px) ──────────────────
+   Keeps the header a single non-wrapping row: hamburger, then
+   business name, with the logo mark hidden to reclaim space. */
+@media (max-width: 412px) {
+  .nav-container {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .hamburger {
+    order: 1;
+    flex-shrink: 0;
+    margin-right: 0;
+  }
+
+  .logo {
+    order: 2;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: 0;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .logo img {
+    display: none;
+  }
+
+  .logo-text {
+    font-size: clamp(14px, 4.2vw, 18px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80vw;
+  }
+
+  .nav-menu {
+    order: 3;
+  }
+
+  .navbar.scrolled .nav-container {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
+
 
 /* ============================================================
-   29. RESPONSIVE — 768px (Mobile)
+   31. RESPONSIVE — 768px (Mobile)
    ============================================================ */
 
 @media (max-width: 768px) {
   .section {
     padding: var(--section-padding-mobile);
+  }
+
+  .lead-form-grid,
+  .contact-main-grid {
+    gap: 32px;
+  }
+
+  .lead-form-info-col,
+  .contact-info,
+  .lead-form-col,
+  .contact-form-wrapper {
+    min-width: 0;
+    width: 100%;
   }
 
   .location-section {
@@ -3360,8 +4917,7 @@ p {
   .testimonials-grid,
   .process-timeline,
   .process-grid,
-  .feature-rows,
-  .contact-strip-grid {
+  .feature-rows {
     grid-template-columns: 1fr;
   }
 
@@ -3373,13 +4929,14 @@ p {
     padding: 32px 24px;
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
+  /* ── Sliding reviews: contained, no horizontal scrollbar ── */
+  .testimonial-track {
+    gap: 16px;
   }
 
   .testimonial-card {
-    flex: 0 0 100%;
+    flex: 0 0 calc(100% - 16px);
+    margin: 0 8px;
   }
 
   .whatsapp-float {
@@ -3397,20 +4954,99 @@ p {
     grid-template-columns: 1fr;
   }
 
-  /* ── Contact strip ── */
-  .contact-strip-grid {
-    text-align: left;
-  }
-
-  /* BUG FIX 1: Home hero left-edge indentation */
+  /* Home hero left-edge indentation */
   .hero-content-col {
     padding-left: 20px;
+  }
+
+  /* Reduce reveal travel distance so nothing clips at the viewport edge */
+  .reveal-left {
+    transform: translateX(-20px);
+  }
+  .reveal-left.revealed {
+    transform: translateX(0);
+  }
+  .reveal-right {
+    transform: translateX(20px);
+  }
+  .reveal-right.revealed {
+    transform: translateX(0);
+  }
+}
+
+/* Lead form (Home) & contact main form (Contact) — small phones */
+@media (max-width: 480px) {
+  .lead-form-col,
+  .contact-form-wrapper {
+    width: 100%;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .lead-form-col .form-wrapper,
+  .contact-form-wrapper .form-wrapper {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .lead-form-col .form-group input,
+  .lead-form-col .form-group select,
+  .lead-form-col .form-group textarea,
+  .contact-form-wrapper .form-group input,
+  .contact-form-wrapper .form-group select,
+  .contact-form-wrapper .form-group textarea {
+    font-size: 16px; /* must stay >= 16px or iOS Safari auto-zooms on focus */
+    padding: 12px 16px;
+    height: 50px;
+  }
+
+  .lead-form-col .form-group textarea,
+  .contact-form-wrapper .form-group textarea {
+    height: auto;
+    min-height: 100px;
+  }
+
+  .lead-form-section,
+  .contact-main {
+    overflow: hidden;
+  }
+
+  .trust-indicator-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .contact-main-grid {
+    gap: 32px;
+  }
+}
+
+/* Extra safety net for very narrow phones (~320px) */
+@media (max-width: 380px) {
+  .lead-form-col .form-wrapper,
+  .contact-form-wrapper .form-wrapper {
+    padding: 20px 12px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px; /* must stay >= 16px or iOS Safari auto-zooms on focus */
+    padding: 10px 12px;
+    height: 44px;
+  }
+
+  .form-group textarea {
+    min-height: 80px;
   }
 }
 
 
 /* ============================================================
-   30. RESPONSIVE — 600px / 576px
+   32. RESPONSIVE — 600px / 576px
        Mobile-specific layout fixes & visual downscaling
    ============================================================ */
 
@@ -3420,7 +5056,7 @@ p {
      A. GENERAL CONTAINER & SPACING
   ───────────────────────────────────────────── */
   .container {
-    padding: 0 20px; /* Edge-touching indentation (20px gutter) */
+    padding: 0 20px;
   }
 
   .faq-question {
@@ -3442,10 +5078,9 @@ p {
     padding: 28px 20px;
   }
 
-  .nav-cta,
-  .footer-newsletter button {
-    width: 100%;
-    text-align: center;
+  .nav-cta {
+  width: 100%;
+  text-align: center;
   }
 
   /* ─────────────────────────────────────────────
@@ -3511,7 +5146,6 @@ p {
 
   /* ─────────────────────────────────────────────
      C. HOME OVERVIEW — Favicon Image Re-ordering
-     Image column after content column.
   ───────────────────────────────────────────── */
   .overview-grid {
     display: flex;
@@ -3566,15 +5200,14 @@ p {
     padding: 8px 14px;
   }
 
-  .since      { top: 8%;  left: 6%; }
+  .since      { top: 19%;  left: 4%; }
   .innovation { top: 18%; right: 3%; }
-  .trust      { top: 55%; left: 2%; }
-  .quality    { bottom: 8%; left: 30%; }
-  .integrity  { bottom: 20%; right: 2%; }
+  .trust      { top: 64%; left: 2%; }
+  .quality    { bottom: 4%; left: 30%; }
+  .integrity  { bottom: 23%; right: 2%; }
 
   /* ─────────────────────────────────────────────
      E. SERVICES HERO VISUAL — Isometric Matrix
-     Compress canvas height, reduce grid & depth
   ───────────────────────────────────────────── */
   .services-hero-visual {
     height: 280px;
@@ -3603,7 +5236,6 @@ p {
 
   /* ─────────────────────────────────────────────
      F. CONTACT HERO VISUAL — 3D Card Deck
-     Compact, centralized, clean frame footprint
   ───────────────────────────────────────────── */
   .contact-hero-visual {
     height: 360px;
@@ -3659,7 +5291,7 @@ p {
     gap: 32px;
   }
 
-  /* BUG FIX 3: Services image aspect-ratio distortion */
+  /* Services image aspect-ratio distortion */
   .service-detail-visual {
     height: auto;
   }
@@ -3672,16 +5304,20 @@ p {
   }
 }
 
-
 /* ============================================================
-   31. ACCESSIBILITY — Reduced Motion (global guard)
+   33. ACCESSIBILITY — Reduced Motion (global guard)
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
   .mesh-blob,
   .dashboard-card,
   .floating-widget-pill,
-  .whatsapp-float {
+  .whatsapp-float,
+  .orb,
+  .beam,
+  .floating-contact-btn,
+  .footer::before,
+  .footer::after {
     animation: none !important;
   }
 
@@ -3695,409 +5331,256 @@ p {
 }
 
 
-/* =====================================================
-   32. FLOATING CONTACT POPUP (COMPACT & OPTIMIZED)
-===================================================== */
+/* ============================================================
+   34. FLOATING CONTACT POPUP (COMPACT & OPTIMIZED)
+   ============================================================ */
 
 .floating-contact-btn {
-    position: fixed;
-    right: 31px;
-    bottom: 100px; /* Positioned above WhatsApp */
-    width: 56px;  /* Slightly reduced size */
-    height: 56px;
-    border-radius: 50%;
-    background: var(--gradient-primary, linear-gradient(135deg, #1f5d8f, #2a82cc));
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    cursor: pointer;
-    z-index: 9999;
-    box-shadow: var(--shadow-glow-lg, 0 8px 24px rgba(42, 130, 204, 0.3));
-    border: none;
-    outline: none;
-    transition: transform 0.3s ease;
-    animation: contactPulse 2s infinite ease-in-out;
+  position: fixed;
+  right: 31px;
+  bottom: 100px; /* Positioned above WhatsApp */
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-primary, linear-gradient(135deg, #1f5d8f, #2a82cc));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: var(--shadow-glow-lg, 0 8px 24px rgba(42, 130, 204, 0.3));
+  border: none;
+  outline: none;
+  transition: transform 0.3s ease;
+  animation: contactPulse 2s infinite ease-in-out;
+  will-change: transform, box-shadow;
 }
 
 .floating-contact-btn:hover {
-    animation-play-state: paused;
-    transform: scale(1.08);
+  animation-play-state: paused;
+  transform: scale(1.08);
 }
 
 @keyframes contactPulse {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(42, 130, 204, 0.4); }
-    70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(42, 130, 204, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(42, 130, 204, 0); }
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(42, 130, 204, 0.4); }
+  70%  { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(42, 130, 204, 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(42, 130, 204, 0); }
 }
 
-/* Scroll-Safe Overlay Container */
+/* Scroll-safe overlay container */
 .contact-popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 10000;
-    opacity: 0;
-    pointer-events: none;
-    overflow-y: auto; /* Ensures scroll accessibility if device screen is very short */
-    transition: opacity 0.3s ease;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  transition: opacity 0.3s ease;
 }
 
 .contact-popup-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
+  opacity: 1;
+  pointer-events: auto;
 }
 
-/* Reduced Zoom Card */
 .contact-popup-card {
-    width: 100%;
-    max-width: 440px; /* Reduced from 500px for a cleaner look */
-    max-height: calc(100vh - 40px); /* Strictly guarantees it fits within viewport margins */
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 30px; /* Compact internal spaces */
-    position: relative;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
-    display: flex;
-    flex-direction: column;
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
+  width: 90%;
+  max-width: 400px;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+/* === MOBILE OVERRIDES === */
+@media (max-width: 768px) {
+  .floating-contact-btn {
+    width: 50px;
+    height: 50px;
+    right: 16px;
+    bottom: 80px;
+    font-size: 22px;
+  }
+
+  .contact-popup-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .contact-popup-card {
+    width: 80%;
+    padding: 16px;
+    max-height: 80vh;
+    border-radius: 16px; /* restored mobile radius */
+  }
+
+  /* Compact header — the shared h3/p sizing was tuned for a full
+     page section, not a small modal card. */
+  .contact-popup-card h3 {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+
+  .contact-popup-card p {
+    font-size: 12.5px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  /* Compact field rhythm — overrides .contact-form / .form-group's
+     desktop-oriented gaps so the popup doesn't feel like a full page. */
+  .contact-popup-card form {
+    gap: 8px;
+  }
+
+  .contact-popup-card .form-group {
+    gap: 3px;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .contact-popup-card .form-group label {
+    font-size: 12.5px;
+  }
+
+  /* Overrides the shared clamp(50px, 4.5vw + 38px, 60px) input height —
+     that formula is meant for the roomy page form, not this card. */
+  .contact-popup-card input,
+  .contact-popup-card select,
+  .contact-popup-card textarea {
+    height: 43px;
+    padding: 9px 12px;
+    font-size: 14px; /* must stay >= 16px or iOS Safari auto-zooms on focus */
+  }
+
+  .contact-popup-card textarea {
+    height: auto;
+    min-height: 56px;
+    padding: 9px 12px;
+  }
+
+  .contact-popup-card .btn-block {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+
+  .contact-popup-card .popup-status:not(:empty) {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
 }
 
 .contact-popup-overlay.active .contact-popup-card {
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
-/* Nested Form Scroller (Prevents form fields overflowing on short monitors) */
 .contact-popup-card form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px; /* Tighter field margins */
-    overflow-y: auto;
-    padding-right: 4px; /* Space for scrollbar padding if needed */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .contact-popup-card h3 {
-    font-size: 20px; /* Standardized scale down */
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
 }
 
 .contact-popup-card p {
-    font-size: 14px;
-    color: #64748b;
-    line-height: 1.4;
-    margin-bottom: 16px;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.4;
+  margin-bottom: 16px;
 }
 
-/* Compact Inputs */
 .contact-popup-card input,
 .contact-popup-card select,
 .contact-popup-card textarea {
-    width: 100%;
-    padding: 12px 14px; /* Reduced height tracking padding */
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    outline: none;
-    font-family: inherit;
-    font-size: 14px;
-    color: #1e293b;
-    background-color: #f8fafc;
-    transition: all 0.2s ease;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  font-size: 16px; /* must stay >= 16px or iOS Safari auto-zooms on focus */
+  color: #1e293b;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
 }
 
 .contact-popup-card input:focus,
 .contact-popup-card select:focus,
 .contact-popup-card textarea:focus {
-    background-color: #fff;
-    border-color: var(--accent, #2a82cc);
-    box-shadow: 0 0 0 3px rgba(42, 130, 204, 0.12);
+  background-color: #fff;
+  border-color: var(--accent, #2a82cc);
+  box-shadow: 0 0 0 3px rgba(42, 130, 204, 0.12);
 }
 
 .contact-popup-card textarea {
-    resize: none;
-    min-height: 75px; /* Shorter message height default */
+  resize: none;
+  min-height: 75px;
 }
 
-/* Styled Close Button positioning */
 .popup-close-btn {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    color: #64748b;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    cursor: pointer;
-    z-index: 2;
-    transition: background 0.2s, color 0.2s;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s, color 0.2s;
 }
 
 .popup-close-btn:hover {
-    background: #e2e8f0;
-    color: #0f172a;
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
 .popup-status {
-    margin-top: 10px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 13px;
-    color: #16a34a;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #16a34a;
 }
 
-/* =====================================================
-    RESPONSIVE BREAKPOINTS (ALL DEVICES SAFE)
-===================================================== */
-@media (max-width: 768px) {
-    .contact-popup-overlay {
-        padding: 12px;
-        align-items: center; /* Keeps centered vertically on mobile devices cleanly */
-    }
-
-    .contact-popup-card {
-        padding: 24px 20px 20px;
-        max-height: calc(100vh - 24px);
-        border-radius: 16px;
-    }
-
-    .floating-contact-btn {
-        width: 50px;
-        height: 50px;
-        right: 16px;
-        bottom: 80px;
-        font-size: 22px;
-    }
+.popup-status.error {
+  color: #dc2626;
 }
 
-
 /* ============================================================
-   RESPONSIVE FIXES — NAVBAR, FORMS, TESTIMONIALS, REVEAL
-   (Added to resolve the 5 specified issues)
-   ============================================================ */
-
-/* ============================================================
-   MODULE: NAVBAR — Mobile Header Space Optimization
-   Sub-components: .nav-container, .hamburger, .logo, .logo img,
-                   .logo-text, .nav-menu
-   Breakpoint: max-width: 412px (extreme narrow mobile)
+   35. GLOBAL OVERFLOW & MOTION SAFEGUARDS
    ------------------------------------------------------------
-   FIX (Issue 2): Previously the nav-container was allowed to
-   flex-wrap, which forced the logo block onto a second line
-   below the hamburger whenever horizontal space ran out. This
-   produced an ugly two-row header on small phones.
-
-   New behavior: the row NEVER wraps. The logo IMAGE is hidden
-   entirely to reclaim horizontal space, the business-name text
-   is kept, and the row lays out as a single, vertically centered
-   horizontal line:
-        [Hamburger Icon] → [small gap] → [Business Name]
+   Final cross-cutting guards so revealed/animated elements can
+   never introduce a horizontal scrollbar on any device.
    ============================================================ */
-@media (max-width: 412px) {
 
-  /* ── Row container: force single line, align left, small gap ── */
-  .nav-container {
-    flex-wrap: nowrap;            /* never drop to a second row */
-    align-items: center;          /* vertical centering of icon + text */
-    justify-content: flex-start;  /* hamburger anchors left */
-    gap: 12px;                    /* small gap between hamburger and name */
-    overflow: visible;
-  }
-
-  /* ── Hamburger: stays first, fixed width, no shrink ── */
-  .hamburger {
-    order: 1;
-    flex-shrink: 0;
-    margin-right: 0; /* spacing now handled by .nav-container gap */
-  }
-
-  /* ── Logo block: business name only, sits right next to hamburger ── */
-  .logo {
-    order: 2;
-    flex: 0 1 auto;          /* shrink/grow naturally, no forced full-width */
-    justify-content: flex-start;
-    gap: 0;                  /* no gap needed once the image is removed */
-    min-width: 0;            /* allow text-overflow ellipsis to work */
-    margin-top: 0;           /* no second-line offset anymore */
-  }
-
-  /* ── Logo image: hidden on extreme-narrow screens to save space ── */
-  .logo img {
-    display: none;
-  }
-
-  /* ── Business name: fluid sizing, single line, no overlap/wrap ── */
-  .logo-text {
-    font-size: clamp(14px, 4.2vw, 18px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 80vw; /* keeps long business names from colliding with menu area */
-  }
-
-  /* ── Nav menu (full-screen slide-in) is positioned fixed already;
-       order kept for source-clarity only, layout unaffected ── */
-  .nav-menu {
-    order: 3;
-  }
-
-  /* ── Scrolled state: same single-row, non-wrapping rule applies ── */
-  .navbar.scrolled .nav-container {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-}
-
-
-/* ─────────────────────────────────────────────
-   ISSUE 2: Home Page Lead Form Section Breakage
-   ISSUE 3: Contact Page Main Grid & Form Grid
-   (Combined fix for .lead-form-col and .contact-form-wrapper)
-   ───────────────────────────────────────────── */
-@media (max-width: 480px) {
-  /* Home lead form */
-  .lead-form-col {
-    width: 100%;
-    padding: 0;
-  }
-
-  .lead-form-col .form-wrapper {
-    padding: 24px 16px;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm); /* Ensure shadows don't clip */
-    overflow: hidden; /* contain shadows */
-    background: var(--white);
-  }
-
-  /* Contact main form */
-  .contact-form-wrapper {
-    width: 100%;
-    padding: 0;
-  }
-
-  .contact-form-wrapper .form-wrapper {
-    padding: 24px 16px;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    background: var(--white);
-  }
-
-  /* Both forms: make inputs and selects fill width, and reduce font size for better fit */
-  .lead-form-col .form-group input,
-  .lead-form-col .form-group select,
-  .lead-form-col .form-group textarea,
-  .contact-form-wrapper .form-group input,
-  .contact-form-wrapper .form-group select,
-  .contact-form-wrapper .form-group textarea {
-    font-size: 15px; /* slightly smaller to prevent zoom on iOS */
-    padding: 12px 16px;
-    height: 50px; /* reduce height for compactness */
-  }
-
-  .lead-form-col .form-group textarea,
-  .contact-form-wrapper .form-group textarea {
-    height: auto;
-    min-height: 100px;
-  }
-
-  /* Ensure .lead-form-section and .contact-main section have no overflow */
-  .lead-form-section,
-  .contact-main {
-    overflow: hidden;
-  }
-
-  /* Trust indicator row stack on very small */
-  .trust-indicator-row {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  /* Adjust grid gap for contact main */
-  .contact-main-grid {
-    gap: 32px;
-  }
-}
-
-/* Additional safety for extremely narrow (320px) */
-@media (max-width: 380px) {
-  .lead-form-col .form-wrapper,
-  .contact-form-wrapper .form-wrapper {
-    padding: 20px 12px;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    font-size: 14px;
-    padding: 10px 12px;
-    height: 44px;
-  }
-
-  .form-group textarea {
-    min-height: 80px;
-  }
-}
-
-
-/* ─────────────────────────────────────────────
-   ISSUE 4: Sliding Reviews Section Responsive Optimization
-   (Prevent unwanted horizontal scrollbars)
-   ───────────────────────────────────────────── */
-/* Ensure testimonial slider container does not cause overflow */
-.testimonial-slider {
-  overflow: hidden;
-  width: 100%;
-  position: relative;
-}
-
-/* The track itself should not exceed container width */
-.testimonial-track {
-  display: flex;
-  gap: 28px;
-  transition: transform 0.5s ease;
-  width: 100%;
-}
-
-/* On mobile, each card takes full width and gap is reduced */
-@media (max-width: 768px) {
-  .testimonial-track {
-    gap: 16px;
-  }
-  .testimonial-card {
-    flex: 0 0 calc(100% - 16px);
-    margin: 0 8px;
-  }
-}
-
-/* Ensure body and html have overflow-x hidden (already set, but reinforce) */
-html, body {
-  overflow-x: hidden;
-}
-
-/* For any .container that might have overflow, keep it hidden */
-.container {
-  overflow-x: visible; /* default, but if needed we can hide */
-}
-
-/* ─────────────────────────────────────────────
-   ISSUE 5: Universal Scroll Animation Sync
-   (Prevent horizontal layout break on mobile)
-   ───────────────────────────────────────────── */
-/* Ensure revealed elements don't cause horizontal overflow */
 .reveal,
 .reveal-left,
 .reveal-right {
@@ -4105,30 +5588,4 @@ html, body {
   will-change: transform, opacity;
 }
 
-/* On mobile, reduce translation distance for left/right to avoid edge clipping */
-@media (max-width: 768px) {
-  .reveal-left {
-    transform: translateX(-20px);
-  }
-  .reveal-left.revealed {
-    transform: translateX(0);
-  }
-  .reveal-right {
-    transform: translateX(20px);
-  }
-  .reveal-right.revealed {
-    transform: translateX(0);
-  }
-  /* Keep translateY as is */
-}
-
-/* Also ensure that any parent container does not clip or hide overflow unnecessarily */
-.section {
-  overflow: visible; /* but we may set overflow-x hidden on individual sections if needed */
-}
-/* For sections that might cause overflow, allow content to be visible */
-.hero, .about-hero, .services-hero, .contact-hero {
-  overflow: hidden; /* Already set for decorative blobs */
-}
-
-/* End of responsive fixes */
+/* End of stylesheet */

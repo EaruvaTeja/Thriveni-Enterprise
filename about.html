@@ -1,743 +1,799 @@
 <!-- ============================================================
-     THRIVENI ENTERPRISE — ABOUT PAGE
-     Production-Ready HTML with comprehensive comments
+     SECTION 1: DOCUMENT TYPE DECLARATION
      ============================================================ -->
 <!DOCTYPE html>
+
+<!-- ============================================================
+     SECTION 2: HTML OPENING TAG WITH LANGUAGE ATTRIBUTE
+     ============================================================ -->
 <html lang="en">
 
+<!-- ============================================================
+     SECTION 3: HEAD — META TAGS, SEO, FONTS, AND STYLES
+     ============================================================ -->
+
 <head>
-  <!-- ============================================================
-       META TAGS — Essential for SEO, social sharing, and responsiveness
-       ============================================================ -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Primary description for search engines -->
-  <meta name="description"
-    content="Learn about Thriveni Enterprise — 12+ years of expertise across solar power, construction, AutoCAD design, Tally accounting, and web development.">
-  
-  <!-- Open Graph tags for social sharing (Facebook, LinkedIn, etc.) -->
-  <meta property="og:title" content="About Thriveni Enterprise | Building Sustainable Futures">
-  <meta property="og:description"
-    content="A multi-service enterprise delivering solar, construction, design, accounting, and technology solutions with transparency and trust.">
-  <meta property="og:image" content="images/favicon.png">
-  <meta property="og:url" content="https://thrivenienterprise.com/about.html">
-  
-  <!-- Canonical URL to avoid duplicate content issues -->
-  <link rel="canonical" href="https://thrivenienterprise.com/about.html">
-  
-  <!-- Twitter Card for Twitter sharing -->
-  <meta name="twitter:card" content="summary_large_image">
-  
-  <title>About Us | Thriveni Enterprise</title>
-  
-  <!-- Favicon and Apple Touch Icon -->
-  <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
-  
-  <!-- Preconnect for performance (Google Fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+    <!-- ============================================================
+         3.1: CHARACTER ENCODING & VIEWPORT
+         Ensures proper rendering across all devices and browsers.
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         3.2: PRIMARY SEO META DESCRIPTION
+         Concise description for search engine result pages (SERPs).
+         ============================================================ -->
+    <meta name="description" content="Learn about Thriveni Enterprise — 12+ years of expertise across solar power, construction, AutoCAD design, Tally accounting, and web development.">
+
+    <!-- ============================================================
+         3.3: OPEN GRAPH (OG) TAGS FOR SOCIAL MEDIA SHARING
+         Controls how the page appears when shared on Facebook, LinkedIn, etc.
+         ============================================================ -->
+    <meta property="og:title" content="About Thriveni Enterprise | Building Sustainable Futures">
+    <meta property="og:description" content="A multi-service enterprise delivering solar, construction, design, accounting, and technology solutions with transparency and trust.">
+    <meta property="og:image" content="https://thrivenienterprise.com/images/favicon.png">
+    <meta property="og:url" content="https://thrivenienterprise.com/about.html">
+    <meta property="og:type" content="website">
+
+    <!-- ============================================================
+         3.4: CANONICAL URL
+         Prevents duplicate content issues by specifying the preferred URL.
+         ============================================================ -->
+    <link rel="canonical" href="https://thrivenienterprise.com/about.html">
+
+    <!-- ============================================================
+         3.5: TWITTER CARD FOR TWITTER/X SHARING
+         ============================================================ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Thriveni Enterprise | Building Sustainable Futures">
+    <meta name="twitter:description" content="A multi-service enterprise delivering solar, construction, design, accounting, and technology solutions.">
+
+    <!-- ============================================================
+         3.6: PAGE TITLE
+         Displayed in browser tabs and search results.
+         ============================================================ -->
+    <title>About Us | Thriveni Enterprise</title>
+
+    <!-- ============================================================
+         3.7: FAVICON & APPLE TOUCH ICON
+         Brand identity for browser tabs, bookmarks, and mobile home screens.
+         ============================================================ -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
+
+    <!-- ============================================================
+         3.8: PRE-CONNECT FOR PERFORMANCE
+         Establishes early connections to third-party origins (Google Fonts).
+         ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ============================================================
+         3.9: GOOGLE FONTS
+         Syne for headings, Inter for body text — clean, modern typography.
+         ============================================================ -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ============================================================
+         3.10: MAIN STYLESHEET
+         All custom styles, variables, and component styles.
+         ============================================================ -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- ============================================================
+         3.11: GOOGLE ANALYTICS (gtag.js)
+         Tracks user behavior for performance and conversion optimization.
+         ============================================================ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRD2HC43BN">
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-MRD2HC43BN');
+    </script>
 </head>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRD2HC43BN"></script>
-  <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-
-     gtag('config', 'G-MRD2HC43BN');
-  </script>
-
 <!-- ============================================================
-     FLOATING CONTACT BUTTON & POPUP (Shared across pages)
-     This component is placed outside <body> for clarity; 
-     it will be positioned fixed. It includes a form that submits
-     to Google Apps Script.
+     SECTION 4: BODY — ALL PAGE CONTENT
      ============================================================ -->
 
-<!-- Floating action button to open the popup -->
-<div class="floating-contact-btn" id="openContactPopup">
-  <span>💬</span> <!-- Speech bubble icon -->
-</div>
+<body>
 
-<!-- The popup overlay (hidden by default) -->
-<div class="contact-popup-overlay" id="contactPopup">
-  <div class="contact-popup-card">
-    
-    <!-- Close button -->
-    <button class="popup-close-btn" id="closeContactPopup">
-      &times; <!-- Multiplication sign as close icon -->
+    <!-- ============================================================
+         4.1: FLOATING CONTACT BUTTON & POPUP
+         Fixed-position UI component that appears on all pages.
+         Includes a lead capture form that submits to Google Apps Script.
+         ============================================================ -->
+
+    <!-- 4.1.1: Floating action button (opens the popup) -->
+    <div class="floating-contact-btn" id="openContactPopup" role="button" aria-label="Open contact form" tabindex="0">
+        <span>💬</span>
+    </div>
+
+    <!-- 4.1.2: Popup overlay (hidden by default, toggled via JS) -->
+    <div class="contact-popup-overlay" id="contactPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <div class="contact-popup-card">
+
+            <!-- Close button -->
+            <button class="popup-close-btn" id="closeContactPopup" aria-label="Close contact form">&times;</button>
+
+            <h3 id="popupTitle">Get Free Consultation</h3>
+            <p>Fill the form and our team will contact you shortly.</p>
+
+            <!-- Lead capture form — submits to Google Apps Script -->
+            <form id="floatingLeadForm" class="contact-form" method="POST" action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec">
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="popupCustomerName">Full Name *</label>
+                    <input type="text" id="popupCustomerName" name="fullName" placeholder="Enter your full name" required autocomplete="name">
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="popupCustomerPhone">Phone Number *</label>
+                    <input type="tel" id="popupCustomerPhone" name="phoneNumber" placeholder="10-digit mobile number" required autocomplete="tel">
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+                    <label for="popupCustomerEmail">Email Address *</label>
+                    <input type="email" id="popupCustomerEmail" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+
+                <!-- Location / City -->
+                <div class="form-group">
+                    <label for="popupCustomerLocation">Location / City *</label>
+                    <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required autocomplete="address-level2">
+                </div>
+
+                <!-- Service Selection -->
+                <div class="form-group">
+                    <label for="popupServiceRequired">Service Required *</label>
+                    <select id="popupServiceRequired" name="requirementService" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Residential Solar Power Solutions</option>
+                        <option>Residential Construction Services</option>
+                        <option>AutoCAD Design &amp; Drafting Services</option>
+                        <option>Tally Prime Accounting Services</option>
+                        <option>Website Design &amp; Development Services</option>
+                        <option>Other / General Inquiry</option>
+                    </select>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="popupCustomerMessage">Message *</label>
+                    <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                </div>
+
+                <!-- Security: Static secret key for server-side validation -->
+                <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+
+                <!-- Security: Honeypot field (hidden from real users, traps bots) -->
+                <div style="display:none;">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
+                <p class="popup-status" id="popupStatus"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         4.2: HEADER / NAVBAR
+         Fixed-position navigation with glassmorphism and hamburger menu.
+         ============================================================ -->
+    <header class="navbar" id="navbar" role="banner">
+        <div class="container nav-container">
+
+            <!-- 4.2.1: Logo — links to homepage -->
+            <a href="index.html" class="logo" aria-label="Thriveni Enterprise Home">
+                <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
+                <span class="logo-text">Thriveni Enterprise</span>
+            </a>
+
+            <!-- 4.2.2: Navigation menu -->
+            <nav class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link" aria-current="page">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <!-- Primary CTA in navbar (desktop only) -->
+                <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
+            </nav>
+
+            <!-- 4.2.3: Hamburger menu button (mobile only) -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         4.3: MAIN CONTENT WRAPPER
+         ============================================================ -->
+    <main>
+
+        <!-- ============================================================
+             4.3.1: ABOUT HERO SECTION
+             Dark gradient hero with a visual brand orbit and CTA.
+             ============================================================ -->
+        <section class="about-hero" aria-labelledby="aboutHeroTitle">
+            <div class="container about-hero-grid">
+
+                <!-- Left column: text content -->
+                <div class="about-hero-content reveal reveal-delay-1">
+                    <span class="section-eyebrow about-hero-badge">ABOUT THRIVENI ENTERPRISE</span>
+                    <h1 id="aboutHeroTitle" class="about-hero-title">Building Sustainable Futures Through Innovation &amp; Expertise</h1>
+                    <p class="about-hero-subtitle">
+                        Thriveni Enterprise brings together five disciplines — solar power, construction, AutoCAD design,
+                        Tally Prime accounting, and web development — under one accountable team. Our mission is simple: give
+                        homeowners, builders, and small businesses a single trusted partner capable of handling every stage of
+                        their project, from first consultation to final delivery.
+                    </p>
+                    <div class="about-hero-cta">
+                        <a href="contact.html" class="btn btn-primary">Get Free Consultation</a>
+                        <a href="services.html" class="btn btn-outline">Our Services</a>
+                    </div>
+                </div>
+
+                <!-- Right column: visual brand orbit (decorative) -->
+                <aside class="about-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
+                    <div class="about-hero-visual">
+                        <!-- Decorative background elements -->
+                        <div class="visual-bg">
+                            <div class="glow-orb"></div>
+                        </div>
+
+                        <!-- Center brand text -->
+                        <div class="center-brand">
+                            <span class="brand-text">ABOUT</span>
+                            <span class="brand-sub">EST. 2010</span>
+                        </div>
+
+                        <!-- Floating value nodes (animated capsules) -->
+                        <div class="value-node innovation">✦ Innovation</div>
+                        <div class="value-node trust">◆ Trust</div>
+                        <div class="value-node quality">● Quality</div>
+                        <div class="value-node integrity">▲ Integrity</div>
+                        <div class="value-node since">Since 2010</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.2: TRUST METRICS SECTION (Stats)
+             Four key metrics with animated counters.
+             ============================================================ -->
+        <section class="section stats-section bg-light" aria-labelledby="statsTitle">
+            <div class="container">
+                <div class="stats-grid four-col">
+                    <article class="card-stat reveal reveal-delay-1">
+                        <h3 class="counter" data-target="12">0</h3>
+                        <p>Years Experience</p>
+                    </article>
+                    <article class="card-stat reveal reveal-delay-2">
+                        <h3 class="counter" data-target="350">0</h3>
+                        <p>Projects Completed</p>
+                    </article>
+                    <article class="card-stat reveal reveal-delay-3">
+                        <h3 class="counter" data-target="98">0</h3>
+                        <p>Client Satisfaction %</p>
+                    </article>
+                    <article class="card-stat reveal reveal-delay-4">
+                        <h3 class="counter" data-target="5">0</h3>
+                        <p>Service Categories</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.3: WHO WE ARE SECTION
+             Two‑column layout: left text, right feature cards.
+             ============================================================ -->
+        <section class="section who-we-are" aria-labelledby="whoWeAreTitle">
+            <div class="container who-we-are-grid">
+                <!-- Left column: description -->
+                <div class="who-we-are-content reveal reveal-left">
+                    <span class="section-eyebrow">Our Identity</span>
+                    <h2 id="whoWeAreTitle">Who We Are</h2>
+                    <p>
+                        Thriveni Enterprise was founded on the belief that quality service shouldn't be fragmented across five
+                        different vendors. Our vision is to become the most trusted multi-service partner for homeowners and
+                        businesses across India — one team, one standard of quality, one point of accountability.
+                    </p>
+                    <p>
+                        We hold ourselves to a customer-first approach in every engagement. Every project, regardless of size,
+                        is treated with the same transparency, technical rigor, and attention to detail that has earned us
+                        350+ completed projects and a 98% client satisfaction rate.
+                    </p>
+                    <p>
+                        Our multi-service expertise means we don't just execute tasks — we understand how solar systems
+                        interact with structural design, how AutoCAD drawings inform construction timelines, and how proper
+                        accounting keeps a project financially healthy from day one.
+                    </p>
+                </div>
+                <!-- Right column: feature cards -->
+                <div class="who-we-are-features reveal reveal-right">
+                    <article class="feature-card">
+                        <span class="feature-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h4>Trusted Professionals</h4>
+                            <p>Experienced teams across every service line, vetted for quality and reliability.</p>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h4>End-to-End Solutions</h4>
+                            <p>From first consultation to final handover, we manage the full project lifecycle.</p>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h4>Quality Commitment</h4>
+                            <p>Every deliverable is reviewed against clear quality benchmarks before handover.</p>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-check" aria-hidden="true">✓</span>
+                        <div>
+                            <h4>Transparent Process</h4>
+                            <p>Clear pricing, regular updates, and no hidden costs at any stage of the project.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.4: COMPANY STORY TIMELINE
+             Alternating timeline items with markers.
+             ============================================================ -->
+        <section class="section story-section bg-light" aria-labelledby="storyTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Our Journey</span>
+                    <h2 id="storyTitle">Company Story</h2>
+                    <p>A decade of growth, built one project at a time.</p>
+                </div>
+                <div class="story-timeline">
+                    <!-- Timeline item 1 -->
+                    <article class="story-timeline-item reveal reveal-left reveal-delay-1">
+                        <div class="story-timeline-marker" aria-hidden="true"></div>
+                        <div class="story-timeline-content">
+                            <h3>Started Operations</h3>
+                            <p>Thriveni Enterprise began with a focus on residential solar installations, serving early clients
+                                across Hyderabad with a commitment to honest pricing and reliable delivery.</p>
+                        </div>
+                    </article>
+                    <!-- Timeline item 2 -->
+                    <article class="story-timeline-item reveal reveal-right reveal-delay-2">
+                        <div class="story-timeline-marker" aria-hidden="true"></div>
+                        <div class="story-timeline-content">
+                            <h3>Expanded Services</h3>
+                            <p>Recognizing overlapping client needs, we expanded into residential construction and AutoCAD
+                                design and drafting, allowing clients to manage entire projects with one partner.</p>
+                        </div>
+                    </article>
+                    <!-- Timeline item 3 -->
+                    <article class="story-timeline-item reveal reveal-left reveal-delay-3">
+                        <div class="story-timeline-marker" aria-hidden="true"></div>
+                        <div class="story-timeline-content">
+                            <h3>Completed Hundreds of Projects</h3>
+                            <p>Our portfolio grew to 350+ completed projects across solar, construction, and design — each one
+                                reinforcing our reputation for quality and transparency.</p>
+                        </div>
+                    </article>
+                    <!-- Timeline item 4 -->
+                    <article class="story-timeline-item reveal reveal-right reveal-delay-4">
+                        <div class="story-timeline-marker" aria-hidden="true"></div>
+                        <div class="story-timeline-content">
+                            <h3>Integrated Technology Solutions</h3>
+                            <p>We added Tally Prime accounting and website design and development services, helping clients
+                                manage not just their physical projects but their digital and financial operations too.</p>
+                        </div>
+                    </article>
+                    <!-- Timeline item 5 -->
+                    <article class="story-timeline-item reveal reveal-left reveal-delay-1">
+                        <div class="story-timeline-marker" aria-hidden="true"></div>
+                        <div class="story-timeline-content">
+                            <h3>Growing Across Multiple Industries</h3>
+                            <p>Today, Thriveni Enterprise serves homeowners, builders, developers, and small businesses —
+                                continuing to grow while holding firm to the standards we started with.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.5: CORE VALUES SECTION
+             6 values in a responsive grid.
+             ============================================================ -->
+        <section class="section values-section" aria-labelledby="valuesTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">What Drives Us</span>
+                    <h2 id="valuesTitle">Our Core Values</h2>
+                    <p>The principles that guide every project we take on.</p>
+                </div>
+                <div class="values-grid">
+                    <article class="value-card reveal reveal-delay-1">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Integrity</h3>
+                        <p>We do what we say, with honest pricing and clear communication at every step.</p>
+                    </article>
+                    <article class="value-card reveal reveal-delay-2">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Innovation</h3>
+                        <p>We continually adopt better tools and methods across solar, design, and digital work.</p>
+                    </article>
+                    <article class="value-card reveal reveal-delay-3">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Transparency</h3>
+                        <p>No hidden costs, no surprise delays — clients know exactly where their project stands.</p>
+                    </article>
+                    <article class="value-card reveal reveal-delay-4">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Quality</h3>
+                        <p>Every deliverable is held to a consistent standard, regardless of project size.</p>
+                    </article>
+                    <article class="value-card reveal reveal-delay-1">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Customer Success</h3>
+                        <p>Our goal isn't just project completion — it's a result our clients are genuinely happy with.</p>
+                    </article>
+                    <article class="value-card reveal reveal-delay-2">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Sustainability</h3>
+                        <p>From solar energy to durable construction, we build with long-term impact in mind.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.6: WHY CLIENTS CHOOSE US (Feature rows)
+             ============================================================ -->
+        <section class="section why-choose-section bg-light" aria-labelledby="whyChooseTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Our Advantage</span>
+                    <h2 id="whyChooseTitle">Why Businesses &amp; Homeowners Choose Thriveni Enterprise</h2>
+                </div>
+                <div class="feature-rows">
+                    <article class="feature-row reveal reveal-delay-1">
+                        <h3>End-to-End Service</h3>
+                        <p>One team manages your project from consultation through delivery, removing the need to coordinate multiple vendors.</p>
+                    </article>
+                    <article class="feature-row reveal reveal-delay-2">
+                        <h3>Experienced Team</h3>
+                        <p>12+ years of combined expertise across solar, construction, design, accounting, and technology.</p>
+                    </article>
+                    <article class="feature-row reveal reveal-delay-3">
+                        <h3>Transparent Pricing</h3>
+                        <p>Clear, itemized quotes with no hidden fees, communicated before any work begins.</p>
+                    </article>
+                    <article class="feature-row reveal reveal-delay-4">
+                        <h3>Fast Delivery</h3>
+                        <p>Structured project management keeps timelines predictable and delays to a minimum.</p>
+                    </article>
+                    <article class="feature-row reveal reveal-delay-1">
+                        <h3>Modern Technology</h3>
+                        <p>From AutoCAD precision to digital accounting and web tools, we apply current best practices.</p>
+                    </article>
+                    <article class="feature-row reveal reveal-delay-2">
+                        <h3>Long-Term Support</h3>
+                        <p>Our relationship doesn't end at handover — we remain available for maintenance and follow-up needs.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.7: INDUSTRIES WE SERVE
+             6 industry cards in a grid.
+             ============================================================ -->
+        <section class="section industries-section" aria-labelledby="industriesTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Who We Work With</span>
+                    <h2 id="industriesTitle">Industries We Serve</h2>
+                </div>
+                <div class="industries-grid">
+                    <article class="industry-card reveal reveal-delay-1">
+                        <h3>Residential Homes</h3>
+                        <p>Solar, construction, and design services tailored to individual homeowners.</p>
+                    </article>
+                    <article class="industry-card reveal reveal-delay-2">
+                        <h3>Builders &amp; Developers</h3>
+                        <p>AutoCAD drafting and construction support for multi-unit residential developments.</p>
+                    </article>
+                    <article class="industry-card reveal reveal-delay-3">
+                        <h3>Commercial Projects</h3>
+                        <p>Structural drawings, solar installations, and accounting support for commercial spaces.</p>
+                    </article>
+                    <article class="industry-card reveal reveal-delay-4">
+                        <h3>Small Businesses</h3>
+                        <p>Tally Prime accounting, GST filing, and website development for growing businesses.</p>
+                    </article>
+                    <article class="industry-card reveal reveal-delay-1">
+                        <h3>Startups</h3>
+                        <p>Affordable web development and accounting services to support early-stage operations.</p>
+                    </article>
+                    <article class="industry-card reveal reveal-delay-2">
+                        <h3>Property Owners</h3>
+                        <p>Solar consultation, maintenance, and structural planning for existing properties.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.8: PROCESS SECTION (6-step numbered process)
+             ============================================================ -->
+        <section class="section process-section bg-light" aria-labelledby="processTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">How We Work</span>
+                    <h2 id="processTitle">Our Process</h2>
+                </div>
+                <div class="process-grid">
+                    <article class="process-card reveal reveal-delay-1">
+                        <div class="process-step-number">01</div>
+                        <h3>Consultation</h3>
+                        <p>We discuss your requirements, site conditions, and goals to understand the right approach.</p>
+                    </article>
+                    <article class="process-card reveal reveal-delay-2">
+                        <div class="process-step-number">02</div>
+                        <h3>Planning</h3>
+                        <p>Detailed scoping, drawings, and cost estimates are prepared before any work begins.</p>
+                    </article>
+                    <article class="process-card reveal reveal-delay-3">
+                        <div class="process-step-number">03</div>
+                        <h3>Execution</h3>
+                        <p>Our teams carry out the work with regular progress updates and on-site coordination.</p>
+                    </article>
+                    <article class="process-card reveal reveal-delay-4">
+                        <div class="process-step-number">04</div>
+                        <h3>Quality Review</h3>
+                        <p>Every deliverable is checked against agreed specifications before handover.</p>
+                    </article>
+                    <article class="process-card reveal reveal-delay-1">
+                        <div class="process-step-number">05</div>
+                        <h3>Delivery</h3>
+                        <p>Final handover includes documentation, warranty details, and a walkthrough where applicable.</p>
+                    </article>
+                    <article class="process-card reveal reveal-delay-2">
+                        <div class="process-step-number">06</div>
+                        <h3>Support</h3>
+                        <p>We remain available for maintenance, follow-up questions, and future project needs.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.9: LEADERSHIP / TEAM SECTION
+             ============================================================ -->
+        <section class="section team-section" aria-labelledby="teamTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Our People</span>
+                    <h2 id="teamTitle">The Teams Behind Every Project</h2>
+                </div>
+                <div class="team-grid">
+                    <article class="team-card reveal reveal-delay-1">
+                        <div class="team-avatar-placeholder" aria-hidden="true"></div>
+                        <h3>Project Management</h3>
+                        <p>Coordinates timelines, budgets, and communication across every active project.</p>
+                    </article>
+                    <article class="team-card reveal reveal-delay-2">
+                        <div class="team-avatar-placeholder" aria-hidden="true"></div>
+                        <h3>Engineering Team</h3>
+                        <p>Handles technical execution across solar installation and construction projects.</p>
+                    </article>
+                    <article class="team-card reveal reveal-delay-3">
+                        <div class="team-avatar-placeholder" aria-hidden="true"></div>
+                        <h3>Design Team</h3>
+                        <p>Delivers AutoCAD drawings and digital design work with precision and speed.</p>
+                    </article>
+                    <article class="team-card reveal reveal-delay-4">
+                        <div class="team-avatar-placeholder" aria-hidden="true"></div>
+                        <h3>Support Team</h3>
+                        <p>Manages client communication, accounting support, and post-delivery assistance.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.10: COMPANY IMPACT SECTION (Dark glass cards)
+             ============================================================ -->
+        <section class="section impact-section bg-dark-section" aria-labelledby="impactTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Our Impact</span>
+                    <h2 id="impactTitle">Delivering Impact, Not Just Output</h2>
+                </div>
+                <div class="impact-grid">
+                    <article class="impact-card card-glass reveal reveal-delay-1">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Smarter Solutions</h3>
+                        <p>We apply the right technology and approach for each project, not a one-size-fits-all template.</p>
+                    </article>
+                    <article class="impact-card card-glass reveal reveal-delay-2">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Efficient Delivery</h3>
+                        <p>Structured processes mean fewer delays and more predictable project timelines.</p>
+                    </article>
+                    <article class="impact-card card-glass reveal reveal-delay-3">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Long-Term Value</h3>
+                        <p>From solar savings to durable construction, our work is designed to pay off for years to come.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.11: FINAL CTA BANNER
+             ============================================================ -->
+        <section class="cta-banner" aria-labelledby="ctaTitle">
+            <!-- Dynamic Background Animation Elements -->
+            <div class="bg-orbs" aria-hidden="true">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+            <div class="bg-beams" aria-hidden="true">
+                <div class="beam beam-1"></div>
+                <div class="beam beam-2"></div>
+            </div>
+
+            <div class="container cta-content reveal">
+                <h2 id="ctaTitle">Let's Build Something Exceptional Together</h2>
+                <p>Whether it's solar, construction, design, accounting, or your next website — our team is ready to help.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-outline-white">Get Free Quote</a>
+                    <a href="contact.html" class="btn btn-whatsapp">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         5: FOOTER — Multi-Column Footer
+         Columns: Brand, Quick Links, Services, Resources, Contact Info.
+         ============================================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-grid">
+
+            <!-- Column 1: Brand + Social -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48" loading="lazy">
+                    <span>Thriveni Enterprise</span>
+                </div>
+                <p>Your trusted partner for solar, construction, design, and technology services. Quality delivered.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Our Services -->
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="services.html">Solar Power</a></li>
+                    <li><a href="services.html">Construction</a></li>
+                    <li><a href="services.html">AutoCAD Drafting</a></li>
+                    <li><a href="services.html">Tally Accounting</a></li>
+                    <li><a href="services.html">Web Development</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Resources -->
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Process</a></li>
+                    <li><a href="contact.html">FAQ</a></li>
+                    <li><a href="contact.html">Get a Quote</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li>📞 <a href="tel:9704618853">9704618853</a></li>
+                    <li>✉ <a href="mailto:thrivenienterprise@gmail.com">thrivenienterprise@gmail.com</a></li>
+                    <li>📍 Hyderabad, Telangana, India</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Copyright bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         6: FLOATING UI ELEMENTS
+         WhatsApp floating button and Back-to-Top button.
+         ============================================================ -->
+
+    <!-- 6.1: WhatsApp floating button (fixed position) -->
+    <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+            <path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.099-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-1.74-.87-2.876-1.554-4.02-3.524-.302-.524.302-.487.864-1.62.099-.195.05-.36-.025-.51-.075-.15-.673-1.62-.922-2.22-.244-.585-.49-.51-.673-.51-.173-.015-.371-.015-.57-.015-.198 0-.52.074-.792.36-.272.288-1.04 1.02-1.04 2.49 0 1.47 1.07 2.886 1.219 3.084.149.195 2.046 3.124 4.954 4.26 2.908 1.135 2.908.755 3.43.71.523-.045 1.687-.69 1.926-1.36.243-.667.243-1.24.169-1.36-.075-.119-.273-.193-.573-.343z" />
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.054 2.284 7.043L1.5 24l4.957-1.305C8.302 23.527 10.108 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.013c-1.736 0-3.388-.49-4.825-1.413l-.345-.205-3.595.947.96-3.504-.226-.36C2.917 15.94 2.4 14.013 2.4 12 2.4 6.587 6.736 2.4 12 2.4S21.6 6.587 21.6 12 17.264 22.013 12 22.013z" />
+        </svg>
+    </a>
+
+    <!-- 6.2: Back-to-Top button (fixed position) -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+        </svg>
     </button>
 
-    <h3>Get Free Consultation</h3>
-    <p>Fill the form and our team will contact you shortly.</p>
+    <!-- ============================================================
+         7: JAVASCRIPT — Main Script Bundle
+         Includes core functionality and animations.
+         ============================================================ -->
+    <script src="js/script.js"></script>
 
-    <!-- Floating form that submits to the same Google Apps Script endpoint -->
-    <form id="floatingLeadForm" class="contact-form" method="POST"
-      action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
-      target="popup_iframe">
-      
-      <!-- Full Name -->
-      <div class="form-group">
-        <label for="popupCustomerName">Full Name *</label>
-        <input type="text" id="popupCustomerName" name="fullName" placeholder="Enter your full name" required>
-      </div>
-
-      <!-- Phone -->
-      <div class="form-group">
-        <label for="popupCustomerPhone">Phone Number *</label>
-        <input type="tel" id="popupCustomerPhone" name="phoneNumber" placeholder="10-digit mobile number" required>
-      </div>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="popupCustomerEmail">Email Address *</label>
-        <input type="email" id="popupCustomerEmail" name="email" placeholder="your@email.com" required>
-      </div>
-
-      <!-- Location -->
-      <div class="form-group">
-        <label for="popupCustomerLocation">Location / City *</label>
-        <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required>
-      </div>
-
-      <!-- Service selection -->
-      <div class="form-group">
-        <label for="popupServiceRequired">Service Required *</label>
-        <select id="popupServiceRequired" name="requirementService" required>
-          <option value="" disabled selected>Select a service</option>
-          <option>Residential Solar Power Solutions</option>
-          <option>Residential Construction Services</option>
-          <option>AutoCAD Design & Drafting Services</option>
-          <option>Tally Prime Accounting Services</option>
-          <option>Website Design & Development Services</option>
-          <option>Other / General Inquiry</option>
-        </select>
-      </div>
-
-      <!-- Message -->
-      <div class="form-group">
-        <label for="popupCustomerMessage">Message *</label>
-        <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..."
-          required></textarea>
-      </div>
-
-      <!-- Hidden fields for security and anti-spam -->
-      <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
-      <!-- Honeypot field (hidden from users) -->
-      <div style="display:none;">
-        <input type="text" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
-      <p class="popup-status" id="popupStatus"></p> <!-- Status message placeholder -->
-    </form>
-
-    <!-- Invisible iframe to receive the form submission response -->
-    <iframe name="popup_iframe" style="display:none;"></iframe>
-  </div>
-</div>
-
-<!-- ============================================================
-     BODY STARTS HERE
-     ============================================================ -->
-<body>
-  <!-- ============================================================
-       NAVBAR — Fixed header with glassmorphism and hamburger menu
-       ============================================================ -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <!-- Logo -->
-      <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
-        <span class="logo-text">Thriveni Enterprise</span>
-      </a>
-      
-      <!-- Navigation menu -->
-      <nav class="nav-menu" id="navMenu">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-        <!-- Primary CTA in navbar (visible on desktop) -->
-        <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
-      </nav>
-      
-      <!-- Mobile hamburger button (visible on smaller screens) -->
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ============================================================
-       MAIN CONTENT
-       ============================================================ -->
-  <main>
-
-    <!-- ==========================================================
-         1. ABOUT HERO SECTION
-         Dark gradient hero with a visual brand orbit and CTA.
-         ========================================================== -->
-    <section class="about-hero">
-      <div class="container about-hero-grid">
-        
-        <!-- Left column: text content -->
-        <div class="about-hero-content reveal reveal-delay-1">
-          <span class="section-eyebrow about-hero-badge">ABOUT THRIVENI ENTERPRISE</span>
-          <h1 class="about-hero-title">Building Sustainable Futures Through Innovation &amp; Expertise</h1>
-          <p class="about-hero-subtitle">
-            Thriveni Enterprise brings together five disciplines — solar power, construction, AutoCAD design,
-            Tally Prime accounting, and web development — under one accountable team. Our mission is simple: give
-            homeowners, builders, and small businesses a single trusted partner capable of handling every stage of
-            their project, from first consultation to final delivery.
-          </p>
-          <div class="about-hero-cta">
-            <a href="contact.html" class="btn btn-primary">Get Free Consultation</a>
-            <a href="services.html" class="btn btn-outline">Our Services</a>
-          </div>
-        </div>
-
-        <!-- Right column: visual brand orbit (decorative) -->
-        <aside class="about-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
-          <div class="about-hero-visual">
-            <!-- Decorative background elements -->
-            <div class="visual-bg">
-              <div class="glow-orb"></div> <!-- Animated glow orb -->
-            </div>
-
-            <!-- Center brand text -->
-            <div class="center-brand">
-              <span class="brand-text">ABOUT</span>
-              <span class="brand-sub">EST. 2010</span>
-            </div>
-
-            <!-- Floating value nodes (animated capsules) -->
-            <div class="value-node innovation">✦ Innovation</div>
-            <div class="value-node trust">◆ Trust</div>
-            <div class="value-node quality">● Quality</div>
-            <div class="value-node integrity">▲ Integrity</div>
-            <div class="value-node since">Since 2010</div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         2. TRUST METRICS SECTION (Stats)
-         Four key metrics with animated counters.
-         ========================================================== -->
-    <section class="section stats-section bg-light">
-      <div class="container">
-        <div class="stats-grid four-col">
-          <article class="card-stat reveal reveal-delay-1">
-            <h3 class="counter" data-target="12">0</h3> <!-- Counter will animate to 12 -->
-            <p>Years Experience</p>
-          </article>
-          <article class="card-stat reveal reveal-delay-2">
-            <h3 class="counter" data-target="350">0</h3> <!-- Counter will animate to 350 -->
-            <p>Projects Completed</p>
-          </article>
-          <article class="card-stat reveal reveal-delay-3">
-            <h3 class="counter" data-target="98">0</h3> <!-- Counter will animate to 98 -->
-            <p>Client Satisfaction %</p>
-          </article>
-          <article class="card-stat reveal reveal-delay-4">
-            <h3 class="counter" data-target="5">0</h3> <!-- Counter will animate to 5 -->
-            <p>Service Categories</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         3. WHO WE ARE SECTION
-         Two‑column layout: left text, right feature cards.
-         ========================================================== -->
-    <section class="section who-we-are">
-      <div class="container who-we-are-grid">
-        <!-- Left column: description -->
-        <div class="who-we-are-content reveal reveal-left">
-          <span class="section-eyebrow">Our Identity</span>
-          <h2>Who We Are</h2>
-          <p>
-            Thriveni Enterprise was founded on the belief that quality service shouldn't be fragmented across five
-            different vendors. Our vision is to become the most trusted multi-service partner for homeowners and
-            businesses across India — one team, one standard of quality, one point of accountability.
-          </p>
-          <p>
-            We hold ourselves to a customer-first approach in every engagement. Every project, regardless of size,
-            is treated with the same transparency, technical rigor, and attention to detail that has earned us
-            350+ completed projects and a 98% client satisfaction rate.
-          </p>
-          <p>
-            Our multi-service expertise means we don't just execute tasks — we understand how solar systems
-            interact with structural design, how AutoCAD drawings inform construction timelines, and how proper
-            accounting keeps a project financially healthy from day one.
-          </p>
-        </div>
-        <!-- Right column: feature cards -->
-        <div class="who-we-are-features reveal reveal-right">
-          <article class="feature-card">
-            <span class="feature-check" aria-hidden="true">✓</span>
-            <div>
-              <h4>Trusted Professionals</h4>
-              <p>Experienced teams across every service line, vetted for quality and reliability.</p>
-            </div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-check" aria-hidden="true">✓</span>
-            <div>
-              <h4>End-to-End Solutions</h4>
-              <p>From first consultation to final handover, we manage the full project lifecycle.</p>
-            </div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-check" aria-hidden="true">✓</span>
-            <div>
-              <h4>Quality Commitment</h4>
-              <p>Every deliverable is reviewed against clear quality benchmarks before handover.</p>
-            </div>
-          </article>
-          <article class="feature-card">
-            <span class="feature-check" aria-hidden="true">✓</span>
-            <div>
-              <h4>Transparent Process</h4>
-              <p>Clear pricing, regular updates, and no hidden costs at any stage of the project.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         4. COMPANY STORY TIMELINE
-         Alternating timeline items with markers.
-         ========================================================== -->
-    <section class="section story-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Our Journey</span>
-          <h2>Company Story</h2>
-          <p>A decade of growth, built one project at a time.</p>
-        </div>
-        <div class="story-timeline">
-          <!-- Timeline item 1 -->
-          <article class="story-timeline-item reveal reveal-left reveal-delay-1">
-            <div class="story-timeline-marker" aria-hidden="true"></div>
-            <div class="story-timeline-content">
-              <h3>Started Operations</h3>
-              <p>Thriveni Enterprise began with a focus on residential solar installations, serving early clients
-                across Hyderabad with a commitment to honest pricing and reliable delivery.</p>
-            </div>
-          </article>
-          <!-- Timeline item 2 -->
-          <article class="story-timeline-item reveal reveal-right reveal-delay-2">
-            <div class="story-timeline-marker" aria-hidden="true"></div>
-            <div class="story-timeline-content">
-              <h3>Expanded Services</h3>
-              <p>Recognizing overlapping client needs, we expanded into residential construction and AutoCAD
-                design and drafting, allowing clients to manage entire projects with one partner.</p>
-            </div>
-          </article>
-          <!-- Timeline item 3 -->
-          <article class="story-timeline-item reveal reveal-left reveal-delay-3">
-            <div class="story-timeline-marker" aria-hidden="true"></div>
-            <div class="story-timeline-content">
-              <h3>Completed Hundreds of Projects</h3>
-              <p>Our portfolio grew to 350+ completed projects across solar, construction, and design — each one
-                reinforcing our reputation for quality and transparency.</p>
-            </div>
-          </article>
-          <!-- Timeline item 4 -->
-          <article class="story-timeline-item reveal reveal-right reveal-delay-4">
-            <div class="story-timeline-marker" aria-hidden="true"></div>
-            <div class="story-timeline-content">
-              <h3>Integrated Technology Solutions</h3>
-              <p>We added Tally Prime accounting and website design and development services, helping clients
-                manage not just their physical projects but their digital and financial operations too.</p>
-            </div>
-          </article>
-          <!-- Timeline item 5 -->
-          <article class="story-timeline-item reveal reveal-left reveal-delay-1">
-            <div class="story-timeline-marker" aria-hidden="true"></div>
-            <div class="story-timeline-content">
-              <h3>Growing Across Multiple Industries</h3>
-              <p>Today, Thriveni Enterprise serves homeowners, builders, developers, and small businesses —
-                continuing to grow while holding firm to the standards we started with.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         5. CORE VALUES SECTION
-         6 values in a responsive grid.
-         ========================================================== -->
-    <section class="section values-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">What Drives Us</span>
-          <h2>Our Core Values</h2>
-          <p>The principles that guide every project we take on.</p>
-        </div>
-        <div class="values-grid">
-          <article class="value-card reveal reveal-delay-1">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Integrity</h3>
-            <p>We do what we say, with honest pricing and clear communication at every step.</p>
-          </article>
-          <article class="value-card reveal reveal-delay-2">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Innovation</h3>
-            <p>We continually adopt better tools and methods across solar, design, and digital work.</p>
-          </article>
-          <article class="value-card reveal reveal-delay-3">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Transparency</h3>
-            <p>No hidden costs, no surprise delays — clients know exactly where their project stands.</p>
-          </article>
-          <article class="value-card reveal reveal-delay-4">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Quality</h3>
-            <p>Every deliverable is held to a consistent standard, regardless of project size.</p>
-          </article>
-          <article class="value-card reveal reveal-delay-1">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Customer Success</h3>
-            <p>Our goal isn't just project completion — it's a result our clients are genuinely happy with.</p>
-          </article>
-          <article class="value-card reveal reveal-delay-2">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Sustainability</h3>
-            <p>From solar energy to durable construction, we build with long-term impact in mind.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         6. WHY CLIENTS CHOOSE US (Feature rows)
-         ========================================================== -->
-    <section class="section why-choose-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Our Advantage</span>
-          <h2>Why Businesses &amp; Homeowners Choose Thriveni Enterprise</h2>
-        </div>
-        <div class="feature-rows">
-          <article class="feature-row reveal reveal-delay-1">
-            <h3>End-to-End Service</h3>
-            <p>One team manages your project from consultation through delivery, removing the need to coordinate
-              multiple vendors.</p>
-          </article>
-          <article class="feature-row reveal reveal-delay-2">
-            <h3>Experienced Team</h3>
-            <p>12+ years of combined expertise across solar, construction, design, accounting, and technology.</p>
-          </article>
-          <article class="feature-row reveal reveal-delay-3">
-            <h3>Transparent Pricing</h3>
-            <p>Clear, itemized quotes with no hidden fees, communicated before any work begins.</p>
-          </article>
-          <article class="feature-row reveal reveal-delay-4">
-            <h3>Fast Delivery</h3>
-            <p>Structured project management keeps timelines predictable and delays to a minimum.</p>
-          </article>
-          <article class="feature-row reveal reveal-delay-1">
-            <h3>Modern Technology</h3>
-            <p>From AutoCAD precision to digital accounting and web tools, we apply current best practices.</p>
-          </article>
-          <article class="feature-row reveal reveal-delay-2">
-            <h3>Long-Term Support</h3>
-            <p>Our relationship doesn't end at handover — we remain available for maintenance and follow-up needs.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         7. INDUSTRIES WE SERVE
-         6 industry cards in a grid.
-         ========================================================== -->
-    <section class="section industries-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Who We Work With</span>
-          <h2>Industries We Serve</h2>
-        </div>
-        <div class="industries-grid">
-          <article class="industry-card reveal reveal-delay-1">
-            <h3>Residential Homes</h3>
-            <p>Solar, construction, and design services tailored to individual homeowners.</p>
-          </article>
-          <article class="industry-card reveal reveal-delay-2">
-            <h3>Builders &amp; Developers</h3>
-            <p>AutoCAD drafting and construction support for multi-unit residential developments.</p>
-          </article>
-          <article class="industry-card reveal reveal-delay-3">
-            <h3>Commercial Projects</h3>
-            <p>Structural drawings, solar installations, and accounting support for commercial spaces.</p>
-          </article>
-          <article class="industry-card reveal reveal-delay-4">
-            <h3>Small Businesses</h3>
-            <p>Tally Prime accounting, GST filing, and website development for growing businesses.</p>
-          </article>
-          <article class="industry-card reveal reveal-delay-1">
-            <h3>Startups</h3>
-            <p>Affordable web development and accounting services to support early-stage operations.</p>
-          </article>
-          <article class="industry-card reveal reveal-delay-2">
-            <h3>Property Owners</h3>
-            <p>Solar consultation, maintenance, and structural planning for existing properties.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         8. PROCESS SECTION (6-step numbered process)
-         ========================================================== -->
-    <section class="section process-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">How We Work</span>
-          <h2>Our Process</h2>
-        </div>
-        <div class="process-grid">
-          <article class="process-card reveal reveal-delay-1">
-            <div class="process-step-number">01</div>
-            <h3>Consultation</h3>
-            <p>We discuss your requirements, site conditions, and goals to understand the right approach.</p>
-          </article>
-          <article class="process-card reveal reveal-delay-2">
-            <div class="process-step-number">02</div>
-            <h3>Planning</h3>
-            <p>Detailed scoping, drawings, and cost estimates are prepared before any work begins.</p>
-          </article>
-          <article class="process-card reveal reveal-delay-3">
-            <div class="process-step-number">03</div>
-            <h3>Execution</h3>
-            <p>Our teams carry out the work with regular progress updates and on-site coordination.</p>
-          </article>
-          <article class="process-card reveal reveal-delay-4">
-            <div class="process-step-number">04</div>
-            <h3>Quality Review</h3>
-            <p>Every deliverable is checked against agreed specifications before handover.</p>
-          </article>
-          <article class="process-card reveal reveal-delay-1">
-            <div class="process-step-number">05</div>
-            <h3>Delivery</h3>
-            <p>Final handover includes documentation, warranty details, and a walkthrough where applicable.</p>
-          </article>
-          <article class="process-card reveal reveal-delay-2">
-            <div class="process-step-number">06</div>
-            <h3>Support</h3>
-            <p>We remain available for maintenance, follow-up questions, and future project needs.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         9. LEADERSHIP / TEAM SECTION
-         ========================================================== -->
-    <section class="section team-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Our People</span>
-          <h2>The Teams Behind Every Project</h2>
-        </div>
-        <div class="team-grid">
-          <article class="team-card reveal reveal-delay-1">
-            <div class="team-avatar-placeholder" aria-hidden="true"></div>
-            <h3>Project Management</h3>
-            <p>Coordinates timelines, budgets, and communication across every active project.</p>
-          </article>
-          <article class="team-card reveal reveal-delay-2">
-            <div class="team-avatar-placeholder" aria-hidden="true"></div>
-            <h3>Engineering Team</h3>
-            <p>Handles technical execution across solar installation and construction projects.</p>
-          </article>
-          <article class="team-card reveal reveal-delay-3">
-            <div class="team-avatar-placeholder" aria-hidden="true"></div>
-            <h3>Design Team</h3>
-            <p>Delivers AutoCAD drawings and digital design work with precision and speed.</p>
-          </article>
-          <article class="team-card reveal reveal-delay-4">
-            <div class="team-avatar-placeholder" aria-hidden="true"></div>
-            <h3>Support Team</h3>
-            <p>Manages client communication, accounting support, and post-delivery assistance.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         10. COMPANY IMPACT SECTION (Dark glass cards)
-         ========================================================== -->
-    <section class="section impact-section bg-dark-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Our Impact</span>
-          <h2>Delivering Impact, Not Just Output</h2>
-        </div>
-        <div class="impact-grid">
-          <article class="impact-card card-glass reveal reveal-delay-1">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Smarter Solutions</h3>
-            <p>We apply the right technology and approach for each project, not a one-size-fits-all template.</p>
-          </article>
-          <article class="impact-card card-glass reveal reveal-delay-2">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Efficient Delivery</h3>
-            <p>Structured processes mean fewer delays and more predictable project timelines.</p>
-          </article>
-          <article class="impact-card card-glass reveal reveal-delay-3">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Long-Term Value</h3>
-            <p>From solar savings to durable construction, our work is designed to pay off for years to come.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         11. FINAL CTA BANNER
-         ========================================================== -->
-    <section class="cta-banner">
-      <div class="container cta-content reveal">
-        <h2>Let's Build Something Exceptional Together</h2>
-        <p>Whether it's solar, construction, design, accounting, or your next website — our team is ready to help.</p>
-        <div class="cta-buttons">
-          <a href="contact.html" class="btn btn-outline-white">Get Free Quote</a>
-          <a href="contact.html" class="btn btn-whatsapp">Contact Us</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-       FOOTER — Multi-column footer with logo, links, social icons,
-       newsletter signup, and copyright.
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <!-- Column 1: Brand + Social -->
-      <div class="footer-col">
-        <div class="footer-logo">
-          <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48">
-          <span>Thriveni Enterprise</span>
-        </div>
-        <p>Your trusted partner for solar, construction, design, and technology services. Quality delivered.</p>
-        <div class="social-icons">
-          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg></a>
-          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <circle cx="12" cy="12" r="4" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-            </svg></a>
-        </div>
-      </div>
-      <!-- Column 2: Quick Links -->
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <!-- Column 3: Our Services -->
-      <div class="footer-col">
-        <h4>Our Services</h4>
-        <ul>
-          <li><a href="services.html">Solar Power</a></li>
-          <li><a href="services.html">Construction</a></li>
-          <li><a href="services.html">AutoCAD Drafting</a></li>
-          <li><a href="services.html">Tally Accounting</a></li>
-          <li><a href="services.html">Web Development</a></li>
-        </ul>
-      </div>
-      <!-- Column 4: Resources -->
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="services.html">Our Process</a></li>
-          <li><a href="contact.html">FAQ</a></li>
-          <li><a href="contact.html">Get a Quote</a></li>
-        </ul>
-      </div>
-      <!-- Column 5: Contact Info + Newsletter -->
-      <div class="footer-col">
-        <h4>Contact Info</h4>
-        <ul class="contact-info">
-          <li>📞 <a href="tel:9704618853">9704618853</a></li>
-          <li>✉️ <a href="mailto:thrivenienterprise@gmail.com">thrivenienterprise@gmail.com</a></li>
-          <li>📍 Hyderabad, Telangana, India</li>
-        </ul>
-        <form class="footer-newsletter" aria-label="Newsletter signup">
-          <label for="newsletterEmail" class="sr-only">Email address</label>
-          <input type="email" id="newsletterEmail" placeholder="Email Address">
-          <button type="button" class="btn btn-primary btn-block">Subscribe</button>
-        </form>
-      </div>
-    </div>
-    <!-- Copyright bar -->
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       FLOATING UI ELEMENTS (WhatsApp & Back-to-top)
-       ============================================================ -->
-  <!-- WhatsApp floating button (fixed) -->
-  <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
-    target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
-    <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
-      <path
-        d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.099-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-1.74-.87-2.876-1.554-4.02-3.524-.302-.524.302-.487.864-1.62.099-.195.05-.36-.025-.51-.075-.15-.673-1.62-.922-2.22-.244-.585-.49-.51-.673-.51-.173-.015-.371-.015-.57-.015-.198 0-.52.074-.792.36-.272.288-1.04 1.02-1.04 2.49 0 1.47 1.07 2.886 1.219 3.084.149.195 2.046 3.124 4.954 4.26 2.908 1.135 2.908.755 3.43.71.523-.045 1.687-.69 1.926-1.36.243-.667.243-1.24.169-1.36-.075-.119-.273-.193-.573-.343z" />
-      <path
-        d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.054 2.284 7.043L1.5 24l4.957-1.305C8.302 23.527 10.108 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.013c-1.736 0-3.388-.49-4.825-1.413l-.345-.205-3.595.947.96-3.504-.226-.36C2.917 15.94 2.4 14.013 2.4 12 2.4 6.587 6.736 2.4 12 2.4S21.6 6.587 21.6 12 17.264 22.013 12 22.013z" />
-    </svg>
-  </a>
-
-  <!-- Back-to-top button (fixed) -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="12" y1="19" x2="12" y2="5" />
-      <polyline points="5 12 12 5 19 12" />
-    </svg>
-  </button>
-
-  <!-- ============================================================
-       JAVASCRIPT — Main script bundle
-       ============================================================ -->
-  <script src="js/script.js"></script>
 </body>
 
 </html>

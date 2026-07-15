@@ -1,766 +1,806 @@
-<!DOCTYPE html>
 <!-- ============================================================
-     THRIVENI ENTERPRISE — CONTACT PAGE
-     Production-Ready HTML with comprehensive comments
+     SECTION 1: DOCUMENT TYPE DECLARATION
+     ============================================================ -->
+<!DOCTYPE html>
+
+<!-- ============================================================
+     SECTION 2: HTML OPENING TAG WITH LANGUAGE ATTRIBUTE
      ============================================================ -->
 <html lang="en">
 
+<!-- ============================================================
+     SECTION 3: HEAD — META TAGS, SEO, FONTS, AND STYLES
+     ============================================================ -->
+
 <head>
-  <!-- ============================================================
-       META TAGS — Essential for SEO, social sharing, and responsiveness
-       ============================================================ -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Primary description for search engines -->
-  <meta name="description"
-    content="Contact Thriveni Enterprise for residential solar power, construction, AutoCAD design, Tally Prime accounting, and website development. Get a free consultation today.">
-  
-  <!-- Open Graph tags for social media sharing (Facebook, LinkedIn, etc.) -->
-  <meta property="og:title" content="Contact Us | Thriveni Enterprise">
-  <meta property="og:description"
-    content="Let's discuss your next project. Reach Thriveni Enterprise by phone, email, WhatsApp, or our contact form.">
-  <meta property="og:image" content="images/favicon.png">
-  <meta property="og:url" content="https://thrivenienterprise.com/contact.html">
-  
-  <!-- Canonical URL to avoid duplicate content issues -->
-  <link rel="canonical" href="https://thrivenienterprise.com/contact.html">
-  
-  <!-- Twitter Card for Twitter sharing -->
-  <meta name="twitter:card" content="summary_large_image">
-  
-  <title>Contact Us | Thriveni Enterprise</title>
-  
-  <!-- Favicon and Apple Touch Icon -->
-  <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
-  
-  <!-- Preconnect for performance (Google Fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+    <!-- ============================================================
+         3.1: CHARACTER ENCODING & VIEWPORT
+         Ensures proper rendering across all devices and browsers.
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         3.2: PRIMARY SEO META DESCRIPTION
+         Concise description for search engine result pages (SERPs).
+         ============================================================ -->
+    <meta name="description" content="Contact Thriveni Enterprise for residential solar power, construction, AutoCAD design, Tally Prime accounting, and website development. Get a free consultation today.">
+
+    <!-- ============================================================
+         3.3: OPEN GRAPH (OG) TAGS FOR SOCIAL MEDIA SHARING
+         Controls how the page appears when shared on Facebook, LinkedIn, etc.
+         ============================================================ -->
+    <meta property="og:title" content="Contact Us | Thriveni Enterprise">
+    <meta property="og:description" content="Let's discuss your next project. Reach Thriveni Enterprise by phone, email, WhatsApp, or our contact form.">
+    <meta property="og:image" content="https://thrivenienterprise.com/images/favicon.png">
+    <meta property="og:url" content="https://thrivenienterprise.com/contact.html">
+    <meta property="og:type" content="website">
+
+    <!-- ============================================================
+         3.4: CANONICAL URL
+         Prevents duplicate content issues by specifying the preferred URL.
+         ============================================================ -->
+    <link rel="canonical" href="https://thrivenienterprise.com/contact.html">
+
+    <!-- ============================================================
+         3.5: TWITTER CARD FOR TWITTER/X SHARING
+         ============================================================ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us | Thriveni Enterprise">
+    <meta name="twitter:description" content="Reach Thriveni Enterprise by phone, email, WhatsApp, or our contact form.">
+
+    <!-- ============================================================
+         3.6: PAGE TITLE
+         Displayed in browser tabs and search results.
+         ============================================================ -->
+    <title>Contact Us | Thriveni Enterprise</title>
+
+    <!-- ============================================================
+         3.7: FAVICON & APPLE TOUCH ICON
+         Brand identity for browser tabs, bookmarks, and mobile home screens.
+         ============================================================ -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/favicon.png" type="image/png">
+
+    <!-- ============================================================
+         3.8: PRE-CONNECT FOR PERFORMANCE
+         Establishes early connections to third-party origins (Google Fonts).
+         ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ============================================================
+         3.9: GOOGLE FONTS
+         Syne for headings, Inter for body text — clean, modern typography.
+         ============================================================ -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ============================================================
+         3.10: MAIN STYLESHEET
+         All custom styles, variables, and component styles.
+         ============================================================ -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- ============================================================
+         3.11: GOOGLE ANALYTICS (gtag.js)
+         Tracks user behavior for performance and conversion optimization.
+         ============================================================ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRD2HC43BN">
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-MRD2HC43BN');
+    </script>
 </head>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MRD2HC43BN"></script>
-  <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-
-     gtag('config', 'G-MRD2HC43BN');
-  </script>
-
 <!-- ============================================================
-     FLOATING CONTACT BUTTON & POPUP (Shared across pages)
-     This component is placed outside <body> for clarity; 
-     it will be positioned fixed. It includes a form that submits
-     to Google Apps Script.
+     SECTION 4: BODY — ALL PAGE CONTENT
      ============================================================ -->
 
-<!-- Floating action button to open the popup -->
-<div class="floating-contact-btn" id="openContactPopup">
-  <span>💬</span> <!-- Speech bubble icon -->
-</div>
+<body>
 
-<!-- The popup overlay (hidden by default) -->
-<div class="contact-popup-overlay" id="contactPopup">
-  <div class="contact-popup-card">
-    
-    <!-- Close button -->
-    <button class="popup-close-btn" id="closeContactPopup">
-      &times; <!-- Multiplication sign as close icon -->
+    <!-- ============================================================
+         4.1: FLOATING CONTACT BUTTON & POPUP
+         Fixed-position UI component that appears on all pages.
+         Includes a lead capture form that submits to Google Apps Script.
+         ============================================================ -->
+
+    <!-- 4.1.1: Floating action button (opens the popup) -->
+    <div class="floating-contact-btn" id="openContactPopup" role="button" aria-label="Open contact form" tabindex="0">
+        <span>💬</span>
+    </div>
+
+    <!-- 4.1.2: Popup overlay (hidden by default, toggled via JS) -->
+    <div class="contact-popup-overlay" id="contactPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <div class="contact-popup-card">
+
+            <!-- Close button -->
+            <button class="popup-close-btn" id="closeContactPopup" aria-label="Close contact form">&times;</button>
+
+            <h3 id="popupTitle">Get Free Consultation</h3>
+            <p>Fill the form and our team will contact you shortly.</p>
+
+            <!-- Lead capture form — submits to Google Apps Script -->
+            <form id="floatingLeadForm" class="contact-form" method="POST" action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec">
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="popupCustomerName">Full Name *</label>
+                    <input type="text" id="popupCustomerName" name="fullName" placeholder="Enter your full name" required autocomplete="name">
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="popupCustomerPhone">Phone Number *</label>
+                    <input type="tel" id="popupCustomerPhone" name="phoneNumber" placeholder="10-digit mobile number" required autocomplete="tel">
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+                    <label for="popupCustomerEmail">Email Address *</label>
+                    <input type="email" id="popupCustomerEmail" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+
+                <!-- Location / City -->
+                <div class="form-group">
+                    <label for="popupCustomerLocation">Location / City *</label>
+                    <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required autocomplete="address-level2">
+                </div>
+
+                <!-- Service Selection -->
+                <div class="form-group">
+                    <label for="popupServiceRequired">Service Required *</label>
+                    <select id="popupServiceRequired" name="requirementService" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Residential Solar Power Solutions</option>
+                        <option>Residential Construction Services</option>
+                        <option>AutoCAD Design &amp; Drafting Services</option>
+                        <option>Tally Prime Accounting Services</option>
+                        <option>Website Design &amp; Development Services</option>
+                        <option>Other / General Inquiry</option>
+                    </select>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="popupCustomerMessage">Message *</label>
+                    <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                </div>
+
+                <!-- Security: Static secret key for server-side validation -->
+                <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+
+                <!-- Security: Honeypot field (hidden from real users, traps bots) -->
+                <div style="display:none;">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
+                <p class="popup-status" id="popupStatus"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         4.2: HEADER / NAVBAR
+         Fixed-position navigation with glassmorphism and hamburger menu.
+         ============================================================ -->
+    <header class="navbar" id="navbar" role="banner">
+        <div class="container nav-container">
+
+            <!-- 4.2.1: Logo — links to homepage -->
+            <a href="index.html" class="logo" aria-label="Thriveni Enterprise Home">
+                <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
+                <span class="logo-text">Thriveni Enterprise</span>
+            </a>
+
+            <!-- 4.2.2: Navigation menu -->
+            <nav class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="contact.html" class="nav-link" aria-current="page">Contact</a></li>
+                </ul>
+                <!-- Primary CTA in navbar (desktop only) -->
+                <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
+            </nav>
+
+            <!-- 4.2.3: Hamburger menu button (mobile only) -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         4.3: MAIN CONTENT WRAPPER
+         ============================================================ -->
+    <main>
+
+        <!-- ============================================================
+             4.3.1: CONTACT HERO SECTION
+             Dark gradient hero with a 3D card deck visual and CTA.
+             ============================================================ -->
+        <section class="contact-hero" aria-labelledby="contactHeroTitle">
+            <div class="container contact-hero-grid">
+
+                <!-- Left column: text content -->
+                <div class="contact-hero-content reveal reveal-delay-1">
+                    <span class="section-eyebrow contact-hero-badge">CONTACT US</span>
+                    <h1 id="contactHeroTitle" class="contact-hero-title">Let's Discuss Your Next Project</h1>
+                    <p class="contact-hero-subtitle">
+                        Whether you're a homeowner planning a solar installation, a developer needing AutoCAD drawings, or a
+                        small business looking for accounting or web support — Thriveni Enterprise brings professional,
+                        multi-discipline solutions to homeowners, businesses, and developers across every industry we serve.
+                    </p>
+                    <div class="contact-hero-cta">
+                        <a href="#contact-main" class="btn btn-primary">Get Free Consultation</a>
+                        <a href="tel:9704618853" class="btn btn-outline">Call Now</a>
+                    </div>
+                </div>
+
+                <!-- Right column: visual 3D card deck (interactive) -->
+                <aside class="contact-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
+                    <div class="contact-hero-visual">
+                        <div class="deck-glow-aura"></div>
+                        <div class="contact-card-deck">
+                            <!-- Each card represents a contact method; the deck tilts on hover -->
+                            <div class="contact-deck-card card-message">
+                                <div class="card-content">
+                                    <div class="card-icon-wrapper">
+                                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="card-text-group">
+                                        <span class="card-title">SEND US A MESSAGE</span>
+                                        <span class="card-desc">Launch Interactive Portal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact-deck-card card-whatsapp">
+                                <div class="card-content">
+                                    <div class="card-icon-wrapper">
+                                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="card-text-group">
+                                        <span class="card-title">WHATSAPP</span>
+                                        <span class="card-desc">Direct Specialist Chat</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact-deck-card card-phone">
+                                <div class="card-content">
+                                    <div class="card-icon-wrapper">
+                                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                        </svg>
+                                    </div>
+                                    <div class="card-text-group">
+                                        <span class="card-title">CALL US</span>
+                                        <span class="card-desc">+91 9704618853</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="contact-deck-card card-email">
+                                <div class="card-content">
+                                    <div class="card-icon-wrapper">
+                                        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                            <polyline points="22,6 12,13 2,6" />
+                                        </svg>
+                                    </div>
+                                    <div class="card-text-group">
+                                        <span class="card-title">EMAIL US</span>
+                                        <span class="card-desc">thrivenienterprise@gmail.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.2: MAIN CONTACT SECTION (Form + Info)
+             Two‑column layout: left = benefits/trust indicators, right = contact form.
+             ============================================================ -->
+        <section class="section contact-main" id="contact-main" aria-labelledby="contactMainTitle">
+            <div class="container contact-main-grid">
+
+                <!-- LEFT SIDE: Why contact us & trust indicators -->
+                <div class="contact-info reveal reveal-left">
+                    <span class="section-eyebrow">Get In Touch</span>
+                    <h2 id="contactMainTitle">Why Contact Thriveni Enterprise?</h2>
+                    <ul class="benefits-list">
+                        <li>Free Consultation</li>
+                        <li>Fast Response Time</li>
+                        <li>Experienced Professionals</li>
+                        <li>Transparent Communication</li>
+                        <li>End-to-End Support</li>
+                        <li>Customized Solutions</li>
+                    </ul>
+                    <div class="trust-indicator-row">
+                        <div class="trust-indicator-item">
+                            <span class="trust-indicator-number">12+</span>
+                            <span class="trust-indicator-label">Years Experience</span>
+                        </div>
+                        <div class="trust-indicator-item">
+                            <span class="trust-indicator-number">350+</span>
+                            <span class="trust-indicator-label">Projects</span>
+                        </div>
+                        <div class="trust-indicator-item">
+                            <span class="trust-indicator-number">98%</span>
+                            <span class="trust-indicator-label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: Contact Form -->
+                <div class="contact-form-wrapper reveal reveal-right">
+                    <div class="form-wrapper card-glass">
+                        <h2>Send Us a Message</h2>
+                        <p>We'll get back to you within 24 hours.</p>
+
+                        <!-- Main contact form -->
+                        <form id="leadForm" class="contact-form" method="POST" action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec">
+
+                            <!-- Row 1: Name & Phone -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerName">Full Name *</label>
+                                    <input type="text" id="customerName" name="fullName" placeholder="Enter your full name" required autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerPhone">Phone Number *</label>
+                                    <input type="tel" id="customerPhone" name="phoneNumber" placeholder="10-digit mobile number" required autocomplete="tel">
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Email & Location -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerEmail">Email Address *</label>
+                                    <input type="email" id="customerEmail" name="email" placeholder="your@email.com" required autocomplete="email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerLocation">Location / City *</label>
+                                    <input type="text" id="customerLocation" name="location" placeholder="Your city" required autocomplete="address-level2">
+                                </div>
+                            </div>
+
+                            <!-- Service selection -->
+                            <div class="form-group">
+                                <label for="serviceRequired">Service Required *</label>
+                                <select id="serviceRequired" name="requirementService" required>
+                                    <option value="" disabled selected>Select a service</option>
+                                    <option>Residential Solar Power Solutions</option>
+                                    <option>Residential Construction Services</option>
+                                    <option>AutoCAD Design &amp; Drafting Services</option>
+                                    <option>Tally Prime Accounting Services</option>
+                                    <option>Website Design &amp; Development Services</option>
+                                    <option>Other / General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-group">
+                                <label for="customerMessage">Message *</label>
+                                <textarea id="customerMessage" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                            </div>
+
+                            <!-- Security: Static secret key -->
+                            <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
+
+                            <!-- Security: Honeypot -->
+                            <div style="display:none;">
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <button type="submit" id="submitLeadBtn" class="btn btn-primary btn-block">
+                                Send Message
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </button>
+                            <div id="formStatus" class="form-status"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.3: QUICK CONTACT CARDS
+             Phone, Email, WhatsApp, Business Hours.
+             ============================================================ -->
+        <section class="section contact-cards bg-light" aria-labelledby="quickContactTitle">
+            <div class="container contact-cards-grid">
+                <article class="contact-card reveal reveal-delay-1">
+                    <div class="icon-box" aria-hidden="true"></div>
+                    <h3>Phone</h3>
+                    <a href="tel:9704618853" class="contact-card-value">9704618853</a>
+                    <p>Call us directly.</p>
+                </article>
+                <article class="contact-card reveal reveal-delay-2">
+                    <div class="icon-box" aria-hidden="true"></div>
+                    <h3>Email</h3>
+                    <a href="mailto:thrivenienterprise@gmail.com" class="contact-card-value">thrivenienterprise@gmail.com</a>
+                    <p>Send your project details.</p>
+                </article>
+                <article class="contact-card reveal reveal-delay-3">
+                    <div class="icon-box" aria-hidden="true"></div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="contact-card-value" target="_blank" rel="noopener noreferrer">Message Us</a>
+                    <p>Instant consultation.</p>
+                </article>
+                <article class="contact-card reveal reveal-delay-4">
+                    <div class="icon-box" aria-hidden="true"></div>
+                    <h3>Business Hours</h3>
+                    <span class="contact-card-value">Monday – Saturday</span>
+                    <p>9:00 AM – 7:00 PM</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.4: SERVICES ENQUIRY SECTION (Quick preview of services)
+             ============================================================ -->
+        <section class="section service-enquiry-section bg-light" aria-labelledby="serviceEnquiryTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Before You Submit</span>
+                    <h2 id="serviceEnquiryTitle">Explore Our Services</h2>
+                    <p>A quick look at what we offer, so you know exactly what to ask for.</p>
+                </div>
+                <div class="service-enquiry-grid">
+                    <article class="service-enquiry-card reveal reveal-delay-1">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Residential Solar Power</h3>
+                        <p>Rooftop solar systems, net metering, installation, and maintenance for homes.</p>
+                        <a href="services.html#solar-section" class="card-link">Learn More</a>
+                    </article>
+                    <article class="service-enquiry-card reveal reveal-delay-2">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Residential Construction</h3>
+                        <p>End-to-end house and villa construction with transparent, turnkey delivery.</p>
+                        <a href="services.html#construction-section" class="card-link">Learn More</a>
+                    </article>
+                    <article class="service-enquiry-card reveal reveal-delay-3">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>AutoCAD Design</h3>
+                        <p>Architectural, structural, and MEP drawings with fast, precise turnaround.</p>
+                        <a href="services.html#autocad-section" class="card-link">Learn More</a>
+                    </article>
+                    <article class="service-enquiry-card reveal reveal-delay-4">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Tally Prime Accounting</h3>
+                        <p>GST filing, bookkeeping, payroll, and financial reporting for businesses.</p>
+                        <a href="services.html#tally-section" class="card-link">Learn More</a>
+                    </article>
+                    <article class="service-enquiry-card reveal reveal-delay-1">
+                        <div class="icon-box" aria-hidden="true"></div>
+                        <h3>Website Development</h3>
+                        <p>Modern, responsive, SEO-ready websites built to generate leads.</p>
+                        <a href="services.html#web-section" class="card-link">Learn More</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.5: CONSULTATION PROCESS (6-step numbered process)
+             ============================================================ -->
+        <section class="section consultation-process" aria-labelledby="processTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">What Happens Next</span>
+                    <h2 id="processTitle">Our Consultation Process</h2>
+                </div>
+                <div class="process-grid">
+                    <article class="process-step reveal reveal-delay-1">
+                        <div class="process-step-number">01</div>
+                        <h3>Submit Enquiry</h3>
+                        <p>Fill out the form above or reach us by phone or WhatsApp.</p>
+                    </article>
+                    <article class="process-step reveal reveal-delay-2">
+                        <div class="process-step-number">02</div>
+                        <h3>Requirement Discussion</h3>
+                        <p>We call you to understand your goals, site conditions, and budget.</p>
+                    </article>
+                    <article class="process-step reveal reveal-delay-3">
+                        <div class="process-step-number">03</div>
+                        <h3>Project Assessment</h3>
+                        <p>Our team evaluates feasibility and the right approach for your project.</p>
+                    </article>
+                    <article class="process-step reveal reveal-delay-4">
+                        <div class="process-step-number">04</div>
+                        <h3>Proposal &amp; Estimate</h3>
+                        <p>You receive a clear, itemized quote with no hidden costs.</p>
+                    </article>
+                    <article class="process-step reveal reveal-delay-1">
+                        <div class="process-step-number">05</div>
+                        <h3>Execution Planning</h3>
+                        <p>Once approved, we schedule resources and finalize the project timeline.</p>
+                    </article>
+                    <article class="process-step reveal reveal-delay-2">
+                        <div class="process-step-number">06</div>
+                        <h3>Project Delivery</h3>
+                        <p>Final handover with documentation and ongoing support where applicable.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.6: FAQ SECTION (Accordion)
+             ============================================================ -->
+        <section class="section faq-section bg-light" aria-labelledby="faqTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Questions</span>
+                    <h2 id="faqTitle">Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-accordion">
+                    <article class="faq-item reveal reveal-delay-1">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How quickly will you respond?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We respond to every enquiry within 24 hours, often sooner during business hours.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item reveal reveal-delay-2">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Is consultation free?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, our initial consultation is completely free with no obligation to proceed.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item reveal reveal-delay-3">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do you provide quotations?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, after understanding your requirements we provide a clear, itemized quotation before any work begins.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item reveal reveal-delay-4">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can projects be handled remotely?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Services like AutoCAD drafting, Tally accounting, and website development can be handled fully remotely. Solar and construction require site visits.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item reveal reveal-delay-1">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do you support multiple service categories?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, many of our clients combine services — for example, construction with AutoCAD drafting, or solar with ongoing accounting support.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item reveal reveal-delay-2">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How can I track project progress?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Your assigned project contact provides regular updates throughout execution, with milestones shared at each stage.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.7: CLIENT CONFIDENCE SECTION (Trust signals)
+             ============================================================ -->
+        <section class="section confidence-section" aria-labelledby="confidenceTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Why Trust Us</span>
+                    <h2 id="confidenceTitle">Built On Client Confidence</h2>
+                </div>
+                <div class="confidence-grid">
+                    <article class="confidence-card reveal reveal-delay-1">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Fast Response</h3>
+                        <p>Every enquiry is acknowledged within 24 hours, so you're never left waiting.</p>
+                    </article>
+                    <article class="confidence-card reveal reveal-delay-2">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Professional Team</h3>
+                        <p>Experienced specialists handle each service line, not generalists stretched thin.</p>
+                    </article>
+                    <article class="confidence-card reveal reveal-delay-3">
+                        <div class="icon-box icon-box-large" aria-hidden="true"></div>
+                        <h3>Long-Term Support</h3>
+                        <p>Our relationship continues after delivery, with support available when you need it.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.8: MAP / LOCATION (Google Maps iframe)
+             ============================================================ -->
+        <section class="location-section bg-light" aria-labelledby="locationTitle">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Where We Operate</span>
+                    <h2 id="locationTitle">Our Service Area</h2>
+                    <p>Serving Hyderabad and surrounding regions, with remote services available nationwide.</p>
+                </div>
+                <div class="map-container reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.453296356525!2d78.552!3d17.402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9f002b44fa73%3A0x0000000000000000!2sBoduppal%2C%20Hyderabad%2C%20Telangana%20500092!5e0!3m2!1sen!2sin!4v1718605000000!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Boduppal Location"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4.3.9: FINAL CTA BANNER (Call to action)
+             ============================================================ -->
+        <section class="cta-banner" aria-labelledby="ctaTitle">
+            <!-- Dynamic Background Animation Elements -->
+            <div class="bg-orbs" aria-hidden="true">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+            <div class="bg-beams" aria-hidden="true">
+                <div class="beam beam-1"></div>
+                <div class="beam beam-2"></div>
+            </div>
+
+            <div class="container cta-content reveal">
+                <h2 id="ctaTitle">Ready To Start Your Project?</h2>
+                <p>Reach out today and let's turn your solar, construction, design, accounting, or web project into reality.</p>
+                <div class="cta-buttons">
+                    <a href="#contact-main" class="btn btn-outline-white">Get Free Quote</a>
+                    <a href="tel:9704618853" class="btn btn-outline-white">Call Now</a>
+                    <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         5: FOOTER — Multi-Column Footer
+         Columns: Brand, Quick Links, Services, Resources, Contact Info.
+         ============================================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-grid">
+
+            <!-- Column 1: Brand + Social -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48" loading="lazy">
+                    <span>Thriveni Enterprise</span>
+                </div>
+                <p>Your trusted partner for solar, construction, design, and technology services. Quality delivered.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Our Services -->
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="services.html#solar-section">Solar Power</a></li>
+                    <li><a href="services.html#construction-section">Construction</a></li>
+                    <li><a href="services.html#autocad-section">AutoCAD Drafting</a></li>
+                    <li><a href="services.html#tally-section">Tally Accounting</a></li>
+                    <li><a href="services.html#web-section">Web Development</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Resources -->
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Process</a></li>
+                    <li><a href="contact.html">FAQ</a></li>
+                    <li><a href="contact.html">Get a Quote</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li>📞 <a href="tel:9704618853">9704618853</a></li>
+                    <li>✉ <a href="mailto:thrivenienterprise@gmail.com">thrivenienterprise@gmail.com</a></li>
+                    <li>📍 Hyderabad, Telangana, India</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Copyright bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         6: FLOATING UI ELEMENTS
+         WhatsApp floating button and Back-to-Top button.
+         ============================================================ -->
+
+    <!-- 6.1: WhatsApp floating button (fixed position) -->
+    <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+            <path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.099-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-1.74-.87-2.876-1.554-4.02-3.524-.302-.524.302-.487.864-1.62.099-.195.05-.36-.025-.51-.075-.15-.673-1.62-.922-2.22-.244-.585-.49-.51-.673-.51-.173-.015-.371-.015-.57-.015-.198 0-.52.074-.792.36-.272.288-1.04 1.02-1.04 2.49 0 1.47 1.07 2.886 1.219 3.084.149.195 2.046 3.124 4.954 4.26 2.908 1.135 2.908.755 3.43.71.523-.045 1.687-.69 1.926-1.36.243-.667.243-1.24.169-1.36-.075-.119-.273-.193-.573-.343z" />
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.054 2.284 7.043L1.5 24l4.957-1.305C8.302 23.527 10.108 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.013c-1.736 0-3.388-.49-4.825-1.413l-.345-.205-3.595.947.96-3.504-.226-.36C2.917 15.94 2.4 14.013 2.4 12 2.4 6.587 6.736 2.4 12 2.4S21.6 6.587 21.6 12 17.264 22.013 12 22.013z" />
+        </svg>
+    </a>
+
+    <!-- 6.2: Back-to-Top button (fixed position) -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+        </svg>
     </button>
 
-    <h3>Get Free Consultation</h3>
-    <p>Fill the form and our team will contact you shortly.</p>
+    <!-- ============================================================
+         7: JAVASCRIPT — Main Script Bundle
+         Includes core functionality and animations.
+         ============================================================ -->
+    <script src="js/script.js"></script>
 
-    <!-- Floating form that submits to the same Google Apps Script endpoint -->
-    <form id="floatingLeadForm" class="contact-form" method="POST"
-      action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
-      target="popup_iframe">
-      
-      <!-- Full Name -->
-      <div class="form-group">
-        <label for="popupCustomerName">Full Name *</label>
-        <input type="text" id="popupCustomerName" name="fullName" placeholder="Enter your full name" required>
-      </div>
-
-      <!-- Phone -->
-      <div class="form-group">
-        <label for="popupCustomerPhone">Phone Number *</label>
-        <input type="tel" id="popupCustomerPhone" name="phoneNumber" placeholder="10-digit mobile number" required>
-      </div>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="popupCustomerEmail">Email Address *</label>
-        <input type="email" id="popupCustomerEmail" name="email" placeholder="your@email.com" required>
-      </div>
-
-      <!-- Location -->
-      <div class="form-group">
-        <label for="popupCustomerLocation">Location / City *</label>
-        <input type="text" id="popupCustomerLocation" name="location" placeholder="Your city" required>
-      </div>
-
-      <!-- Service selection -->
-      <div class="form-group">
-        <label for="popupServiceRequired">Service Required *</label>
-        <select id="popupServiceRequired" name="requirementService" required>
-          <option value="" disabled selected>Select a service</option>
-          <option>Residential Solar Power Solutions</option>
-          <option>Residential Construction Services</option>
-          <option>AutoCAD Design & Drafting Services</option>
-          <option>Tally Prime Accounting Services</option>
-          <option>Website Design & Development Services</option>
-          <option>Other / General Inquiry</option>
-        </select>
-      </div>
-
-      <!-- Message -->
-      <div class="form-group">
-        <label for="popupCustomerMessage">Message *</label>
-        <textarea id="popupCustomerMessage" name="message" rows="4" placeholder="Tell us about your project..."
-          required></textarea>
-      </div>
-
-      <!-- Hidden fields for security and anti-spam -->
-      <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
-      <!-- Honeypot field (hidden from users) -->
-      <div style="display:none;">
-        <input type="text" name="website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block">Request Consultation</button>
-      <p class="popup-status" id="popupStatus"></p> <!-- Status message placeholder -->
-    </form>
-
-    <!-- Invisible iframe to receive the form submission response -->
-    <iframe name="popup_iframe" style="display:none;"></iframe>
-  </div>
-</div>
-
-<!-- ============================================================
-     BODY STARTS HERE
-     ============================================================ -->
-<body>
-  <!-- ============================================================
-       NAVBAR — Fixed header with glassmorphism and hamburger menu
-       ============================================================ -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <!-- Logo -->
-      <a href="index.html" class="logo">
-        <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="40" height="40">
-        <span class="logo-text">Thriveni Enterprise</span>
-      </a>
-      
-      <!-- Navigation menu -->
-      <nav class="nav-menu" id="navMenu">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-        <!-- Primary CTA in navbar (visible on desktop) -->
-        <a href="contact.html" class="btn btn-primary nav-cta">Get Free Consultation</a>
-      </nav>
-      
-      <!-- Mobile hamburger button (visible on smaller screens) -->
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ============================================================
-       MAIN CONTENT
-       ============================================================ -->
-  <main>
-
-    <!-- ==========================================================
-         1. CONTACT HERO SECTION
-         Dark gradient hero with a 3D card deck visual and CTA.
-         ========================================================== -->
-    <section class="contact-hero">
-      <div class="container contact-hero-grid">
-        
-        <!-- Left column: text content -->
-        <div class="contact-hero-content reveal reveal-delay-1">
-          <span class="section-eyebrow contact-hero-badge">CONTACT US</span>
-          <h1 class="contact-hero-title">Let's Discuss Your Next Project</h1>
-          <p class="contact-hero-subtitle">
-            Whether you're a homeowner planning a solar installation, a developer needing AutoCAD drawings, or a
-            small business looking for accounting or web support — Thriveni Enterprise brings professional,
-            multi-discipline solutions to homeowners, businesses, and developers across every industry we serve.
-          </p>
-          <div class="contact-hero-cta">
-            <a href="#contact-main" class="btn btn-primary">Get Free Consultation</a>
-            <a href="tel:9704618853" class="btn btn-outline">Call Now</a>
-          </div>
-        </div>
-
-        <!-- Right column: visual 3D card deck (interactive) -->
-        <aside class="contact-hero-visual-col reveal reveal-delay-2" aria-hidden="true">
-          <div class="contact-hero-visual">
-            <div class="deck-glow-aura"></div> <!-- Glow effect -->
-            <div class="contact-card-deck">
-              <!-- Each card represents a contact method; the deck tilts on hover -->
-              <div class="contact-deck-card card-message">
-                <div class="card-content">
-                  <div class="card-icon-wrapper">
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                    </svg>
-                  </div>
-                  <div class="card-text-group">
-                    <span class="card-title">SEND US A MESSAGE</span>
-                    <span class="card-desc">Launch Interactive Portal</span>
-                  </div>
-                </div>
-              </div>
-              <div class="contact-deck-card card-whatsapp">
-                <div class="card-content">
-                  <div class="card-icon-wrapper">
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                  </div>
-                  <div class="card-text-group">
-                    <span class="card-title">WHATSAPP</span>
-                    <span class="card-desc">Direct Specialist Chat</span>
-                  </div>
-                </div>
-              </div>
-              <div class="contact-deck-card card-phone">
-                <div class="card-content">
-                  <div class="card-icon-wrapper">
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </div>
-                  <div class="card-text-group">
-                    <span class="card-title">CALL US</span>
-                    <span class="card-desc">+91 9704618853</span>
-                  </div>
-                </div>
-              </div>
-              <div class="contact-deck-card card-email">
-                <div class="card-content">
-                  <div class="card-icon-wrapper">
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  </div>
-                  <div class="card-text-group">
-                    <span class="card-title">EMAIL US</span>
-                    <span class="card-desc">thrivenienterprise@gmail.com</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         2. MAIN CONTACT SECTION (Form + Info)
-         Two‑column layout: left = benefits/trust indicators,
-         right = contact form.
-         ========================================================== -->
-    <section class="section contact-main" id="contact-main">
-      <div class="container contact-main-grid">
-
-        <!-- LEFT SIDE: Why contact us & trust indicators -->
-        <div class="contact-info reveal reveal-left">
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2>Why Contact Thriveni Enterprise?</h2>
-          <ul class="benefits-list">
-            <li>Free Consultation</li>
-            <li>Fast Response Time</li>
-            <li>Experienced Professionals</li>
-            <li>Transparent Communication</li>
-            <li>End-to-End Support</li>
-            <li>Customized Solutions</li>
-          </ul>
-          <div class="trust-indicator-row">
-            <div class="trust-indicator-item">
-              <span class="trust-indicator-number">12+</span>
-              <span class="trust-indicator-label">Years Experience</span>
-            </div>
-            <div class="trust-indicator-item">
-              <span class="trust-indicator-number">350+</span>
-              <span class="trust-indicator-label">Projects</span>
-            </div>
-            <div class="trust-indicator-item">
-              <span class="trust-indicator-number">98%</span>
-              <span class="trust-indicator-label">Satisfaction</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT SIDE: Contact Form (submits to Google Apps Script via iframe) -->
-        <div class="contact-form-wrapper reveal reveal-right">
-          <div class="form-wrapper card-glass">
-            <h2>Send Us a Message</h2>
-            <p>We'll get back to you within 24 hours.</p>
-            
-            <!-- Main contact form -->
-            <form id="leadForm" class="contact-form" method="POST"
-              action="https://script.google.com/macros/s/AKfycbya77vIAQDN653hCFxU6KKmmUJ9LQKr3gmfcpgOmR3iAWruVkvF4RJ0GOjuh4JCCzFSxg/exec"
-              target="hidden_iframe">
-              
-              <!-- Row 1: Name & Phone -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="customerName">Full Name *</label>
-                  <input type="text" id="customerName" name="fullName" placeholder="Enter your full name" required>
-                </div>
-                <div class="form-group">
-                  <label for="customerPhone">Phone Number *</label>
-                  <input type="tel" id="customerPhone" name="phoneNumber" placeholder="10-digit mobile number" required>
-                </div>
-              </div>
-              
-              <!-- Row 2: Email & Location -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="customerEmail">Email Address *</label>
-                  <input type="email" id="customerEmail" name="email" placeholder="your@email.com" required>
-                </div>
-                <div class="form-group">
-                  <label for="customerLocation">Location / City *</label>
-                  <input type="text" id="customerLocation" name="location" placeholder="Your city" required>
-                </div>
-              </div>
-              
-              <!-- Service selection -->
-              <div class="form-group">
-                <label for="serviceRequired">Service Required *</label>
-                <select id="serviceRequired" name="requirementService" required>
-                  <option value="" disabled selected>Select a service</option>
-                  <option>Residential Solar Power Solutions</option>
-                  <option>Residential Construction Services</option>
-                  <option>AutoCAD Design &amp; Drafting Services</option>
-                  <option>Tally Prime Accounting Services</option>
-                  <option>Website Design &amp; Development Services</option>
-                  <option>Other / General Inquiry</option>
-                </select>
-              </div>
-              
-              <!-- Message -->
-              <div class="form-group">
-                <label for="customerMessage">Message *</label>
-                <textarea id="customerMessage" name="message" rows="4" placeholder="Tell us about your project..."
-                  required></textarea>
-              </div>
-
-              <!-- Hidden fields for security -->
-              <input type="hidden" name="secretKey" value="THRIVENI_2026_SECURE">
-              <!-- Honeypot field -->
-              <div style="display:none;">
-                <input type="text" name="website" tabindex="-1" autocomplete="off">
-              </div>
-
-              <!-- Submit button -->
-              <button type="submit" id="submitLeadBtn" class="btn btn-primary btn-block">
-                Send Message
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="22" y1="2" x2="11" y2="13" />
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
-              </button>
-              <div id="formStatus" class="form-status"></div> <!-- Status messages -->
-            </form>
-
-            <!-- Invisible iframe for form submission -->
-            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         3. QUICK CONTACT CARDS (Phone, Email, WhatsApp, Hours)
-         ========================================================== -->
-    <section class="section contact-cards bg-light">
-      <div class="container contact-cards-grid">
-        <article class="contact-card reveal reveal-delay-1">
-          <div class="icon-box" aria-hidden="true"></div>
-          <h3>Phone</h3>
-          <a href="tel:9704618853" class="contact-card-value">9704618853</a>
-          <p>Call us directly.</p>
-        </article>
-        <article class="contact-card reveal reveal-delay-2">
-          <div class="icon-box" aria-hidden="true"></div>
-          <h3>Email</h3>
-          <a href="mailto:thrivenienterprise@gmail.com" class="contact-card-value">thrivenienterprise@gmail.com</a>
-          <p>Send your project details.</p>
-        </article>
-        <article class="contact-card reveal reveal-delay-3">
-          <div class="icon-box" aria-hidden="true"></div>
-          <h3>WhatsApp</h3>
-          <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services"
-            class="contact-card-value" target="_blank" rel="noopener noreferrer">Message Us</a>
-          <p>Instant consultation.</p>
-        </article>
-        <article class="contact-card reveal reveal-delay-4">
-          <div class="icon-box" aria-hidden="true"></div>
-          <h3>Business Hours</h3>
-          <span class="contact-card-value">Monday – Saturday</span>
-          <p>9:00 AM – 7:00 PM</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         4. SERVICES ENQUIRY SECTION (Quick preview of services)
-         ========================================================== -->
-    <section class="section service-enquiry-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Before You Submit</span>
-          <h2>Explore Our Services</h2>
-          <p>A quick look at what we offer, so you know exactly what to ask for.</p>
-        </div>
-        <div class="service-enquiry-grid">
-          <article class="service-enquiry-card reveal reveal-delay-1">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Residential Solar Power</h3>
-            <p>Rooftop solar systems, net metering, installation, and maintenance for homes.</p>
-            <a href="services.html#solar-section" class="card-link">Learn More</a>
-          </article>
-          <article class="service-enquiry-card reveal reveal-delay-2">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Residential Construction</h3>
-            <p>End-to-end house and villa construction with transparent, turnkey delivery.</p>
-            <a href="services.html#construction-section" class="card-link">Learn More</a>
-          </article>
-          <article class="service-enquiry-card reveal reveal-delay-3">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>AutoCAD Design</h3>
-            <p>Architectural, structural, and MEP drawings with fast, precise turnaround.</p>
-            <a href="services.html#autocad-section" class="card-link">Learn More</a>
-          </article>
-          <article class="service-enquiry-card reveal reveal-delay-4">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Tally Prime Accounting</h3>
-            <p>GST filing, bookkeeping, payroll, and financial reporting for businesses.</p>
-            <a href="services.html#tally-section" class="card-link">Learn More</a>
-          </article>
-          <article class="service-enquiry-card reveal reveal-delay-1">
-            <div class="icon-box" aria-hidden="true"></div>
-            <h3>Website Development</h3>
-            <p>Modern, responsive, SEO-ready websites built to generate leads.</p>
-            <a href="services.html#web-section" class="card-link">Learn More</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         5. CONSULTATION PROCESS (6-step numbered process)
-         ========================================================== -->
-    <section class="section consultation-process">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">What Happens Next</span>
-          <h2>Our Consultation Process</h2>
-        </div>
-        <div class="process-grid">
-          <article class="process-step reveal reveal-delay-1">
-            <div class="process-step-number">01</div>
-            <h3>Submit Enquiry</h3>
-            <p>Fill out the form above or reach us by phone or WhatsApp.</p>
-          </article>
-          <article class="process-step reveal reveal-delay-2">
-            <div class="process-step-number">02</div>
-            <h3>Requirement Discussion</h3>
-            <p>We call you to understand your goals, site conditions, and budget.</p>
-          </article>
-          <article class="process-step reveal reveal-delay-3">
-            <div class="process-step-number">03</div>
-            <h3>Project Assessment</h3>
-            <p>Our team evaluates feasibility and the right approach for your project.</p>
-          </article>
-          <article class="process-step reveal reveal-delay-4">
-            <div class="process-step-number">04</div>
-            <h3>Proposal &amp; Estimate</h3>
-            <p>You receive a clear, itemized quote with no hidden costs.</p>
-          </article>
-          <article class="process-step reveal reveal-delay-1">
-            <div class="process-step-number">05</div>
-            <h3>Execution Planning</h3>
-            <p>Once approved, we schedule resources and finalize the project timeline.</p>
-          </article>
-          <article class="process-step reveal reveal-delay-2">
-            <div class="process-step-number">06</div>
-            <h3>Project Delivery</h3>
-            <p>Final handover with documentation and ongoing support where applicable.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         6. FAQ SECTION (Accordion)
-         ========================================================== -->
-    <section class="section faq-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Questions</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-accordion">
-          <article class="faq-item reveal reveal-delay-1">
-            <button class="faq-question" aria-expanded="false">
-              <span>How quickly will you respond?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>We respond to every enquiry within 24 hours, often sooner during business hours.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-2">
-            <button class="faq-question" aria-expanded="false">
-              <span>Is consultation free?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, our initial consultation is completely free with no obligation to proceed.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-3">
-            <button class="faq-question" aria-expanded="false">
-              <span>Do you provide quotations?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, after understanding your requirements we provide a clear, itemized quotation before any
-                work begins.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-4">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can projects be handled remotely?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Services like AutoCAD drafting, Tally accounting, and website development can be handled fully
-                remotely. Solar and construction require site visits.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-1">
-            <button class="faq-question" aria-expanded="false">
-              <span>Do you support multiple service categories?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, many of our clients combine services — for example, construction with AutoCAD drafting, or
-                solar with ongoing accounting support.</p>
-            </div>
-          </article>
-          <article class="faq-item reveal reveal-delay-2">
-            <button class="faq-question" aria-expanded="false">
-              <span>How can I track project progress?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Your assigned project contact provides regular updates throughout execution, with milestones
-                shared at each stage.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         7. CLIENT CONFIDENCE SECTION (Trust signals)
-         ========================================================== -->
-    <section class="section confidence-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Why Trust Us</span>
-          <h2>Built On Client Confidence</h2>
-        </div>
-        <div class="confidence-grid">
-          <article class="confidence-card reveal reveal-delay-1">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Fast Response</h3>
-            <p>Every enquiry is acknowledged within 24 hours, so you're never left waiting.</p>
-          </article>
-          <article class="confidence-card reveal reveal-delay-2">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Professional Team</h3>
-            <p>Experienced specialists handle each service line, not generalists stretched thin.</p>
-          </article>
-          <article class="confidence-card reveal reveal-delay-3">
-            <div class="icon-box icon-box-large" aria-hidden="true"></div>
-            <h3>Long-Term Support</h3>
-            <p>Our relationship continues after delivery, with support available when you need it.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         8. MAP / LOCATION (Google Maps iframe)
-         ========================================================== -->
-    <section class="location-section bg-light">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Where We Operate</span>
-          <h2>Our Service Area</h2>
-          <p>Serving Hyderabad and surrounding regions, with remote services available nationwide.</p>
-        </div>
-        <div class="map-container reveal">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.453296356525!2d78.552!3d17.402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9f002b44fa73%3A0x0000000000000000!2sBoduppal%2C%20Hyderabad%2C%20Telangana%20500092!5e0!3m2!1sen!2sin!4v1718605000000!5m2!1sen!2sin"
-            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" title="Boduppal Location">
-          </iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================
-         9. FINAL CTA BANNER (Call to action)
-         ========================================================== -->
-    <section class="cta-banner">
-      <div class="container cta-content reveal">
-        <h2>Ready To Start Your Project?</h2>
-        <p>Reach out today and let's turn your solar, construction, design, accounting, or web project into
-          reality.</p>
-        <div class="cta-buttons">
-          <a href="#contact-main" class="btn btn-outline-white">Get Free Quote</a>
-          <a href="tel:9704618853" class="btn btn-outline-white">Call Now</a>
-          <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services"
-            class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-       FOOTER — Multi-column footer with logo, links, social icons,
-       newsletter signup, and copyright.
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <!-- Column 1: Brand + Social -->
-      <div class="footer-col">
-        <div class="footer-logo">
-          <img src="images/favicon.png" alt="Thriveni Enterprise Logo" width="48" height="48">
-          <span>Thriveni Enterprise</span>
-        </div>
-        <p>Your trusted partner for solar, construction, design, and technology services. Quality delivered.</p>
-        <div class="social-icons">
-          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg></a>
-          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <circle cx="12" cy="12" r="4" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-            </svg></a>
-        </div>
-      </div>
-      <!-- Column 2: Quick Links -->
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <!-- Column 3: Our Services -->
-      <div class="footer-col">
-        <h4>Our Services</h4>
-        <ul>
-          <li><a href="services.html#solar-section">Solar Power</a></li>
-          <li><a href="services.html#construction-section">Construction</a></li>
-          <li><a href="services.html#autocad-section">AutoCAD Drafting</a></li>
-          <li><a href="services.html#tally-section">Tally Accounting</a></li>
-          <li><a href="services.html#web-section">Web Development</a></li>
-        </ul>
-      </div>
-      <!-- Column 4: Resources -->
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="services.html">Our Process</a></li>
-          <li><a href="contact.html">FAQ</a></li>
-          <li><a href="contact.html">Get a Quote</a></li>
-        </ul>
-      </div>
-      <!-- Column 5: Contact Info + Newsletter -->
-      <div class="footer-col">
-        <h4>Contact Info</h4>
-        <ul class="contact-info">
-          <li>📞 <a href="tel:9704618853">9704618853</a></li>
-          <li>✉️ <a href="mailto:thrivenienterprise@gmail.com">thrivenienterprise@gmail.com</a></li>
-          <li>📍 Hyderabad, Telangana, India</li>
-        </ul>
-        <form class="footer-newsletter" aria-label="Newsletter signup">
-          <label for="newsletterEmail" class="sr-only">Email address</label>
-          <input type="email" id="newsletterEmail" placeholder="Email Address">
-          <button type="button" class="btn btn-primary btn-block">Subscribe</button>
-        </form>
-      </div>
-    </div>
-    <!-- Copyright bar -->
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; 2026 Thriveni Enterprise. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       FLOATING UI ELEMENTS (WhatsApp & Back-to-top)
-       ============================================================ -->
-  <!-- WhatsApp floating button (fixed) -->
-  <a href="https://wa.me/919704618853?text=Hi%2C%20I%27m%20interested%20in%20your%20services" class="whatsapp-float"
-    target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
-    <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
-      <path
-        d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.099-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-1.74-.87-2.876-1.554-4.02-3.524-.302-.524.302-.487.864-1.62.099-.195.05-.36-.025-.51-.075-.15-.673-1.62-.922-2.22-.244-.585-.49-.51-.673-.51-.173-.015-.371-.015-.57-.015-.198 0-.52.074-.792.36-.272.288-1.04 1.02-1.04 2.49 0 1.47 1.07 2.886 1.219 3.084.149.195 2.046 3.124 4.954 4.26 2.908 1.135 2.908.755 3.43.71.523-.045 1.687-.69 1.926-1.36.243-.667.243-1.24.169-1.36-.075-.119-.273-.193-.573-.343z" />
-      <path
-        d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.054 2.284 7.043L1.5 24l4.957-1.305C8.302 23.527 10.108 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.013c-1.736 0-3.388-.49-4.825-1.413l-.345-.205-3.595.947.96-3.504-.226-.36C2.917 15.94 2.4 14.013 2.4 12 2.4 6.587 6.736 2.4 12 2.4S21.6 6.587 21.6 12 17.264 22.013 12 22.013z" />
-    </svg>
-  </a>
-
-  <!-- Back-to-top button (fixed) -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="12" y1="19" x2="12" y2="5" />
-      <polyline points="5 12 12 5 19 12" />
-    </svg>
-  </button>
-
-  <!-- ============================================================
-       JAVASCRIPT — Main script bundle
-       ============================================================ -->
-  <script src="js/script.js"></script>
 </body>
 
 </html>
