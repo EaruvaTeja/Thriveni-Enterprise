@@ -5435,9 +5435,9 @@ p {
   }
 
   .contact-popup-card {
-    width: 80%;
+    width: 92%;
     padding: 16px;
-    max-height: 80vh;
+    max-height: 88vh;
     border-radius: 16px; /* restored mobile radius */
   }
 
