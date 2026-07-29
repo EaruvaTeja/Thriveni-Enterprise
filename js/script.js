@@ -24,12 +24,11 @@
      <script src="js/script.js"></script>
      <script src="js/hero-presentation.js"></script>
    ================================================================================ */
- 
- 
+
 /* ================================================================================
    FILE 1 OF 2 — script.js
    ================================================================================ */
- 
+
 /* ============================================================
    THRIVENI ENTERPRISE — SITE-WIDE SCRIPTS
    Handles: sticky navbar, scroll-reveal animations, animated
@@ -44,7 +43,7 @@
    contain every feature (e.g. only the popup form exists on
    about.html / services.html).
    ============================================================ */
- 
+
 document.addEventListener("DOMContentLoaded", function () {
   /* --------------------------------------------------------
      SHARED UTILITY — requestAnimationFrame throttle
@@ -67,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     };
   }
- 
+
   /* --------------------------------------------------------
      SHARED UTILITY — phone number cleanup
      Strips spaces, hyphens, and parentheses so a visitor who
@@ -80,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function cleanPhoneNumber(rawValue) {
     return (rawValue || "").replace(/[\s\-()]/g, "").trim();
   }
- 
+
   // ============================================================
   // SECTION 1 — STICKY NAVBAR
   // Adds a `.scrolled` class to the navbar once the visitor has
@@ -93,29 +92,29 @@ document.addEventListener("DOMContentLoaded", function () {
   const primaryHero = document.querySelector(
     ".hero, .about-hero, .services-hero, .contact-hero",
   );
- 
+
   function updateNavbarState() {
     if (!navbar) return;
- 
+
     const heroRect = primaryHero ? primaryHero.getBoundingClientRect() : null;
     const heroVisible = heroRect
       ? heroRect.top < window.innerHeight * 0.8 && heroRect.bottom > 80
       : false;
- 
+
     if (window.scrollY > 50 && !heroVisible) {
       navbar.classList.add("scrolled");
     } else {
       navbar.classList.remove("scrolled");
     }
   }
- 
+
   if (navbar) {
     const throttledNavbarUpdate = rafThrottle(updateNavbarState);
     window.addEventListener("scroll", throttledNavbarUpdate, { passive: true });
     window.addEventListener("resize", throttledNavbarUpdate);
     updateNavbarState();
   }
- 
+
   // ============================================================
   // SECTION 2 — SCROLL-REVEAL ANIMATION SYSTEM
   // Fades/slides elements with `.reveal`, `.reveal-left`, or
@@ -127,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ".reveal, .reveal-left, .reveal-right",
     );
     if (!revealElements.length) return;
- 
+
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -142,13 +141,13 @@ document.addEventListener("DOMContentLoaded", function () {
         rootMargin: "0px 0px -50px 0px",
       },
     );
- 
+
     revealElements.forEach(function (el) {
       observer.observe(el);
     });
   }
   initRevealAnimations();
- 
+
   // ============================================================
   // SECTION 3 — ANIMATED STATS COUNTERS
   // Counts each `.counter[data-target]` element up from 0 to its
@@ -158,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function animateCounters() {
     const counters = document.querySelectorAll(".counter[data-target]");
     if (!counters.length) return;
- 
+
     const counterObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -170,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const steps = duration / stepTime;
             let current = 0;
             const increment = target / steps;
- 
+
             function updateCounter() {
               current += increment;
               if (current < target) {
@@ -189,13 +188,13 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       { threshold: 0.5 },
     );
- 
+
     counters.forEach(function (counter) {
       counterObserver.observe(counter);
     });
   }
   animateCounters();
- 
+
   // ============================================================
   // SECTION 4 — FAQ ACCORDION
   // Opens one FAQ item at a time; opening a new item closes
@@ -205,14 +204,19 @@ document.addEventListener("DOMContentLoaded", function () {
   function initFaqAccordion() {
     const faqItems = document.querySelectorAll(".faq-item");
     if (!faqItems.length) return;
- 
-    faqItems.forEach(function (item) {
+
+    faqItems.forEach(function (item, index) {
       const question = item.querySelector(".faq-question");
-      if (!question) return;
- 
+      const answer = item.querySelector(".faq-answer");
+      if (!question || !answer) return;
+
+      const answerId = "faq-answer-" + index;
+      answer.id = answerId;
+      question.setAttribute("aria-controls", answerId);
+
       question.addEventListener("click", function () {
         // Close all other items
-        faqItems.forEach(function (other) {
+        faqItems.forEach(function (other, otherIndex) {
           const otherQuestion = other.querySelector(".faq-question");
           if (other !== item) {
             other.classList.remove("active");
@@ -221,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
           }
         });
- 
+
         // Toggle current item
         const isExpanded = question.getAttribute("aria-expanded") === "true";
         question.setAttribute("aria-expanded", !isExpanded);
@@ -230,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   initFaqAccordion();
- 
+
   // ============================================================
   // SECTION 5 — TESTIMONIAL SLIDER (autoplay + dots + swipe)
   // A small reusable slider engine. On mobile it becomes a
@@ -245,22 +249,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const track = document.getElementById(trackId);
     const dotsContainer = document.getElementById(dotsId);
     if (!slider || !track || !dotsContainer) return;
- 
+
     const cards = Array.from(track.children);
     if (!cards.length) return;
- 
+
     let currentIndex = 0;
     let autoPlayInterval;
     let isMobileViewport = window.innerWidth <= 768;
     let cardWidth = cards[0].getBoundingClientRect().width;
     const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
- 
+
     function getStepWidth() {
       const firstCard = cards[0];
       const firstCardWidth = firstCard.getBoundingClientRect().width;
       return firstCardWidth + gap;
     }
- 
+
     // Recalculates card width after a resize and re-positions the track.
     function updateCardWidth() {
       isMobileViewport = window.innerWidth <= 768;
@@ -272,12 +276,17 @@ document.addEventListener("DOMContentLoaded", function () {
         track.style.transform = "translateX(0)";
       }
     }
- 
+
     // Build the dot indicators.
     dotsContainer.innerHTML = "";
     for (let i = 0; i < cards.length; i++) {
-      const dot = document.createElement("span");
+      const dot = document.createElement("button");
       dot.classList.add("dot");
+      dot.setAttribute("type", "button");
+      dot.setAttribute(
+        "aria-label",
+        "Go to slide " + (i + 1) + " of " + cards.length,
+      );
       if (i === 0) dot.classList.add("active");
       dot.addEventListener("click", function () {
         currentIndex = i;
@@ -287,46 +296,46 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       dotsContainer.appendChild(dot);
     }
- 
+
     function goToSlide(index) {
       currentIndex = index;
- 
+
       if (!isMobileViewport) {
         track.style.transform = "translateX(0)";
       } else {
         track.style.transform =
           "translateX(-" + currentIndex * cardWidth + "px)";
       }
- 
+
       const dots = dotsContainer.querySelectorAll(".dot");
       dots.forEach(function (d, i) {
         d.classList.toggle("active", i === index);
       });
     }
- 
+
     function nextSlide() {
       if (!isMobileViewport) return;
       currentIndex = (currentIndex + 1) % cards.length;
       goToSlide(currentIndex);
     }
- 
+
     function startAutoPlay() {
       if (!isMobileViewport) return;
       stopAutoPlay();
       autoPlayInterval = setInterval(nextSlide, 4000);
     }
- 
+
     function stopAutoPlay() {
       clearInterval(autoPlayInterval);
     }
- 
+
     goToSlide(0);
     startAutoPlay();
- 
+
     // Pause autoplay while a pointer is hovering the slider.
     slider.addEventListener("mouseenter", stopAutoPlay);
     slider.addEventListener("mouseleave", startAutoPlay);
- 
+
     // Touch / swipe support.
     let touchStartX = 0;
     track.addEventListener(
@@ -349,15 +358,15 @@ document.addEventListener("DOMContentLoaded", function () {
         startAutoPlay();
       }
     });
- 
+
     window.addEventListener("resize", rafThrottle(updateCardWidth));
   }
- 
+
   // Initialise the testimonial slider if this page has one.
   if (document.getElementById("testimonialSlider")) {
     initSlider("testimonialSlider", "testimonialTrack", "testimonialDots");
   }
- 
+
   // ============================================================
   // SECTION 6 — BACK-TO-TOP BUTTON
   // Shows the button once the visitor has scrolled past 300px,
@@ -380,15 +389,14 @@ document.addEventListener("DOMContentLoaded", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
- 
+
   // ============================================================
   // SECTION 7 — ACTIVE NAV-LINK HIGHLIGHTING
   // Marks whichever nav link matches the current page as
   // `.active` on page load (runs once, no listeners needed).
   // ============================================================
   function setActiveNavLink() {
-    const currentPath =
-      window.location.pathname.split("/").pop() || "index.html";
+    const currentPath = window.location.pathname;
     document.querySelectorAll(".nav-link").forEach(function (link) {
       const href = link.getAttribute("href");
       if (href === currentPath) {
@@ -399,7 +407,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   setActiveNavLink();
- 
+
   // ============================================================
   // SECTION 8 — SMOOTH SCROLLING FOR IN-PAGE ANCHOR LINKS
   // Intercepts any `href="#..."` link, smooth-scrolls to the
@@ -420,7 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
- 
+
   // ============================================================
   // SECTION 9 — SOLAR SAVINGS CALCULATOR (dual slider)
   // Reads the two range sliders (monthly units + electricity
@@ -432,14 +440,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const unitsSlider = document.getElementById("monthlyUnits");
     const rateSlider = document.getElementById("electricityRate");
     if (!unitsSlider || !rateSlider) return;
- 
+
     const unitsValue = document.getElementById("unitsValue");
     const rateValue = document.getElementById("rateValue");
     const monthlyBillResult = document.getElementById("monthlyBillResult");
-    const annualSavingsResult = document.getElementById(
-      "annualSavingsResult",
-    );
- 
+    const annualSavingsResult = document.getElementById("annualSavingsResult");
+
     function updateSliderBackground(slider) {
       const min = parseFloat(slider.min) || 0;
       const max = parseFloat(slider.max) || 100;
@@ -447,7 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const percentage = ((value - min) / (max - min)) * 100;
       slider.style.setProperty("--fill", percentage + "%");
     }
- 
+
     function calculate() {
       const units = parseFloat(unitsSlider.value) || 0;
       const rate = parseFloat(rateSlider.value) || 0;
@@ -455,7 +461,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const annualBill = monthlyBill * 12;
       const estimatedSolarOffset = 0.85;
       const annualSavings = annualBill * estimatedSolarOffset;
- 
+
       if (unitsValue) unitsValue.textContent = units + " kWh";
       if (rateValue) rateValue.textContent = "₹" + rate.toFixed(1);
       if (monthlyBillResult)
@@ -464,17 +470,17 @@ document.addEventListener("DOMContentLoaded", function () {
       if (annualSavingsResult)
         annualSavingsResult.textContent =
           "₹" + Math.round(annualSavings).toLocaleString("en-IN");
- 
+
       updateSliderBackground(unitsSlider);
       updateSliderBackground(rateSlider);
     }
- 
+
     calculate();
     unitsSlider.addEventListener("input", calculate);
     rateSlider.addEventListener("input", calculate);
   }
   initSolarCalculator();
- 
+
   // ============================================================
   // SECTION 10 — MOBILE HAMBURGER MENU
   // Opens/closes the mobile nav menu, and auto-closes it when a
@@ -482,31 +488,37 @@ document.addEventListener("DOMContentLoaded", function () {
   // ============================================================
   const hamburger = document.getElementById("hamburger");
   const navMenu = document.getElementById("navMenu");
- 
+
   if (hamburger && navMenu) {
     hamburger.addEventListener("click", function (e) {
       e.stopPropagation(); // prevent the outside-click handler from firing immediately
       hamburger.classList.toggle("active");
       navMenu.classList.toggle("active");
+      hamburger.setAttribute(
+        "aria-expanded",
+        navMenu.classList.contains("active"),
+      );
     });
- 
+
     // Close the menu when tapping anywhere outside it.
     document.addEventListener("click", function (e) {
       if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
         hamburger.classList.remove("active");
         navMenu.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
       }
     });
- 
+
     // Close the menu once a nav link is chosen.
     navMenu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         hamburger.classList.remove("active");
         navMenu.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
       });
     });
   }
- 
+
   // ============================================================
   // SECTION 11 — MAIN CONTACT FORM (Home & Contact pages)
   // Validates phone/email client-side, then submits via fetch()
@@ -528,48 +540,47 @@ document.addEventListener("DOMContentLoaded", function () {
   // ============================================================
   const leadForm = document.getElementById("leadForm");
   const formStatus = document.getElementById("formStatus");
- 
+
   if (leadForm && formStatus) {
     formStatus.setAttribute("role", "status");
     formStatus.setAttribute("aria-live", "polite");
- 
+
     leadForm.addEventListener("submit", function (event) {
       event.preventDefault(); // fetch() replaces the native/iframe submit entirely
- 
+
       const phoneInput = document.getElementById("customerPhone");
       const emailInput = document.getElementById("customerEmail");
- 
+
       const phone = cleanPhoneNumber(phoneInput ? phoneInput.value : "");
       const email = (emailInput ? emailInput.value : "").trim();
- 
+
       // Write the cleaned value back so the exact same string that
       // passes validation here is what actually gets submitted.
       if (phoneInput) phoneInput.value = phone;
- 
+
       if (!/^[0-9]{10}$/.test(phone)) {
         formStatus.className = "form-status error";
-        formStatus.textContent =
-          "Please enter a valid 10-digit mobile number.";
+        formStatus.textContent = "Please enter a valid 10-digit mobile number.";
         return;
       }
- 
+
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         formStatus.className = "form-status error";
         formStatus.textContent = "Please enter a valid email address.";
         return;
       }
- 
+
       const submitBtn = leadForm.querySelector('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
- 
+
       formStatus.className = "form-status success";
       formStatus.textContent = "Submitting your enquiry...";
- 
+
       const controller = new AbortController();
       const timeoutId = window.setTimeout(function () {
         controller.abort();
       }, 15000);
- 
+
       fetch(leadForm.action, {
         method: "POST",
         body: new FormData(leadForm),
@@ -588,10 +599,7 @@ document.addEventListener("DOMContentLoaded", function () {
             formStatus.className = "form-status error";
             formStatus.textContent =
               "Failed, please try again or WhatsApp/Email us directly.";
-            console.error(
-              "Lead form rejected by server:",
-              data && data.error,
-            );
+            console.error("Lead form rejected by server:", data && data.error);
           }
         })
         .catch(function (err) {
@@ -608,7 +616,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
   }
- 
+
   // ============================================================
   // SECTION 12 — FLOATING CONTACT POPUP
   // Handles opening/closing the popup (via its own button, the
@@ -622,48 +630,78 @@ document.addEventListener("DOMContentLoaded", function () {
   const closeBtn = document.getElementById("closeContactPopup");
   const floatingForm = document.getElementById("floatingLeadForm");
   const popupStatus = document.getElementById("popupStatus");
- 
+
   if (popup && openBtn) {
-    openBtn.addEventListener("click", function () {
+    let popupTrigger = null;
+
+    function openPopup() {
+      popupTrigger = document.activeElement;
       popup.classList.add("active");
-    });
- 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function () {
-        popup.classList.remove("active");
-      });
+      var firstFocusable = popup.querySelector(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (firstFocusable) {
+        firstFocusable.focus();
+      }
     }
- 
+
+    function closePopup() {
+      popup.classList.remove("active");
+      if (popupTrigger && popupTrigger.focus) {
+        popupTrigger.focus();
+      }
+      popupTrigger = null;
+    }
+
+    openBtn.addEventListener("click", openPopup);
+    openBtn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPopup();
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closePopup);
+    }
+
     // Clicking the dimmed backdrop (not the card itself) closes the popup.
     popup.addEventListener("click", function (e) {
       if (e.target === popup) {
-        popup.classList.remove("active");
+        closePopup();
       }
     });
- 
+
+    // Close on Escape key.
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && popup.classList.contains("active")) {
+        closePopup();
+      }
+    });
+
     // Auto-open once, 8 seconds after landing on the Home or Contact page.
     const page = window.location.pathname.split("/").pop().toLowerCase();
-    if (page === "" || page === "index.html" || page === "contact.html") {
+    if (page === "" || page === "contact") {
       window.setTimeout(function () {
-        popup.classList.add("active");
+        openPopup();
       }, 8000);
     }
- 
+
     if (floatingForm && popupStatus) {
       popupStatus.setAttribute("role", "status");
       popupStatus.setAttribute("aria-live", "polite");
- 
+
       floatingForm.addEventListener("submit", function (event) {
         event.preventDefault(); // fetch() replaces the native/iframe submit entirely
- 
+
         const phoneInput = document.getElementById("popupCustomerPhone");
         const emailInput = document.getElementById("popupCustomerEmail");
- 
+
         const phone = cleanPhoneNumber(phoneInput ? phoneInput.value : "");
         const email = (emailInput ? emailInput.value : "").trim();
- 
+
         if (phoneInput) phoneInput.value = phone;
- 
+
         if (!/^[0-9]{10}$/.test(phone)) {
           popupStatus.className = "popup-status error";
           popupStatus.textContent =
@@ -675,20 +713,18 @@ document.addEventListener("DOMContentLoaded", function () {
           popupStatus.textContent = "Please enter a valid email address.";
           return;
         }
- 
-        const submitBtn = floatingForm.querySelector(
-          'button[type="submit"]',
-        );
+
+        const submitBtn = floatingForm.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
- 
+
         popupStatus.className = "popup-status success";
         popupStatus.textContent = "Submitting your enquiry...";
- 
+
         const controller = new AbortController();
         const timeoutId = window.setTimeout(function () {
           controller.abort();
         }, 15000);
- 
+
         fetch(floatingForm.action, {
           method: "POST",
           body: new FormData(floatingForm),
@@ -732,7 +768,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 }); // end DOMContentLoaded
- 
+
 /* ============================================================
    END OF script.js — SAVE THIS PART AS script.js
    ============================================================ */
