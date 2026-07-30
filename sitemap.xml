@@ -3,7 +3,14 @@
      SITEMAP.XML — Thriveni Enterprise
      Helps search engines discover and index all pages.
      Canonical Domain: https://thrivenienterprise.com
-     Last updated: 2026-06-24
+     Last updated: 2026-07-27
+
+     NOTE: URLs below use the extensionless format recommended in
+     Issue 1 of the audit report (matches the site's own internal
+     nav/footer links). Deploy this ONLY after the .html -> extensionless
+     301 redirects are live, so these URLs resolve without a redirect hop.
+     If you instead choose to standardize on the .html format, revert
+     these <loc> values to end in .html and update canonicals to match.
      ============================================================ -->
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -11,31 +18,31 @@
     <!-- Home Page -->
     <url>
         <loc>https://thrivenienterprise.com/</loc>
-        <lastmod>2026-06-24</lastmod>
+        <lastmod>2026-07-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
 
     <!-- About Page -->
     <url>
-        <loc>https://thrivenienterprise.com/about.html</loc>
-        <lastmod>2026-06-24</lastmod>
+        <loc>https://thrivenienterprise.com/about</loc>
+        <lastmod>2026-07-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <!-- Services Page -->
     <url>
-        <loc>https://thrivenienterprise.com/services.html</loc>
-        <lastmod>2026-06-24</lastmod>
+        <loc>https://thrivenienterprise.com/services</loc>
+        <lastmod>2026-07-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
 
     <!-- Contact Page -->
     <url>
-        <loc>https://thrivenienterprise.com/contact.html</loc>
-        <lastmod>2026-06-24</lastmod>
+        <loc>https://thrivenienterprise.com/contact</loc>
+        <lastmod>2026-07-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
