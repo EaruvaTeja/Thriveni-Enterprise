@@ -18,7 +18,7 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 | T00 | Repo preparation and inputs | done | | 28 Nov 2026 | Verified by Teja and Claude |
 | T01 | Project foundation | review | | | |
 | T02 | Design system | review | | | |
-| T03 | Hero | todo | | | |
+| T03 | Hero | review | | | |
 | T04 | Header, footer, sections, 404 | todo | | | |
 | T05 | Services | todo | | | |
 | T06 | Solar calculator | todo | | | |
@@ -67,13 +67,13 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 - [x] Reduced motion and focus styles
 
 ### T03 Hero
-- [ ] `lib/iso.ts` and `lib/contour.ts` with tests
-- [ ] Drawing, map and headline render on the server (visible with JavaScript off)
-- [ ] Tabs, auto-cycle, sun linked to Solar, Pause/Play, steps strip, call box
-- [ ] Shared click ring; no mouse-move effect
-- [ ] Header and mobile menu as in the design
-- [ ] Fixes F1, F2, F5, F6, F7, F8
-- [ ] All acceptance lines of plan 9.7
+- [x] `lib/iso.ts` and `lib/contour.ts` with tests
+- [x] Drawing, map and headline render on the server (visible with JavaScript off)
+- [x] Tabs, auto-cycle, sun linked to Solar, Pause/Play, steps strip, call box
+- [x] Shared click ring; no mouse-move effect
+- [x] Header and mobile menu as in the design
+- [x] Fixes F1, F2, F5, F6, F7, F8
+- [x] All acceptance lines of plan 9.7
 - [ ] (Teja) Approved on a phone and a computer
 
 ### T04 Header, footer, sections, 404

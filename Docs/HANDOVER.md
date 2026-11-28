@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 28 November 2026, by Claude (T02 design system) |
-| Current task | **T02** (AI): Design system |
-| Next action | Teja reviews `/styleguide` and merges T02 |
-| Task branch | `task/T02-design-system` |
-| Blocked by | Teja's review and merge of T02 |
+| Last updated | 28 November 2026, by Claude (T03 Hero) |
+| Current task | **T03** (AI): Hero |
+| Next action | Teja reviews built hero on computer/phone and merges T03 |
+| Task branch | `task/T03-hero` |
+| Blocked by | Teja's review of T03 |
 
 **Repo as seen on 28 November 2026:** `main` is the old static site. `Final-production` (staging) points to the same commit. `add-readme` and `seo-phase1` are already merged. No tags. No new-site code yet. After T00, check the real state with `git log` rather than relying on this line.
 
@@ -65,6 +65,14 @@ Not checked:
 Problems or decisions:
 Next:
 ```
+
+### 2026-11-28, T03, Claude (OmniRoute Auto)
+Branch: `task/T03-hero`
+Done: Implemented isometric mathematics in `lib/iso.ts`, topography contour field calculation in `lib/contour.ts`, server-rendered contour map backdrop (`contour-map.tsx`), interactive exploded isometric house (`house-stage.tsx`) with Pause/Play toggling, active service indicators, steps strip with automatic 2600ms walking, clip-path based play icon, and copy-to-clipboard call block.
+Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass successfully with zero errors.
+Not checked: Visual verification across mobile and desktop browsers by Teja.
+Problems or decisions: Unified step animation progress bar using timestamp transitions and unified tabs interface structure.
+Next: T04 (Header, footer, sections, 404).
 
 ### 2026-11-28, T02, Claude (OmniRoute Auto)
 Branch: `task/T02-design-system`
