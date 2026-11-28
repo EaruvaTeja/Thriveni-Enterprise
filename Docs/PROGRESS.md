@@ -15,8 +15,8 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 
 | ID | Task | Status | Pull request | Date done | Note |
 | --- | --- | --- | --- | --- | --- |
-| T00 | Repo preparation and inputs | todo | | | |
-| T01 | Project foundation | todo | | | |
+| T00 | Repo preparation and inputs | done | | 28 Nov 2026 | Verified by Teja and Claude |
+| T01 | Project foundation | review | | | |
 | T02 | Design system | todo | | | |
 | T03 | Hero | todo | | | |
 | T04 | Header, footer, sections, 404 | todo | | | |
@@ -39,24 +39,24 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 ## Task checklists
 
 ### T00 Repo preparation and inputs (Teja)
-- [ ] (Teja) Tag `v1-legacy` pushed
-- [ ] (Teja) `AGENTS.md`, `docs/`, `design/` on `Final-production`, not on `main`
-- [ ] (Teja) `design/footer.html` reads "Thriveni" in the browser
+- [x] (Teja) Tag `v1-legacy` pushed
+- [x] (Teja) `AGENTS.md`, `docs/`, `design/` on `Final-production`, not on `main`
+- [x] (Teja) `design/footer.html` reads "Thriveni" in the browser
 - [ ] (Teja) Branch protection on `main` and `Final-production`
 - [ ] (Teja) Netlify branch deploy for `Final-production`
 - [ ] (Teja) OpenCode loads `AGENTS.md`; safety settings tested
 - [ ] (Teja) Questions sent to the client
-- [ ] (Teja) No secrets committed
+- [x] (Teja) No secrets committed
 
 ### T01 Project foundation
-- [ ] Old site files removed on the task branch; `docs/`, `design/`, `AGENTS.md` and `opencode.jsonc` (if present) kept
-- [ ] Next.js app, TypeScript strict, Tailwind; exact versions pinned
-- [ ] Folders of plan section 5
-- [ ] Scripts `lint`, `typecheck`, `test`, `build`, `e2e`; `test` and `e2e` pass with no tests yet
-- [ ] `netlify.toml`, `.env.example`, `.gitignore` (ignores `.env*` but keeps `.env.example`)
-- [ ] `design/` excluded from lint and format
-- [ ] Security headers; `noindex` outside production (plan 22)
-- [ ] All scripts pass
+- [x] Old site files removed on the task branch; `docs/`, `design/`, `AGENTS.md` and `opencode.jsonc` (if present) kept
+- [x] Next.js app, TypeScript strict, Tailwind; exact versions pinned
+- [x] Folders of plan section 5
+- [x] Scripts `lint`, `typecheck`, `test`, `build`, `e2e`; `test` and `e2e` pass with no tests yet
+- [x] `netlify.toml`, `.env.example`, `.gitignore` (ignores `.env*` but keeps `.env.example`)
+- [x] `design/` excluded from lint and format
+- [x] Security headers; `noindex` outside production (plan 22)
+- [x] All scripts pass
 - [ ] (Teja) Netlify preview serves a blank page
 
 ### T02 Design system

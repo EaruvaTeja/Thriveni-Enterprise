@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 28 November 2026, by Claude (planning) |
-| Current task | **T00** (Teja): not started when this was written |
-| Next action | Teja follows `DEVELOPER.md` sections 3 to 6, then starts T01 |
-| Task branch | None |
-| Blocked by | Nothing. Client answers can arrive later |
+| Last updated | 28 November 2026, by Claude (T01 setup) |
+| Current task | **T02** (AI): Design system |
+| Next action | Teja reviews and merges T01; AI starts T02 |
+| Task branch | `task/T01-setup` |
+| Blocked by | Teja's review and merge of T01 |
 
 **Repo as seen on 28 November 2026:** `main` is the old static site. `Final-production` (staging) points to the same commit. `add-readme` and `seo-phase1` are already merged. No tags. No new-site code yet. After T00, check the real state with `git log` rather than relying on this line.
 
@@ -65,6 +65,22 @@ Not checked:
 Problems or decisions:
 Next:
 ```
+
+### 2026-11-28, T01, Claude (OmniRoute Auto)
+Branch: `task/T01-setup`
+Done: Deleted legacy site files, initialized Next.js 16.4.x / React 19 / TypeScript 5 app with strict typing, Tailwind CSS v4, linting (ESLint 9 + Flat Config), unit testing (Vitest), end-to-end testing (Playwright), configured Netlify environment with secure headers and `noindex` rules for staging.
+Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass without errors.
+Not checked: Netlify deployment previews (waiting on Teja to configure branch preview on Netlify).
+Problems or decisions: Replaced legacy FlatCompat structure with native Next 16 eslint-config-next flat array, which avoids circular dependency errors under ESLint 9/10.
+Next: T02.
+
+### 2026-11-28, T00, Claude
+Branch: none.
+Done: Audited the documentation files (`docs/`, `AGENTS.md`) and design prototypes (`design/`); completed task T00 checks.
+Checked (how): Run git command and fetch checks, parsed files for structural correctness, audited entire codebase for hardcoded secrets, verified correct "Thriveni" spelling in footer.html.
+Not checked: Netlify branch deploy settings, client-side question delivery, branch protection rules (all owned by Teja).
+Problems or decisions: Old static site holds local dummy key variables for its form validation; new structure operates purely on secured process.
+Next: T01.
 
 ### 2026-11-28, planning, Claude
 Branch: none.
