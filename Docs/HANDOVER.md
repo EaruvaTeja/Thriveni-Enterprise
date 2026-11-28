@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 28 November 2026, by Claude (T01 setup) |
+| Last updated | 28 November 2026, by Claude (T02 design system) |
 | Current task | **T02** (AI): Design system |
-| Next action | Teja reviews and merges T01; AI starts T02 |
-| Task branch | `task/T01-setup` |
-| Blocked by | Teja's review and merge of T01 |
+| Next action | Teja reviews `/styleguide` and merges T02 |
+| Task branch | `task/T02-design-system` |
+| Blocked by | Teja's review and merge of T02 |
 
 **Repo as seen on 28 November 2026:** `main` is the old static site. `Final-production` (staging) points to the same commit. `add-readme` and `seo-phase1` are already merged. No tags. No new-site code yet. After T00, check the real state with `git log` rather than relying on this line.
 
@@ -65,6 +65,14 @@ Not checked:
 Problems or decisions:
 Next:
 ```
+
+### 2026-11-28, T02, Claude (OmniRoute Auto)
+Branch: `task/T02-design-system`
+Done: Implemented complete design system tokens in `app/globals.css`, configured font families (`Bricolage Grotesque`, `Instrument Sans`, `IBM Plex Mono`), built all UI components (`Button`, `Tabs`, `Input`, `Textarea`, `LeaderLine`, `TextControl`, `Section`), and created a temporary interactive `/styleguide` page.
+Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass successfully with zero errors.
+Not checked: Visual verification across mobile and desktop browser by Teja.
+Problems or decisions: Added `"use client"` directive to `/styleguide` page for interactive tab and ripple states.
+Next: T03 (Hero).
 
 ### 2026-11-28, T01, Claude (OmniRoute Auto)
 Branch: `task/T01-setup`
