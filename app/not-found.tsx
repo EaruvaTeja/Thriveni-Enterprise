@@ -1,15 +1,24 @@
-import Link from 'next/link';
+'use client'
+
+import React from 'react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24 text-center">
-      <h2 className="text-3xl font-bold tracking-tighter">404 — Page Not Found</h2>
-      <p className="mt-4 text-soft">This page has moved or doesn&apos;t exist.</p>
-      <div className="mt-8 flex gap-4">
-        <Link href="/" className="underline decoration-green underline-offset-4 hover:text-ink">Home</Link>
-        <Link href="/#services" className="underline decoration-green underline-offset-4 hover:text-ink">Services</Link>
-        <Link href="/#contact" className="underline decoration-green underline-offset-4 hover:text-ink">Contact</Link>
+    <main className="min-h-[100svh] flex flex-col items-center justify-center px-4 py-24 text-center bg-[var(--bg)] text-[var(--ink)]">
+      <div className="max-w-[500px]">
+        <p className="font-mono text-sm text-[var(--soft)] mb-3">404 error</p>
+        <h1 className="font-bricolage text-5xl font-bold tracking-tight mb-4">
+          Page not found
+        </h1>
+        <p className="font-instrument text-[var(--soft)] text-lg mb-8">
+          The page you are looking for does not exist or has been moved.
+        </p>
+        <Button asChild>
+          <Link href="/">Back to home</Link>
+        </Button>
       </div>
     </main>
-  );
+  )
 }
