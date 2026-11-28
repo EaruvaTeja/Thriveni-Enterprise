@@ -1,12 +1,10 @@
 import React from 'react'
+import { ServicesSection } from './services'
 
 export const Sections: React.FC = () => {
   return (
     <>
-      <section id="services" className="min-h-[50vh] border-b border-[var(--line)] py-20 px-[clamp(16px,4vw,40px)] max-w-[1360px] mx-auto">
-        <h2 className="text-3xl font-bold font-bricolage text-[var(--ink)] mb-4">What we do</h2>
-        <p className="text-[var(--soft)] text-lg">Five services from one team. Pick the one you need.</p>
-      </section>
+      <ServicesSection />
 
       <section id="pricing" className="min-h-[50vh] border-b border-[var(--line)] py-20 px-[clamp(16px,4vw,40px)] max-w-[1360px] mx-auto">
         <h2 className="text-3xl font-bold font-bricolage text-[var(--ink)] mb-4">Prices</h2>

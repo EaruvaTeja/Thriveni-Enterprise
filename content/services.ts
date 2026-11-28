@@ -1,0 +1,45 @@
+export interface ServiceItem {
+  id: 'solar' | 'construction' | 'drawings' | 'accounts' | 'websites'
+  name: string
+  line: string
+  includes: string[]
+  isoKey: 'solar' | 'cons' | 'plan' | 'acc' | 'web'
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: 'solar',
+    name: 'Solar',
+    line: 'Rooftop solar designed around your roof.',
+    includes: ['Rooftop systems', 'Net metering', 'Installation', 'Maintenance'],
+    isoKey: 'solar',
+  },
+  {
+    id: 'construction',
+    name: 'Construction',
+    line: 'Homes and buildings, floor by floor.',
+    includes: ['House construction', 'Villas', 'Structural work', 'Turnkey projects'],
+    isoKey: 'cons',
+  },
+  {
+    id: 'drawings',
+    name: 'Drawings',
+    line: 'Plans and AutoCAD drawings, ready to build from.',
+    includes: ['Architectural', 'Structural', 'MEP', '3D modelling'],
+    isoKey: 'plan',
+  },
+  {
+    id: 'accounts',
+    name: 'Accounts',
+    line: 'Tally accounting, kept in order.',
+    includes: ['GST filing', 'Bookkeeping', 'Payroll', 'Accounting support'],
+    isoKey: 'acc',
+  },
+  {
+    id: 'websites',
+    name: 'Websites',
+    line: 'Fast websites that turn visits into enquiries.',
+    includes: ['Business sites', 'Corporate sites', 'Landing pages', 'SEO'],
+    isoKey: 'web',
+  },
+]

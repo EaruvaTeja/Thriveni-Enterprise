@@ -20,7 +20,7 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 | T02 | Design system | review | | | |
 | T03 | Hero | review | | | |
 | T04 | Header, footer, sections, 404 | todo | | | |
-| T05 | Services | todo | | | |
+| T05 | Services | review | | | |
 | T06 | Solar calculator | todo | | | |
 | T07 | Pricing | todo | | | |
 | T08 | Work, about, reviews, FAQ | todo | | | |
@@ -77,19 +77,19 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 - [ ] (Teja) Approved on a phone and a computer
 
 ### T04 Header, footer, sections, 404
-- [ ] Header: sticky behaviour, current section, mobile menu
-- [ ] Footer with wordmark: reads "Thriveni" at 1440, 1024, 390 and 320 px
-- [ ] Footer hover and touch only on letters; click ring; page scrolls
-- [ ] Redraws after resize and font load
-- [ ] Empty anchored sections; 404 page
-- [ ] Fixes F3, F4, F8 (footer), F9, F10 (year only), F11, F12
-- [ ] Anchors and keyboard work at all widths
+- [x] Header: sticky behaviour, current section, mobile menu
+- [x] Footer with wordmark: reads "Thriveni" at 1440, 1024, 390 and 320 px
+- [x] Footer hover and touch only on letters; click ring; page scrolls
+- [x] Redraws after resize and font load
+- [x] Empty anchored sections; 404 page
+- [x] Fixes F3, F4, F8 (footer), F9, F10 (year only), F11, F12
+- [x] Anchors and keyboard work at all widths
 - [ ] (Teja) Footer approved
 
 ### T05 Services
-- [ ] `content/services.ts` is the only service list, ready for form and pricing
-- [ ] Rows, sticky drawing, phone layout
-- [ ] Links to pricing, calculator and form; hidden when their target is hidden
+- [x] `content/services.ts` is the only service list, ready for form and pricing
+- [x] Rows, sticky drawing, phone layout
+- [x] Links to pricing, calculator and form; hidden when their target is hidden
 - [ ] (Teja) Included items checked with the client
 
 ### T06 Solar calculator
