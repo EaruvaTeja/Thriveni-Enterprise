@@ -17,7 +17,7 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 | --- | --- | --- | --- | --- | --- |
 | T00 | Repo preparation and inputs | done | | 28 Nov 2026 | Verified by Teja and Claude |
 | T01 | Project foundation | review | | | |
-| T02 | Design system | todo | | | |
+| T02 | Design system | review | | | |
 | T03 | Hero | todo | | | |
 | T04 | Header, footer, sections, 404 | todo | | | |
 | T05 | Services | todo | | | |
@@ -60,11 +60,11 @@ The single place for task status. What to build is in `PLAN.md`; where work stop
 - [ ] (Teja) Netlify preview serves a blank page
 
 ### T02 Design system
-- [ ] Colour tokens match plan 6.2
-- [ ] Fonts and type styles (6.3)
-- [ ] Buttons, tabs, text control, leader line, inputs, section component (6.4)
-- [ ] Temporary `/styleguide` shows every state
-- [ ] Reduced motion and focus styles
+- [x] Colour tokens match plan 6.2
+- [x] Fonts and type styles (6.3)
+- [x] Buttons, tabs, text control, leader line, inputs, section component (6.4)
+- [x] Temporary `/styleguide` shows every state
+- [x] Reduced motion and focus styles
 
 ### T03 Hero
 - [ ] `lib/iso.ts` and `lib/contour.ts` with tests

@@ -1,0 +1,33 @@
+import React from 'react'
+
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string
+  error?: string
+}
+
+export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ label, error, className = '', id, ...props }, ref) => {
+    const textareaId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined)
+
+    return (
+      <div className="flex flex-col gap-1.5 w-full">
+        {label && (
+          <label htmlFor={textareaId} className="text-sm font-medium text-[var(--soft)] select-none">
+            {label}
+          </label>
+        )}
+        <textarea
+          id={textareaId}
+          ref={ref}
+          className={`w-full min-h-[120px] rounded-[12px] bg-[var(--white)] p-4 text-base text-[var(--ink)] border border-[var(--field-line)] transition-colors duration-200 placeholder:text-[var(--soft)]/50 focus:border-[var(--ink)] focus:outline-2 focus:outline-[var(--ink)] focus:outline-offset-2 resize-y ${
+            error ? 'border-[var(--error)] focus:border-[var(--error)]' : ''
+          } ${className}`}
+          {...props}
+        />
+        {error && <span className="text-xs text-[var(--error)] font-medium">{error}</span>}
+      </div>
+    )
+  }
+)
+
+Textarea.displayName = 'Textarea'

@@ -14,6 +14,22 @@
     --deep: #1D6B45;
     --sun: #F3D597;
     --error: #A52A1D;
+
+    /* Drawing Fills */
+    --draw-top-rest: #F8FAF5;
+    --draw-a-rest: #E6EBE2;
+    --draw-b-rest: #DAE1D7;
+    --draw-win-rest: #DEE6DF;
+    --draw-panel-rest: #8AA297;
+    --draw-door-rest: #6C8377;
+
+    --draw-top-sel: #E3F3E8;
+    --draw-a-sel: #C7E8D2;
+    --draw-b-sel: #AADBBB;
+    --draw-win-sel: #F6FBF7;
+    --draw-panel-sel: #6BAA89;
+    --draw-door-sel: #4F7563;
+    --draw-outline-sel: #2F4A3E;
   }
 }
 
@@ -25,4 +41,38 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-instrument), sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@layer utilities {
+  .bg-bg { background-color: var(--bg); }
+  .bg-paper { background-color: var(--paper); }
+  .bg-white-custom { background-color: var(--white); }
+  .text-ink { color: var(--ink); }
+  .text-soft { color: var(--soft); }
+  .text-green { color: var(--green); }
+  .text-deep { color: var(--deep); }
+  .text-error { color: var(--error); }
+  .border-line { border-color: var(--line); }
+  .border-field { border-color: var(--field-line); }
+  .border-edge { border-color: var(--edge); }
+}
+
+/* Focus styles per plan 6.4 */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
