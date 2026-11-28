@@ -1,0 +1,139 @@
+'use client'
+
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { PRICING_PLANS, ServiceId } from '@/content/pricing'
+import { Tabs } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
+
+const TABS: { id: ServiceId; label: string }[] = [
+  { id: 'solar', label: 'Solar' },
+  { id: 'construction', label: 'Construction' },
+  { id: 'drawings', label: 'Drawings' },
+  { id: 'accounts', label: 'Accounts' },
+  { id: 'websites', label: 'Websites' },
+]
+
+export const PricingSection: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<ServiceId>('solar')
+
+  const currentPlans = PRICING_PLANS.filter((p) => p.service === activeTab)
+
+  return (
+    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--bg)]">
+      <div className="max-w-[1360px] mx-auto px-4 md:px-10">
+        {/* Heading */}
+        <div className="mb-12">
+          <h2 className="font-bricolage text-[clamp(2.4rem,5vw,4rem)] font-bold tracking-tight text-[var(--ink)] m-0">
+            Prices
+          </h2>
+          <p className="mt-3 font-instrument text-lg text-[var(--soft)] max-w-xl">
+            Clear starting points. Your written quote follows a call or site visit.
+          </p>
+        </div>
+
+        {/* Service Tabs */}
+        <div className="mb-12 overflow-x-auto pb-2">
+          <Tabs
+            tabs={TABS}
+            activeTab={activeTab}
+            onChange={(id) => setActiveTab(id as ServiceId)}
+          />
+        </div>
+
+        {/* Quote Sheet */}
+        {currentPlans.length === 0 ? (
+          <div className="bg-[var(--white)] border border-[var(--line)] rounded-3xl p-12 text-center text-[var(--soft)]">
+            Prices are customized for this service. <Link href="#contact" className="underline text-[var(--ink)]">Get a quote</Link>.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentPlans.map((plan) => (
+              <div
+                key={plan.id}
+                className={`relative bg-[var(--white)] border rounded-3xl p-8 flex flex-col justify-between shadow-sm transition-all duration-200 ${
+                  plan.popular
+                    ? 'border-[var(--green)] ring-2 ring-[var(--green)]/20'
+                    : 'border-[var(--line)]'
+                }`}
+              >
+                {plan.popular && (
+                  <span className="absolute -top-3 left-8 px-3 py-0.5 rounded-full bg-[var(--green)] text-[var(--ink)] font-mono text-xs font-bold uppercase tracking-wider">
+                    Popular
+                  </span>
+                )}
+
+                <div>
+                  <h3 className="font-bricolage text-2xl font-bold text-[var(--ink)] m-0 mb-2">
+                    {plan.name}
+                  </h3>
+                  <div className="font-mono text-2xl md:text-3xl font-bold text-[var(--ink)] mb-1">
+                    {plan.confirmed && plan.price !== null ? (
+                      <>
+                        {plan.prefix === 'from' && <span className="text-sm font-normal text-[var(--soft)] mr-1">from</span>}
+                        ₹{plan.price.toLocaleString('en-IN')}
+                        <span className="text-xs font-normal text-[var(--soft)] ml-1">/ {plan.unit}</span>
+                      </>
+                    ) : (
+                      <span className="text-xl font-instrument font-medium text-[var(--soft)]">Get a quote</span>
+                    )}
+                  </div>
+                  {plan.confirmed && plan.gst && (
+                    <p className="font-mono text-xs text-[var(--soft)] mb-6">
+                      GST {plan.gst}
+                    </p>
+                  )}
+
+                  {/* Includes List */}
+                  <div className="mt-6 pt-6 border-t border-[var(--line)]">
+                    <p className="font-instrument font-semibold text-xs text-[var(--soft)] uppercase tracking-wider mb-3">
+                      Includes
+                    </p>
+                    <ul className="list-none p-0 m-0 space-y-2 font-instrument text-sm text-[var(--ink)]">
+                      {plan.includes.map((inc) => (
+                        <li key={inc} className="flex items-start gap-2">
+                          <span className="text-[var(--green)] font-bold">✓</span>
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Excludes List */}
+                  {plan.excludes && plan.excludes.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-[var(--line)]">
+                      <p className="font-instrument font-semibold text-xs text-[var(--soft)] uppercase tracking-wider mb-2">
+                        Not included
+                      </p>
+                      <ul className="list-none p-0 m-0 space-y-1.5 font-instrument text-sm text-[var(--soft)]">
+                        {plan.excludes.map((exc) => (
+                          <li key={exc} className="flex items-start gap-2">
+                            <span className="text-[var(--soft)]">·</span>
+                            <span>{exc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-[var(--line)]">
+                  <Button asChild className="w-full">
+                    <Link href={`#contact?service=${plan.service}&message=Plan:${plan.name}`}>
+                      Get this quote
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Pricing Update Stamp */}
+        <p className="mt-8 font-mono text-xs text-[var(--soft)] text-right">
+          Prices updated November 2026
+        </p>
+      </div>
+    </section>
+  )
+}
