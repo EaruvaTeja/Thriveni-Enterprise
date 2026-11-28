@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #EBEEE8;
+    --paper: #F7F9F5;
+    --white: #FDFEFB;
+    --ink: #0F1D18;
+    --soft: #47564F;
+    --line: rgba(15, 29, 24, 0.14);
+    --field-line: #6F8077;
+    --edge: #4B6358;
+    --green: #62CE8F;
+    --deep: #1D6B45;
+    --sun: #F3D597;
+    --error: #A52A1D;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-instrument), sans-serif;
+}
