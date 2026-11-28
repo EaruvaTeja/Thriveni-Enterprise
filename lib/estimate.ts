@@ -1,0 +1,101 @@
+export function energy(u: number): number {
+  if (u <= 0) return 0;
+  if (u <= 100) {
+    if (u <= 50) {
+      return u * 1.95;
+    } else {
+      return 50 * 1.95 + (u - 50) * 3.10;
+    }
+  } else if (u <= 200) {
+    if (u <= 100) {
+      return u * 3.40;
+    } else {
+      return 100 * 3.40 + (u - 100) * 4.80;
+    }
+  } else {
+    let total = 0;
+    if (u <= 200) {
+      total = u * 5.10;
+    } else {
+      total += 200 * 5.10;
+      const rem1 = u - 200;
+      if (rem1 <= 100) {
+        total += rem1 * 7.70;
+      } else {
+        total += 100 * 7.70;
+        const rem2 = rem1 - 100;
+        if (rem2 <= 100) {
+          total += rem2 * 9.00;
+        } else {
+          total += 100 * 9.00;
+          const rem3 = rem2 - 100;
+          if (rem3 <= 400) {
+            total += rem3 * 9.50;
+          } else {
+            total += 400 * 9.50;
+            const rem4 = rem3 - 400;
+            total += rem4 * 10.00;
+          }
+        }
+      }
+    }
+    return total;
+  }
+}
+
+export function unitsFromBill(bill: number): number {
+  let low = 0;
+  let high = 5000;
+  let ans = 0;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (energy(mid) <= bill) {
+      ans = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return ans;
+}
+
+export function suggestedKw(units: number): number {
+  const kw = Math.ceil((units / 100) * 2) / 2;
+  return Math.min(Math.max(kw, 1), 10);
+}
+
+export function subsidy(kw: number, propertyType: 'home' | 'business'): number {
+  if (propertyType === 'business') return 0;
+  const first2 = Math.min(kw, 2) * 30000;
+  const third = Math.max(0, Math.min(kw - 2, 1)) * 18000;
+  return Math.min(78000, first2 + third);
+}
+
+export interface EstimateResult {
+  kw: number;
+  roofArea: number;
+  savingPerMonth: number;
+  savingPerYear: number;
+  subsidyAmount: number;
+}
+
+export function estimate(
+  units: number,
+  kw: number,
+  propertyType: 'home' | 'business'
+): EstimateResult {
+  const generated = kw * 100;
+  const remaining = Math.max(0, units - generated);
+  const savingPerMonth = energy(units) - energy(remaining);
+  const savingPerYear = savingPerMonth * 12;
+  const subsidyAmount = subsidy(kw, propertyType);
+  const roofArea = kw * 108;
+
+  return {
+    kw,
+    roofArea,
+    savingPerMonth,
+    savingPerYear,
+    subsidyAmount,
+  };
+}
