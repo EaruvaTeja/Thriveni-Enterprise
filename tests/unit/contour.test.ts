@@ -12,4 +12,12 @@ describe("Contour Map Generator (contour.ts)", () => {
     expect(svgContent).toContain('<path class="');
     expect(svgContent).toContain("elv");
   });
+
+  it("has the design's line counts: 15 contour paths (12 thin, 3 thick) and 3 labels", () => {
+    // design/hero.html draws levels 1 to 15; every fourth level is thick and labelled.
+    const svgContent = generateContours();
+    expect(svgContent.match(/<path /g)?.length).toBe(15);
+    expect(svgContent.match(/class="ct2"/g)?.length).toBe(3);
+    expect(svgContent.match(/class="elv"/g)?.length).toBe(3);
+  });
 });

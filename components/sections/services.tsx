@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import { SERVICES, ServiceItem } from '@/content/services'
-import { HouseStage } from '@/components/hero/house-stage'
 import { buttonVariants } from '@/components/ui/button'
 
 export const ServicesSection: React.FC = () => {
@@ -94,19 +93,6 @@ export const ServicesSection: React.FC = () => {
               )
             })}
           </div>
-        </div>
-
-        {/* Right Side: Sticky Drawing Frame */}
-        <div className="sticky top-[100px] h-[480px] hidden md:block border border-[var(--line)] rounded-2xl bg-[var(--white)]/50 p-6 shadow-sm">
-          <HouseStage
-            activeLayer={activeService.isoKey}
-            onSelectLayer={(key) => {
-              const found = SERVICES.find((s) => s.isoKey === key)
-              if (found) setActiveService(found)
-            }}
-            isPaused={true}
-            onTogglePause={() => {}}
-          />
         </div>
       </div>
     </section>

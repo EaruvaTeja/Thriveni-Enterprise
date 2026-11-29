@@ -108,21 +108,22 @@
 
 #### T3.1 Page, drawing and map
 
-- [ ] **T3.1.1** Markup and styles
-  - Proof:
-- [ ] **T3.1.2** House drawing
-  - Proof:
-- [ ] **T3.1.3** Contour map
-  - Proof:
+- [x] **T3.1.1** Markup and styles
+  - Proof: lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 15 passed; e2e 6 passed; shots 8 passed. Hero markup and classes copied from the design; CSS in `components/hero/hero.css`, scoped with `:where(.hero)`. Compare (hero, sandbox config): 1440 6.45%, 1024 5.00%, 390 6.18%, 320 5.52% (limit 0.3%). Drawing, map and Pause are still empty, so these are expected until T3.1.2, T3.1.3 and T3.2. Side by side with the design: headline, text, buttons, call box, tabs and steps match at 1440, 1024, 390, 320 (pictures opened). JavaScript off: headline and tabs render, no sideways scroll. Not checked: keyboard use of tabs and Copy (no behaviour yet, T3.2); reduced motion shows "Pause" where the design shows "Play" (T3.2.2).
+- Note for Teja: `components/layout/header.tsx` is removed; the nav now sits inside the hero as the design has it (plan 8.2). `Work` is not in the nav (F9). The services drawing is removed until T5.1.2.
+- [x] **T3.1.2** House drawing
+  - Proof: `lib/iso.ts` `buildHouse()` ports the design's drawing script (six layers, 104 shapes; the design has the same count). Server-rendered in `components/hero/house-drawing.tsx`. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 21 passed (9 iso tests, including the counts and states); e2e 6 passed; shots 8 passed. `#house` shape count in the browser: built 104, design 104 (no difference in the comparison). JavaScript off: 104 shapes and 6 layers present. Compare (hero, after rebuild): 1440 1.01%, 1024 1.07%, 390 1.58%, 320 1.64%, limit 0.3%. The rest is the contour map and the Pause/Play control (T3.1.3, T3.2.2). Pictures opened at 1440 (built and difference): the house, labels and sun match the design. Not checked: 390 and 320 drawing pictures; the drawing's hover and click (T3.2).
+- [x] **T3.1.3** Contour map
+  - Proof: `lib/contour.ts` (the design's line code, checked line by line) rendered server-side in `components/hero/contour-map.tsx`, with the design's filter. Eraser: `buildEraser()` (103 shapes, no hit circle) in `components/hero/house-drawing.tsx`. Cut-outs and Pause placement in `components/hero/map-cuts.tsx` (client, as plan section 5 lists). lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed (contour: 15 paths, 3 labels; eraser: 103 shapes); e2e 6 passed; shots 8 passed. Compare (hero, after rebuild): 1440 0.02%, 1024 0.03%, 390 0.17%, 320 0.19%, limit 0.3%. The shape counts for `#house`, `#eraser`, `#map` labels and `#map` lines match the design. The only remaining control difference is "Play" (design, reduced motion) vs "Pause" (T3.2.2). Pictures opened at 1440 and 390 (difference): the lines and cut-outs match, and the lines do not cross the drawing or controls. JavaScript off: 15 contour paths and 3 labels show; the eraser stays hidden. Not checked: 1024 and 320 difference pictures; hover and resize by hand.
 
 #### T3.2 Behaviour
 
-- [ ] **T3.2.1** Choosing a layer
-  - Proof:
-- [ ] **T3.2.2** Pause and steps
-  - Proof:
-- [ ] **T3.2.3** Header, ring and call box
-  - Proof:
+- [x] **T3.2.1** Choosing a layer
+  - Proof: `components/hero/hero-motion.tsx` (client) ports the design's pick() and its tab, layer and sun listeners and timers; it moves and highlights the server-rendered drawing. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 13 passed (smoke and controls 6, new `tests/e2e/hero.spec.ts` 7: start, tab click, tab hover, tab focus, sun, auto-cycle stop, Solar lift); shots 8 passed. Mutation check: with the rule "a visitor's choice stops the cycle" removed, the auto-cycle test fails; file restored, rebuilt. Compare (hero): 1440 0.02%, 1024 0.03%, 390 0.17%, 320 0.19%; the only difference is Play/Pause (T3.2.2). Intentional change from the design: the 450 ms start is skipped when the visitor chose first (the design would overwrite the choice). Not checked by hand: the tab row with a keyboard on a phone; reduced motion (T3.2.2).
+- [x] **T3.2.2** Pause and steps
+  - Proof: `components/hero/hero-motion.tsx` (client) adds Pause/Play under the drawing, the step line and the reduced-motion start, in the design's own timings (cycle 5.2 s, steps 2.6 s, start 450 ms; none under reduced motion). Pause stops the layer cycle, the bobbing and the steps; the choice of layer stays. The step line holds while a step is hovered. Bobbing and timers stop while the tab is hidden or the hero is off screen (fix F8). Placement of Pause follows the cut-out through the `hero:layout` event. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 24 passed (includes new `tests/e2e/hero.spec.ts` tests: Pause/Play with Enter from the keyboard, the step line moves and holds on hover, reduced motion starts on Play with no cycle); compare (hero, after rebuild): 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11%, limit 0.3%. The "Play" difference from T3.2.1 is gone. Picture opened at 390 (difference): no red marks on the drawing, the Play label or the steps. Not checked by hand: a real keyboard pass on a phone, JavaScript off (Pause needs JavaScript), and reduced motion in a real operating-system setting (the test sets it in the browser).
+- [x] **T3.2.3** Header, ring and call box
+  - Proof: `components/hero/hero-header.tsx` (client) ports the pill's sliding highlight, the menu (burger, sheet, Escape, a tap outside, a link closes it), the press ripple on buttons, tabs and pill links, and Copy → "Copied" for 1600 ms. `components/effects/click-ring.tsx` (client) is the time-driven ring of plus signs (420 ms to radius 200, not under reduced motion). The call box is server-rendered with the tel link (`data-fix`). A menu link now goes to its section and does not force focus back to the button; Escape still returns focus to the button. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 24 passed (new `tests/e2e/header.spec.ts`: 8 tests for the menu, Escape, tap outside, pill slide, Copy with clipboard, ripple removed, ring pixels on press, call box link). Failure shown: before the fix, the menu test failed with "toBeFocused … Received: inactive" (focus was on the body after a link). Compare (hero): as T3.2.2. Not checked by hand: the sticky header and current-section marker (plan 8.2, F11) are not part of this sub-task and are still open (see the table at the end of this file); a real phone's touch ripple; JavaScript off (menu and Copy need JavaScript).
 
 #### T3.3 Match and approval
 

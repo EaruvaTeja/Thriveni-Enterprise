@@ -1,104 +1,98 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
-export const ClickRing: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+// The ring of dark "+" characters that grows from a press (design/hero.html, plan 9.5).
+// Driven by time (fix F7): it reaches its full size in 420 ms on any screen rate.
+// Not shown with reduced motion. Used by the hero; the footer uses it too (plan section 5).
+
+const CW = 7 // grid cell, px
+const CH = 12
+const RING_MS = 420
+const RING_MAX = 200 // radius, px
+const INK = '15, 29, 24'
+
+export function ClickRing() {
+  const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const canvas = ref.current
+    const hero = canvas?.closest<HTMLElement>('#home') ?? canvas?.parentElement
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !hero || !ctx) return
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
 
-    let animationId: number
-    let rr = -1
-    let rcx = 0
-    let rcy = 0
+    let width = 0
+    let height = 0
+    let origin = { x: 0, y: 0 }
+    let startedAt = 0
+    let radius = -1 // -1 means no ring is showing
+    let frame = 0
+    let running = false
 
-    const updateSize = () => {
-      const parent = canvas.parentElement
-      if (!parent) return
+    const paint = () => {
+      ctx.clearRect(0, 0, width, height)
+      if (radius < 0) return
+      const n = Math.max(10, Math.round(radius * 0.5))
+      ctx.fillStyle = `rgba(${INK}, ${(1 - Math.pow(radius / RING_MAX, 2.4)).toFixed(2)})`
+      for (let j = 0; j < n; j++) {
+        const an = (j / n) * 6.2832
+        const px = Math.round((origin.x + Math.cos(an) * radius) / CW) * CW
+        const py = Math.round((origin.y + Math.sin(an) * radius) / CH) * CH
+        ctx.fillText('+', px, py)
+        ctx.fillText('+', px + 0.5, py) // drawn twice, half a pixel apart, as the design does
+      }
+    }
+
+    const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const w = parent.clientWidth
-      const h = parent.clientHeight
-      canvas.width = w * dpr
-      canvas.height = h * dpr
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * dpr
+      canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.font = '500 11px "IBM Plex Mono", monospace'
       ctx.textBaseline = 'top'
+      paint()
     }
 
-    updateSize()
-    window.addEventListener('resize', updateSize)
-
-    const paint = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      if (rr < 0) return
-      const n = Math.max(10, Math.round(rr * 0.5))
-      const opacity = Math.max(0, 1 - Math.pow(rr / 200, 2.4))
-      ctx.fillStyle = `rgba(15, 29, 24, ${opacity.toFixed(2)})`
-
-      const cw = 7
-      const ch = 12
-
-      for (let j = 0; j < n; j++) {
-        const an = (j / n) * 6.2832
-        const px = Math.round((rcx + Math.cos(an) * rr) / cw) * cw
-        const py = Math.round((rcy + Math.sin(an) * rr) / ch) * ch
-        ctx.fillText('+', px, py)
-        ctx.fillText('+', px + 0.5, py)
-      }
-    }
-
-    const handlePointerDown = (e: PointerEvent) => {
-      const target = e.target as HTMLElement
-      if (target.closest('a, button, .ly') || window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const step = (now: number) => {
+      radius = Math.min(RING_MAX, ((now - startedAt) / RING_MS) * RING_MAX)
+      if (radius >= RING_MAX) {
+        radius = -1
+        running = false
+        paint()
         return
       }
-      const parent = canvas.parentElement
-      if (!parent) return
-      const rect = parent.getBoundingClientRect()
-      rcx = e.clientX - rect.left
-      rcy = e.clientY - rect.top
-      rr = 0
+      paint()
+      frame = requestAnimationFrame(step)
+    }
 
-      let lastTime = performance.now()
-      const animateRing = (currentTime: number) => {
-        const delta = currentTime - lastTime
-        lastTime = currentTime
-        // Speed scaling (F7: ~420ms duration to reach radius 200)
-        rr += (200 / 420) * delta
-        paint()
-        if (rr < 200) {
-          animationId = requestAnimationFrame(animateRing)
-        } else {
-          rr = -1
-          paint()
-        }
+    const onPress = (e: PointerEvent) => {
+      if ((e.target as Element).closest('a,button,.ly')) return
+      const box = hero.getBoundingClientRect()
+      origin = { x: e.clientX - box.left, y: e.clientY - box.top }
+      startedAt = performance.now()
+      radius = 0
+      paint()
+      if (!running) {
+        running = true
+        frame = requestAnimationFrame(step)
       }
-      animationId = requestAnimationFrame(animateRing)
     }
 
-    const parent = canvas.parentElement
-    if (parent) {
-      parent.addEventListener('pointerdown', handlePointerDown)
-    }
+    layout()
+    hero.addEventListener('pointerdown', onPress)
+    window.addEventListener('resize', layout)
+    void document.fonts?.ready.then(layout)
 
     return () => {
-      window.removeEventListener('resize', updateSize)
-      if (parent) {
-        parent.removeEventListener('pointerdown', handlePointerDown)
-      }
-      cancelAnimationFrame(animationId)
+      cancelAnimationFrame(frame)
+      running = false
+      hero.removeEventListener('pointerdown', onPress)
+      window.removeEventListener('resize', layout)
     }
   }, [])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none z-0"
-    />
-  )
+  return <canvas ref={ref} id="ascii" aria-hidden="true" />
 }

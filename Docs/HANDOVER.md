@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T2.1.3 done** (controls). Next: T3 (hero), after Teja merges T2.1.3 into `Final-production` |
-| Next action | Teja merges `task/T2.1.3-controls` into `Final-production`; then the next AI sub-task in T3 is proposed and waits for his OK |
-| Task branch | `task/T2.1.3-controls` (pushed after this commit) |
+| Current sub-task | **T3.2.2 and T3.2.3 done** (Pause and steps; header, ring and call box). Next: T3.3 (match and approval) |
+| Next action | Teja reviews the T3.2 pictures and behaviour on the branch; T3.3.1 is proposed and waits for his OK |
+| Task branch | `task/T3.2-hero-motion` (pushed after these commits) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,44 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.2.2 and T3.2.3 Pause and steps; header, ring and call box
+
+- Pause/Play under the drawing, the step line, the ring, the menu and Copy are ported in `hero-motion.tsx`, `hero-header.tsx` and `click-ring.tsx`. Result: hero compare 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11% (limit 0.3%). e2e 24 passed (new `hero.spec.ts` and `header.spec.ts`).
+- The menu no longer moves focus to the burger after a link is followed. This was a test failure first (focus on the body), then a code change. Escape still returns focus to the burger.
+- Not done, still open: sticky header and current-section marker (plan 8.2, F11) were not in T3.2.3's list. Decide with Teja before T4.2 or in T3.3.1.
+- Footer comparisons fail as expected (`#site-footer` not built yet; task T4.1).
+- Not checked by hand: real phone keyboard and touch; JavaScript off for Pause, menu and Copy.
+- Branch note: the T3.2.1 commit `2415e69` was first made on `task/T3.1-hero-drawing` by mistake; the same commit is on `task/T3.2-hero-motion`. History was not rewritten.
+
+### 29 November 2026: T3.2.1 Choosing a layer
+
+- `components/hero/hero-motion.tsx` ports pick(): layer movement and highlight, tabs (mouse hover, focus, click, aria-pressed), layers and sun (mouse hover and click), description line, 450 ms start, 5200 ms auto-cycle until the visitor chooses. Sync to the eraser and a `hero:layout` event for the cut-outs are included.
+- Intentional change: the 450 ms start is skipped when the visitor chose first.
+- Pause/Play is not wired yet (T3.2.2): the auto-cycle has no pause control yet, and the reduced-motion state is not handled.
+- Tests: `tests/e2e/hero.spec.ts`, 7 tests. The sun test uses `force` on hover because the sun bobs continuously.
+
+### 29 November 2026: T3.1.3 Contour map
+
+- Contour lines and labels server-rendered; eraser and Pause placement and the cut-outs run in `map-cuts.tsx` (client), as the design's place(), placeMotion() and cuts().
+- The eraser is hidden until that component places it; without JavaScript the map shows whole.
+- For T3.2: the eraser copies only transforms, so when a layer moves, the eraser's transforms must be copied too (design sync()). The cut-outs must be recalculated when a tab changes text size (design cuts() runs on every pick). Neither is wired yet.
+- Compare: the only control difference left is "Play" vs "Pause" (T3.2.2).
+
+### 29 November 2026: T3.1.2 House drawing
+
+- `lib/iso.ts` `buildHouse()` ports the design's script: six layers in the design's order, 104 shapes, state after the first selection (Construction). Rendered on the server by `components/hero/house-drawing.tsx`.
+- Removed `components/hero/house-stage.tsx` (the old client drawing was a simpler stand-in). T3.2 adds the behaviour in its own component.
+- Compare after the rebuild: `#house` matches (104 and 104). Remaining differences are the eraser and the map (T3.1.3) and Pause/Play (T3.2.2).
+- Note: the build for compare must be re-run after each change; the compare server serves the last build.
+
+### 29 November 2026: T3.1.1 Hero markup and styles
+
+- Hero is now a server component with the design's markup and class names; CSS copied to `components/hero/hero.css` and scoped with `:where(.hero)`. Fixes F1, F5, F6, F9, F13 applied.
+- Removed `components/layout/header.tsx` (nav now in the hero, plan 8.2). Removed the drawing from services until T5.1.2.
+- Left in place for later sub-tasks, now unused: `house-stage.tsx` (T3.1.2), `contour-map.tsx` (T3.1.3), `call-box.tsx` and `effects/click-ring.tsx` (T3.2.3).
+- New `content/site.ts`: phone and WhatsApp hero link. The WhatsApp number is `[CONFIRM]` (plan 16.3).
+- Compare percentages are high only because the drawing and map are empty; the text and controls match.
 
 ### 29 November 2026: T2.1.3 Controls
 
