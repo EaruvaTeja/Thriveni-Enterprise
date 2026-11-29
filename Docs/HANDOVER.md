@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.1.2 done** (house drawing). Next: T3.1.3 (contour map) |
-| Next action | Teja reviews the T3.1.2 pictures; then T3.1.3 is proposed and waits for his OK |
+| Current sub-task | **T3.1.3 done** (contour map). T3.1 complete. Next: T3.2.1 (choosing a layer) |
+| Next action | Teja reviews the T3.1.3 pictures; then T3.2.1 is proposed and waits for his OK |
 | Task branch | `task/T3.1-hero-drawing` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.1.3 Contour map
+
+- Contour lines and labels server-rendered; eraser and Pause placement and the cut-outs run in `map-cuts.tsx` (client), as the design's place(), placeMotion() and cuts().
+- The eraser is hidden until that component places it; without JavaScript the map shows whole.
+- For T3.2: the eraser copies only transforms, so when a layer moves, the eraser's transforms must be copied too (design sync()). The cut-outs must be recalculated when a tab changes text size (design cuts() runs on every pick). Neither is wired yet.
+- Compare: the only control difference left is "Play" vs "Pause" (T3.2.2).
 
 ### 29 November 2026: T3.1.2 House drawing
 

@@ -1,7 +1,9 @@
 import React from 'react'
 import './hero.css'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_HERO_URL } from '@/content/site'
-import { HouseDrawing } from './house-drawing'
+import { Eraser, HouseDrawing } from './house-drawing'
+import { ContourMap } from './contour-map'
+import { MapCuts } from './map-cuts'
 
 // Markup copied from design/hero.html (plan 7.1): same tags, ids and class names.
 // The drawing, contour map and motion are filled in by T3.1.2, T3.1.3 and T3.2.
@@ -24,9 +26,9 @@ export const Hero: React.FC = () => {
   return (
     <header className="hero" id="home">
       <div className="mapbox" aria-hidden="true">
-        <svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" />
-        <svg id="eraser" viewBox="0 0 760 560" aria-hidden="true" />
-        <div id="cuts" />
+        <ContourMap />
+        <Eraser />
+        <MapCuts />
       </div>
       <canvas id="ascii" aria-hidden="true" />
 

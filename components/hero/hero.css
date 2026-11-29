@@ -11,7 +11,8 @@
 :where(.hero) .mapbox { position: absolute; inset: 0; z-index: -2; animation: fadein 1.6s ease both; }
 :where(.hero) #map { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 0, rgba(0,0,0,.16) 18%, #000 46%); mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 0, rgba(0,0,0,.16) 18%, #000 46%); }
 :where(.hero) .cut { position: absolute; background: var(--bg); }
-:where(.hero) #eraser { position: absolute; pointer-events: none; overflow: visible; }
+/* Hidden until map-cuts.tsx places it. Without JavaScript the map simply shows whole. */
+:where(.hero) #eraser { position: absolute; pointer-events: none; overflow: visible; visibility: hidden; }
 :where(.hero) #eraser * { fill: var(--bg); stroke: var(--bg); stroke-width: 6.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: none; opacity: 1; }
 :where(.hero) #eraser polyline, :where(.hero) #eraser line { fill: none; }
 :where(.hero) #eraser .ly { transition: transform .7s var(--ease); }

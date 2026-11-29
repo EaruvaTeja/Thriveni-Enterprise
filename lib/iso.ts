@@ -202,3 +202,21 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
 
   return out;
 }
+
+const withoutHit = (nodes: ShapeNode[]): ShapeNode[] =>
+  nodes
+    .filter((n) => n.props.className !== "hit")
+    .map((n) => ({ ...n, children: n.children && withoutHit(n.children) }));
+
+/**
+ * The eraser is a copy of the house that blanks the map behind it (plan 9.4).
+ * Like the design's sync(), it copies only the layers' transforms, not their classes,
+ * and it has no hit circle (103 shapes against 104).
+ */
+export function buildEraser(): ShapeNode[] {
+  return buildHouse("cons").map((group) => ({
+    ...group,
+    props: { ...group.props, className: "ly" },
+    children: group.children && withoutHit(group.children),
+  }));
+}

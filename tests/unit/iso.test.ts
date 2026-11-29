@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { P, pts, OX, OY, S, buildHouse, type LayerKey, type ShapeNode } from "../../lib/iso";
+import { P, pts, OX, OY, S, buildEraser, buildHouse, type LayerKey, type ShapeNode } from "../../lib/iso";
 
 const SHAPE_TAGS = ["polygon", "polyline", "line", "circle", "text"];
 const count = (nodes: ShapeNode[]): number =>
@@ -80,5 +80,12 @@ describe("Hero house drawing (buildHouse, ported from design/hero.html)", () => 
     const hit = sun.children![0].children!.find((c) => c.props.className === "hit");
     expect(hit?.tag).toBe("circle");
     expect(hit?.props.r).toBe(30);
+  });
+
+  it("makes the eraser from the house without the hit circle (103 shapes, as the design)", () => {
+    const eraser = buildEraser();
+    expect(count(eraser)).toBe(103);
+    expect(JSON.stringify(eraser)).not.toContain('"hit"');
+    expect(eraser.map((g) => g.props.className)).toEqual(["ly", "ly", "ly", "ly", "ly", "ly"]);
   });
 });
