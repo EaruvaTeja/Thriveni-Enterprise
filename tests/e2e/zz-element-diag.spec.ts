@@ -88,6 +88,14 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     })
   console.log(`DIAG MAP design :: ${await mapOf(design)}`)
   console.log(`DIAG MAP built :: ${await mapOf(built)}`)
+  // Experiment 2: hide only the built page's ring canvas, then compare the map area.
+  const mapBoxOnly = await built.locator('#map').boundingBox()
+  const clipMap = mapBoxOnly ? { x: 0, y: 0, width: 1440, height: 899 } : { x: 0, y: 0, width: 1440, height: 899 }
+  const mapBefore = await diffPercent(scratch, await design.screenshot({ clip: clipMap }), await built.screenshot({ clip: clipMap }))
+  await built.addStyleTag({ content: '#ascii{display:none !important}' })
+  await built.waitForTimeout(300)
+  const mapNoRing = await diffPercent(scratch, await design.screenshot({ clip: clipMap }), await built.screenshot({ clip: clipMap }))
+  console.log(`DIAG MAPAREA before ${mapBefore.toFixed(2)}% withoutBuiltRingCanvas ${mapNoRing.toFixed(2)}%`)
   // Experiment: hide the background map and the ring canvas on both pages, then compare the same blocks.
   for (const page of [design, built]) await page.addStyleTag({ content: '.mapbox,#ascii{visibility:hidden !important}' })
   await design.waitForTimeout(300)
