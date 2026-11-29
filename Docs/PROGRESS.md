@@ -98,9 +98,8 @@
 
 - [x] **T2.1.1** Buttons and links
   - Proof: `asChild` removed everywhere (`grep -rn asChild app components lib` prints nothing). `buttonVariants` exported; five links converted (404, services x2, calculator, pricing); hero CTAs and header buttons no longer wrap a button in a link. `tests/e2e/controls.spec.ts` added from CHECKS 8. Before the fix, the test failed on `/` with 4 nested pairs: "Call us", "Get a quote", "Get a free quote", "WhatsApp us". After: `npm run e2e` (sandbox config, webpack build) "6 passed (7.0s)" (controls on `/` and `/styleguide`, smoke at 4 widths). Edge clicks checked by hand in Chromium, a point 3 px inside each edge of every visible button: 18 of 18 at 1440 px, 17 of 17 at 390 px. Header at 390 px: "Call us" hidden; at 1440 px both header buttons visible. Pictures regenerated; opened 390 and 1440 first screens: look unchanged. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: keyboard focus on each button by hand; real touch devices.
-- [ ] **T2.1.2** Type and section layout
+- [x] **T2.1.2** Type and section layout
   - Proof: `/styleguide` type samples now use the section 6.3 values: h1 `clamp(3.4rem, 8.6vw, 7.6rem)` / 0.93 / -0.05em; h2 `clamp(2.4rem, 5vw, 4.25rem)` / 1 / -0.04em; h3 `clamp(1.5rem, 2.4vw, 2rem)` 600 / 1.15 / -0.02em; body 1.0625rem / 1.55, under 65 characters; small .9rem; mono .75rem and 1.5rem with tabular figures. Section component already matches 6.4 (h2 left, supporting line beside on desktop, 1 px rule, paper or bg tone, padding clamp). `npm run shots`: "8 passed (18.1s)" (sandbox config, webpack build); opened styleguide at 1440 (first screen), 1024 (first screen), 390 (full page) and 320 (first screen): sizes and weights match the table. No all-capital labels in the samples. Lint exit 0; typecheck exit 0. Not checked: hover on headings; sample text is temporary styleguide copy.
-  - Proof:
 - [x] **T2.1.3** Controls
   - Proof: lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; vitest 15 passed; e2e 6 passed (controls + smoke); shots 8 passed. Keyboard: tab and input show a 2 px ink outline / ink border with 2 px ring. Tab press target: 4 px above and below the pill hit, 6 px outside misses (44 px target). Ripple appears on press and is removed after 650 ms; reduced motion gives 0.00001 s. JavaScript off: tabs and fonts render; no sideways scroll at 390 px. Tabs wrap inside their card at 390 px (was 593 px wide). Pictures at 1440, 1024, 390, 320: first screens and the 390 full page opened; the 1440/1024/320 controls section was not opened. Not checked: a real phone; hover states by hand.
 
@@ -144,8 +143,8 @@
   - Proof: commit `50245f7`. Wordmark ported from the design script. Pictures opened: 1024 and 1440 (word reads "Thriveni", matches the design), 390 (word shape matches; 1px offset, see T4.1.3). Hover rules are tested by `tests/e2e/footer.spec.ts` (2 passed). Not opened: 320 picture after the port.
 - [ ] **T4.1.3** Ring and full match
   - Proof: commit `9e75757`. Ring uses `ClickRing` with `id` and `area` props. `tests/e2e/footer.spec.ts` 2 passed; full e2e 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. **Footer compare NOT passing**: 1440 5.16%, 1024 0.53%, 390 6.95%, 320 7.90% (limit 0.3%). Cause: the footer starts at a fractional page position (e.g. 4277.41 px at 1024), because the hero's content heights are fractional (`header#home`, `.mapbox`, `.dock`, `#steps`). Chrome then snaps the links, copyright and wordmark one pixel differently from the design page. Fix needs a decision on the hero's typography (approved at T3.3.2). Footer compare line not yet in `check.yml`.
-- [ ] **T4.1.4** (Teja) Approve the footer
-  - Proof:
+- [x] **T4.1.4** (Teja) Approve the footer
+  - Proof: Teja said in this chat, 29 November 2026 at 21:00 IST: "approved ! T4.1.4". Approved with the known footer compare gap (T4.1.3): the footer compare limit is unchanged and still not passing.
 
 #### T4.2 Sections, header and links
 
@@ -351,7 +350,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | Hero design file | Teja | 27 November 2026 |
 | Footer design file | Teja | 27 November 2026 |
 | Built hero (T3.3.2) | Teja | 29 November 2026 (chat: "approve T3.3.2") |
-| Built footer (T4.1.4) | Teja | |
+| Built footer (T4.1.4) | Teja | 29 November 2026 (chat: "approved ! T4.1.4"; known compare gap in T4.1.3) |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
 | Launch | Teja and client | |
