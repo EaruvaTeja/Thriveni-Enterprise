@@ -3,6 +3,10 @@
 export const PHONE_DISPLAY = '+91 97046 18853'
 export const PHONE_TEL = 'tel:+919704618853'
 
+// Plan section 17: the line under the footer's brand.
+export const FOOTER_TAGLINE =
+  'Thriveni is a Hyderabad team for rooftop solar, construction, drawings, accounts and websites.'
+
 // Plan 16.3. [CONFIRM this number is on WhatsApp]
 const WHATSAPP_NUMBER = '919704618853'
 export const WHATSAPP_HERO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(

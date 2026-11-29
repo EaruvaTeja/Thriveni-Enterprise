@@ -1,0 +1,88 @@
+/*
+ * Copied from design/footer.html (plan 7.1). Every number and colour is the design's.
+ * Changes: rules are prefixed with :where(.foot) so they cannot reach other sections; the
+ * design's :root, body and base reset are left out because app/globals.css provides them;
+ * min-height is removed (fix F4); the Work link is not rendered (fix F9).
+ */
+
+:where(.foot) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 8vw, 104px) 0 calc(clamp(28px, 5vw, 64px) + env(safe-area-inset-bottom, 0px));
+}
+:where(.foot) a { color: inherit; text-decoration: none; }
+:where(.foot) :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+:where(.foot) #ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+:where(.foot) .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+:where(.foot) .ftop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr) auto;
+  grid-template-areas: "brand tag tag" "brand links copy";
+  gap: 30px 24px;
+  align-items: start;
+}
+:where(.foot) .brand {
+  grid-area: brand;
+  justify-self: start;
+  font: 700 2.5rem/1.1 var(--display);
+  letter-spacing: -.04em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(.foot) .brand i {
+  width: 2px;
+  height: 38px;
+  background: repeating-linear-gradient(180deg, var(--green) 0 5px, transparent 5px 8px);
+}
+:where(.foot) .ftag {
+  grid-area: tag;
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--soft);
+  max-width: 28em;
+  text-wrap: balance;
+}
+:where(.foot) .flinks { grid-area: links; display: flex; flex-wrap: wrap; gap: 10px clamp(24px, 2.6vw, 36px); }
+:where(.foot) .flinks a {
+  font-weight: 500;
+  font-size: 1.15rem;
+  padding: 4px 0 2px;
+  border-bottom: 1px solid rgba(15, 29, 24, .26);
+  transition: border-color .15s;
+}
+:where(.foot) .flinks a:hover { border-color: var(--ink); }
+:where(.foot) .fcopy { grid-area: copy; font-size: 1.05rem; color: var(--soft); padding-top: 5px; white-space: nowrap; }
+
+:where(.foot) .fstage { margin-top: clamp(40px, 9vw, 128px); }
+:where(.foot) #fcv {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Without JavaScript the drawn word is not there, so the plain text is shown (plan 17). */
+:where(.foot) .wordmark-fallback { display: none; margin: 0; font: 700 clamp(3rem, 12vw, 10rem)/1 var(--display); letter-spacing: -.05em; }
+:where(.foot) .fstage:not([data-js]) .wordmark-fallback { display: block; }
+:where(.foot) .fstage:not([data-js]) #fcv { display: none; }
+
+@media (max-width: 860px) {
+  :where(.foot) .ftop { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "tag" "links" "copy"; gap: 18px; }
+  :where(.foot) .flinks { gap: 8px 28px; }
+  :where(.foot) .fcopy { padding: 6px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.foot) * { transition: none !important; }
+}
