@@ -88,6 +88,17 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     })
   console.log(`DIAG MAP design :: ${await mapOf(design)}`)
   console.log(`DIAG MAP built :: ${await mapOf(built)}`)
+  // Cut-outs and the Pause control: positions on both pages.
+  const cutsOf = (page: Page) =>
+    page.evaluate(() => {
+      const rects = [...document.querySelectorAll('#cuts .cut, #cuts i, .cut')].map((e) => { const r = e.getBoundingClientRect(); return `${r.x.toFixed(1)},${r.y.toFixed(1)},${r.width.toFixed(1)}x${r.height.toFixed(1)}` })
+      const m = document.getElementById('motion')?.getBoundingClientRect()
+      const er = document.getElementById('eraser')?.getBoundingClientRect()
+      const mapCuts = document.getElementById('cuts')?.outerHTML.slice(0, 200) ?? 'no #cuts'
+      return `cuts=[${rects.join(' ; ')}] motion=${m ? `${m.x.toFixed(1)},${m.y.toFixed(1)},${m.width.toFixed(1)}x${m.height.toFixed(1)}` : 'none'} eraser=${er ? `${er.x.toFixed(1)},${er.y.toFixed(1)},${er.width.toFixed(1)}x${er.height.toFixed(1)}` : 'none'} html=${mapCuts}`
+    })
+  console.log(`DIAG CUTS design :: ${await cutsOf(design)}`)
+  console.log(`DIAG CUTS built :: ${await cutsOf(built)}`)
   // Map fade: opacity and running animations of the background map at capture time.
   const fadeOf = (page: Page) =>
     page.evaluate(() => {
