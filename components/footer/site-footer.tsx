@@ -1,4 +1,5 @@
 import { FOOTER_TAGLINE, PHONE_TEL } from '@/content/site'
+import { AsciiWordmark } from './ascii-wordmark'
 import './footer.css'
 
 // Markup copied from design/footer.html (plan 7.1): same tags, ids and class names.
@@ -27,6 +28,7 @@ export function SiteFooter() {
           <span className="fcopy">&copy; {year} Thriveni</span>
         </div>
         <div className="fstage" id="stage">
+          <AsciiWordmark label={label} />
           <p className="wordmark-fallback">
             Thriveni
             <br />

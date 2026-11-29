@@ -64,7 +64,8 @@
 :where(.foot) .flinks a:hover { border-color: var(--ink); }
 :where(.foot) .fcopy { grid-area: copy; font-size: 1.05rem; color: var(--soft); padding-top: 5px; white-space: nowrap; }
 
-:where(.foot) .fstage { margin-top: clamp(40px, 9vw, 128px); }
+/* The stage sets the mono family so the canvas can read it (canvas cannot read CSS variables). */
+:where(.foot) .fstage { margin-top: clamp(40px, 9vw, 128px); font-family: var(--mono); }
 :where(.foot) #fcv {
   display: block;
   width: 100%;
