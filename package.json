@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint \"**/*.{ts,tsx}\" --ignore-pattern \"design/**\"",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "e2e": "playwright test --pass-with-no-tests"
   },
   "dependencies": {

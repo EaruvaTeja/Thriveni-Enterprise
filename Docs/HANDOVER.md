@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.1.4 done** (packages pinned). Part T1.1 is complete on its sub-task branches and needs Teja's merge before part T1.2 starts |
-| Next action | Teja merges the T1.1 branch chain into Final-production (his step). Then T1.2.1 starts from the merged code |
-| Task branch | `task/T1.1.4-update-packages` (pushed after this commit) |
+| Current sub-task | **T1.2.1 committed, waiting for Teja's break test** (DEVELOPER 7.4). Box unticked until he confirms |
+| Next action | Teja: add one space to `design/hero.html` by hand, run `npm test` (must fail), run `git restore design/`, then tell Claude "T1.2.1 break test done". Then T1.2.2 |
+| Task branch | `task/T1.2.1-design-guard` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.1 Guard the design files
+
+- Merged T1.1 into Final-production (`292fbc2`), checked: contains all five T1.1 commits, code identical to T1.1.4.
+- Added `vitest.config.mjs`, `tests/unit/design.test.ts`, and set the test script to `vitest run` (no more `--passWithNoTests`, so an empty run fails).
+- Waiting on Teja for the break test. The rehearsal was in a throwaway copy.
+
 
 ### 29 November 2026: T1.1.4 Update packages
 
