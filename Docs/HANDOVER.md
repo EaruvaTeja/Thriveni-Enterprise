@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.3.2 approved by Teja** (hero). T3.3.1 done. Next: T4.1.1 to T4.1.3 once T3.3 is merged into Final-production |
+| Current sub-task | **T3.3.2 approved by Teja** (hero). T3.3.1 done; CI hero check green on f3f93ae. Next: T4.1.1 to T4.1.3 once T3.3 is merged into Final-production |
 | Next action | Teja merges `task/T3.3-hero-check` into Final-production (the T4.1 rule needs T3.3.2 in its log). Then Claude starts T4.1.1 to T4.1.3 on `task/T4.1-footer`. Open for Teja: two small marks at 320 px; F11 (sticky header) not built |
 | Task branch | `task/T3.3-hero-check` (pushed with the approval record). Final-production is at `ce24af7` (T3.2 merged) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: CI hero check green
+
+- CI run 46274478265 on f3f93ae passed. Hero compare: 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11%.
+- Cause: text over the background map anti-aliased differently between the built page and the design file in CI. Fix: test-browser flags in `playwright.config.ts` (protected file; Teja's instruction). The webpack build change stays (Teja's choice).
+- Temporary diagnostic files removed in their own commit. The earlier Turbopack theory was wrong for CI.
 
 ### 29 November 2026: CI fix for the hero check
 
