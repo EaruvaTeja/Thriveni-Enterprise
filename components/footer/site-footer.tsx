@@ -1,4 +1,5 @@
 import { FOOTER_TAGLINE, PHONE_TEL } from '@/content/site'
+import { ClickRing } from '@/components/effects/click-ring'
 import { AsciiWordmark } from './ascii-wordmark'
 import './footer.css'
 
@@ -12,6 +13,7 @@ export function SiteFooter() {
 
   return (
     <footer className="foot" id="site-footer">
+      <ClickRing id="ring" area="#site-footer" />
       <div className="wrap">
         <div className="ftop">
           <a className="brand" href="#home">
