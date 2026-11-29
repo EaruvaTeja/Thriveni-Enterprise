@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.1.3 done** (repo clean). Next: T1.1.4 |
-| Next action | Pull branch `task/T1.1.3-clean-repo`, then do T1.1.4 on a new branch from it |
-| Task branch | `task/T1.1.3-clean-repo` (pushed after this commit) |
+| Current sub-task | **T1.1.4 done** (packages pinned). Next: T1.1.5 is not in the plan; next is T1.2.1 (after T0.1.4 and T0.1.5 are done by Teja) |
+| Next action | Pull branch `task/T1.1.4-update-packages`. Check plan section 24 for the next part before starting |
+| Task branch | `task/T1.1.4-update-packages` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.1.4 Update packages
+
+- Ran CHECKS 3 in order. React 19.3.1, Vitest 5.1.2, Playwright 1.63.0, Tailwind and its PostCSS plugin 4.3.5, PostCSS 8.5.34, ESLint 9.39.5, and the type packages as listed in CHECKS 3.
+- Left alone: TypeScript 5.7.2, Next 16.4.6, the newer Playwright and ESLint majors (need approval).
+- Results: lint, typecheck, test (13 passed), build all pass. `npm audit`: 0 vulnerabilities.
+
 
 ### 29 November 2026: T1.1.3 Clean the repo
 
