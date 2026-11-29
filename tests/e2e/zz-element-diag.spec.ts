@@ -62,6 +62,22 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     const p = await diffPercent(scratch, await design.screenshot({ clip }), await built.screenshot({ clip }))
     console.log(`DIAG ELEM ${sel} ${p.toFixed(2)}% box=${Math.round(box.x)},${Math.round(box.y)},${Math.round(box.width)}x${Math.round(box.height)}`)
   }
+  // Computed text styles of the same elements on both pages.
+  const styleOf = (page: Page, sel: string) =>
+    page.evaluate((q) => {
+      const el = document.querySelector(q)
+      if (!el) return 'none'
+      const c = getComputedStyle(el)
+      return [c.fontFamily, c.fontWeight, c.fontSize, c.letterSpacing, c.wordSpacing, c.fontStretch, c.fontVariationSettings, c.fontOpticalSizing, c.fontKerning, c.textRendering, c.lineHeight, c.color].join(' | ')
+    }, sel)
+  for (const sel of ['.nav', '.pill', 'h1', '.sub', '.cta', '.cmd code', '#desc span', '.tab', '#steps li']) {
+    const boxOf = (page: Page) => page.evaluate((q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return r ? `${r.x.toFixed(2)},${r.y.toFixed(2)},${r.width.toFixed(2)}x${r.height.toFixed(2)}` : 'none' }, sel)
+    console.log(`DIAG BOX ${sel} design=${await boxOf(design)} built=${await boxOf(built)}`)
+  }
+  for (const sel of ['.sub', '#desc span', '.tab', '.cmd code']) {
+    console.log(`DIAG STYLE design ${sel} :: ${await styleOf(design, sel)}`)
+    console.log(`DIAG STYLE built  ${sel} :: ${await styleOf(built, sel)}`)
+  }
   // Same text, same spot, same styles on both pages: if the strips differ, the fonts differ.
   const strip = `position:fixed;left:0;top:300px;width:900px;height:120px;background:#fff;color:#000;z-index:9999;padding:8px;`
   const lines = [
