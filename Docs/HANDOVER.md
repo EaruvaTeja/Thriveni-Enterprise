@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.2.1 done** (design guard proved). Next: T1.2.2 (browser checks)
-| Next action | Pull `task/T1.2.2-browser-checks` and continue T1.2.2 |
+| Current sub-task | **T1.2.2 committed, waiting for Teja's PostCSS break test** (DEVELOPER 7.4). Box unticked until he confirms
+| Next action | Teja: rename `postcss.config.mjs` (for example to `.off`), run `npm run e2e` (must show failures), rename it back, then tell Claude "T1.2.2 break test done". Then T1.2.3 (shots)
 | Task branch | `task/T1.2.2-browser-checks` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.2 Browser checks
+
+- Teja confirmed the T1.2.1 break test in chat, so T1.2.1 is ticked (proof: three positions tested in a copy).
+- Added `playwright.config.ts`, `tests/e2e/smoke.spec.ts` (4 widths), and the `e2e` script.
+- Sandbox: `npm run e2e` cannot build here (Turbopack and the font stand-in). The same specs ran against a webpack build: 4 passed. Needs a real run on Teja's machine and on the Netlify preview.
+
 
 ### 29 November 2026: T1.2.1 Guard the design files
 

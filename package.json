@@ -9,7 +9,7 @@
     "lint": "eslint \"**/*.{ts,tsx}\" --ignore-pattern \"design/**\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test --pass-with-no-tests"
+    "e2e": "playwright test tests/e2e"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

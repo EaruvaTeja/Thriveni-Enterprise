@@ -84,7 +84,7 @@
 - [x] **T1.2.1** Guard the design files
   - Proof: `npm run test` exit 0: "Test Files 6 passed (6)", "Tests 15 passed (15)" (13 existing and 2 new design checks). Hashes of `design/hero.html` and `design/footer.html` checked against the fingerprints in the test: both match. Rehearsal in a throwaway copy (not the repo): one added space in `design/hero.html` makes "design/hero.html is unchanged" fail ("Tests 1 failed | 14 passed"). Lint exit 0; typecheck exit 0; build exit 0. Teja confirmed in chat (29 November, 10:05 IST) that the test fails with a space added anywhere in `design/hero.html`; he approved this. Claude also tested in a throwaway copy with one space at the start, middle and end of `design/hero.html`: each gives "Tests 1 failed | 14 passed (15)".
 - [ ] **T1.2.2** Browser checks
-  - Proof:
+  - Proof: `playwright.config.ts` and `tests/e2e/smoke.spec.ts` (4 widths) added; `e2e` script is `playwright test tests/e2e`. Result: 4 passed (6.0s) against a webpack build with the local font stand-in. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Rehearsal in a throwaway copy: PostCSS config moved away and rebuilt: "4 failed" (`position` "static", expected "absolute"). **Sandbox limits, not in the repo:** `npm run e2e` as written fails here because its build uses Turbopack, which cannot use the font stand-in; the same specs were run with the server started from a webpack build. The `npx playwright install chromium` step was not run: the sandbox browser already matches 1.63.0. **Waiting for Teja (DEVELOPER 7.4):** he renames `postcss.config.mjs`, sees the 4 tests fail, renames it back, then confirms here. Box stays unticked until then.
 - [ ] **T1.2.3** Pictures command
   - Proof:
 - [ ] **T1.2.4** Design comparison
