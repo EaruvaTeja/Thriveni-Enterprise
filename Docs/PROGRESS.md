@@ -1,168 +1,316 @@
 # PROGRESS.md: what is done
 
-The single place for task status. What to build is in `PLAN.md`; where work stopped is in `HANDOVER.md`.
+**Version 3.0, 29 November 2026.** The single place for task status. What to build is in `PLAN.md` section 24; where work stopped is in `HANDOVER.md`.
 
-**Status words:** `todo` not started · `doing` in progress · `blocked` waiting (say why) · `review` pushed or ready for Teja · `done` merged. A `done` task may still have open approval boxes; they must be ticked before launch.
+**Status words:** `todo` not started · `doing` in progress · `blocked` waiting (say why) · `review` pushed or ready for Teja · `done` merged into `Final-production` (for T0: all boxes ticked).
 
 **Rules for updating**
-- Tick a box only after checking it. Write "not checked" and why otherwise.
-- Boxes marked **(Teja)** are ticked only by Teja, or by the AI when Teja says he checked them.
+- Tick a sub-task only when its "Done when" (plan 24) is proved, and write the proof on its "Proof" line: command and result, and which pictures were looked at.
+- "Not checked" stays unticked. Write why.
+- Sub-tasks marked **(Teja)** are ticked only when Teja says he did them.
 - Never remove a task or a box. If the plan changes, add a line under "Changes to the plan".
+- The ticks of version 2.1 were reset on 29 November 2026 after the review. Old work counts only when a new sub-task proves it.
 
 ---
 
 ## Overview
 
-| ID | Task | Status | Pull request | Date done | Note |
+| Part | Work | Status | Pull request | Date done | Note |
 | --- | --- | --- | --- | --- | --- |
-| T00 | Repo preparation and inputs | done | | 28 Nov 2026 | Verified by Teja and Claude |
-| T01 | Project foundation | review | | | |
-| T02 | Design system | review | | | |
-| T03 | Hero | review | | | |
-| T04 | Header, footer, sections, 404 | todo | | | |
-| T05 | Services | review | | | |
-| T06 | Solar calculator | todo | | | |
-| T07 | Pricing | todo | | | |
-| T08 | Work, about, reviews, FAQ | todo | | | |
-| T09 | Apps Script | todo | | | |
-| T10 | Lead form and API | todo | | | |
-| T11 | Popup and floating buttons | todo | | | |
-| T12 | Brand files and photos | todo | | | |
-| T13 | SEO, privacy, analytics | todo | | | |
-| T14 | Testing and fixes | todo | | | |
-| T15 | Launch and handover | todo | | | |
+| T0.1 | Repo and tools | todo | | | |
+| T0.2 | Client answers | todo | | | |
+| T1.1 | Styling, fonts and clean-up | todo | | | |
+| T1.2 | Automatic checks | todo | | | |
+| T2.1 | Controls and layout | todo | | | |
+| T3.1 | Page, drawing and map | todo | | | |
+| T3.2 | Behaviour | todo | | | |
+| T3.3 | Match and approval | todo | | | |
+| T4.1 | Footer (rebuild by porting) | todo | | | |
+| T4.2 | Sections, header and links | todo | | | |
+| T5.1 | Services section | todo | | | |
+| T6.1 | Rules and inputs | todo | | | |
+| T6.2 | Look | todo | | | |
+| T7.1 | Pricing section | todo | | | |
+| T8.1 | Content sections | todo | | | |
+| T9.1 | New script on a test sheet | todo | | | |
+| T10.1 | Form and API | todo | | | |
+| T11.1 | Popup and buttons | todo | | | |
+| T12.1 | Brand and images | todo | | | |
+| T13.1 | SEO and privacy | todo | | | |
+| T14.1 | Testing and fixes | todo | | | |
+| T15.1 | Launch and handover | todo | | | |
 
-**Before the build (finished):** hero and footer designs approved (27 November 2026); plan written; these guides written (28 November 2026).
+**Finished before this version:** hero and footer designs approved (27 November 2026); tag `v1-legacy` and `Final-production` set up; no secrets found in the new code (review, 28 November 2026).
 
 ---
 
-## Task checklists
+## Sub-tasks
 
-### T00 Repo preparation and inputs (Teja)
-- [x] (Teja) Tag `v1-legacy` pushed
-- [x] (Teja) `AGENTS.md`, `docs/`, `design/` on `Final-production`, not on `main`
-- [x] (Teja) `design/footer.html` reads "Thriveni" in the browser
-- [ ] (Teja) Branch protection on `main` and `Final-production`
-- [ ] (Teja) Netlify branch deploy for `Final-production`
-- [ ] (Teja) OpenCode loads `AGENTS.md`; safety settings tested
-- [ ] (Teja) Questions sent to the client
-- [x] (Teja) No secrets committed
+### T0 Setup
 
-### T01 Project foundation
-- [x] Old site files removed on the task branch; `docs/`, `design/`, `AGENTS.md` and `opencode.jsonc` (if present) kept
-- [x] Next.js app, TypeScript strict, Tailwind; exact versions pinned
-- [x] Folders of plan section 5
-- [x] Scripts `lint`, `typecheck`, `test`, `build`, `e2e`; `test` and `e2e` pass with no tests yet
-- [x] `netlify.toml`, `.env.example`, `.gitignore` (ignores `.env*` but keeps `.env.example`)
-- [x] `design/` excluded from lint and format
-- [x] Security headers; `noindex` outside production (plan 22)
-- [x] All scripts pass
-- [ ] (Teja) Netlify preview serves a blank page
+#### T0.1 Repo and tools
 
-### T02 Design system
-- [x] Colour tokens match plan 6.2
-- [x] Fonts and type styles (6.3)
-- [x] Buttons, tabs, text control, leader line, inputs, section component (6.4)
-- [x] Temporary `/styleguide` shows every state
-- [x] Reduced motion and focus styles
+- [ ] **T0.1.1** (Teja) Add the version 3.0 files
+  - Proof:
+- [ ] **T0.1.2** (Teja) Protect `main` and `Final-production`
+  - Proof:
+- [ ] **T0.1.3** (Teja) Test site on Netlify
+  - Proof:
+- [ ] **T0.1.4** (Teja) OpenCode safety
+  - Proof:
+- [ ] **T0.1.5** (Teja) Choose the model
+  - Proof:
 
-### T03 Hero
-- [x] `lib/iso.ts` and `lib/contour.ts` with tests
-- [x] Drawing, map and headline render on the server (visible with JavaScript off)
-- [x] Tabs, auto-cycle, sun linked to Solar, Pause/Play, steps strip, call box
-- [x] Shared click ring; no mouse-move effect
-- [x] Header and mobile menu as in the design
-- [x] Fixes F1, F2, F5, F6, F7, F8
-- [x] All acceptance lines of plan 9.7
-- [ ] (Teja) Approved on a phone and a computer
+#### T0.2 Client answers
 
-### T04 Header, footer, sections, 404
-- [x] Header: sticky behaviour, current section, mobile menu
-- [x] Footer with wordmark: reads "Thriveni" at 1440, 1024, 390 and 320 px
-- [x] Footer hover and touch only on letters; click ring; page scrolls
-- [x] Redraws after resize and font load
-- [x] Empty anchored sections; 404 page
-- [x] Fixes F3, F4, F8 (footer), F9, F10 (year only), F11, F12
-- [x] Anchors and keyboard work at all widths
-- [ ] (Teja) Footer approved
+- [ ] **T0.2.1** (Teja) Send the client questions
+  - Proof:
 
-### T05 Services
-- [x] `content/services.ts` is the only service list, ready for form and pricing
-- [x] Rows, sticky drawing, phone layout
-- [x] Links to pricing, calculator and form; hidden when their target is hidden
-- [ ] (Teja) Included items checked with the client
+### T1 Foundation repair
 
-### T06 Solar calculator
-- [ ] `content/solar.ts` with `enabled` and the two verification flags
-- [ ] `lib/estimate.ts`; every row of plan 11.6 and the bill examples pass as unit tests
-- [ ] Inputs, results, roof drawing, messages (11.5)
-- [ ] Works by keyboard
-- [ ] Nothing unverified shows in a production build
-- [ ] Subsidy hides after the end date, checked in the browser (tested with a faked date)
+#### T1.1 Styling, fonts and clean-up
 
-### T07 Pricing
-- [ ] Data model, five tabs, quote sheet, phone layout
-- [ ] Unconfirmed plans show "Get a quote"; no empty tables
-- [ ] "Get this quote" prefills the form (finished in T10)
+- [ ] **T1.1.1** Connect Tailwind
+  - Proof:
+- [ ] **T1.1.2** Fonts and base styles
+  - Proof:
+- [ ] **T1.1.3** Clean the repo
+  - Proof:
+- [ ] **T1.1.4** Update packages
+  - Proof:
 
-### T08 Work, about, reviews, FAQ
-- [ ] Work grid and lightbox
-- [ ] About, reviews, FAQ
-- [ ] Empty sections and their links hidden
-- [ ] No placeholder, marker or invented text visible
+#### T1.2 Automatic checks
 
-### T09 Apps Script
-- [ ] `Code.gs`, `Email.gs`, `Setup.gs`, `appsscript.json` (plan 18.3, 18.4)
-- [ ] No secrets in the code
-- [ ] (Teja) Test sheet and test copy deployed, trigger installed
-- [ ] (Teja) All script tests of plan 18.6 pass; `SIMULATE_NO_QUOTA` removed
-- [ ] (Teja) Test email reads well on a phone
+- [ ] **T1.2.1** Guard the design files
+  - Proof:
+- [ ] **T1.2.2** Browser checks
+  - Proof:
+- [ ] **T1.2.3** Pictures command
+  - Proof:
+- [ ] **T1.2.4** Design comparison
+  - Proof:
+- [ ] **T1.2.5** Robot check on GitHub
+  - Proof:
 
-### T10 Lead form and API
-- [ ] Shared schema; form with all states (15.3)
-- [ ] `/api/lead` with checks and reply codes (18.2)
-- [ ] Turnstile and trap field
-- [ ] Prefill from services, calculator and pricing
-- [ ] Every failure state and the API tests of plan 18.6 pass
-- [ ] (Teja) Netlify variables added for previews and branch deploys
-- [ ] (Teja) One enquiry from the preview: one row, one email
+### T2 Design system repair
+
+#### T2.1 Controls and layout
+
+- [ ] **T2.1.1** Buttons and links
+  - Proof:
+- [ ] **T2.1.2** Type and section layout
+  - Proof:
+- [ ] **T2.1.3** Controls
+  - Proof:
+
+### T3 Hero (rebuild by porting)
+
+#### T3.1 Page, drawing and map
+
+- [ ] **T3.1.1** Markup and styles
+  - Proof:
+- [ ] **T3.1.2** House drawing
+  - Proof:
+- [ ] **T3.1.3** Contour map
+  - Proof:
+
+#### T3.2 Behaviour
+
+- [ ] **T3.2.1** Choosing a layer
+  - Proof:
+- [ ] **T3.2.2** Pause and steps
+  - Proof:
+- [ ] **T3.2.3** Header, ring and call box
+  - Proof:
+
+#### T3.3 Match and approval
+
+- [ ] **T3.3.1** Fixes and full match
+  - Proof:
+- [ ] **T3.3.2** (Teja) Approve the hero
+  - Proof:
+
+### T4 Footer and page frame
+
+#### T4.1 Footer (rebuild by porting)
+
+- [ ] **T4.1.1** Footer layout
+  - Proof:
+- [ ] **T4.1.2** Character wordmark
+  - Proof:
+- [ ] **T4.1.3** Ring and full match
+  - Proof:
+- [ ] **T4.1.4** (Teja) Approve the footer
+  - Proof:
+
+#### T4.2 Sections, header and links
+
+- [ ] **T4.2.1** Section list and 404
+  - Proof:
+- [ ] **T4.2.2** Sticky header
+  - Proof:
+- [ ] **T4.2.3** Mobile menu
+  - Proof:
+- [ ] **T4.2.4** Quote links
+  - Proof:
+
+### T5 Services
+
+#### T5.1 Services section
+
+- [ ] **T5.1.1** One service list
+  - Proof:
+- [ ] **T5.1.2** Drawing for one service
+  - Proof:
+- [ ] **T5.1.3** Rows and links
+  - Proof:
+
+### T6 Solar calculator
+
+#### T6.1 Rules and inputs
+
+- [ ] **T6.1.1** Settings and sums
+  - Proof:
+- [ ] **T6.1.2** Inputs
+  - Proof:
+
+#### T6.2 Look
+
+- [ ] **T6.2.1** Layout and messages
+  - Proof:
+- [ ] **T6.2.2** Roof drawing
+  - Proof:
+
+### T7 Pricing
+
+#### T7.1 Pricing section
+
+- [ ] **T7.1.1** Honest data
+  - Proof:
+- [ ] **T7.1.2** Quote sheet
+  - Proof:
+- [ ] **T7.1.3** Tabs and links
+  - Proof:
+
+### T8 Work, About, Reviews, FAQ
+
+#### T8.1 Content sections
+
+- [ ] **T8.1.1** Work
+  - Proof:
+- [ ] **T8.1.2** About
+  - Proof:
+- [ ] **T8.1.3** Reviews
+  - Proof:
+- [ ] **T8.1.4** FAQ
+  - Proof:
+
+### T9 Apps Script
+
+#### T9.1 New script on a test sheet
+
+- [ ] **T9.1.1** Saving leads
+  - Proof:
+- [ ] **T9.1.2** Email and retries
+  - Proof:
+- [ ] **T9.1.3** Setup
+  - Proof:
+- [ ] **T9.1.4** (Teja) Deploy the test copy
+  - Proof:
+- [ ] **T9.1.5** (Teja) Script tests
+  - Proof:
+
+### T10 Lead form
+
+#### T10.1 Form and API
+
+- [ ] **T10.1.1** Shared rules
+  - Proof:
+- [ ] **T10.1.2** Form
+  - Proof:
+- [ ] **T10.1.3** API route
+  - Proof:
+- [ ] **T10.1.4** Spam protection
+  - Proof:
+- [ ] **T10.1.5** (Teja) Real test enquiry
+  - Proof:
 
 ### T11 Popup and floating buttons
-- [ ] Popup rules of plan 16.1, with a short delay for tests only
-- [ ] Floating buttons (16.2) and WhatsApp link (16.3)
-- [ ] Automated checks for "once only" and form scroll
-- [ ] Nothing covered at 320, 390, 768, 1024, 1440 px
-- [ ] (Teja) WhatsApp logo file supplied
-- [ ] (Teja) Tested on real Android and iPhone with the keyboard open
+
+#### T11.1 Popup and buttons
+
+- [ ] **T11.1.1** Popup rules
+  - Proof:
+- [ ] **T11.1.2** Popup look
+  - Proof:
+- [ ] **T11.1.3** Floating buttons
+  - Proof:
+- [ ] **T11.1.4** Nothing covered
+  - Proof:
+- [ ] **T11.1.5** (Teja) Real phones
+  - Proof:
 
 ### T12 Brand files and photos
-- [ ] Icons, logo file, sharing image (21.1)
-- [ ] Real photos added with alt text and sizes, or sections left hidden
-- [ ] No image above 200 KB; no layout shift
-- [ ] (Teja) Photos supplied with permission
 
-### T13 SEO, privacy, analytics
-- [ ] Metadata, structured data, sitemap, robots, manifest
-- [ ] Redirects of 19.1; old `_redirects` file gone
-- [ ] `/privacy` from Appendix A, linked from forms and footer (F10); no marker or placeholder
-- [ ] Events of 19.3, production only
-- [ ] (Teja) Client approved the privacy text
+#### T12.1 Brand and images
 
-### T14 Testing and fixes
-- [ ] Unit and browser tests of plan 25
-- [ ] `/styleguide` removed
-- [ ] Accessibility and responsive checks (plan 20)
-- [ ] Lighthouse targets (see `DEVELOPER.md` section 13)
-- [ ] (Teja) Real phone checks done
+- [ ] **T12.1.1** Brand files
+  - Proof:
+- [ ] **T12.1.2** Photos
+  - Proof:
 
-### T15 Launch and handover
-- [ ] (Teja) Plan section 25 "Before launch" list complete
-- [ ] (Teja) Live script and production variables ready
-- [ ] (Teja) Released with a merge commit
-- [ ] (Teja) Live test enquiry: row and email
-- [ ] (Teja) Redirects, popup, WhatsApp, call links, analytics checked
-- [ ] (Teja) Old script archived after 48 good hours
-- [ ] (Teja) Client handover done
+### T13 Search, privacy, analytics
+
+#### T13.1 SEO and privacy
+
+- [ ] **T13.1.1** Page details
+  - Proof:
+- [ ] **T13.1.2** Search files
+  - Proof:
+- [ ] **T13.1.3** Privacy page
+  - Proof:
+- [ ] **T13.1.4** Analytics
+  - Proof:
+
+### T14 Quality
+
+#### T14.1 Testing and fixes
+
+- [ ] **T14.1.1** All tests
+  - Proof:
+- [ ] **T14.1.2** Accessibility and sizes
+  - Proof:
+- [ ] **T14.1.3** Speed
+  - Proof:
+- [ ] **T14.1.4** Tidy up
+  - Proof:
+- [ ] **T14.1.5** (Teja) Real phone checks
+  - Proof:
+
+### T15 Launch
+
+#### T15.1 Launch and handover
+
+- [ ] **T15.1.1** (Teja) Before-launch list
+  - Proof:
+- [ ] **T15.1.2** (Teja) Live script and settings
+  - Proof:
+- [ ] **T15.1.3** (Teja) Release
+  - Proof:
+- [ ] **T15.1.4** (Teja) Live test
+  - Proof:
+- [ ] **T15.1.5** (Teja) After 48 hours
+  - Proof:
+
+---
+
+## Chosen AI model (T0.1.5)
+
+| | |
+| --- | --- |
+| Model | |
+| Can it see pictures? | |
+| OpenCode version | |
 
 ---
 
@@ -172,23 +320,23 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 
 | Input | Needed by | Status | Confirmed value or note |
 | --- | --- | --- | --- |
-| Lead service and order | T05, T13 | waiting | |
-| Included items per service | T05 | waiting | |
+| Lead service and order | T5.1, T13.1 | waiting | |
+| Included items per service | T5.1 | waiting | |
 | Quotes free? Step wording | Launch | waiting | |
-| Prices, inclusions, GST | T07 | waiting | |
-| Units per kW, tariff order, net metering | T06 | waiting | |
-| Subsidy check and vendor registration | T06 | waiting | |
-| About text, start year, project count | T08 | waiting | |
-| Work and team photos, permission | T08, T12 | waiting | |
-| Reviews with permission | T08 | waiting | |
-| FAQ approval, response time | T08 | waiting | |
-| Hours, address, areas, WhatsApp number | T08, T11 | waiting | |
-| Email field optional or required | T10 | waiting | |
-| Lead email recipients, developer alert email | T09 | waiting | Set in script properties only |
-| Old sheet column meanings; sheet owner account | T09 | waiting | |
-| Netlify plan | T01 | waiting | |
-| Privacy approval, retention period, contact person | T13, launch | waiting | |
-| English only | T05 | waiting | |
+| Prices, inclusions, GST | T7.1 | waiting | |
+| Units per kW, tariff order, net metering | T6.1 | waiting | |
+| Subsidy check and vendor registration | T6.1 | waiting | |
+| About text, start year, project count | T8.1 | waiting | |
+| Work and team photos, permission | T8.1, T12.1 | waiting | |
+| Reviews with permission | T8.1 | waiting | |
+| FAQ approval, response time | T8.1 | waiting | |
+| Hours, address, areas, WhatsApp number | T8.1, T11.1 | waiting | |
+| Email field optional or required | T10.1 | waiting | |
+| Lead email recipients, developer alert email | T9.1 | waiting | Set in script properties only |
+| Old sheet column meanings; sheet owner account | T9.1 | waiting | |
+| Netlify plan | T1.1 | waiting | |
+| Privacy approval, retention period, contact person | T13.1, launch | waiting | |
+| English only | T5.1 | waiting | |
 
 ---
 
@@ -198,8 +346,8 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | --- | --- | --- |
 | Hero design file | Teja | 27 November 2026 |
 | Footer design file | Teja | 27 November 2026 |
-| Built hero (T03) | Teja | |
-| Built footer (T04) | Teja | |
+| Built hero (T3.3.2) | Teja | |
+| Built footer (T4.1.4) | Teja | |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
 | Launch | Teja and client | |
@@ -208,9 +356,25 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 
 ## Known problems
 
-| Found in | Problem | Status |
+Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the status when the fixing sub-task is proved.
+
+| Problem | Fixed in | Status |
 | --- | --- | --- |
-| Design files | Not yet tested on real phones or Safari | Check in T03, T04 and T14 |
+| Tailwind not connected; page has almost no styles | T1.1.1, T1.1.2 | open |
+| `.env.example` holds values; `tsconfig.tsbuildinfo` committed; packages old | T1.1.3, T1.1.4 | open |
+| No test looks at the screen; browser tests run zero tests | T1.2 | open |
+| Buttons nested in links; many buttons work only on the text | T2.1.1 | open |
+| Hero not ported: drawing, map, tabs, Pause, phone layout | T3 | open |
+| Footer design file overwritten | T0.1.1 | open |
+| Built footer is invented, no character wordmark | T4.1 | open |
+| Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
+| Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | open |
+| Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1 | open |
+| No roof drawing | T6.2.2 | open |
+| Made-up plan inclusions and "Popular" labels | T7.1.1 | open |
+| Form API accepts anything (stub) | T10.1.3 | open |
+| Old README | T14.1.4 | open |
+| Design files not tested on real phones or Safari | T3.3.2, T4.1.4, T14.1.5 | open |
 
 ---
 
@@ -218,5 +382,5 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 
 | Date | Change | Why |
 | --- | --- | --- |
-| 28 November 2026 | Version 2.1: staging branch is `Final-production`; added rules for test-site indexing, form origin check, Netlify variables and Lighthouse on staging | Branch already exists; setup checks |
-| 28 November 2026 | Task needs, reading lists and "Done when" lines corrected; script and API tests split; subsidy date checked in the browser; privacy links move to T13 | Review before first use |
+| 28 November 2026 | Version 2.1: staging branch is `Final-production`; rules for test-site indexing, form origin check, Netlify variables and Lighthouse on staging | Branch already existed; setup checks |
+| 29 November 2026 | Version 3.0: sub-tasks (T1.1.1 style), one commit each; T1 to T7 redone or repaired; automatic design, style and comparison checks; proof required; approvals now block; `Docs/CHECKS.md` added; merge commits instead of squash | Review found T1 to T7 unfinished although reported as passing |

@@ -1,6 +1,6 @@
 # HANDOVER.md: where work stands
 
-Read this first. Rewrite **Now** at the end of every session; add a log entry above the older ones. Keep it short: facts the next session needs. Status of tasks lives in `PROGRESS.md`.
+**Version 3.0, 29 November 2026.** Read this first. Rewrite **Now** at the end of every sub-task; add a log entry above the older ones. Keep it short: facts the next session needs. Status of sub-tasks lives in `PROGRESS.md`.
 
 No keys, URLs of scripts, sheet IDs or customer data in this file.
 
@@ -10,18 +10,16 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 28 November 2026, by Claude (T03 Hero) |
-| Current task | **T03** (AI): Hero |
-| Next action | Teja reviews built hero on computer/phone and merges T03 |
-| Task branch | `task/T03-hero` |
-| Blocked by | Teja's review of T03 |
+| Last updated | 29 November 2026, by Claude (plan version 3.0) |
+| Current sub-task | **T0.1.1** (Teja): add the version 3.0 files |
+| Next action | Teja finishes T0.1 (DEVELOPER 3 to 6), then starts T1.1.1 |
+| Task branch | none yet; T1.1 uses `task/T1.1-styling` |
+| Blocked by | T0.1 |
 
-**Repo as seen on 28 November 2026:** `main` is the old static site. `Final-production` (staging) points to the same commit. `add-readme` and `seo-phase1` are already merged. No tags. No new-site code yet. After T00, check the real state with `git log` rather than relying on this line.
-
-**Start T01 with this message**
+**Start the first AI session with this message** (after T0.1)
 
 ```
-Follow AGENTS.md. Do task T01 only.
+Follow AGENTS.md. Do sub-task T1.1.1 only.
 First tell me your plan, then wait for my OK.
 ```
 
@@ -29,12 +27,14 @@ First tell me your plan, then wait for my OK.
 
 ## Things the next session must know
 
-- The hero and footer in `design/` are **approved**. Port them; do not redesign. Apply the fixes in plan section 7 while building; do not edit the design files.
-- The footer word is **Thriveni**, eight letters. An early draft lost the last "i".
+- **T1 to T7 are being redone or repaired.** At commit `67853be` the page had almost no styles, the hero and footer did not match the approved designs, and several records were wrong. Details: `REVIEW-2026-11-28.md` and plan 4.2.
+- `design/footer.html` was overwritten by mistake in an earlier task. T0.1.1 restores the approved file. **Nobody edits `design/`.**
+- Passing `lint`, `typecheck`, unit tests and `build` does **not** show that the page works. Look at pictures (plan 25).
+- Port the hero and footer by copying (plan 7.1). `npm run compare` fails until they are rebuilt.
+- The footer word is **Thriveni**, eight letters.
 - The popup opens **once** per browser. The floating form button **scrolls** to the form; it opens no dialog.
-- Calculator savings and subsidy stay hidden until verified. Prices stay "Get a quote" until confirmed.
+- Calculator savings and subsidy stay hidden until verified. Prices stay "Get a quote" until confirmed. No made-up inclusions.
 - The old website and old script keep running until launch. Nobody changes them.
-- Design files were checked only in Chromium on a computer, not on real phones or Safari.
 - `Final-production` is staging. `main` is the live site.
 
 ---
@@ -43,7 +43,7 @@ First tell me your plan, then wait for my OK.
 
 | Question | Who | Since |
 | --- | --- | --- |
-| Which OpenCode version is installed (decides the safety settings block)? | Teja | 28 Nov |
+| Which model and OpenCode version are used (T0.1.4, T0.1.5)? | Teja | 28 Nov |
 | Is Thriveni a registered PM Surya Ghar vendor? | Client | 27 Nov |
 | Is +91 97046 18853 on WhatsApp? | Client | 27 Nov |
 | Netlify plan type | Teja | 27 Nov |
@@ -57,14 +57,30 @@ Full list: "Client inputs" in `PROGRESS.md`.
 Newest first. Copy this shape:
 
 ```
-### YYYY-MM-DD, Txx, who (model)
+### YYYY-MM-DD, T1.1.1, who (model)
 Branch:
 Done:
-Checked (how):
+Proof (command, result, pictures looked at):
 Not checked:
 Problems or decisions:
 Next:
 ```
+
+### 2026-11-29, planning, Claude
+Branch: none (files given to Teja to commit).
+Done: plan version 3.0 with sub-tasks, `AGENTS.md`, `CHECKS.md`, reset `PROGRESS.md`, `DEVELOPER.md`; approved footer design file included.
+Proof: the setup steps and check files were run on a copy of commit `67853be` (Linux, stand-in fonts, webpack build); lint and 15 unit tests passed; the style checks passed; the comparison gave 0.00% for identical pages and fails on the current hero, as expected.
+Not checked: Windows, Netlify, GitHub Actions; the new documents have not been used by the AI agent yet.
+Problems or decisions: comparison and design checks added so that "done" can be tested.
+Next: T0.1.1.
+
+### 2026-11-28, review, Claude
+Branch: none. Nothing in the repo was changed.
+Done: reviewed `Final-production` at `67853be`. Full report: `REVIEW-2026-11-28.md`.
+Correction to the entries below: their "all pass" lines are misleading. `e2e` ran **no tests**, nothing checked the screen, Tailwind was not connected, and `design/footer.html` was overwritten in the T04 commit. T04 to T07 have no log entries. The entries are kept as written, as history.
+Next: plan version 3.0.
+
+**Older entries (task numbers of version 2.1)**
 
 ### 2026-11-28, T03, Claude (OmniRoute Auto)
 Branch: `task/T03-hero`
