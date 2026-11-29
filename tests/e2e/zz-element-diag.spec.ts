@@ -62,6 +62,18 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     const p = await diffPercent(scratch, await design.screenshot({ clip }), await built.screenshot({ clip }))
     console.log(`DIAG ELEM ${sel} ${p.toFixed(2)}% box=${Math.round(box.x)},${Math.round(box.y)},${Math.round(box.width)}x${Math.round(box.height)}`)
   }
+  // Experiment: hide the background map and the ring canvas on both pages, then compare the same blocks.
+  for (const page of [design, built]) await page.addStyleTag({ content: '.mapbox,#ascii{visibility:hidden !important}' })
+  await design.waitForTimeout(300)
+  const wholeHidden = await diffPercent(scratch, await design.screenshot(), await built.screenshot())
+  console.log(`DIAG HIDDEN WHOLE ${wholeHidden.toFixed(2)}`)
+  for (const sel of ['.sub', '#desc', '.tabs', '.cmd', '#steps']) {
+    const box = await built.locator(sel).first().boundingBox()
+    if (!box) continue
+    const clip = { x: Math.max(0, box.x), y: Math.max(0, box.y), width: box.width, height: box.height }
+    const p = await diffPercent(scratch, await design.screenshot({ clip }), await built.screenshot({ clip }))
+    console.log(`DIAG HIDDEN ELEM ${sel} ${p.toFixed(2)}%`)
+  }
   // Computed text styles of the same elements on both pages.
   const styleOf = (page: Page, sel: string) =>
     page.evaluate((q) => {
