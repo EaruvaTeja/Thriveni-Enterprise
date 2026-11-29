@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.1.4 done** (packages pinned). Next: T1.1.5 is not in the plan; next is T1.2.1 (after T0.1.4 and T0.1.5 are done by Teja) |
-| Next action | Pull branch `task/T1.1.4-update-packages`. Check plan section 24 for the next part before starting |
+| Current sub-task | **T1.1.4 done** (packages pinned). Part T1.1 is complete on its sub-task branches and needs Teja's merge before part T1.2 starts |
+| Next action | Teja merges the T1.1 branch chain into Final-production (his step). Then T1.2.1 starts from the merged code |
 | Task branch | `task/T1.1.4-update-packages` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
