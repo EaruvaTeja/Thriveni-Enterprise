@@ -62,6 +62,32 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     const p = await diffPercent(scratch, await design.screenshot({ clip }), await built.screenshot({ clip }))
     console.log(`DIAG ELEM ${sel} ${p.toFixed(2)}% box=${Math.round(box.x)},${Math.round(box.y)},${Math.round(box.width)}x${Math.round(box.height)}`)
   }
+  // The background map: geometry, filter settings and size on both pages.
+  const mapOf = (page: Page) =>
+    page.evaluate(() => {
+      const svg = document.querySelector('#map') as SVGSVGElement | null
+      if (!svg) return 'none'
+      const paths = [...svg.querySelectorAll('path')]
+      const dAll = paths.map((p) => p.getAttribute('d') ?? '').join('|')
+      let h = 0
+      for (let i = 0; i < dAll.length; i++) h = (h * 31 + dAll.charCodeAt(i)) >>> 0
+      const f = svg.querySelector('filter')
+      const turb = f?.querySelector('feTurbulence')
+      const r = svg.getBoundingClientRect()
+      const c = getComputedStyle(svg)
+      const ids = [...document.querySelectorAll('[id="pc"]')].length
+      return [
+        `paths=${paths.length}`, `dHash=${h}`, `dLen=${dAll.length}`,
+        `viewBox=${svg.getAttribute('viewBox')}`, `par=${svg.getAttribute('preserveAspectRatio')}`,
+        `rect=${r.x.toFixed(2)},${r.y.toFixed(2)},${r.width.toFixed(2)}x${r.height.toFixed(2)}`,
+        `filter=${f ? [...f.attributes].map((a) => a.name + '=' + a.value).join(' ') : 'none'}`,
+        `turb=${turb ? [...turb.attributes].map((a) => a.name + '=' + a.value).join(' ') : 'none'}`,
+        `filterRefs=${[...svg.querySelectorAll('[filter]')].map((e) => e.getAttribute('filter')).join(',')}`,
+        `pcIds=${ids}`, `css=${c.opacity}/${c.mixBlendMode}/${c.transform}/${c.width}x${c.height}`,
+      ].join(' ; ')
+    })
+  console.log(`DIAG MAP design :: ${await mapOf(design)}`)
+  console.log(`DIAG MAP built :: ${await mapOf(built)}`)
   // Experiment: hide the background map and the ring canvas on both pages, then compare the same blocks.
   for (const page of [design, built]) await page.addStyleTag({ content: '.mapbox,#ascii{visibility:hidden !important}' })
   await design.waitForTimeout(300)
