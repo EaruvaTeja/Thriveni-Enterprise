@@ -77,3 +77,53 @@ test('choosing Solar lifts it and leaves the layers below it in place', async ({
   await expect.poll(() => offset('acc')).toBe('translateY(0px)')
   await expect.poll(() => offset('plan')).toBe('translateY(-20px)')
 })
+
+// T3.2.2: Pause/Play under "Accounts", the step line and reduced motion.
+test('Pause stops the cycle, the bobbing and the steps; Play resumes; Enter works from the keyboard', async ({ page }) => {
+  await openHome(page)
+  const motion = page.locator('#motion')
+  await motion.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#motion b')).toHaveText('Play')
+  await expect(motion).toHaveAttribute('aria-label', 'Play animation')
+  await expect(page.locator('#house')).toHaveClass(/\bnomo\b/)
+
+  // No change of layer for longer than one cycle period, and the step line stays put.
+  const track = () => page.locator('.track').evaluate((el) => (el as HTMLElement).style.width)
+  const stepLine = await track()
+  await page.waitForTimeout(5600)
+  await expect(pressed(page)).toHaveText('Construction')
+  expect(await track()).toBe(stepLine)
+
+  await motion.press('Enter')
+  await expect(page.locator('#motion b')).toHaveText('Pause')
+  await expect(page.locator('#house')).not.toHaveClass(/\bnomo\b/)
+})
+
+test('the step line moves on, and holds while a step is hovered', async ({ page }) => {
+  await openHome(page)
+  const width = () => page.locator('.track').evaluate((el) => parseFloat((el as HTMLElement).style.width))
+  const first = await width()
+  await expect.poll(width, { timeout: 4000 }).toBeGreaterThan(first)
+
+  await page.locator('#steps li').nth(2).hover()
+  await expect(page.locator('#steps li.on span')).toHaveText('Clear written quote')
+  await page.waitForTimeout(3000)
+  await expect(page.locator('#steps li.on span')).toHaveText('Clear written quote')
+
+  await page.mouse.move(5, 5)
+  await expect(page.locator('#steps li.on span')).not.toHaveText('Clear written quote', { timeout: 4000 })
+})
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('starts on Play, with no cycle and no bobbing', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(page.locator('#motion b')).toHaveText('Play')
+    await expect(page.locator('#house')).toHaveClass(/\bnomo\b/)
+    await expect(pressed(page)).toHaveText('Construction')
+    await page.waitForTimeout(5600)
+    await expect(pressed(page)).toHaveText('Construction')
+  })
+})

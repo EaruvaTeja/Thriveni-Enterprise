@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.2.1 done** (choosing a layer). Next: T3.2.2 (Pause and steps) |
-| Next action | Teja reviews T3.2.1; then T3.2.2 is proposed and waits for his OK |
-| Task branch | `task/T3.1-hero-drawing` (pushed after this commit) |
+| Current sub-task | **T3.2.2 and T3.2.3 done** (Pause and steps; header, ring and call box). Next: T3.3 (match and approval) |
+| Next action | Teja reviews the T3.2 pictures and behaviour on the branch; T3.3.1 is proposed and waits for his OK |
+| Task branch | `task/T3.2-hero-motion` (pushed after these commits) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,15 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.2.2 and T3.2.3 Pause and steps; header, ring and call box
+
+- Pause/Play under the drawing, the step line, the ring, the menu and Copy are ported in `hero-motion.tsx`, `hero-header.tsx` and `click-ring.tsx`. Result: hero compare 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11% (limit 0.3%). e2e 24 passed (new `hero.spec.ts` and `header.spec.ts`).
+- The menu no longer moves focus to the burger after a link is followed. This was a test failure first (focus on the body), then a code change. Escape still returns focus to the burger.
+- Not done, still open: sticky header and current-section marker (plan 8.2, F11) were not in T3.2.3's list. Decide with Teja before T4.2 or in T3.3.1.
+- Footer comparisons fail as expected (`#site-footer` not built yet; task T4.1).
+- Not checked by hand: real phone keyboard and touch; JavaScript off for Pause, menu and Copy.
+- Branch note: the T3.2.1 commit `2415e69` was first made on `task/T3.1-hero-drawing` by mistake; the same commit is on `task/T3.2-hero-motion`. History was not rewritten.
 
 ### 29 November 2026: T3.2.1 Choosing a layer
 
