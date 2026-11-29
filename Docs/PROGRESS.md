@@ -72,8 +72,8 @@
 
 - [x] **T1.1.1** Connect Tailwind
   - Proof: `npm run lint` exit 0; `npm run typecheck` exit 0; `npm run build` passes (webpack, sandbox font stand-in; Google Fonts not reachable here). Built CSS `.next/static/css/6ad96faf2988c93e.css` = 34,581 bytes (over 20 KB). Body background rgb(235, 238, 232) = `--bg`. Pictures opened at 1440 and 390 px: styled, old hero (not yet ported). Not checked: 1024 and 320 px pictures, `npm test`, `npm run e2e`, `npm run shots` (not available yet, from T1.2.1 to T1.2.3).
-- [ ] **T1.1.2** Fonts and base styles
-  - Proof:
+- [x] **T1.1.2** Fonts and base styles
+  - Proof: `npm run lint` exit 0; `npm run typecheck` exit 0; `npm run build` passes (webpack, local font stand-in). In Chromium at 1440 px: h1 computed as Bricolage Grotesque, body and paragraph as Instrument Sans, `.font-mono` as IBM Plex Mono; all three font files loaded. Picture opened at 1440: headline now in Bricolage. Not checked: 390, 1024, 320 px pictures; `npm test`, `e2e`, `shots` not available yet.
 - [ ] **T1.1.3** Clean the repo
   - Proof:
 - [ ] **T1.1.4** Update packages

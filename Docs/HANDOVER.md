@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.1.1 done** (Tailwind connected). Next: T1.1.2 |
-| Next action | Pull branch `task/T1.1.1-connect-tailwind`, then do T1.1.2 on a new branch from it |
-| Task branch | `task/T1.1.1-connect-tailwind` (pushed after this commit) |
+| Current sub-task | **T1.1.2 done** (fonts and base styles). Next: T1.1.3 |
+| Next action | Pull branch `task/T1.1.2-fonts-base`, then do T1.1.3 on a new branch from it |
+| Task branch | `task/T1.1.2-fonts-base` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.1.2 Fonts and base styles
+
+- Fonts now use the variable names from CHECKS 2 (`--ff-*`). Font classes sit on `<html>`. `@theme inline` added. Body rule and `::selection` replaced.
+- Renamed uses: `components/hero/house-stage.tsx` (`var(--font-mono)` to `var(--mono)`, same as the approved design file) and `components/layout/section.tsx` (`font-bricolage`). The styleguide uses `font-bricolage` too.
+- Build used the same local font stand-in as T1.1.1.
+
 
 ### 29 November 2026: T1.1.1 Connect Tailwind
 

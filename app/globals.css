@@ -2,8 +2,20 @@
 /* the browser test uses this class to prove Tailwind is connected */
 @source inline("sr-only");
 
+@theme inline {
+  --font-sans: var(--ff-instrument), system-ui, sans-serif;
+  --font-instrument: var(--ff-instrument), system-ui, sans-serif;
+  --font-bricolage: var(--ff-bricolage), 'Arial Narrow', sans-serif;
+  --font-mono: var(--ff-plex), ui-monospace, Menlo, monospace;
+}
+
 @layer base {
   :root {
+    --display: var(--ff-bricolage), 'Arial Narrow', system-ui, sans-serif;
+    --body: var(--ff-instrument), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: var(--ff-plex), ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    color-scheme: light;
     --bg: #EBEEE8;
     --paper: #F7F9F5;
     --white: #FDFEFB;
@@ -40,11 +52,16 @@ html {
 }
 
 body {
+  margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-instrument), sans-serif;
-  margin: 0;
-  padding: 0;
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #BFEBCF;
+  color: var(--ink);
 }
 
 /* Focus styles per plan 6.4 */

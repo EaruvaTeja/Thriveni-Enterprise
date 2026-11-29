@@ -22,7 +22,7 @@ export default function StyleguidePage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-24">
       <div className="max-w-[1360px] mx-auto px-[clamp(16px,4vw,40px)] pt-16">
-        <h1 className="text-4xl font-bold font-[family-name:var(--font-bricolage)] mb-4">
+        <h1 className="text-4xl font-bold font-bricolage mb-4">
           Thriveni Enterprise · Design System Styleguide
         </h1>
         <p className="text-[var(--soft)] mb-12">
@@ -31,7 +31,7 @@ export default function StyleguidePage() {
 
         {/* Colours */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 font-[family-name:var(--font-bricolage)]">Colour Tokens</h2>
+          <h2 className="text-2xl font-bold mb-6 font-bricolage">Colour Tokens</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             {[
               { name: '--bg', val: '#EBEEE8' },
@@ -56,15 +56,15 @@ export default function StyleguidePage() {
 
         {/* Typography */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 font-[family-name:var(--font-bricolage)]">Typography</h2>
+          <h2 className="text-2xl font-bold mb-6 font-bricolage">Typography</h2>
           <div className="space-y-4 bg-[var(--paper)] p-8 rounded-2xl border border-[var(--line)]">
-            <h1 className="text-5xl font-bold font-[family-name:var(--font-bricolage)]">
+            <h1 className="text-5xl font-bold font-bricolage">
               Hero h1 heading (Bricolage Grotesque)
             </h1>
-            <h2 className="text-3xl font-bold font-[family-name:var(--font-bricolage)]">
+            <h2 className="text-3xl font-bold font-bricolage">
               Section h2 heading
             </h2>
-            <h3 className="text-xl font-semibold font-[family-name:var(--font-bricolage)]">
+            <h3 className="text-xl font-semibold font-bricolage">
               h3 Subheading
             </h3>
             <p className="text-base text-[var(--ink)] leading-relaxed">
@@ -78,7 +78,7 @@ export default function StyleguidePage() {
 
         {/* Buttons & Tabs */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 font-[family-name:var(--font-bricolage)]">Controls & Tabs</h2>
+          <h2 className="text-2xl font-bold mb-6 font-bricolage">Controls & Tabs</h2>
           <div className="flex flex-wrap gap-6 items-center mb-8">
             <Button variant="primary">Get a free quote</Button>
             <Button variant="secondary">WhatsApp us</Button>
@@ -91,7 +91,7 @@ export default function StyleguidePage() {
 
         {/* Inputs & Textareas */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 font-[family-name:var(--font-bricolage)]">Form Controls</h2>
+          <h2 className="text-2xl font-bold mb-6 font-bricolage">Form Controls</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
             <Input label="Your Name" placeholder="Enter full name" />
             <Input label="Mobile Number" placeholder="10-digit number" error="Enter a 10-digit mobile number" />
@@ -103,7 +103,7 @@ export default function StyleguidePage() {
 
         {/* Leader Line & Text Control */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 font-[family-name:var(--font-bricolage)]">Leader Line & Text Control</h2>
+          <h2 className="text-2xl font-bold mb-6 font-bricolage">Leader Line & Text Control</h2>
           <div className="space-y-6 max-w-xl bg-[var(--paper)] p-8 rounded-2xl border border-[var(--line)]">
             <LeaderLine label="Rooftop solar · 3 kW system" />
             <div>
