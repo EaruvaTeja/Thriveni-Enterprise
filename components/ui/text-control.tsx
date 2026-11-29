@@ -15,7 +15,7 @@ export const TextControl: React.FC<TextControlProps> = ({ href, children, classN
     >
       <span>{children}</span>
       <span className="absolute bottom-0 left-0 h-[2px] w-full bg-[var(--green)]" />
-      <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--ink)] transition-all duration-300 group-hover:w-full" />
+      <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--ink)] transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
     </Link>
   )
 }

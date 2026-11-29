@@ -10,7 +10,7 @@ export const LeaderLine: React.FC<LeaderLineProps> = ({ label, className = '' })
     <div className={`flex items-center gap-2 w-full font-mono text-xs text-[var(--soft)] ${className}`}>
       <span className="h-1.5 w-1.5 rounded-full bg-[var(--edge)] shrink-0" />
       <span className="h-[1px] flex-grow border-t border-dashed border-[var(--edge)]" />
-      <span className="shrink-0 uppercase tracking-wider">{label}</span>
+      <span className="shrink-0">{label}</span>
     </div>
   )
 }

@@ -64,6 +64,22 @@ body {
   color: var(--ink);
 }
 
+/* Press ripple per plan 6.4 (added by Tabs on press) */
+.rp {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(98, 206, 143, 0.5);
+  transform: scale(0);
+  animation: rp 0.65s var(--ease) forwards;
+  pointer-events: none;
+}
+@keyframes rp {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
 /* Focus styles per plan 6.4 */
 :focus-visible {
   outline: 2px solid var(--ink);

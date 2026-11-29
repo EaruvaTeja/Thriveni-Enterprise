@@ -19,7 +19,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           id={textareaId}
           ref={ref}
-          className={`w-full min-h-[120px] rounded-[12px] bg-[var(--white)] p-4 text-base text-[var(--ink)] border border-[var(--field-line)] transition-colors duration-200 placeholder:text-[var(--soft)]/50 focus:border-[var(--ink)] focus:outline-2 focus:outline-[var(--ink)] focus:outline-offset-2 resize-y ${
+          className={`w-full min-h-[120px] rounded-[12px] bg-[var(--white)] p-4 text-base text-[var(--ink)] border border-[var(--field-line)] transition-colors duration-200 placeholder:text-[var(--soft)]/50 focus:outline-none focus:border-[var(--ink)] focus-visible:ring-2 focus-visible:ring-[var(--ink)] resize-y ${
             error ? 'border-[var(--error)] focus:border-[var(--error)]' : ''
           } ${className}`}
           {...props}

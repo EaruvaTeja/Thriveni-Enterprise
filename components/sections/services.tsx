@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { SERVICES, ServiceItem } from '@/content/services'
 import { HouseStage } from '@/components/hero/house-stage'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 
 export const ServicesSection: React.FC = () => {
   const [activeService, setActiveService] = useState<ServiceItem>(SERVICES[0])
@@ -83,12 +83,12 @@ export const ServicesSection: React.FC = () => {
 
                   {/* Action triggers */}
                   <div className="flex flex-wrap gap-3 mt-2">
-                    <Button variant="secondary" size="header" asChild>
-                      <a href="#pricing">See prices</a>
-                    </Button>
-                    <Button variant="primary" size="header" asChild>
-                      <a href={`#contact?service=${service.id}`}>Ask about this</a>
-                    </Button>
+                    <a href="#pricing" className={buttonVariants({ variant: "secondary", size: "header" })}>
+                      See prices
+                    </a>
+                    <a href={`#contact?service=${service.id}`} className={buttonVariants({ variant: "primary", size: "header" })}>
+                      Ask about this
+                    </a>
                   </div>
                 </div>
               )

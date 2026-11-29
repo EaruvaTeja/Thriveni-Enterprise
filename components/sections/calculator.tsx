@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { suggestedKw, estimate, energy, unitsFromBill } from '@/lib/estimate'
 import { solarConfig } from '@/content/solar'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 
 export const CalculatorSection: React.FC = () => {
   const [property, setProperty] = useState<'home' | 'business'>('home')
@@ -221,9 +221,9 @@ export const CalculatorSection: React.FC = () => {
           </div>
 
           <div className="mt-8">
-            <Button asChild className="w-full">
-              <a href={quoteMailLink}>Get an exact quote</a>
-            </Button>
+            <a href={quoteMailLink} className={buttonVariants({ className: "w-full" })}>
+              Get an exact quote
+            </a>
           </div>
 
           {/* Informational footnotes messages */}
