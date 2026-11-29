@@ -56,6 +56,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 29 November 2026: CI fix for the hero check
+
+- First CI run on the PR failed the hero compare (1.56% to 6.05%). Cause: Turbopack build names the fonts differently from the design. Checked locally with a Turbopack build (5.6% to 9.0% fail) and with the webpack build (0.00% to 0.11% pass).
+- Fix: `package.json` build is `next build --webpack` (Teja chose it). Lint, typecheck, unit (23) and e2e (27) pass locally.
+- Not checked yet: the GitHub run for this commit.
+
 ### 29 November 2026: T3.3.2 Hero approved by Teja
 
 - Teja approved the hero in chat: "approve T3.3.2" (after comparing the preview). Recorded in PROGRESS (Approvals table) with his words.
