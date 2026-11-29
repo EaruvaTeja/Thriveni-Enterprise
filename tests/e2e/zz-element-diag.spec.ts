@@ -88,6 +88,15 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     })
   console.log(`DIAG MAP design :: ${await mapOf(design)}`)
   console.log(`DIAG MAP built :: ${await mapOf(built)}`)
+  // Map fade: opacity and running animations of the background map at capture time.
+  const fadeOf = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.querySelector('.mapbox') as HTMLElement | null
+      const anims = document.getAnimations().map((a) => `${(a.effect as KeyframeEffect)?.target && ((a.effect as KeyframeEffect).target as Element).className} ${a.playState} t=${Math.round(Number(a.currentTime))}`)
+      return `opacity=${el ? getComputedStyle(el).opacity : 'none'} anims=${anims.length} [${anims.slice(0, 4).join(' ; ')}] now=${Math.round(performance.now())}`
+    })
+  console.log(`DIAG FADE design :: ${await fadeOf(design)}`)
+  console.log(`DIAG FADE built :: ${await fadeOf(built)}`)
   // Experiment 2: hide only the built page's ring canvas, then compare the map area.
   const mapBoxOnly = await built.locator('#map').boundingBox()
   const clipMap = mapBoxOnly ? { x: 0, y: 0, width: 1440, height: 899 } : { x: 0, y: 0, width: 1440, height: 899 }
