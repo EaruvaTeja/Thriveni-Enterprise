@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T2.1.3 done** (controls). Next: T3 (hero), after Teja merges T2.1.3 into `Final-production` |
-| Next action | Teja merges `task/T2.1.3-controls` into `Final-production`; then the next AI sub-task in T3 is proposed and waits for his OK |
-| Task branch | `task/T2.1.3-controls` (pushed after this commit) |
+| Current sub-task | **T3.1.1 done** (hero markup and styles). Next: T3.1.2 (house drawing) |
+| Next action | Teja reviews the T3.1.1 pictures; then T3.1.2 is proposed and waits for his OK |
+| Task branch | `task/T3.1-hero-drawing` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.1.1 Hero markup and styles
+
+- Hero is now a server component with the design's markup and class names; CSS copied to `components/hero/hero.css` and scoped with `:where(.hero)`. Fixes F1, F5, F6, F9, F13 applied.
+- Removed `components/layout/header.tsx` (nav now in the hero, plan 8.2). Removed the drawing from services until T5.1.2.
+- Left in place for later sub-tasks, now unused: `house-stage.tsx` (T3.1.2), `contour-map.tsx` (T3.1.3), `call-box.tsx` and `effects/click-ring.tsx` (T3.2.3).
+- New `content/site.ts`: phone and WhatsApp hero link. The WhatsApp number is `[CONFIRM]` (plan 16.3).
+- Compare percentages are high only because the drawing and map are empty; the text and controls match.
 
 ### 29 November 2026: T2.1.3 Controls
 

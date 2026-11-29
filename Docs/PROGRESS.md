@@ -108,8 +108,9 @@
 
 #### T3.1 Page, drawing and map
 
-- [ ] **T3.1.1** Markup and styles
-  - Proof:
+- [x] **T3.1.1** Markup and styles
+  - Proof: lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 15 passed; e2e 6 passed; shots 8 passed. Hero markup and classes copied from the design; CSS in `components/hero/hero.css`, scoped with `:where(.hero)`. Compare (hero, sandbox config): 1440 6.45%, 1024 5.00%, 390 6.18%, 320 5.52% (limit 0.3%). Drawing, map and Pause are still empty, so these are expected until T3.1.2, T3.1.3 and T3.2. Side by side with the design: headline, text, buttons, call box, tabs and steps match at 1440, 1024, 390, 320 (pictures opened). JavaScript off: headline and tabs render, no sideways scroll. Not checked: keyboard use of tabs and Copy (no behaviour yet, T3.2); reduced motion shows "Pause" where the design shows "Play" (T3.2.2).
+- Note for Teja: `components/layout/header.tsx` is removed; the nav now sits inside the hero as the design has it (plan 8.2). `Work` is not in the nav (F9). The services drawing is removed until T5.1.2.
 - [ ] **T3.1.2** House drawing
   - Proof:
 - [ ] **T3.1.3** Contour map
