@@ -36,7 +36,7 @@ export const ServicesSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="relative border-b border-[var(--line)] bg-[var(--bg)] px-[clamp(16px,4vw,40px)] py-[clamp(48px,8vh,96px)]"
+      className="relative border-b border-[var(--line)] bg-[var(--paper)] px-[clamp(16px,4vw,40px)] py-[clamp(48px,8vh,96px)]"
     >
       <div className="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_48%] gap-12 items-start">
         {/* Left Side: Service Rows */}

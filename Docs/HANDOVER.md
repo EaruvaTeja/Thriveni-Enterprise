@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T4.1 footer, partly done**: T4.1.1 ticked; T4.1.2 and T4.1.3 code pushed but not ticked (footer compare failing). Next: Teja's decision on the hero's fractional heights |
-| Next action | Teja merges `task/T4.1-footer` to test locally. Decide: (1) accept the footer with the known compare gap, or (2) send the hero's fractional heights to design review. Until then T4.1.2 and T4.1.3 stay unticked |
-| Task branch | `task/T4.1-footer` at `9e75757` (pushed). Not in Final-production yet |
+| Current sub-task | **T4.2.1 done** on `task/T4.2-shell` (section list, About and Contact headings, 404). Footer approved by Teja (T4.1.4). Next: T4.2.2 sticky header |
+| Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
+| Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T4.1.4 footer approved; T4.2.1 section list and 404
+
+- Teja approved the footer in chat. Recorded in `T4.1.4: record footer approval` (commit `8665843`).
+- T4.2.1: `SECTIONS` in `content/site.ts`; About (heading only) and Contact (heading, Call, WhatsApp) added; 404 page now says "This page has moved." with Home, Services and Contact.
+- Proof: `tests/e2e/sections.spec.ts` 3 tests; full e2e 32 passed after a rebuild; typecheck and lint 0 errors.
+- Footer compare after the new sections: 1440 0.00%, 1024 0.01%, 390 6.95%, 320 8.53%. The fractional offset changes with the sections above; it is not a fix.
+- Open: Pricing and About are both paper tone (plan 8.1 table). Teja to confirm or ask for a change.
 
 ### 29 November 2026: T4.1 footer code pushed; compare still failing
 

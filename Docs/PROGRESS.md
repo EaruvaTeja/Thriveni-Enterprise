@@ -150,8 +150,8 @@
 
 #### T4.2 Sections, header and links
 
-- [ ] **T4.2.1** Section list and 404
-  - Proof:
+- [x] **T4.2.1** Section list and 404
+  - Proof: `tests/e2e/sections.spec.ts` (3 tests) and full e2e 32 passed (sandbox, rebuilt first). Header, menu and footer `#` links all resolve to sections; `/this-page-does-not-exist` returns 404 and shows "This page has moved." with Home, Services and Contact. `content/site.ts` has `SECTIONS`; About and Contact added (heading only; Contact has Call and WhatsApp). Tones per 8.1: Services and Pricing changed to paper. Hero compare 0.00 / 0.00 / 0.10 / 0.11%. Footer compare now 0.00% at 1440, 0.01% at 1024, 6.95% at 390, 8.53% at 320 (still failing at 390 and 320; the fractional offset moved with the new sections). Not checked: pictures of the new About and Contact sections.
 - [ ] **T4.2.2** Sticky header
   - Proof:
 - [ ] **T4.2.3** Mobile menu

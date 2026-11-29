@@ -20,7 +20,7 @@ export const PricingSection: React.FC = () => {
   const currentPlans = PRICING_PLANS.filter((p) => p.service === activeTab)
 
   return (
-    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--bg)]">
+    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--paper)]">
       <div className="max-w-[1360px] mx-auto px-4 md:px-10">
         {/* Heading */}
         <div className="mb-12">
