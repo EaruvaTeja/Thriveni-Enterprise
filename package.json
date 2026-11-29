@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test tests/e2e",
-    "shots": "playwright test tests/shots"
+    "shots": "playwright test tests/shots",
+    "compare": "playwright test tests/visual"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
