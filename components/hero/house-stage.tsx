@@ -85,10 +85,10 @@ export const HouseStage: React.FC<HouseStageProps> = ({
             #house .dot { fill: var(--bg); stroke: var(--edge); stroke-width: 1; }
             #house .sun { fill: var(--sun); stroke: var(--edge); stroke-width: 1.15; }
             #house .hit { fill: transparent; stroke: none; cursor: pointer; }
-            #house .tx { font-family: var(--font-mono); fill: var(--edge); }
+            #house .tx { font-family: var(--mono); fill: var(--edge); }
             #house .lbl { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 3; }
             #house .dotl { fill: var(--bg); stroke: var(--edge); stroke-width: 1.2; stroke-dasharray: none; transition: fill 0.3s; }
-            #house .lb { font: 500 12px var(--font-mono); fill: var(--soft); transition: fill 0.2s; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+            #house .lb { font: 500 12px var(--mono); fill: var(--soft); transition: fill 0.2s; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
             #house .ly { cursor: pointer; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s; }
             #house .ly.dim { opacity: 0.56; }
             #house .ly.on polygon, #house .ly.on polyline:not(.pl) { stroke: #2F4A3E; }

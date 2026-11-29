@@ -11,10 +11,12 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T0.1.1** (Teja): add the version 3.0 files |
-| Next action | Teja finishes T0.1 (DEVELOPER 3 to 6), then starts T1.1.1 |
-| Task branch | none yet; T1.1 uses `task/T1.1-styling` |
-| Blocked by | T0.1 |
+| Current sub-task | **T1.1.4 done** (packages pinned). Part T1.1 is complete on its sub-task branches and needs Teja's merge before part T1.2 starts |
+| Next action | Teja merges the T1.1 branch chain into Final-production (his step). Then T1.2.1 starts from the merged code |
+| Task branch | `task/T1.1.4-update-packages` (pushed after this commit) |
+| Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
+
+---
 
 **Start the first AI session with this message** (after T0.1)
 
@@ -53,6 +55,33 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.1.4 Update packages
+
+- Ran CHECKS 3 in order. React 19.3.1, Vitest 5.1.2, Playwright 1.63.0, Tailwind and its PostCSS plugin 4.3.5, PostCSS 8.5.34, ESLint 9.39.5, and the type packages as listed in CHECKS 3.
+- Left alone: TypeScript 5.7.2, Next 16.4.6, the newer Playwright and ESLint majors (need approval).
+- Results: lint, typecheck, test (13 passed), build all pass. `npm audit`: 0 vulnerabilities.
+
+
+### 29 November 2026: T1.1.3 Clean the repo
+
+- `.env.example` had real-looking values (including a test secret). Now only the six names, nothing after `=`.
+- `tsconfig.tsbuildinfo` no longer tracked. The file stays on disk and is now ignored. `.gitignore` adds `*.tsbuildinfo` and `proof/`.
+
+
+### 29 November 2026: T1.1.2 Fonts and base styles
+
+- Fonts now use the variable names from CHECKS 2 (`--ff-*`). Font classes sit on `<html>`. `@theme inline` added. Body rule and `::selection` replaced.
+- Renamed uses: `components/hero/house-stage.tsx` (`var(--font-mono)` to `var(--mono)`, same as the approved design file) and `components/layout/section.tsx` (`font-bricolage`). The styleguide uses `font-bricolage` too.
+- Build used the same local font stand-in as T1.1.1.
+
+
+### 29 November 2026: T1.1.1 Connect Tailwind
+
+- Installed `@tailwindcss/postcss@4.3.5`, added `postcss.config.mjs`, `@source inline("sr-only")`, removed the `@layer utilities` block, changed the privacy page class.
+- Build needs Google Fonts. Sandbox has no access, so the build used a local font stand-in (`NEXT_FONT_GOOGLE_MOCKED_RESPONSES`, outside the repo). Teja builds on Netlify and his PC, so this does not change the repo.
+- `npm run test`, `e2e`, `shots` do not exist yet (T1.2). Their proof comes later.
+
 
 Newest first. Copy this shape:
 

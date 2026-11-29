@@ -70,14 +70,14 @@
 
 #### T1.1 Styling, fonts and clean-up
 
-- [ ] **T1.1.1** Connect Tailwind
-  - Proof:
-- [ ] **T1.1.2** Fonts and base styles
-  - Proof:
-- [ ] **T1.1.3** Clean the repo
-  - Proof:
-- [ ] **T1.1.4** Update packages
-  - Proof:
+- [x] **T1.1.1** Connect Tailwind
+  - Proof: `npm run lint` exit 0; `npm run typecheck` exit 0; `npm run build` passes (webpack, sandbox font stand-in; Google Fonts not reachable here). Built CSS `.next/static/css/6ad96faf2988c93e.css` = 34,581 bytes (over 20 KB). Body background rgb(235, 238, 232) = `--bg`. Pictures opened at 1440 and 390 px: styled, old hero (not yet ported). Not checked: 1024 and 320 px pictures, `npm test`, `npm run e2e`, `npm run shots` (not available yet, from T1.2.1 to T1.2.3).
+- [x] **T1.1.2** Fonts and base styles
+  - Proof: `npm run lint` exit 0; `npm run typecheck` exit 0; `npm run build` passes (webpack, local font stand-in). In Chromium at 1440 px: h1 computed as Bricolage Grotesque, body and paragraph as Instrument Sans, `.font-mono` as IBM Plex Mono; all three font files loaded. Picture opened at 1440: headline now in Bricolage. Not checked: 390, 1024, 320 px pictures; `npm test`, `e2e`, `shots` not available yet.
+- [x] **T1.1.3** Clean the repo
+  - Proof: `git ls-files | grep -i tsbuildinfo` prints nothing (exit 1, none tracked). `.env.example` holds six names, each with nothing after `=`; `grep -E "=.+" .env.example` prints nothing. `.gitignore` adds `*.tsbuildinfo` and `proof/`. Lint exit 0; typecheck exit 0; build passes. No visible change, so no pictures. Not available yet: `npm test`, `e2e`, `shots`.
+- [x] **T1.1.4** Update packages
+  - Proof: CHECKS 3 run in order; `package.json` shows react and react-dom 19.3.1, vitest 5.1.2, @playwright/test 1.63.0, tailwindcss and @tailwindcss/postcss 4.3.5, postcss 8.5.34, eslint 9.39.5, @types/node 24.19.4, @types/react 19.3.3, @types/react-dom 19.3.0. `npm run lint` exit 0; `npm run typecheck` exit 0; `npm run test` exit 0: "Test Files 5 passed (5)", "Tests 13 passed (13)"; `npm run build` exit 0. `npm audit`: 0 vulnerabilities (0 high, 0 critical). No visible change, so no pictures. Not available yet: `npm run e2e`, `shots`. Playwright newer than 1.63.0 and ESLint 9 major changes not touched (need Teja's approval).
 
 #### T1.2 Automatic checks
 

@@ -26,7 +26,7 @@ export const Section: React.FC<SectionProps> = ({
     >
       <div className="max-w-[1360px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[var(--line)] mb-12">
-          <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold tracking-[-0.04em] leading-[1.0] font-[family-name:var(--font-bricolage)] text-[var(--ink)]">
+          <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold tracking-[-0.04em] leading-[1.0] font-bricolage text-[var(--ink)]">
             {title}
           </h2>
           {subtitle && (

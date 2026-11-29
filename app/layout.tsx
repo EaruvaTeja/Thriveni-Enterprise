@@ -4,22 +4,21 @@ import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-bricolage",
+  axes: ["opsz"],
+  variable: "--ff-bricolage",
   display: "swap",
 });
 
 const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-instrument",
+  variable: "--ff-instrument",
   display: "swap",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--ff-plex",
   display: "swap",
 });
 
@@ -40,12 +39,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
-      <body
-        className={`${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable} font-sans antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`scroll-smooth ${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
