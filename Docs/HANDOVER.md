@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.3.1 written, proof recorded, box not ticked**: 9.7 line "motion and hover look the same, by eye" still needs Teja. Next: T3.3.2 (Teja: "hero approved") |
-| Next action | Teja opens the preview and compares the hero with `design/hero.html` on a phone and a computer (T3.3.2). Teja decides on the two small marks at 320 px and on F11 (sticky header) |
-| Task branch | `task/T3.3-hero-check` (pushed after this commit). Final-production is at `ce24af7` (T3.2 merged) |
+| Current sub-task | **T3.3.2 approved by Teja** (hero). T3.3.1 done. Next: T4.1.1 to T4.1.3 once T3.3 is merged into Final-production |
+| Next action | Teja merges `task/T3.3-hero-check` into Final-production (the T4.1 rule needs T3.3.2 in its log). Then Claude starts T4.1.1 to T4.1.3 on `task/T4.1-footer`. Open for Teja: two small marks at 320 px; F11 (sticky header) not built |
+| Task branch | `task/T3.3-hero-check` (pushed with the approval record). Final-production is at `ce24af7` (T3.2 merged) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.3.2 Hero approved by Teja
+
+- Teja approved the hero in chat: "approve T3.3.2" (after comparing the preview). Recorded in PROGRESS (Approvals table) with his words.
+- T3.3.1 box ticked: its by-eye motion check is covered by his approval.
+- Next: T4.1 needs T3.3 in Final-production (merge by Teja). Not started yet.
 
 ### 29 November 2026: T3.3.1 Fixes and full match (not ticked)
 
