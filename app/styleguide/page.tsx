@@ -101,6 +101,7 @@ export default function StyleguidePage() {
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
             <Input label="Your Name" placeholder="Enter full name" />
             <Input label="Mobile Number" placeholder="10-digit number" error="Enter a 10-digit mobile number" />
+            <Input label="Focused (shown as it looks when selected)" placeholder="Enter full name" className="border-[var(--ink)] ring-2 ring-[var(--ink)]" />
             <div className="md:col-span-2">
               <Textarea label="Message or requirements" placeholder="Tell us what you need..." />
             </div>

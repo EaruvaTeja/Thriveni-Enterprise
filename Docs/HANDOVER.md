@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T2.1.2 done** (type and section layout). Next: T2.1.3 (controls) |
-| Next action | Pull `task/T2.1.3-controls` and continue T2.1.3 |
-| Task branch | `task/T2.1.2-type-layout` (pushed after this commit) |
+| Current sub-task | **T2.1.3 done** (controls). Next: T3 (hero), after Teja merges T2.1.3 into `Final-production` |
+| Next action | Teja merges `task/T2.1.3-controls` into `Final-production`; then the next AI sub-task in T3 is proposed and waits for his OK |
+| Task branch | `task/T2.1.3-controls` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T2.1.3 Controls
+
+- Input focus: keyboard focus shows an ink border and 2 px ring (verified after Tab to the input; an earlier false reading came from Tab presses that never reached the input).
+- Tab touch area: the 44 px extension was clipped by `overflow-hidden` on the button. Removed it; the ripple now sits in its own clipped layer (`data-ripple-clip`). Measured: 4 px outside the pill hits, 6 px misses.
+- Tab row wraps inside its card at narrow widths (it was 593 px wide at 390 px and caused sideways scroll on /styleguide).
+- Ripple on press (`'use client'` in tabs.tsx). Note for Teja: plan section 5 lists the client components, and Button is not on it, so Button has no ripple yet.
+- Proof is in PROGRESS.md. Not checked: real phone, hover by hand.
 
 ### 29 November 2026: T2.1.2 Type and section layout
 

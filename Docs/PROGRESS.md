@@ -101,8 +101,8 @@
 - [ ] **T2.1.2** Type and section layout
   - Proof: `/styleguide` type samples now use the section 6.3 values: h1 `clamp(3.4rem, 8.6vw, 7.6rem)` / 0.93 / -0.05em; h2 `clamp(2.4rem, 5vw, 4.25rem)` / 1 / -0.04em; h3 `clamp(1.5rem, 2.4vw, 2rem)` 600 / 1.15 / -0.02em; body 1.0625rem / 1.55, under 65 characters; small .9rem; mono .75rem and 1.5rem with tabular figures. Section component already matches 6.4 (h2 left, supporting line beside on desktop, 1 px rule, paper or bg tone, padding clamp). `npm run shots`: "8 passed (18.1s)" (sandbox config, webpack build); opened styleguide at 1440 (first screen), 1024 (first screen), 390 (full page) and 320 (first screen): sizes and weights match the table. No all-capital labels in the samples. Lint exit 0; typecheck exit 0. Not checked: hover on headings; sample text is temporary styleguide copy.
   - Proof:
-- [ ] **T2.1.3** Controls
-  - Proof:
+- [x] **T2.1.3** Controls
+  - Proof: lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; vitest 15 passed; e2e 6 passed (controls + smoke); shots 8 passed. Keyboard: tab and input show a 2 px ink outline / ink border with 2 px ring. Tab press target: 4 px above and below the pill hit, 6 px outside misses (44 px target). Ripple appears on press and is removed after 650 ms; reduced motion gives 0.00001 s. JavaScript off: tabs and fonts render; no sideways scroll at 390 px. Tabs wrap inside their card at 390 px (was 593 px wide). Pictures at 1440, 1024, 390, 320: first screens and the 390 full page opened; the 1440/1024/320 controls section was not opened. Not checked: a real phone; hover states by hand.
 
 ### T3 Hero (rebuild by porting)
 
