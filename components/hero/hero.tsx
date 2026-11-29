@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
 import { CallBox } from "./call-box";
 import { ContourMap } from "./contour-map";
@@ -66,11 +66,11 @@ export const Hero: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link href="#contact">
-              <Button variant="primary">Get a free quote</Button>
+            <Link href="#contact" className={buttonVariants({ variant: "primary" })}>
+              Get a free quote
             </Link>
-            <Link href="https://wa.me/919704618853" target="_blank" rel="noopener noreferrer">
-              <Button variant="secondary">WhatsApp us</Button>
+            <Link href="https://wa.me/919704618853" target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary" })}>
+              WhatsApp us
             </Link>
           </div>
 

@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { PRICING_PLANS, ServiceId } from '@/content/pricing'
 import { Tabs } from '@/components/ui/tabs'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 
 const TABS: { id: ServiceId; label: string }[] = [
   { id: 'solar', label: 'Solar' },
@@ -118,11 +118,9 @@ export const PricingSection: React.FC = () => {
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-[var(--line)]">
-                  <Button asChild className="w-full">
-                    <Link href={`#contact?service=${plan.service}&message=Plan:${plan.name}`}>
-                      Get this quote
-                    </Link>
-                  </Button>
+                  <Link href={`#contact?service=${plan.service}&message=Plan:${plan.name}`} className={buttonVariants({ className: "w-full" })}>
+                    Get this quote
+                  </Link>
                 </div>
               </div>
             ))}

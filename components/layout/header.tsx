@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,15 +37,11 @@ export const Header: React.FC = () => {
 
         {/* Right CTA / Burger */}
         <div className="justify-self-end flex items-center gap-2">
-          <Link href="tel:+919704618853" className="hidden sm:inline-flex">
-            <Button variant="secondary" size="header">
-              Call us
-            </Button>
+          <Link href="tel:+919704618853" className={`max-sm:hidden ${buttonVariants({ variant: "secondary", size: "header" })}`}>
+            Call us
           </Link>
-          <Link href="#contact">
-            <Button variant="primary" size="header">
-              Get a quote
-            </Button>
+          <Link href="#contact" className={buttonVariants({ variant: "primary", size: "header" })}>
+            Get a quote
           </Link>
           <button
             type="button"

@@ -96,8 +96,8 @@
 
 #### T2.1 Controls and layout
 
-- [ ] **T2.1.1** Buttons and links
-  - Proof:
+- [x] **T2.1.1** Buttons and links
+  - Proof: `asChild` removed everywhere (`grep -rn asChild app components lib` prints nothing). `buttonVariants` exported; five links converted (404, services x2, calculator, pricing); hero CTAs and header buttons no longer wrap a button in a link. `tests/e2e/controls.spec.ts` added from CHECKS 8. Before the fix, the test failed on `/` with 4 nested pairs: "Call us", "Get a quote", "Get a free quote", "WhatsApp us". After: `npm run e2e` (sandbox config, webpack build) "6 passed (7.0s)" (controls on `/` and `/styleguide`, smoke at 4 widths). Edge clicks checked by hand in Chromium, a point 3 px inside each edge of every visible button: 18 of 18 at 1440 px, 17 of 17 at 390 px. Header at 390 px: "Call us" hidden; at 1440 px both header buttons visible. Pictures regenerated; opened 390 and 1440 first screens: look unchanged. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: keyboard focus on each button by hand; real touch devices.
 - [ ] **T2.1.2** Type and section layout
   - Proof:
 - [ ] **T2.1.3** Controls
