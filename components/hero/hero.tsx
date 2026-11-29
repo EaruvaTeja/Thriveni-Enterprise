@@ -4,6 +4,7 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_HERO_URL } from '@/content/site'
 import { Eraser, HouseDrawing } from './house-drawing'
 import { ContourMap } from './contour-map'
 import { MapCuts } from './map-cuts'
+import { HeroMotion } from './hero-motion'
 
 // Markup copied from design/hero.html (plan 7.1): same tags, ids and class names.
 // The drawing, contour map and motion are filled in by T3.1.2, T3.1.3 and T3.2.
@@ -126,6 +127,7 @@ export const Hero: React.FC = () => {
           ))}
         </ol>
       </div>
+      <HeroMotion />
     </header>
   )
 }

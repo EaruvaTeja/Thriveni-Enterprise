@@ -78,6 +78,7 @@ export const MapCuts: React.FC = () => {
 
     layout()
     window.addEventListener('resize', layout)
+    window.addEventListener('hero:layout', layout) // a tab changes the description's size
     const observer = new ResizeObserver(layout)
     observer.observe(hero)
     observer.observe(stage)
@@ -85,6 +86,7 @@ export const MapCuts: React.FC = () => {
 
     return () => {
       window.removeEventListener('resize', layout)
+      window.removeEventListener('hero:layout', layout)
       observer.disconnect()
     }
   }, [])

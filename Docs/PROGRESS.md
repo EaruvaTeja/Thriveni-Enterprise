@@ -118,8 +118,8 @@
 
 #### T3.2 Behaviour
 
-- [ ] **T3.2.1** Choosing a layer
-  - Proof:
+- [x] **T3.2.1** Choosing a layer
+  - Proof: `components/hero/hero-motion.tsx` (client) ports the design's pick() and its tab, layer and sun listeners and timers; it moves and highlights the server-rendered drawing. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 13 passed (smoke and controls 6, new `tests/e2e/hero.spec.ts` 7: start, tab click, tab hover, tab focus, sun, auto-cycle stop, Solar lift); shots 8 passed. Mutation check: with the rule "a visitor's choice stops the cycle" removed, the auto-cycle test fails; file restored, rebuilt. Compare (hero): 1440 0.02%, 1024 0.03%, 390 0.17%, 320 0.19%; the only difference is Play/Pause (T3.2.2). Intentional change from the design: the 450 ms start is skipped when the visitor chose first (the design would overwrite the choice). Not checked by hand: the tab row with a keyboard on a phone; reduced motion (T3.2.2).
 - [ ] **T3.2.2** Pause and steps
   - Proof:
 - [ ] **T3.2.3** Header, ring and call box

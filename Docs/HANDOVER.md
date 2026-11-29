@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.1.3 done** (contour map). T3.1 complete. Next: T3.2.1 (choosing a layer) |
-| Next action | Teja reviews the T3.1.3 pictures; then T3.2.1 is proposed and waits for his OK |
+| Current sub-task | **T3.2.1 done** (choosing a layer). Next: T3.2.2 (Pause and steps) |
+| Next action | Teja reviews T3.2.1; then T3.2.2 is proposed and waits for his OK |
 | Task branch | `task/T3.1-hero-drawing` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.2.1 Choosing a layer
+
+- `components/hero/hero-motion.tsx` ports pick(): layer movement and highlight, tabs (mouse hover, focus, click, aria-pressed), layers and sun (mouse hover and click), description line, 450 ms start, 5200 ms auto-cycle until the visitor chooses. Sync to the eraser and a `hero:layout` event for the cut-outs are included.
+- Intentional change: the 450 ms start is skipped when the visitor chose first.
+- Pause/Play is not wired yet (T3.2.2): the auto-cycle has no pause control yet, and the reduced-motion state is not handled.
+- Tests: `tests/e2e/hero.spec.ts`, 7 tests. The sun test uses `force` on hover because the sun bobs continuously.
 
 ### 29 November 2026: T3.1.3 Contour map
 
