@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.2.2 and T3.2.3 done** (Pause and steps; header, ring and call box). Next: T3.3 (match and approval) |
-| Next action | Teja reviews the T3.2 pictures and behaviour on the branch; T3.3.1 is proposed and waits for his OK |
-| Task branch | `task/T3.2-hero-motion` (pushed after these commits) |
+| Current sub-task | **T3.3.1 written, proof recorded, box not ticked**: 9.7 line "motion and hover look the same, by eye" still needs Teja. Next: T3.3.2 (Teja: "hero approved") |
+| Next action | Teja opens the preview and compares the hero with `design/hero.html` on a phone and a computer (T3.3.2). Teja decides on the two small marks at 320 px and on F11 (sticky header) |
+| Task branch | `task/T3.3-hero-check` (pushed after this commit). Final-production is at `ce24af7` (T3.2 merged) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.3.1 Fixes and full match (not ticked)
+
+- F1, F2, F5, F6, F13 checked in code. Workflow line for the hero compare added (CHECKS 9).
+- New acceptance tests (JavaScript off, keyboard sweep, no console errors): 3 passed. e2e 27 passed; compare hero 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11% (limit 0.3%).
+- Open for Teja: two small red marks at 320 px (call box number, step 4 circle); the motion and hover check by eye (T3.3.2); F11 sticky header not built.
 
 ### 29 November 2026: T3.2.2 and T3.2.3 Pause and steps; header, ring and call box
 
