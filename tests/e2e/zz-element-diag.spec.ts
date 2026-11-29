@@ -62,5 +62,27 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     const p = await diffPercent(scratch, await design.screenshot({ clip }), await built.screenshot({ clip }))
     console.log(`DIAG ELEM ${sel} ${p.toFixed(2)}% box=${Math.round(box.x)},${Math.round(box.y)},${Math.round(box.width)}x${Math.round(box.height)}`)
   }
+  // Same text, same spot, same styles on both pages: if the strips differ, the fonts differ.
+  const strip = `position:fixed;left:0;top:300px;width:900px;height:120px;background:#fff;color:#000;z-index:9999;padding:8px;`
+  const lines = [
+    ["bricolage", "700 60px 'Bricolage Grotesque','Arial Narrow',system-ui", 'Build well. Use the sun.'],
+    ["instrument", "400 20.8px 'Instrument Sans',system-ui", 'Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team.'],
+    ["plex", "500 14px 'IBM Plex Mono',monospace", '$ call +91 97046 18853'],
+  ]
+  for (const [key, font, text] of lines) {
+    const html = `<div id="t-${key}" style="${strip}font:${font};">${text}</div>`
+    for (const page of [design, built]) await page.evaluate((h) => { document.body.insertAdjacentHTML('beforeend', h) }, html)
+    await design.evaluate(() => document.fonts.ready)
+    await built.evaluate(() => document.fonts.ready)
+    await design.waitForTimeout(300)
+    await built.waitForTimeout(300)
+    const check = async (page: Page) => page.evaluate((f) => document.fonts.check(f), font.replace(/^(\S+) (\S+) /, '$1 $2 ').split(',')[0].replace(/^(\d+) /, '').trim())
+    const box = await built.locator(`#t-${key}`).boundingBox()
+    const clipBox = box ? { x: 0, y: box.y, width: 900, height: box.height } : { x: 0, y: 300, width: 900, height: 120 }
+    const p = await diffPercent(scratch, await design.screenshot({ clip: clipBox }), await built.screenshot({ clip: clipBox }))
+    console.log(`DIAG STRIP ${key} ${p.toFixed(2)}% designCheck=${await check(design)} builtCheck=${await check(built)}`)
+    await design.evaluate((k) => document.getElementById('t-' + k)?.remove(), key)
+    await built.evaluate((k) => document.getElementById('t-' + k)?.remove(), key)
+  }
   expect(whole).toBeGreaterThan(-1)
 })
