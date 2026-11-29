@@ -74,6 +74,22 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
     const boxOf = (page: Page) => page.evaluate((q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return r ? `${r.x.toFixed(2)},${r.y.toFixed(2)},${r.width.toFixed(2)}x${r.height.toFixed(2)}` : 'none' }, sel)
     console.log(`DIAG BOX ${sel} design=${await boxOf(design)} built=${await boxOf(built)}`)
   }
+  const layersOf = (page: Page, sel: string) =>
+    page.evaluate((q) => {
+      const out: string[] = []
+      let el: Element | null = document.querySelector(q)
+      while (el && el !== document.documentElement) {
+        const c = getComputedStyle(el)
+        const flags = [c.transform !== 'none' ? 'transform' : '', c.filter !== 'none' ? 'filter' : '', c.backdropFilter !== 'none' ? 'backdrop' : '', c.willChange !== 'auto' ? 'will-change=' + c.willChange : '', c.opacity !== '1' ? 'opacity=' + c.opacity : '', c.isolation === 'isolate' ? 'isolation' : '', c.contain !== 'none' ? 'contain=' + c.contain : '', c.position !== 'static' ? 'pos=' + c.position : '', c.zIndex !== 'auto' ? 'z=' + c.zIndex : '', c.mixBlendMode !== 'normal' ? 'blend=' + c.mixBlendMode : '', c.textShadow !== 'none' ? 'textShadow' : ''].filter(Boolean)
+        if (flags.length) out.push(`${el.tagName.toLowerCase()}#${el.id}.${String(el.className).slice(0, 20)}[${flags.join(' ')}]`)
+        el = el.parentElement
+      }
+      return out.join(' < ') || 'none'
+    }, sel)
+  for (const sel of ['.sub', '.tab']) {
+    console.log(`DIAG LAYERS design ${sel} :: ${await layersOf(design, sel)}`)
+    console.log(`DIAG LAYERS built ${sel} :: ${await layersOf(built, sel)}`)
+  }
   for (const sel of ['.sub', '#desc span', '.tab', '.cmd code']) {
     console.log(`DIAG STYLE design ${sel} :: ${await styleOf(design, sel)}`)
     console.log(`DIAG STYLE built  ${sel} :: ${await styleOf(built, sel)}`)
