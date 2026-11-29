@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.2.2 done** (browser checks; Teja's break test confirmed). Next: T1.2.3 (screenshots)
-| Next action | Pull `task/T1.2.3-shots` and continue T1.2.3
-| Task branch | `task/T1.2.2-browser-checks` (pushed after this commit) |
+| Current sub-task | **T1.2.3 done** (pictures command). Next: T1.2.4 (design comparison, from plan section 24)
+| Next action | Read plan section 24 for T1.2.4 before starting; T1.2.4 is the design comparison
+| Task branch | `task/T1.2.3-shots` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.3 Pictures command
+
+- Added `tests/shots/shots.spec.ts` and the `shots` script. `proof/` is ignored by Git.
+- Sandbox: `npm run shots` cannot build here (same as `e2e`). Same specs ran against a webpack build: 8 passed, 16 pictures.
+- Pictures opened and recorded in PROGRESS. Visible old-code issues (320 header wrap, 390 section label edge, tabs cut off) belong to later parts.
+
 
 ### 29 November 2026: T1.2.2 Browser checks
 
