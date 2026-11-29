@@ -81,8 +81,8 @@
 
 #### T1.2 Automatic checks
 
-- [ ] **T1.2.1** Guard the design files
-  - Proof: `npm run test` exit 0: "Test Files 6 passed (6)", "Tests 15 passed (15)" (13 existing and 2 new design checks). Hashes of `design/hero.html` and `design/footer.html` checked against the fingerprints in the test: both match. Rehearsal in a throwaway copy (not the repo): one added space in `design/hero.html` makes "design/hero.html is unchanged" fail ("Tests 1 failed | 14 passed"). Lint exit 0; typecheck exit 0; build exit 0. **Waiting for Teja (DEVELOPER 7.4):** he adds one space to a design file by hand, sees the test fail, runs `git restore design/`, then confirms here. Box stays unticked until then.
+- [x] **T1.2.1** Guard the design files
+  - Proof: `npm run test` exit 0: "Test Files 6 passed (6)", "Tests 15 passed (15)" (13 existing and 2 new design checks). Hashes of `design/hero.html` and `design/footer.html` checked against the fingerprints in the test: both match. Rehearsal in a throwaway copy (not the repo): one added space in `design/hero.html` makes "design/hero.html is unchanged" fail ("Tests 1 failed | 14 passed"). Lint exit 0; typecheck exit 0; build exit 0. Teja confirmed in chat (29 November, 10:05 IST) that the test fails with a space added anywhere in `design/hero.html`; he approved this. Claude also tested in a throwaway copy with one space at the start, middle and end of `design/hero.html`: each gives "Tests 1 failed | 14 passed (15)".
 - [ ] **T1.2.2** Browser checks
   - Proof:
 - [ ] **T1.2.3** Pictures command
