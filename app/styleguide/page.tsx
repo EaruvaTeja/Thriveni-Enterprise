@@ -58,20 +58,26 @@ export default function StyleguidePage() {
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-6 font-bricolage">Typography</h2>
           <div className="space-y-4 bg-[var(--paper)] p-8 rounded-2xl border border-[var(--line)]">
-            <h1 className="text-5xl font-bold font-bricolage">
-              Hero h1 heading (Bricolage Grotesque)
+            <h1 className="font-bricolage text-[clamp(3.4rem,8.6vw,7.6rem)] font-bold leading-[0.93] tracking-[-0.05em] max-w-[9.5em]">
+              Hero h1 heading
             </h1>
-            <h2 className="text-3xl font-bold font-bricolage">
+            <h2 className="font-bricolage text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1] tracking-[-0.04em]">
               Section h2 heading
             </h2>
-            <h3 className="text-xl font-semibold font-bricolage">
-              h3 Subheading
+            <h3 className="font-bricolage text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
+              h3 subheading
             </h3>
-            <p className="text-base text-[var(--ink)] leading-relaxed">
-              Body text in Instrument Sans. Designed for readability with clean tracking and pleasant line height.
+            <p className="font-instrument text-[1.0625rem] font-normal leading-[1.55] text-[var(--ink)] max-w-[65ch]">
+              Body text in Instrument Sans. Lines stay under 65 characters so they are easy to read on a phone and on a laptop.
             </p>
-            <p className="font-mono text-sm text-[var(--soft)]">
-              Figures and drawing labels in IBM Plex Mono: ₹24,500 / 3 kW / 108 sq ft.
+            <p className="font-instrument text-[0.9rem] font-medium leading-[1.55] text-[var(--soft)]">
+              Small text, used for notes and captions.
+            </p>
+            <p className="font-mono text-[0.75rem] tabular-nums text-[var(--soft)]">
+              Drawing label: Solar 3 kW · 108 sq ft
+            </p>
+            <p className="font-mono text-[1.5rem] tabular-nums text-[var(--ink)]">
+              ₹24,500 · 3 kW · 108 sq ft
             </p>
           </div>
         </div>

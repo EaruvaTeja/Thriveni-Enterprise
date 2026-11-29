@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T2.1.1 done** (buttons and links). Next: T2.1.2 (type and section layout) |
-| Next action | Pull `task/T2.1.1-buttons-links` and continue T2.1.2 |
-| Task branch | `task/T2.1.1-buttons-links` (pushed after this commit) |
+| Current sub-task | **T2.1.2 done** (type and section layout). Next: T2.1.3 (controls) |
+| Next action | Pull `task/T2.1.3-controls` and continue T2.1.3 |
+| Task branch | `task/T2.1.2-type-layout` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T2.1.2 Type and section layout
+
+- Styleguide type samples set to section 6.3 values. Section component already matched 6.4; unchanged.
+- Pictures at 1440, 1024, 390, 320 px checked.
+
 
 ### 29 November 2026: T2.1.1 Buttons and links
 
