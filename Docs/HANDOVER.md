@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.1.1 done** (hero markup and styles). Next: T3.1.2 (house drawing) |
-| Next action | Teja reviews the T3.1.1 pictures; then T3.1.2 is proposed and waits for his OK |
+| Current sub-task | **T3.1.2 done** (house drawing). Next: T3.1.3 (contour map) |
+| Next action | Teja reviews the T3.1.2 pictures; then T3.1.3 is proposed and waits for his OK |
 | Task branch | `task/T3.1-hero-drawing` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T3.1.2 House drawing
+
+- `lib/iso.ts` `buildHouse()` ports the design's script: six layers in the design's order, 104 shapes, state after the first selection (Construction). Rendered on the server by `components/hero/house-drawing.tsx`.
+- Removed `components/hero/house-stage.tsx` (the old client drawing was a simpler stand-in). T3.2 adds the behaviour in its own component.
+- Compare after the rebuild: `#house` matches (104 and 104). Remaining differences are the eraser and the map (T3.1.3) and Pause/Play (T3.2.2).
+- Note: the build for compare must be re-run after each change; the compare server serves the last build.
 
 ### 29 November 2026: T3.1.1 Hero markup and styles
 

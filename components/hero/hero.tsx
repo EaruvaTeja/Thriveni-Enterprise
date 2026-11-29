@@ -1,6 +1,7 @@
 import React from 'react'
 import './hero.css'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_HERO_URL } from '@/content/site'
+import { HouseDrawing } from './house-drawing'
 
 // Markup copied from design/hero.html (plan 7.1): same tags, ids and class names.
 // The drawing, contour map and motion are filled in by T3.1.2, T3.1.3 and T3.2.
@@ -91,7 +92,7 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="stagebox" id="stagebox">
-        <svg id="house" viewBox="0 0 760 560" role="img" aria-label="Exploded isometric house: accounts, drawings, construction and solar layers, with a website floating beside it" />
+        <HouseDrawing />
         <button className="mo" id="motion" type="button" aria-label="Pause animation">
           <i aria-hidden="true" />
           <b>Pause</b>
