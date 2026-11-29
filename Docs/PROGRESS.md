@@ -50,11 +50,14 @@
 
 #### T0.1 Repo and tools
 
-- [ ] **T0.1.1** (Teja) Add the version 3.0 files
+- [x] **T0.1.1** (Teja) Add the version 3.0 files
+  - Proof: Teja confirmed in chat that the version 3.0 files are merged into `Final-production` (commit `6d91fdd`).
   - Proof:
-- [ ] **T0.1.2** (Teja) Protect `main` and `Final-production`
+- [x] **T0.1.2** (Teja) Protect `main` and `Final-production`
+  - Proof: Teja confirmed in chat (29 November) that `main` and `Final-production` are protected.
   - Proof:
-- [ ] **T0.1.3** (Teja) Test site on Netlify
+- [x] **T0.1.3** (Teja) Test site on Netlify
+  - Proof: Teja confirmed in chat (29 November) that the Netlify branch deploy works and pull requests get preview links.
   - Proof:
 - [ ] **T0.1.4** (Teja) OpenCode safety
   - Proof:
@@ -89,8 +92,8 @@
   - Proof: `npm run shots` (sandbox: same specs run against a webpack build, as in T1.2.2): "8 passed (17.0s)"; 16 pictures in `proof/` (home and styleguide at 1440, 1024, 390, 320; first screen and full page). Opened: home 1440, 1024, 390 and 320 first screen; home 390 full page. Seen: fonts, background and layout match the earlier checks; at 320 px the header button "Get a quote" wraps to two lines and the hero buttons stack; at 390 px the section label "Construction" sits at the screen edge with no 16 px gutter, and the tabs are cut off on the right. These come from the old page code and are fixed in later parts (T2 to T5). Not opened: styleguide pictures and the 1024 and 320 full pages. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not available yet: `npm run compare`.
 - [x] **T1.2.4** Design comparison
   - Proof: `tests/visual/compare.ts`, `hero.spec.ts`, `footer.spec.ts` and the `compare` script added. Run through the sandbox config (webpack build; `npm run compare` itself is not runnable here, see T1.2.2): "8 failed", as expected until T3 and T4. Hero: "hero-1440: 19.88% different", "hero-1024: 20.01%", "hero-390: 34.03%", "hero-320: 35.88%" (limit 0.3%). Footer: "the page needs an element with id site-footer" (no footer id yet). Hero soft failures also show shapes and visible links differing. Pictures: 12 hero files in `proof/compare/`. Opened `hero-1440-3-difference`: red marks the missing drawing, map, sun and tabs, and the doubled headline and buttons from the old hero. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: the footer pictures (saved only once the footer id exists, T4.1.1).
-- [ ] **T1.2.5** Robot check on GitHub
-  - Proof: `.github/workflows/check.yml` added exactly as CHECKS 9. YAML parses (`on` pull_request to Final-production and main; steps lint, typecheck, test, playwright install, e2e, artifact upload). **Not checked by Claude:** the job itself has not run (it runs only on a pull request, and GitHub is not reachable from here). **Waiting for Teja (DEVELOPER 4.2 and 8):** open the pull request from this branch into `Final-production`, wait for the `check` job, then add it as a required check on `Final-production` only, and confirm here. Box stays unticked until then.
+- [x] **T1.2.5** Robot check on GitHub
+  - Proof: `check` job completed with success on the pull request from `task/T1.2.5-github-check` (run 46236113123, 29 November 2026). Teja confirmed in chat (29 November, 13:11 IST) that he made `check` a required status check on `Final-production` only (DEVELOPER 4.2); `main` left unchanged.
 
 ### T2 Design system repair
 

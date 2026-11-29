@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.2.5 committed, waiting for Teja** (GitHub check must run green on the pull request, then he marks it required on Final-production)
-| Next action | Teja: open the pull request `task/T1.2.5-github-check` into `Final-production`, wait for the `check` job, add it as required on `Final-production`, then tell Claude. Claude then records the proof
-| Task branch | `task/T1.2.5-github-check` (pushed after this commit) |
+| Current sub-task | **T1.2.5 done** (check green, required on Final-production). T0.1.1 to T0.1.3 recorded. Next: T2.1.1 (buttons and links) |
+| Next action | Pull `task/T2.1.1-buttons-links` and continue T2.1.1 |
+| Task branch | `task/T1.2.5-github-check` (last T1 branch) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.5 done; T0.1.1 to T0.1.3 recorded
+
+- Teja confirmed in chat: `check` is required on `Final-production` only (DEVELOPER 4.2). Check run 46236113123 succeeded.
+- Recorded Teja-confirmed T0.1.1, T0.1.2, T0.1.3. T0.1.4, T0.1.5 and T0.2.1 are still open.
+
 
 ### 29 November 2026: T1.2.5 Robot check on GitHub
 
