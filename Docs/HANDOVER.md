@@ -11,10 +11,12 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T0.1.1** (Teja): add the version 3.0 files |
-| Next action | Teja finishes T0.1 (DEVELOPER 3 to 6), then starts T1.1.1 |
-| Task branch | none yet; T1.1 uses `task/T1.1-styling` |
-| Blocked by | T0.1 |
+| Current sub-task | **T1.1.1 done** (Tailwind connected). Next: T1.1.2 |
+| Next action | Pull branch `task/T1.1.1-connect-tailwind`, then do T1.1.2 on a new branch from it |
+| Task branch | `task/T1.1.1-connect-tailwind` (pushed after this commit) |
+| Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
+
+---
 
 **Start the first AI session with this message** (after T0.1)
 
@@ -53,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.1.1 Connect Tailwind
+
+- Installed `@tailwindcss/postcss@4.3.5`, added `postcss.config.mjs`, `@source inline("sr-only")`, removed the `@layer utilities` block, changed the privacy page class.
+- Build needs Google Fonts. Sandbox has no access, so the build used a local font stand-in (`NEXT_FONT_GOOGLE_MOCKED_RESPONSES`, outside the repo). Teja builds on Netlify and his PC, so this does not change the repo.
+- `npm run test`, `e2e`, `shots` do not exist yet (T1.2). Their proof comes later.
+
 
 Newest first. Copy this shape:
 
