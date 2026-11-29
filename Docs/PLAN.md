@@ -1,6 +1,6 @@
 # PLAN.md: Thriveni Enterprise website
 
-**Version 2.1 (master plan), 28 November 2026.** Replaces versions 1.0 and 2.0.
+**Version 3.0 (master plan), 29 November 2026.** Replaces version 2.1. Tasks are now split into small sub-tasks, and T1 to T7 are redone or repaired.
 Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
 
 ## Contents
@@ -12,19 +12,30 @@ Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thriveni
 ## 0. How to use this file
 
 - This is the single source for **what** to build and **why**.
-- It lives at `docs/PLAN.md`. Save the two approved design files as `design/hero.html` (from `thriveni-hero-final.html`) and `design/footer.html` (from `thriveni-footer-final.html`).
+- It lives at `Docs/PLAN.md`. The approved designs are already in the repo: `design/hero.html` and `design/footer.html`. **Nobody edits them.** An automatic test protects them (T1.2.1).
 - **Order of authority:** section 7 fixes → design files (look and behaviour of hero and footer) → this plan (everything else). If something is still unclear, ask Teja.
 - `[CONFIRM]` marks a fact that Teja or the client must supply. **Never invent it. Never show the marker or a placeholder on the website.** Section 27 says what to do while it is missing.
 - To change a decision, edit this file in its own commit and note it in section 2.
-- Companion files: `AGENTS.md` (top folder: rules for the AI), `docs/PROGRESS.md` (task status), `docs/HANDOVER.md` (where work stands), `docs/DEVELOPER.md` (Teja's manual steps).
+- Companion files:
+
+| File | What it holds |
+| --- | --- |
+| `AGENTS.md` (top folder) | Rules for the AI |
+| `Docs/CHECKS.md` | Ready-made setup and test code. Copy it exactly |
+| `Docs/PROGRESS.md` | Status of every sub-task |
+| `Docs/HANDOVER.md` | Where work stands now |
+| `Docs/DEVELOPER.md` | Teja's manual steps |
+| `Docs/REVIEW-2026-11-28.md` | Why tasks T1 to T7 are being redone |
+
 - **Staging** in this plan means the `Final-production` branch and its Netlify test site. `main` is the live site.
+- **Numbering:** task `T1`, part `T1.1` (one branch, one pull request), sub-task `T1.1.1` (one commit). The list is in section 24.
 
 ### Starting an AI session
 
-With `Final-production` checked out, paste this into a new OpenCode session, changing the task number:
+Follow DEVELOPER 7.1 and 7.2. Open a **new** OpenCode session and paste, changing the number (the AI creates or switches the branch itself):
 
 ```
-Follow AGENTS.md. Do task T01 only.
+Follow AGENTS.md. Do sub-task T1.1.1 only.
 First tell me your plan, then wait for my OK.
 ```
 
@@ -62,10 +73,14 @@ Expected traffic: about 10 to 20 visitors and fewer than 10 forms. **Keep the sy
 | D8 | Floating buttons at the bottom right: **form** (scrolls to the contact form) and **WhatsApp** |
 | D9 | One enquiry form component, used in two places: popup and contact section. There is no other dialog |
 | D10 | Pricing section and solar calculator. Only confirmed numbers are published |
-| D11 | Branches: `task/Txx-name` → `Final-production` (staging) → `main` |
+| D11 | Branches: `task/T1.1-name` (one per part) → `Final-production` (staging) → `main` |
 | D12 | No animation library and no 3D library. SVG, canvas and CSS only |
 | D13 | The services section reuses the hero's drawings, so the site needs no AI-generated pictures |
 | D14 | The separate "process" section is dropped. The hero's four-step strip does that job |
+| D15 | The approved design files are protected by an automatic test. The hero and footer must pass an automatic comparison with them |
+| D16 | Nothing is "done" without proof: command output, and pictures for anything visible |
+| D17 | Teja's approval of the hero (T3.3.2) and of the footer (T4.1.4) blocks the work after it |
+| D18 | One sub-task at a time, each its own commit. One fixed, strong AI model for the whole project (DEVELOPER 6.3) |
 
 Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.com/t/can-we-use-netlify-free-plan-for-commercial-purposes/41545/2) that the free plan can be used for commercial projects. Vercel's [terms](https://vercel.com/terms) limit its free Hobby plan to non-commercial use, so it is **not** the fallback.
 
@@ -73,31 +88,53 @@ Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.co
 
 ## 3. Rules for the AI agent
 
-1. Do **one task** at a time, on its own branch. Do not start the next task.
-2. Read the sections the task lists before writing code. Do not guess.
-3. **Port the design files. Do not redesign** the hero or footer. Copy their numbers, colours and behaviour. Do not use theme or redesign skills on them.
-4. Never invent content: no prices, claims, reviews, years, project counts, photos or addresses.
-5. All business text and numbers live in `content/`. Components never hard-code them.
-6. Ask before adding any package not listed in section 5.
-7. This repo can be public. Never commit keys, script URLs, sheet IDs or real customer data. Use fake test data such as "Test Person", 9000000000.
-8. Run `npm run lint`, `typecheck`, `test` and `build` before saying a task is done. Report failures honestly.
-9. Never merge a pull request, never push to `main` or `Final-production`, never change Netlify or domain settings, never touch the live sheet or live script.
-10. At the end, update `PROGRESS.md` and `HANDOVER.md`, then report: what changed, how it was checked, what was not checked, what is left, and any `[CONFIRM]` items hit.
+1. Do **one sub-task** (for example T1.1.1), commit it, show the proof and **stop**. Do not start the next one.
+2. Read the sections and CHECKS parts the sub-task lists **before** writing code. Do not guess.
+3. **Port the design files by copying. Do not redesign** the hero or footer (section 7). Do not use theme or redesign skills on them.
+4. **Never edit** anything in `design/`, and never change, skip or delete a test from `CHECKS.md` to make it pass.
+5. Never invent content: no prices, inclusions, claims, reviews, years, project counts, photos or addresses.
+6. All business text and numbers live in `content/`. Components never hard-code them.
+7. Ask before adding any package not listed in section 5 or in `CHECKS.md`.
+8. This repo can be public. Never commit keys, script URLs, sheet IDs or real customer data. Use fake test data such as "Test Person", 9000000000.
+9. A sub-task is done only when its "Done when" is proved (section 25). Zero tests run is not a pass. Report failures honestly.
+10. Never merge a pull request, never push to `main` or `Final-production`, never change Netlify or domain settings, never touch the live sheet or live script.
+11. In the same commit, update `PROGRESS.md` and `HANDOVER.md`. Report: what changed, the proof, what was not checked, what is left, and any `[CONFIRM]` items hit.
 
 ---
 
-## 4. Starting point (checked 26 November 2026)
+## 4. Starting point
+
+### 4.1 The old live site (checked 26 November 2026)
 
 - `main` holds 4 HTML pages, 1 CSS file, 2 JavaScript files and about 13 MB of images, published as a static site.
 - The owner reports the current form saves rows to a Google Sheet. The script lives outside the repo and sends no email.
 - The old site's form settings are retired at launch. Create **new** ones.
 - Branches seen on 28 November 2026: `main` and `Final-production` at the same commit; `add-readme` and `seo-phase1` already merged.
 
-**Carry over:** Google Analytics ID (copy from the old `index.html`; after T01 use `git show v1-legacy:index.html`), business structured data, phone `+91 97046 18853`, email `thrivenienterprise@gmail.com`, Hyderabad service area. `[CONFIRM all current]`
+**Carry over:** Google Analytics ID (copy from the old `index.html`; in this repo use `git show v1-legacy:index.html`), business structured data, phone `+91 97046 18853`, email `thrivenienterprise@gmail.com`, Hyderabad service area. `[CONFIRM all current]`
 
 **Do not carry over unless verified:** "12+ years" (the old site also says "Since 2010"), project counts, satisfaction percentages, testimonials, response-time promises. `[CONFIRM]`
 
-### 4.1 Scope
+### 4.2 Where the rebuild stands (28 November 2026, commit `67853be`)
+
+T0 to T7 of version 2.1 were committed to `Final-production`. A review found that they are not finished. The live site (`main`) is untouched. Full report: `REVIEW-2026-11-28.md`.
+
+| Area | Found | Fixed in | Keep |
+| --- | --- | --- | --- |
+| Styling | Tailwind was never connected, so the page has almost no styles | T1.1 | Colour variables |
+| Checks | Nothing looked at the screen; browser tests ran zero tests | T1.2 | Existing unit tests |
+| Controls | Links nested inside buttons; many buttons only work on the text | T2.1 | Component files as a start |
+| Hero | Not ported from the design | T3 | `lib/iso.ts` and `lib/contour.ts` maths (check against the design) |
+| Footer | The design file was overwritten and an invented footer built | T0.1.1 (file), T4.1 | Nothing |
+| Header, sections | Not sticky; several links go nowhere | T4.2 | Menu markup as a start |
+| Services | Reuses the whole hero drawing | T5.1 | `content/services.ts` |
+| Calculator | Sums are right; typing, flags and claims are wrong | T6 | `lib/estimate.ts` and tests |
+| Pricing | Made-up inclusions and "Popular" labels | T7.1 | Plan type and tabs as a start |
+| Records | Boxes ticked that are not true | T0.1.1 | History in `HANDOVER.md` |
+
+**Old code is not proof of anything.** A sub-task is judged only by its "Done when", whatever already exists.
+
+### 4.3 Scope
 
 **In:** the one page, privacy page, 404, five services, solar calculator, pricing, work gallery, about, reviews, FAQ, enquiry form, popup, floating buttons, new Apps Script with email, SEO, analytics, redirects, brand files.
 
@@ -112,13 +149,13 @@ Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.co
 | Runtime | Node.js 24 LTS | Next 16 [needs 20.9 or later](https://nextjs.org/docs/app/guides/upgrading/version-16) |
 | Framework | Next.js 16.4.x (**16.4.6 or later**), React 19 | Use the newest patch at setup; pin exact versions |
 | Language | TypeScript, `strict: true` | |
-| Styling | Tailwind CSS 4 | Tokens as CSS variables in `globals.css`. Ported hero and footer CSS may stay as CSS modules |
-| Components | shadcn/ui: Input, Select, Textarea, Tabs, Accordion, Dialog (lightbox) | Restyle to section 6. Buttons and links follow the design files |
+| Styling | Tailwind CSS 4 with `@tailwindcss/postcss` | Both needed, same version (CHECKS 1). Tokens as CSS variables in `globals.css`. Hero and footer styles are plain CSS files copied from the design (7.1) |
+| Components | Own small components; shadcn/ui may be used for Select, Accordion and Dialog (lightbox) | Restyle to section 6 |
 | Forms | React Hook Form + Zod | One schema for browser and server |
 | Icons | Lucide, 1.75 px stroke | No emoji. WhatsApp uses its official logo file |
-| Fonts | `next/font/google` | Bricolage Grotesque 600/700, Instrument Sans 400/500/600, IBM Plex Mono 400/500. Latin subset |
+| Fonts | `next/font/google` | Bricolage Grotesque (variable, optical size), Instrument Sans (variable), IBM Plex Mono 400/500. Latin subset (CHECKS 2) |
 | Spam | Cloudflare Turnstile + hidden trap field | |
-| Quality | ESLint CLI, Prettier, Vitest, Playwright | Next 16 has no `next lint` |
+| Quality | ESLint CLI, Vitest, Playwright, GitHub Actions | Next 16 has no `next lint`. Prettier is optional |
 | Package manager | npm, lock file committed | |
 
 ```
@@ -129,23 +166,30 @@ app/
   sitemap.ts  robots.ts  manifest.ts  icon.svg  apple-icon.png  opengraph-image.png
 components/
   layout/    header, mobile-menu, section, floating-actions
-  hero/      hero, contour-map, house-stage, motion-toggle, steps-strip, call-box
-  footer/    site-footer, ascii-wordmark
+  hero/      hero.css, hero, contour-map, house-stage, motion-toggle, steps-strip, call-box
+  footer/    footer.css, site-footer, ascii-wordmark
   effects/   click-ring            (shared by hero and footer)
   sections/  services, calculator, pricing, work, about, reviews, faq, contact
   lead/      lead-form, popup, turnstile
   ui/        shadcn components
 content/     site.ts services.ts solar.ts pricing.ts faq.ts work.ts reviews.ts
-lib/         iso.ts contour.ts estimate.ts lead-schema.ts analytics.ts
+lib/         iso.ts contour.ts estimate.ts quote.ts lead-schema.ts analytics.ts
 public/      images/brand  images/work  images/about
 apps-script/ Code.gs  Email.gs  Setup.gs  appsscript.json
 design/      hero.html  footer.html        (reference only, never served)
-docs/        PLAN.md  PROGRESS.md  HANDOVER.md  DEVELOPER.md
-tests/       unit/  e2e/
-AGENTS.md  netlify.toml  next.config.ts  .env.example  opencode.jsonc (optional)
+Docs/        PLAN.md  CHECKS.md  PROGRESS.md  HANDOVER.md  DEVELOPER.md  REVIEW-2026-11-28.md
+tests/       unit/  e2e/  visual/  shots/
+.github/     workflows/check.yml
+proof/       pictures made by the tests (never committed)
+AGENTS.md  netlify.toml  next.config.ts  postcss.config.mjs  vitest.config.mjs
+playwright.config.ts  .env.example  opencode.jsonc
 ```
 
-**Server components by default.** `"use client"` only for: house stage, motion toggle, steps strip, call box, click ring, ASCII wordmark, header menu, calculator, pricing tabs, lead form, popup, floating buttons, lightbox. The hero headline, house drawing and contour map must appear **without JavaScript**.
+The folder is `Docs` with a capital D. Component file names are a guide; keep one clear file per job.
+
+**Buttons and links.** An action is a `<button>`. Going somewhere is an `<a>` (or `<Link>`), styled with `buttonVariants()` when it should look like a button. Never put one inside the other. Do not use an `asChild` prop. Inside the hero and footer, use the design's own class names instead of shared components.
+
+**Server components by default.** `"use client"` only for: house stage, motion toggle, steps strip, call box, click ring, ASCII wordmark, header menu, map overlay (eraser and cut-outs), quote link listener, calculator, pricing tabs, lead form, popup, floating buttons, lightbox, analytics. The hero headline, house drawing and contour map must appear **without JavaScript**.
 
 ---
 
@@ -233,7 +277,7 @@ Animate `transform` and `opacity` (progress line width is the exception). With r
 
 ## 7. Design files and required fixes
 
-`design/hero.html` and `design/footer.html` are working prototypes. Rebuild them as React components that look and behave the same, with these **fixes applied during the build**:
+`design/hero.html` and `design/footer.html` are working prototypes. Rebuild them as React components that look and behave the same, with these **fixes applied during the build** (and the porting rules in 7.1 and 7.2):
 
 | # | Where | Fix |
 | --- | --- | --- |
@@ -241,16 +285,56 @@ Animate `transform` and `opacity` (progress line width is the exception). With r
 | F2 | All "Get a quote" and "Contact" links | Go to the contact form section `#contact` |
 | F3 | Footer element | Its id becomes `site-footer`. `contact` belongs to the form section only |
 | F4 | Footer | Remove `min-height: 100svh` |
-| F5 | Hero drawing labels | Add a background halo (`paint-order: stroke; stroke: var(--bg); stroke-width: 4px`) so "Solar" stays readable over the website window |
-| F6 | Call box at ≤ 360 px | Smaller text and button padding so the full phone number shows |
+| F5 | Hero drawing labels | Add a background halo so "Solar" stays readable over the website window. Exact CSS below |
+| F6 | Hero at ≤ 360 px | Smaller headline, call text and button padding so the full phone number shows. Exact CSS below |
 | F7 | Click ring | Drive it by time (about 420 ms to radius 200) so it runs at the same speed on 60 and 120 Hz screens |
 | F8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount |
 | F9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer |
-| F10 | Footer links | Add "Privacy" (in T13, with the page). The year in both © lines comes from the build date |
+| F10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date |
 | F11 | Header | Add the sticky behaviour and current-section marker (section 8.2) |
 | F12 | Mobile menu | Close on link, Escape and outside tap; move focus back to the menu button |
+| F13 | Hero call box number | The number is a `tel:+919704618853` link marked `data-fix`. It looks exactly the same |
+
+**Exact CSS for F5 and F6** (add at the end of `hero.css`):
+
+```css
+:where(.hero) #house .lb { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+@media (max-width: 360px) {
+  :where(.hero) h1 { font-size: 3rem; }
+  :where(.hero) .cmd code { font-size: .8rem; padding-left: 12px; padding-right: 8px; }
+  :where(.hero) .cmd button { padding: 0 12px; }
+}
+```
 
 The footer wordmark must read **Thriveni**, eight letters ending in "i". (An earlier draft lacked the last "i"; the final file has it.)
+
+### 7.1 How to port: copy, do not rewrite
+
+1. **Markup:** copy the design's elements into JSX with the **same tags, ids and class names** (`class` becomes `className`; SVG attributes become camelCase). Do not turn them into Tailwind classes.
+2. **Styles:** copy the rules of the design's `<style>` block into `components/hero/hero.css` or `components/footer/footer.css` and import that file in the component. Keep every number and colour. Use plain CSS files, not CSS modules.
+3. **Keep styles inside their part:** both designs use names such as `.wrap` and `.brand`, and bare `h1` rules. Put `:where(.hero)` or `.foot` in front of general selectors, so they cannot change each other or the rest of the site. `:where()` keeps the original strength of the rule. The header is also used on other pages, so its rules must not depend on `.hero`: scope them to its wrapper `.navbar` (8.2), and use `:where(.hero, .navbar)` for `.btn`, `.brand` and `.wrap`.
+4. **Shared base:** do not copy the design's `:root`, `html`, `body`, `::selection` or `a`/`button` reset rules. `globals.css` already provides the variables with the same names (CHECKS 2). Keep the design's `:focus-visible` look inside the part.
+5. **Tailwind's reset** removes some browser defaults (margins, list padding). When the comparison shows a gap, set that property explicitly in the part's CSS file.
+6. **Scripts:** move the design's script into client components, keeping its function names and numbers. What the script *draws* (house, map) is produced on the server by `lib/iso.ts` and `lib/contour.ts`, with the same elements; the script then only moves and highlights it. Every listener and timer is removed when the component unmounts.
+7. **Fonts:** the canvas code names `'Bricolage Grotesque'`. That name works with `next/font`; redraw after `document.fonts.ready`.
+
+### 7.2 What the comparison test expects
+
+`npm run compare` (CHECKS 7) opens the design and your page side by side at 1440, 1024, 390 and 320 px with reduced motion.
+
+| Rule | Detail |
+| --- | --- |
+| Same hooks | Hero: `#home`, `#house`, `#eraser`, `#map`, `.tab`, `.steps li` and the other ids and classes of the design. Footer: the element is `<footer class="foot" id="site-footer">` |
+| Same shapes | The same number of shapes in `#house` and `#eraser`, the same map lines and labels, five tabs, four steps |
+| Same controls | The same visible link and button names |
+| Hidden sections | A link may be missing only because its section is hidden (F9) |
+| Added on purpose | Anything visible that the design does not have gets the attribute `data-added`: Privacy link, skip link, floating buttons, popup |
+| Fix F13 | The phone link gets `data-fix` |
+| Sticky bar | The wrapper that becomes sticky gets `data-sticky` (8.2) |
+| Footer space | Room for floating buttons is written as `calc(<design value> + var(--float-space, 0px))` |
+| Reduced motion | Nothing moves; Construction is selected; the motion control reads "Play" |
+
+The test checks looks at rest. Hover, touch, timing and keyboard behaviour need their own tests and Teja's eyes.
 
 ---
 
@@ -281,6 +365,7 @@ Visitor journey: *see what is offered → find your solar size → see prices �
 - At the top of the page it is exactly the design's header: dashed-line brand mark and "Thriveni", centred pill links with a sliding highlight, "Call us", "Get a quote", menu button below 901 px ("Call us" hidden below 601 px).
 - After the hero's top 160 px leaves the screen, the same bar becomes sticky with background `rgba(235,238,232,.94)`. It slides away while scrolling down and returns while scrolling up. It never hides while it has keyboard focus or the menu is open.
 - The link of the section in view gets the white pill highlight; hover moves the highlight temporarily.
+- **How:** on the home page keep the header markup where the design has it, inside `#home`. Put `.nav` and the menu sheet in a wrapper `<div class="navbar" data-sticky>`, inside a holder that keeps its height (76 px) so nothing jumps. The wrapper becomes `position: fixed` across the full width. Give `.hero` `z-index: 20` so the fixed bar stays above later sections. The menu sheet moves with the bar because it is inside the wrapper.
 - Anchors use `scroll-margin-top: 88px`. Smooth scroll via CSS, with `data-scroll-behavior="smooth"` on `<html>`.
 - Skip link "Skip to content" is the first focusable item.
 
@@ -341,11 +426,14 @@ Along the bottom of the hero; a green line moves to the next step every 2600 ms;
 
 ### 9.7 Acceptance
 
+- [ ] `npm run compare` passes the hero at all four widths
 - [ ] Side by side with the design file at 1440, 1024, 390 and 320 px it looks the same, apart from the section 7 fixes
 - [ ] Headline and drawing appear with JavaScript off
 - [ ] Sun reacts with Solar, never with Websites
 - [ ] Keyboard can use tabs, Pause, links and Copy
 - [ ] No sideways scrolling; no text hidden behind the drawing or strip
+- [ ] Pause stops the auto-cycle, bobbing and steps; reduced motion starts at "Play"
+- [ ] Moving and hover behaviour matches the design (checked by eye, side by side)
 - [ ] No console errors, no hydration warnings
 
 ---
@@ -504,7 +592,7 @@ type Plan = { id: string; service: ServiceId; name: string;
   gst: 'included' | 'extra' | null; popular?: boolean; confirmed: boolean };
 ```
 
-Rules: a number appears **only** when `confirmed` is true and `gst` is set; otherwise "Get a quote". Show "Prices updated <month year>". Never estimate or copy market prices. If no plan in a tab is confirmed, show the included list and one "Get a quote" button instead of an empty table.
+Rules: a number appears **only** when `confirmed` is true and `gst` is set; otherwise "Get a quote". Show "Prices updated <month year>". Never estimate or copy market prices. If no plan in a tab is confirmed, show only the plan names with their units as a short ruled list (no prices, no inclusions) and one "Get a quote" button.
 
 ---
 
@@ -583,7 +671,21 @@ Phone inputs use `type="tel"`, `inputmode="tel"`, `autocomplete="tel"`; name use
 
 Success is shown only when the server answers `ok: true`. Typed values are shared between popup and contact form and kept for the tab session. Request a Turnstile token at submit time and reset it after every attempt; tokens [work once and expire after 300 seconds](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/). Load Turnstile only when a form is opened or near view.
 
-Consent line under every form: "By sending, you agree that we may contact you about your enquiry. [Privacy Policy](/privacy)." Until T13 builds the page, show the sentence without the link.
+Consent line under every form: "By sending, you agree that we may contact you about your enquiry. [Privacy Policy](/privacy)." Until T13.1.3 builds the page, show the sentence without the link.
+
+### 15.4 Quote links and prefill
+
+Every "Get a quote", "Ask about this" and "Get this quote" control is a normal link to the form that carries its values as data attributes:
+
+```html
+<a href="#contact" data-quote data-service="solar" data-source="pricing" data-message="Plan: 3 kW">Get this quote</a>
+```
+
+- **Never put values in the address.** `#contact?service=solar` points to nothing.
+- `lib/quote.ts` listens for clicks on `a[data-quote]` (one listener, set up once), saves `{ service, message, source }` in `sessionStorage` under `te.quote.v1`, and sends the window event `te:prefill` with the same values. If storage is blocked, the event still works.
+- The form (T10.1) reads the saved value when it loads and listens for the event. It selects the service, adds the message once and remembers the source.
+- Without JavaScript the link still reaches the contact section.
+- Only `data-service` is required with `data-quote`; `data-source` uses the list in 15.2.
 
 ---
 
@@ -651,7 +753,7 @@ Why it is gentle: Google [advises against dialogs that block the page](https://d
 - **Click ring:** same as 9.5, anywhere in the footer except links.
 - Accessibility: canvas has `role="img"` and a label with the brand and © line. Draw a plain-text "Thriveni" fallback in HTML for no-JavaScript visitors.
 
-**Done when:** the word reads "Thriveni" at 1440, 1024, 390 and 320 px; hover rules pass; it redraws correctly after resize and font load.
+**Done when:** `npm run compare` passes the footer at all four widths; the word reads "Thriveni"; hover rules pass; it redraws correctly after resize and font load.
 
 ---
 
@@ -729,18 +831,18 @@ The same code runs in two places, each with its own script properties, key, URL 
 
 | Copy | Sheet | Used by | Created |
 | --- | --- | --- | --- |
-| `thriveni-leads-test` | Test sheet | Staging and previews | T09 |
+| `thriveni-leads-test` | Test sheet | Staging and previews | T9.1 |
 | `thriveni-leads` (live) | Real sheet, new `Leads` tab | Production | At launch |
 
 The old script and site keep running until launch. Never point the test copy at the real sheet. Later changes: test first, then edit the live deployment and choose "New version" so its URL does not change.
 
 ### 18.6 Tests
 
-**Script (T09), sent straight to the test copy:** valid lead · each required field missing · bad phone and email · wrong key · name starting `=` · 2,000-character message · same `submissionId` twice · two leads at once · email failure then retry · no email quota · Telugu text and emoji.
+**Script (T9.1.5), sent straight to the test copy:** valid lead · each required field missing · bad phone and email · wrong key · name starting `=` · 2,000-character message · same `submissionId` twice · two leads at once · email failure then retry · no email quota · Telugu text and emoji.
 
 To force an email failure, set the test copy's `NOTIFY_TO` to `not-an-email`, send, restore it, and watch the retry. To test the quota branch, support a script property `SIMULATE_NO_QUOTA = true`. Set it only in the test copy and remove it afterwards.
 
-**Website API (T10):** trap field filled · timeout then retry · non-JSON answer from the script · every reply code of 18.2.
+**Website API (T10.1):** trap field filled · timeout then retry · non-JSON answer from the script · every reply code of 18.2.
 
 ---
 
@@ -772,6 +874,7 @@ Delete the old `_redirects` file.
 
 ### 19.4 Privacy page and 404
 
+- Header and footer on other pages (`/privacy`, 404): the header works outside the hero (7.1), and every link to a home section starts with `/#`. On the home page plain `#` links stay.
 - `/privacy`: Appendix A text, same header and footer, plain readable column. Leave out any line or phrase that still needs confirming; never show the marker. `content/site.ts` holds `privacyApproved: false`; while false, non-production builds show a small "Draft" note. Launch requires approval (section 25).
 - 404: "This page has moved." with buttons to Home, Services and Contact.
 
@@ -844,7 +947,7 @@ Generate G1 first and attach it as the style reference for the others. Reject ga
 | `NEXT_PUBLIC_GA_ID` | No | Existing ID | Empty |
 | `NEXT_PUBLIC_SITE_URL` | No | `https://thrivenienterprise.com` | Unset; at build time use Netlify's `DEPLOY_PRIME_URL` |
 
-Set values in the Netlify UI per deploy context, never in `netlify.toml`: values in that file [do not reach functions](https://docs.netlify.com/build/functions/environment-variables/). A change needs a new deploy. Commit only `.env.example`.
+Set values in the Netlify UI per deploy context, never in `netlify.toml`: values in that file [do not reach functions](https://docs.netlify.com/build/functions/environment-variables/). A change needs a new deploy. Commit only `.env.example`, holding the six names with **nothing after `=`** (not even a test key).
 
 **Keeping staging out of search:** the newest branch deploy [can be indexed](https://docs.netlify.com/deploy/deploy-types/branch-deploys/). In `next.config.ts`, when the build variable `CONTEXT` is not `production`, send `X-Robots-Tag: noindex` on every page. Test both cases. Do not rely on `CONTEXT` inside server functions.
 
@@ -857,7 +960,7 @@ Set values in the Netlify UI per deploy context, never in `netlify.toml`: values
   NODE_VERSION = "24"
 ```
 
-- Netlify [adapts Next.js automatically](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/); do not pin its plugin. Confirm Next 16.4 works on the first preview (T01).
+- Netlify [adapts Next.js automatically](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/); do not pin its plugin. Confirm Next 16.4 works on the first preview (T1.1).
 - Netlify [credit plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/): 300 credits a month on Free, **15 per production deploy**, previews and branch deploys free, and sites pause when credits run out. Merge to `main` only for real releases. `[CONFIRM the account's plan]`
 - Security headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, a restrictive `Permissions-Policy`.
 - Turn on two-step sign-in for GitHub, Google, Netlify and Spaceship. Keep the lead sheet shared only with people who need it.
@@ -866,126 +969,518 @@ Set values in the Netlify UI per deploy context, never in `netlify.toml`: values
 
 ## 23. Git workflow
 
-**First steps (Teja, before any AI work):**
-
-1. Tag the current `main` as `v1-legacy` and push the tag.
-2. Use the existing `Final-production` branch as staging; check it has everything `main` has.
-3. On `Final-production` only, add `AGENTS.md`, the four files in `docs/`, `design/hero.html`, `design/footer.html`. **Do not add them to `main` yet:** the old site publishes the repo as it is, so they would appear on the public website.
-4. Protect `main` and `Final-production`. In Netlify, add `Final-production` as a branch deploy, so that pull requests into it get previews. Until T01 is merged it shows the old site, so do not test its form.
+The tag `v1-legacy` and the branch `Final-production` exist. Teja finishes the remaining setup in T0.1. **Never merge the documents or design files into `main` before launch:** the old site publishes the repo as it is.
 
 | Rule | Detail |
 | --- | --- |
-| Branches | `task/T03-hero` from the latest `Final-production` |
-| Commits | `T03: add house drawing` |
-| Before a pull request | `lint`, `typecheck`, `test`, `build` pass; phone and desktop checked; progress notes updated |
-| Merge | Squash into `Final-production` with a title starting `Txx:`, delete the task branch |
+| Branch | One per part, from the latest `Final-production`: `task/T1.1-styling` (names in section 24) |
+| Commit | One per sub-task, starting with its ID: `T1.1.1: connect Tailwind`. A fix to it: `T1.1.1: fix ...` |
+| Each commit holds | The work, plus the `PROGRESS.md` and `HANDOVER.md` update |
+| Push | The AI pushes its task branch only |
+| Pull request | One per part, into `Final-production`, titled `T1.1: styling, fonts and clean-up`, when the AI sub-tasks are done |
+| Teja's sub-tasks inside a part | Done on that pull request's preview, **before** merging. When Teja confirms, the AI records it in a commit with that ID |
+| Before merging | The GitHub check is green (from T1.2.5), Teja has looked at the preview and pictures |
+| Merge | **Create a merge commit** (not squash), so the sub-task IDs stay in the history. Delete the task branch |
+| A part is merged when | Its sub-task IDs appear in `git log origin/Final-production` |
 | Release | Pull request `Final-production` → `main` with a merge commit |
 | Urgent live fix | `hotfix/name` from `main`, then merge into `Final-production` too |
 | Only Teja | Merges pull requests, changes hosting, touches the live sheet |
 
-Exact commands and settings are in `docs/DEVELOPER.md`.
+Exact commands and settings are in `DEVELOPER.md`.
 
 ---
 
 ## 24. Tasks
 
-Do them in order. T09 may start any time after T01. A task's "Needs" are met when those tasks are merged; T10 also needs the test script deployed. Waiting for a client answer or approval does not block the next task (section 27); it blocks launch.
+Do parts in this order, and sub-tasks in number order. **A part may start only when everything in its "Needs" is merged** (T0 has no branch: it is finished when its boxes are ticked). T9.1 may start any time after T1.2. T10.1 also needs the test script deployed. A missing **client answer** does not block work (section 27); it blocks launch. Teja's **hero and footer approvals do block**.
 
-| ID | Branch | Work | Who | Needs | Read sections |
-| --- | --- | --- | --- | --- | --- |
-| T00 | none | Repo preparation and inputs | Teja | | 0, 23, 27 |
-| T01 | `task/T01-setup` | Project foundation | AI | T00 | 5, 22 |
-| T02 | `task/T02-design-system` | Tokens, fonts, controls | AI | T01 | 6, 20 |
-| T03 | `task/T03-hero` | Hero with static header | AI, Teja approves | T02 | 6, 7, 8.2, 9, 16.3 |
-| T04 | `task/T04-shell` | Header behaviour, footer, section shell, 404 | AI, Teja approves footer | T03 | 6, 7, 8, 17, 19.4 |
-| T05 | `task/T05-services` | Services | AI | T04 | 6, 9.2, 10 |
-| T06 | `task/T06-calculator` | Solar calculator | AI | T05 | 6, 11 |
-| T07 | `task/T07-pricing` | Pricing | AI | T05 | 6, 12 |
-| T08 | `task/T08-content` | Work, about, reviews, FAQ | AI | T05, T06 | 6, 11.3, 13, 14 |
-| T09 | `task/T09-apps-script` | New script on a test sheet | AI writes, Teja deploys | T01 | 15.2, 18 |
-| T10 | `task/T10-lead-form` | Form, API route, spam checks | AI | T05, T06, T07, T09 | 6, 15, 16.3, 18, 22 |
-| T11 | `task/T11-popup-floating` | Popup and floating buttons | AI | T10 | 6, 15, 16 |
-| T12 | `task/T12-brand-images` | Brand files and photos | AI + Teja | T08 | 6, 13.1, 21 |
-| T13 | `task/T13-seo-privacy` | SEO, redirects, privacy, analytics | AI | T08, T10 | 4, 19, 22, A |
-| T14 | `task/T14-qa` | Testing and fixes | Both | T05 to T13 | 1, 20, 25 |
-| T15 | release | Launch and handover | Teja, AI helps | T14 | 25, 26 |
+| Part | Work | Branch | Needs |
+| --- | --- | --- | --- |
+| T0.1 | Repo and tools | none | nothing |
+| T0.2 | Client answers | none | nothing |
+| T1.1 | Styling, fonts and clean-up | `task/T1.1-styling` | T0.1 |
+| T1.2 | Automatic checks | `task/T1.2-checks` | T1.1 |
+| T2.1 | Controls and layout | `task/T2.1-controls` | T1.2 |
+| T3.1 | Page, drawing and map | `task/T3.1-hero-drawing` | T2.1 |
+| T3.2 | Behaviour | `task/T3.2-hero-motion` | T3.1 |
+| T3.3 | Match and approval | `task/T3.3-hero-check` | T3.2 |
+| T4.1 | Footer (rebuild by porting) | `task/T4.1-footer` | T3.3, including the hero approval |
+| T4.2 | Sections, header and links | `task/T4.2-shell` | T4.1, including the footer approval |
+| T5.1 | Services section | `task/T5.1-services` | T4.2 |
+| T6.1 | Rules and inputs | `task/T6.1-calculator-rules` | T5.1 |
+| T6.2 | Look | `task/T6.2-calculator-look` | T6.1 |
+| T7.1 | Pricing section | `task/T7.1-pricing` | T5.1 |
+| T8.1 | Content sections | `task/T8.1-content` | T6.2, T7.1 |
+| T9.1 | New script on a test sheet | `task/T9.1-apps-script` | T1.2 |
+| T10.1 | Form and API | `task/T10.1-lead-form` | T5.1, T6.2, T7.1, T9.1 (test script deployed) |
+| T11.1 | Popup and buttons | `task/T11.1-popup-floating` | T10.1 |
+| T12.1 | Brand and images | `task/T12.1-brand-images` | T8.1 |
+| T13.1 | SEO and privacy | `task/T13.1-seo-privacy` | T8.1, T10.1 |
+| T14.1 | Testing and fixes | `task/T14.1-quality` | T5 to T13 |
+| T15.1 | Launch and handover | none | T14.1 |
 
-### Steps and "done when"
+**Who:** "AI" is done by the agent. "Teja" is done by Teja; the AI may explain it but never ticks it unasked.
 
-**T00 Preparation**
-- Follow `DEVELOPER.md` sections 3 to 6. Send the section 27 questions to the client.
-- Done: the tag exists; the files are on `Final-production` and not on `main`; no secrets committed.
+### T0 Setup
 
-**T01 Foundation**
-- Remove the old site files on the task branch (the tag keeps them; keep `AGENTS.md`, `docs/`, `design/`, `apps-script/` and `opencode.jsonc` if present, and exclude `design/` from lint and format). Create the app, folders of section 5, scripts `lint typecheck test build e2e`, `netlify.toml`, `.env.example`, `.gitignore`, security headers, `noindex` outside production (section 22). `test` and `e2e` must pass while there are no tests (Vitest `--passWithNoTests`, Playwright `--pass-with-no-tests`).
-- Done: all scripts pass; the Netlify preview serves a blank page.
+#### T0.1 Repo and tools
 
-**T02 Design system**
-- Tokens, fonts, type styles, buttons, tabs, text control, leader line, inputs, section component; temporary `/styleguide` page (removed in T14).
-- Done: every state visible; colours match 6.2.
+Read: 23, DEVELOPER 3 to 6.
 
-**T03 Hero**
-- `lib/iso.ts` and `lib/contour.ts` with tests, server-rendered drawing and map, tabs, auto-cycle, sun link, Pause, steps strip, call box, shared click ring, the header and mobile menu as drawn in the design (static only: sticky behaviour and menu fixes are T04), fixes F1, F2, F5 to F8.
-- Done: all of 9.7; **Teja approves on a phone and a computer**.
+**T0.1.1 Add the version 3.0 files** (Teja)
+- Do: Copy the downloaded files into `Final-production`, with `opencode.jsonc` (DEVELOPER 6.2), commit and push (DEVELOPER 3).
+- Done when: GitHub shows the new files on `Final-production`; `design/footer.html` opened in a browser shows the character wordmark.
 
-**T04 Shell**
-- Header with sticky behaviour and menu, footer with wordmark, empty anchored sections, 404; fixes F3, F4, F8 (footer), F9 to F12; the Privacy link of F10 waits for T13.
-- Done: the "Done when" of section 17 passes; anchors and keyboard work at all widths; **Teja approves footer**.
+**T0.1.2 Protect `main` and `Final-production`** (Teja)
+- Do: DEVELOPER 4.
+- Done when: A direct push to either branch is rejected.
 
-**T05 Services**
-- `content/services.ts`, rows, sticky drawing, links to pricing, calculator and form.
-- Done: `content/services.ts` is the only service list, ready for the form (T10) and pricing (T07).
+**T0.1.3 Test site on Netlify** (Teja)
+- Do: DEVELOPER 5.1.
+- Done when: The `Final-production` test address opens.
 
-**T06 Calculator**
-- `content/solar.ts`, `lib/estimate.ts`, inputs, results, roof drawing, messages, flags.
-- Done: every row of 11.6 passes as a unit test; works by keyboard; nothing unverified shows in a production build.
+**T0.1.4 OpenCode safety** (Teja)
+- Do: DEVELOPER 6.1 and 6.2.
+- Done when: The AI names `AGENTS.md` and `Final-production`; the dry-run push to `main` is refused.
 
-**T07 Pricing**
-- Data model, tabs, quote sheet, prefill.
-- Done: unconfirmed plans show "Get a quote".
+**T0.1.5 Choose the model** (Teja)
+- Do: DEVELOPER 6.3: one fixed strong model; check whether it can see pictures.
+- Done when: Model name and "sees pictures: yes or no" written in PROGRESS.
 
-**T08 Content**
-- Work grid and lightbox, about, reviews, FAQ; hide empty sections.
-- Done: no placeholder or invented text visible.
+#### T0.2 Client answers
 
-**T09 Apps Script**
-- Code per 18.3 and 18.4. Teja: create the test sheet and the test copy (18.5), add code, set properties, authorise, deploy, run `setupSheet` and `installTrigger`.
-- Done: all script tests of 18.6 pass; the email reads well on a phone.
+Read: 27, DEVELOPER 11.
 
-**T10 Lead form**
-- Schema, form, states, `/api/lead`, Turnstile, trap field, prefill from other sections.
-- Done: one lead sent from staging reaches the test sheet and inbox exactly once; every failure state shown.
+**T0.2.1 Send the client questions** (Teja)
+- Do: DEVELOPER 11. Late answers never block a task, only the launch.
+- Done when: Message sent; answers recorded in PROGRESS as they arrive.
 
-**T11 Popup and floating buttons**
-- Section 16, with a short delay setting for tests only.
-- Needs the WhatsApp logo file from Teja at `public/images/brand/whatsapp.svg` (or `.png`).
-- Done: all of 16.4.
+### T1 Foundation repair
 
-**T12 Brand and images**
-- Section 21 files; photos with alt text and sizes. If photos are missing, finish the brand files and leave sections hidden.
-- Done: no image above 200 KB; no layout shift.
+#### T1.1 Styling, fonts and clean-up
 
-**T13 SEO and privacy**
-- Metadata, structured data, sitemap, robots, redirects, `/privacy`, events.
-- Also add the Privacy links (footer and forms).
-- Done: each old URL lands correctly; `/privacy` shows no marker or placeholder.
+Read: 5, 6, 22; CHECKS 1 to 3.
 
-**T14 Quality**
-- Section 25. Remove `/styleguide`.
-- Done: section 1 targets met; the tests of section 25 pass. The "Before launch" list belongs to T15.
+**T1.1.1 Connect Tailwind** (AI)
+- Do: Install `@tailwindcss/postcss` at the same version as `tailwindcss`. Add `postcss.config.mjs`. Change the top of `app/globals.css` and remove the hand-written `@layer utilities` block, replacing any use of its classes (CHECKS 1).
+- Done when: `npm run build` passes and prints no CSS error; the built CSS in `.next/static` is larger than 20 KB; the page in the browser is visibly styled.
 
-**T15 Launch**
-- Complete the section 25 "Before launch" list, then section 26. Client handover.
-- Done: live lead confirmed; documents updated.
+**T1.1.2 Fonts and base styles** (AI)
+- Do: Set up the three fonts and the shared base styles exactly as CHECKS 2.
+- Done when: In the browser, headings use Bricolage Grotesque, text uses Instrument Sans and figures use IBM Plex Mono.
+
+**T1.1.3 Clean the repo** (AI)
+- Do: Stop tracking `tsconfig.tsbuildinfo`; add `*.tsbuildinfo` and `proof/` to `.gitignore`. Make `.env.example` hold only the six names of section 22, with nothing after `=`.
+- Done when: `git ls-files` shows no `tsbuildinfo`; `.env.example` has no values.
+
+**T1.1.4 Update packages** (AI)
+- Do: Run the commands of CHECKS 3. Ask before any other major version change.
+- Done when: `lint`, `typecheck`, `test`, `build` pass; `npm audit` shows no high or critical item (report the counts).
+
+#### T1.2 Automatic checks
+
+Read: 25; CHECKS 4 to 9.
+
+**T1.2.1 Guard the design files** (AI)
+- Do: Add `vitest.config.mjs`, `tests/unit/design.test.ts` and the `test` script (CHECKS 4).
+- Done when: `npm run test` passes. Then **Teja** adds one space to a design file by hand, sees the test fail, and runs `git restore design/` (DEVELOPER 7.4).
+
+**T1.2.2 Browser checks** (AI)
+- Do: Add `playwright.config.ts`, `tests/e2e/smoke.spec.ts` and the `e2e` script (CHECKS 5). Run `npx playwright install chromium` once.
+- Done when: `npm run e2e`: 4 pass. Then **Teja** renames `postcss.config.mjs` by hand, sees them fail, and renames it back (DEVELOPER 7.4).
+
+**T1.2.3 Pictures command** (AI)
+- Do: Add `tests/shots/shots.spec.ts` and the `shots` script (CHECKS 6).
+- Done when: `npm run shots` fills `proof/` with pictures, and you opened them (or asked Teja to).
+
+**T1.2.4 Design comparison** (AI)
+- Do: Add the three files in `tests/visual/` and the `compare` script (CHECKS 7).
+- Done when: `npm run compare` runs and all 8 checks **fail with clear messages**. That is expected until T3 and T4. Never change these files to make them pass.
+
+**T1.2.5 Robot check on GitHub** (AI)
+- Do: Add `.github/workflows/check.yml` (CHECKS 9).
+- Done when: The `check` job is green on the pull request. Then Teja makes it required (DEVELOPER 4).
+
+### T2 Design system repair
+
+#### T2.1 Controls and layout
+
+Read: 6, 20; CHECKS 8.
+
+**T2.1.1 Buttons and links** (AI)
+- Do: Remove `asChild`. A link that looks like a button is one `<a>` or `<Link>` with `className={buttonVariants(...)}`. Nowhere a button inside a link or a link inside a button. Add `tests/e2e/controls.spec.ts`.
+- Done when: The test passes; clicking near the edge of any such button works.
+
+**T2.1.2 Type and section layout** (AI)
+- Do: Heading and text styles of 6.3; the section component of 6.4 (heading, supporting line, rule, `paper` or `bg` tone). No all-capital labels.
+- Done when: `/styleguide` shows them; pictures at four widths checked.
+
+**T2.1.3 Controls** (AI)
+- Do: Tabs, text control, leader line, inputs, ripple, focus and reduced motion per 6.4 and 6.5; 44 px touch areas outside the hero and footer.
+- Done when: `/styleguide` shows every state; keyboard checked; pictures checked.
+
+### T3 Hero (rebuild by porting)
+
+#### T3.1 Page, drawing and map
+
+Read: 7, 8.2, 9; all of `design/hero.html`.
+
+**T3.1.1 Markup and styles** (AI)
+- Do: Replace the current hero and header code. Copy the design `<style>` rules into `components/hero/hero.css` (7.1). Server components render the same tags, ids and class names as the design. Take the reused hero drawing out of the services section until T5.1.2.
+- Done when: Headline, text, buttons, call box, tabs and steps look like the design at four widths: compare `proof/compare/hero-*-1-design.png` with `-2-built.png`.
+
+**T3.1.2 House drawing** (AI)
+- Do: Move the drawing code into `lib/iso.ts` so it returns **every** shape of the design: website window, sun with 8 rays, ledger with lines and Dr, Cr, Bal, plan with walls and dimension line, two floors with windows and door, roof with 3 × 3 panels, labels, leader lines, sun hover circle. The server renders them.
+- Done when: Unit tests for `lib/iso.ts`; the drawing is visible with JavaScript off; the shape count of `#house` equals the design (`npm run compare` shows it).
+
+**T3.1.3 Contour map** (AI)
+- Do: `lib/contour.ts` produces exactly the design's lines and labels; `#map` with its filter and fade, `.ct1`, `.ct2`, `.elv`; then the `#eraser` copy and `#cuts` rectangles.
+- Done when: Lines are visible behind the hero and never cross the drawing or controls; line data equals the design (`npm run compare` shows it).
+
+#### T3.2 Behaviour
+
+Read: 7, 8.2, 9.
+
+**T3.2.1 Choosing a layer** (AI)
+- Do: Port `pick()`: layer movement and highlight, tabs (mouse hover, focus, click, `aria-pressed`), hover and tap on layers and sun, description line, start after 450 ms, auto-cycle every 5200 ms until the visitor chooses.
+- Done when: Browser tests in `tests/e2e/hero.spec.ts` for tabs, sun and the auto-cycle stopping.
+
+**T3.2.2 Pause and steps** (AI)
+- Do: Pause and Play under "Accounts" (the numbers in `placeMotion`); it stops auto-cycle, bobbing and steps. Step line measured in pixels; hover holds a step. Reduced motion starts at "Play". Fix F8.
+- Done when: Browser tests for Pause and reduced motion; keyboard checked.
+
+**T3.2.3 Header, ring and call box** (AI)
+- Do: Sliding pill highlight, ripple, menu button and sheet (closes on link and Escape), click ring (F7), Copy to Copied.
+- Done when: Browser tests for menu, Escape and Copy; ring and ripple checked by eye.
+
+#### T3.3 Match and approval
+
+Read: 7, 9.7.
+
+**T3.3.1 Fixes and full match** (AI)
+- Do: Apply F1, F2, F5, F6, F13. Work through 9.7. Add `- run: npx playwright test tests/visual/hero.spec.ts` to the workflow, after `npm run e2e`.
+- Done when: `npm run compare` passes all four hero checks; every line of 9.7 has proof.
+
+**T3.3.2 Approve the hero** (Teja)
+- Do: Compare the preview with `design/hero.html` on a phone and a computer.
+- Done when: Teja says "hero approved"; recorded under Approvals in the commit `T3.3.2: record hero approval`. **T4 cannot start without it.**
+
+### T4 Footer and page frame
+
+#### T4.1 Footer (rebuild by porting)
+
+Read: 7, 17; all of `design/footer.html`.
+
+**T4.1.1 Footer layout** (AI)
+- Do: Delete `components/layout/footer.tsx`. Build `components/footer/site-footer.tsx` and `footer.css` from the design and use it, outside `<main>`, on every page that had the old one. Fixes F3, F4, F9, F10 (year only).
+- Done when: The upper part looks like the design at four widths.
+
+**T4.1.2 Character wordmark** (AI)
+- Do: Port the canvas script: letter shapes, character choice, hover and touch only on letters, fade after lifting, redraw on resize and font load, plain text when JavaScript is off. Fix F8.
+- Done when: The word reads **Thriveni** at 1440, 1024, 390 and 320 px; the hover rules of section 17 checked.
+
+**T4.1.3 Ring and full match** (AI)
+- Do: Use the same click ring as the hero. Add a browser test for "only letters react". Add `- run: npx playwright test tests/visual/footer.spec.ts` to the workflow.
+- Done when: `npm run compare` passes all eight checks; section 17 "Done when".
+
+**T4.1.4 Approve the footer** (Teja)
+- Do: Compare the preview with `design/footer.html` on a phone and a computer.
+- Done when: Teja says "footer approved"; recorded under Approvals in the commit `T4.1.4: record footer approval`. **T4.2 cannot start without it.**
+
+#### T4.2 Sections, header and links
+
+Read: 8, 15.4, 19.4, 20.
+
+**T4.2.1 Section list and 404** (AI)
+- Do: `content/site.ts` says which sections show. Add `#about` and `#contact` (heading only; contact also Call and WhatsApp links) in the order of 8.1; Work, Reviews and FAQ stay hidden until T8. Fix F9; tones alternate; 404 page.
+- Done when: No header, menu or footer link points to a missing section (quote links are fixed in T4.2.4); the 404 page shows.
+
+**T4.2.2 Sticky header** (AI)
+- Do: Behaviour of 8.2 (F11): sticky after the top, hide and show, current section, skip link. The header also works on `/privacy` and the 404 page (19.4).
+- Done when: Browser tests; `npm run compare` still passes.
+
+**T4.2.3 Mobile menu** (AI)
+- Do: F12.
+- Done when: Browser tests: closes on link, Escape and outside tap; focus returns.
+
+**T4.2.4 Quote links** (AI)
+- Do: Build `lib/quote.ts` and change every quote link as in 15.4. Add `tests/e2e/links.spec.ts` (CHECKS 8).
+- Done when: The links test passes; no address contains `#contact?`.
+
+### T5 Services
+
+#### T5.1 Services section
+
+Read: 6, 9.2, 10, 15.4.
+
+**T5.1.1 One service list** (AI)
+- Do: `content/services.ts` is the only list; hero tabs and description, pricing tabs and later the form read it.
+- Done when: No second list of service names in any component; hero comparison still passes.
+
+**T5.1.2 Drawing for one service** (AI)
+- Do: Replace the reused hero house with one enlarged layer from `lib/iso.ts` and leader labels naming the included items. Sticky on desktop; on phones every row has its own drawing. No Pause button. Add `tests/e2e/ids.spec.ts` (CHECKS 8).
+- Done when: Pictures at four widths; drawings visible on phones; the ids test passes.
+
+**T5.1.3 Rows and links** (AI)
+- Do: Layout of section 10; "See prices" opens that tab; "Ask about this" selects the service; Solar has "Estimate your savings".
+- Done when: Browser tests: the right pricing tab opens; "Ask about this" saves the right service (`te.quote.v1`); the calculator link works. Keyboard checked. The form selecting it is proved in T10.1.2.
+
+### T6 Solar calculator
+
+#### T6.1 Rules and inputs
+
+Read: 11, 25; CHECKS 8.
+
+**T6.1.1 Settings and sums** (AI)
+- Do: Set `tariffVerified` and `subsidyVerified` to `false`; remove `registeredVendor`; add `subsidyCheckedOn`. The calculator reads the flags. Round money as 11.4. Keep `lib/estimate.ts` sums.
+- Done when: Unit tests for **all 8 rows** of 11.6, the bill examples and the rounding; with the flags `false` no saving or subsidy shows.
+
+**T6.1.2 Inputs** (AI)
+- Do: Typing works (limit the value on leaving the box or pressing Enter, not on each key). Hide the bill input while the tariff is unverified. Subsidy date rule of 11.3, checked after the page loads. Add `tests/e2e/calculator.spec.ts`.
+- Done when: Typing 300 gives 300; date tests on both sides of midnight pass; no hydration error.
+
+#### T6.2 Look
+
+Read: 6, 11, 15.4.
+
+**T6.2.1 Layout and messages** (AI)
+- Do: Layout of 11.1 with leader-line results; messages of 11.5; no small label above the heading; quote link per 15.4.
+- Done when: Pictures at four widths; keyboard checked.
+
+**T6.2.2 Roof drawing** (AI)
+- Do: Isometric roof from `lib/iso.ts` with `round(kW × 2)` panels (maximum 20) and the caption.
+- Done when: Panel count follows the size; pictures checked.
+
+### T7 Pricing
+
+#### T7.1 Pricing section
+
+Read: 12, 15.4.
+
+**T7.1.1 Honest data** (AI)
+- Do: Replace the plans with the names and units of section 12. Remove all made-up inclusions, exclusions and every "Popular". Nothing confirmed.
+- Done when: Unit test: no price, inclusion or "popular" on an unconfirmed plan; each tab shows plan names and one "Get a quote" button.
+
+**T7.1.2 Quote sheet** (AI)
+- Do: The ruled table of section 12 for confirmed plans, stacked on phones. Show it on `/styleguide` with a plainly fake sample plan.
+- Done when: Pictures at four widths.
+
+**T7.1.3 Tabs and links** (AI)
+- Do: Tabs from the service list; "See prices" opens the right tab; "Get this quote" per 15.4.
+- Done when: Browser tests; keyboard checked.
+
+### T8 Work, About, Reviews, FAQ
+
+#### T8.1 Content sections
+
+Read: 6, 11.3, 13, 14.
+
+**T8.1.1 Work** (AI)
+- Do: Grid and lightbox of 13.1; hidden until three real photos exist.
+- Done when: Hidden now; behaviour shown on `/styleguide` with plain placeholder boxes.
+
+**T8.1.2 About** (AI)
+- Do: 13.2, verified facts only.
+- Done when: Pictures; nothing unconfirmed.
+
+**T8.1.3 Reviews** (AI)
+- Do: 13.3; hidden if none.
+- Done when: Hidden section and link when empty.
+
+**T8.1.4 FAQ** (AI)
+- Do: Section 14; only confirmed answers; the subsidy answer follows the flag and date.
+- Done when: Hidden below four confirmed answers; no marker visible.
+
+### T9 Apps Script
+
+#### T9.1 New script on a test sheet
+
+Read: 15.2, 18.
+
+**T9.1.1 Saving leads** (AI)
+- Do: `apps-script/Code.gs` (18.3).
+- Done when: Rules 1 to 7 of 18.3 pointed to in the code.
+
+**T9.1.2 Email and retries** (AI)
+- Do: `apps-script/Email.gs` (18.4).
+- Done when: All steps of 18.4 present; user text escaped.
+
+**T9.1.3 Setup** (AI)
+- Do: `apps-script/Setup.gs` and `appsscript.json`.
+- Done when: No secret, address or sheet ID in any file.
+
+**T9.1.4 Deploy the test copy** (Teja)
+- Do: DEVELOPER 9.
+- Done when: Test copy deployed and trigger installed.
+
+**T9.1.5 Script tests** (Teja)
+- Do: With the AI giving each case: script tests of 18.6.
+- Done when: All pass; `SIMULATE_NO_QUOTA` removed; the email reads well on a phone.
+
+### T10 Lead form
+
+#### T10.1 Form and API
+
+Read: 6, 15, 16.3, 18, 22.
+
+**T10.1.1 Shared rules** (AI)
+- Do: `lib/lead-schema.ts` for 15.2.
+- Done when: Unit tests for every field rule.
+
+**T10.1.2 Form** (AI)
+- Do: Section, form, states of 15.3, quote values of 15.4.
+- Done when: Every state shown in browser tests with a mocked reply; "Ask about this", "Get this quote" and "Get an exact quote" fill the form.
+
+**T10.1.3 API route** (AI)
+- Do: Replace the stub with 18.2.
+- Done when: API tests of 18.6 with a mocked script; a junk request is refused.
+
+**T10.1.4 Spam protection** (AI)
+- Do: Turnstile and trap field.
+- Done when: Tests for both; no key in the repo.
+
+**T10.1.5 Real test enquiry** (Teja)
+- Do: Add Netlify variables (DEVELOPER 5.3), send one enquiry from the preview.
+- Done when: Exactly one row and one email.
+
+### T11 Popup and floating buttons
+
+#### T11.1 Popup and buttons
+
+Read: 6, 15, 16.
+
+**T11.1.1 Popup rules** (AI)
+- Do: 16.1, with a short delay for tests only.
+- Done when: Tests for "once only" and every cancel rule.
+
+**T11.1.2 Popup look** (AI)
+- Do: Desktop panel and phone sheet; mark it `data-added`.
+- Done when: Pictures; page usable while open.
+
+**T11.1.3 Floating buttons** (AI)
+- Do: 16.2 and 16.3; WhatsApp logo from Teja; mark `data-added`; footer space through `--float-space` (7.2).
+- Done when: Browser tests; `npm run compare` still passes.
+
+**T11.1.4 Nothing covered** (AI)
+- Do: Check 320, 390, 768, 1024 and 1440 px.
+- Done when: Pictures at each width.
+
+**T11.1.5 Real phones** (Teja)
+- Do: Android and iPhone, keyboard open.
+- Done when: 16.4 complete.
+
+### T12 Brand files and photos
+
+#### T12.1 Brand and images
+
+Read: 6, 13.1, 21.
+
+**T12.1.1 Brand files** (AI)
+- Do: 21.1.
+- Done when: Files exist at the listed sizes.
+
+**T12.1.2 Photos** (AI)
+- Do: Add Teja's photos with alt text and sizes; without photos leave sections hidden.
+- Done when: No image above 200 KB; no layout shift.
+
+### T13 Search, privacy, analytics
+
+#### T13.1 SEO and privacy
+
+Read: 4, 19, 22, Appendix A.
+
+**T13.1.1 Page details** (AI)
+- Do: Metadata and structured data (19.2).
+- Done when: Checked in the page source.
+
+**T13.1.2 Search files** (AI)
+- Do: Sitemap, robots, manifest; check the redirects of 19.1.
+- Done when: Each old address lands correctly in a test.
+
+**T13.1.3 Privacy page** (AI)
+- Do: Appendix A; links in forms and footer (F10, `data-added`).
+- Done when: No marker or placeholder; header and footer links on `/privacy` lead to the home sections (new test `tests/e2e/privacy.spec.ts`); `npm run compare` still passes.
+
+**T13.1.4 Analytics** (AI)
+- Do: Events of 19.3, production only.
+- Done when: Tests show nothing loads outside production.
+
+### T14 Quality
+
+#### T14.1 Testing and fixes
+
+Read: 1, 20, 25.
+
+**T14.1.1 All tests** (AI)
+- Do: Add whatever section 25 lists and is missing.
+- Done when: All pass.
+
+**T14.1.2 Accessibility and sizes** (AI)
+- Do: Section 20 checks.
+- Done when: Findings fixed or listed for Teja.
+
+**T14.1.3 Speed** (AI)
+- Do: Section 1 targets on the test site.
+- Done when: Lighthouse numbers recorded.
+
+**T14.1.4 Tidy up** (AI)
+- Do: Remove `/styleguide`; replace the old README.
+- Done when: Build and tests pass.
+
+**T14.1.5 Real phone checks** (Teja)
+- Do: DEVELOPER 13.
+- Done when: All boxes of DEVELOPER 13.
+
+### T15 Launch
+
+#### T15.1 Launch and handover
+
+Read: 25, 26.
+
+**T15.1.1 Before-launch list** (Teja)
+- Do: Section 25 "Before launch".
+- Done when: All ticked.
+
+**T15.1.2 Live script and settings** (Teja)
+- Do: DEVELOPER 9.6 and 5.3.
+- Done when: Test email received from the live copy.
+
+**T15.1.3 Release** (Teja)
+- Do: Pull request `Final-production` to `main` (DEVELOPER 14).
+- Done when: The new site is live.
+
+**T15.1.4 Live test** (Teja)
+- Do: One real enquiry; old addresses; popup; WhatsApp; call; analytics.
+- Done when: All work.
+
+**T15.1.5 After 48 hours** (Teja)
+- Do: Archive the old script; hand over to the client; update documents.
+- Done when: Done and recorded.
 
 ---
 
 ## 25. Testing and launch checklist
 
+### Proof for every sub-task
+
+| Command | When it must pass | From |
+| --- | --- | --- |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Every AI sub-task | Now |
+| `npm run test` | Every AI sub-task. Includes the design guard | T1.2.1 |
+| `npm run e2e` | Every AI sub-task | T1.2.2 |
+| `npm run shots`, then **open the pictures** | Every sub-task that changes anything visible | T1.2.3 |
+| `npm run compare` (hero) | Any change to the hero, header, `globals.css` or layout | T3.3.1 |
+| `npm run compare` (footer) | The same, for the footer | T4.1.3 |
+
+Before a command exists, say so; never claim it passed. Tests that find nothing to run are not a pass. Proof means: the command, its result line (for example "9 passed"), and which pictures were looked at and what was seen. If the model cannot see pictures, it says so and asks Teja to look before the box is ticked.
+
+### What the tests cover
+
 | Type | Covers |
 | --- | --- |
-| Unit (Vitest) | `iso`, `contour`, `estimate` (11.6), lead schema, popup rules |
-| End to end (Playwright) | Tabs and sun; Pause and Play; click ring; footer hover only on letters; menu; section links; calculator; form success and each failure with a mocked script; popup once; floating button scroll |
+| Unit (Vitest) | Design files unchanged, `iso`, `contour`, `estimate` (11.6), pricing data, lead schema, popup rules |
+| End to end (Playwright) | Page styled and fitting at four widths; nested controls; links; repeated ids; tabs and sun; Pause and Play; click ring; footer hover only on letters; menu; calculator; form success and each failure with a mocked script; popup once; floating button scroll |
+| Comparison | Hero and footer against the design |
 | By hand | Real Android and iPhone, keyboard only, screen reader spot check, slow network, reduced motion, JavaScript off |
 
 **Before launch**
@@ -1022,23 +1517,23 @@ Work does not stop for these. Use the default until the answer arrives.
 
 | Input | Default while missing | Needed by |
 | --- | --- | --- |
-| Lead service and order | Order in section 10 | T05, T13 |
-| Included items per service | Old-site lists, held for approval | T05 |
+| Lead service and order | Order in section 10 | T5.1, T13.1 |
+| Included items per service | Old-site lists, held for approval | T5.1 |
 | Quotes free? Step wording | Design wording, flagged | Launch |
-| Prices, inclusions, GST | "Get a quote" | T07 |
-| Units per kW, tariff order, net metering | Savings hidden (`tariffVerified: false`) | T06 |
-| Subsidy check and vendor registration | Subsidy hidden (`subsidyVerified: false`) | T06 |
-| About text, start year, project count | Draft text without numbers, flagged | T08 |
-| Work and team photos, permission | Sections or photo hidden | T08, T12 |
-| Reviews with permission | Section hidden | T08 |
-| FAQ approval, response time | Only approved answers | T08 |
-| Hours, address, areas, WhatsApp number | Hide hours and address; keep phone | T08, T11 |
-| Email field optional or required | Optional | T10 |
-| Lead email recipients, developer alert email | Teja's test inbox | T09 |
-| Old sheet column meanings; sheet owner account | Old tab left untouched | T09 |
-| Netlify plan | Assume credit plan | T01 |
-| Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13, launch |
-| English only | English only | T05 |
+| Prices, inclusions, GST | "Get a quote" | T7.1 |
+| Units per kW, tariff order, net metering | Savings hidden (`tariffVerified: false`) | T6.1 |
+| Subsidy check and vendor registration | Subsidy hidden (`subsidyVerified: false`) | T6.1 |
+| About text, start year, project count | Draft text without numbers, flagged | T8.1 |
+| Work and team photos, permission | Sections or photo hidden | T8.1, T12.1 |
+| Reviews with permission | Section hidden | T8.1 |
+| FAQ approval, response time | Only approved answers | T8.1 |
+| Hours, address, areas, WhatsApp number | Hide hours and address; keep phone | T8.1, T11.1 |
+| Email field optional or required | Optional | T10.1 |
+| Lead email recipients, developer alert email | Teja's test inbox | T9.1 |
+| Old sheet column meanings; sheet owner account | Old tab left untouched | T9.1 |
+| Netlify plan | Assume credit plan | T1.1 |
+| Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
+| English only | English only | T5.1 |
 
 ---
 
@@ -1046,8 +1541,11 @@ Work does not stop for these. Use the default until the answer arrives.
 
 | Risk | Response |
 | --- | --- |
-| Free AI models drift from the design | Design files in the repo, one task per session, tests, human approval at T03 and T04, a stronger model for T03, T04, T09, T10 |
-| Canvas and SVG behave differently after porting | Port the numbers as they are; compare side by side; test on real phones |
+| The AI reports work as done when it is not | Proof for every sub-task, GitHub check, Teja looks at every pull request |
+| The AI drifts from the design | Design files protected by test, comparison test, copy rules in 7.1, Teja approvals at T3.3.2 and T4.1.4 |
+| A weak or changing free model | One fixed strong model, one sub-task per session (DEVELOPER 6.3). If a sub-task fails twice, stop and ask for help |
+| The AI changes a check to pass it | Rule 4 of section 3; Teja looks at the pull request's file list for `design/` and `tests/` changes |
+| Canvas and SVG behave differently after porting | Copy the numbers as they are; test on real phones |
 | Popup annoys visitors or hurts search | Once only, non-blocking; slim-bar fallback |
 | Wrong solar figures | Official check before showing; clear "estimate" wording; unit tests |
 | Subsidy ends or changes | Date switch and verification flag |

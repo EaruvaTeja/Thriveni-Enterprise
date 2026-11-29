@@ -1,12 +1,12 @@
 # DEVELOPER.md: your manual steps (Teja)
 
-This file is **your** checklist: everything the AI cannot or must not do. `docs/PLAN.md` says what to build. `AGENTS.md` tells the AI how to work.
+This file is **your** checklist: everything the AI cannot or must not do. `Docs/PLAN.md` says what to build. `AGENTS.md` tells the AI how to work.
 
-Written 28 November 2026. Menus on GitHub, Netlify, Google and Cloudflare change; if a button has moved, search that service's help.
+Version 3.0, 29 November 2026. Menus on GitHub, Netlify, Google and Cloudflare change; if a button has moved, search that service's help.
 
 ## Contents
 
-1 Who does what · 2 Computer setup · 3 Prepare the repo (T00) · 4 GitHub protection · 5 Netlify · 6 OpenCode · 7 The task loop · 8 Your job in each task · 9 Apps Script · 10 Turnstile · 11 Ask the client · 12 Photos and logos · 13 Testing · 14 Launch and rollback · 15 After launch · 16 Making the repo private · 17 Problems
+1 Who does what · 2 Computer setup · 3 Add the new files (T0.1.1) · 4 GitHub protection · 5 Netlify · 6 OpenCode and model · 7 The work loop · 8 Your job in each part · 9 Apps Script · 10 Turnstile · 11 Ask the client · 12 Photos and logos · 13 Testing · 14 Launch and rollback · 15 After launch · 16 Making the repo private · 17 Problems
 
 ---
 
@@ -22,10 +22,11 @@ Written 28 November 2026. Menus on GitHub, Netlify, Google and Cloudflare change
 
 **Four safety rules**
 
-1. Never merge into `main` until launch (T15). Merging into `main` changes the live website.
+1. Never merge into `main` until launch (T15.1). Merging into `main` changes the live website.
 2. Never paste a key, script URL or sheet ID into an AI chat, a file in the repo, or a pull request.
 3. Keep those values in a password manager.
-4. One task at a time.
+4. One sub-task at a time.
+5. "The AI said it passed" is not proof. Check it yourself (section 7).
 
 ---
 
@@ -60,76 +61,87 @@ git config --global user.email "you@example.com"
 
 ---
 
-## 3. Prepare the repo (task T00)
+## 3. Add the new files (T0.1.1)
 
-On 28 November 2026 the repo had `main` and `Final-production` at the same commit, plus two older branches. `Final-production` is our **staging** branch: finished tasks collect there until launch.
+You have one download: **`thriveni-v3.zip`**. It already has the right folders inside.
 
-### 3.1 Tag the old site
-
-This keeps a permanent copy of today's website.
-
-```powershell
-git fetch origin
-git tag -a v1-legacy origin/main -m "Old static website"
-git push origin v1-legacy
-```
-
-### 3.2 Add the files to Final-production only
-
-```powershell
-git switch Final-production
-git pull
-git merge-base --is-ancestor origin/main HEAD; echo $LASTEXITCODE
-mkdir docs
-mkdir design
-```
-
-The `echo` should print `0`, meaning the branch has everything `main` has. If it prints `1`, run `git merge origin/main` first.
-
-Copy the files with File Explorer:
-
-| Your download | Put it here |
+| In the zip | What it does |
 | --- | --- |
-| `AGENTS.md` | `AGENTS.md` (top folder) |
-| `PLAN.md` | `docs\PLAN.md` |
-| `PROGRESS.md` | `docs\PROGRESS.md` |
-| `HANDOVER.md` | `docs\HANDOVER.md` |
-| `DEVELOPER.md` | `docs\DEVELOPER.md` |
-| `thriveni-hero-final.html` | `design\hero.html` |
-| `thriveni-footer-final.html` | `design\footer.html` |
+| `AGENTS.md` | Replaces the AI rules |
+| `Docs\PLAN.md`, `PROGRESS.md`, `HANDOVER.md`, `DEVELOPER.md` | Replace the old guides |
+| `Docs\CHECKS.md` | New: ready-made test code |
+| `Docs\REVIEW-2026-11-28.md` | New: the review report |
+| `design\footer.html` | Puts back your approved footer |
 
-Use the **latest** versions of all of them. Open `design\footer.html` in a browser: the large word must read **Thriveni**, ending in "i".
+### 3.1 Get ready
 
-Optional but recommended: also create `opencode.jsonc` (section 6.2).
+Close OpenCode and stop any `npm run dev`. Then:
 
 ```powershell
-git add AGENTS.md docs design
-git add opencode.jsonc        # only if you created it
-git status                    # check the list: only these files
-git commit -m "T00: add plan, guides and approved design files"
+cd $HOME\Documents\Thriveni-Enterprise
+git switch Final-production
+git status
+```
+
+It should say there is nothing to commit. If it lists only `tsconfig.tsbuildinfo` or `next-env.d.ts`, run `git restore tsconfig.tsbuildinfo next-env.d.ts`. If it lists anything else, stop and find out what it is first. Then:
+
+```powershell
+git pull
+```
+
+### 3.2 Unpack over the project
+
+```powershell
+Expand-Archive -Path "$HOME\Downloads\thriveni-v3.zip" -DestinationPath . -Force
+```
+
+If your download is somewhere else or has another name, change the path.
+
+Create `opencode.jsonc` now too (section 6.2).
+
+### 3.3 Check, commit, push
+
+```powershell
+git status
+```
+
+Expected: `AGENTS.md`, four files in `Docs/` and `design/footer.html` **modified**; `Docs/CHECKS.md`, `Docs/REVIEW-2026-11-28.md` and `opencode.jsonc` **new**. Nothing else.
+
+Double-click `design\footer.html`: the large word is drawn **in characters** and reads **Thriveni**.
+
+```powershell
+git add AGENTS.md Docs design/footer.html opencode.jsonc
+git commit -m "T0.1.1: add version 3.0 files"
 git push origin Final-production
 ```
 
-**Do not add these files to `main`.** The old site publishes every file in the repo, so they would appear on your public website.
+**If the push is rejected** because the branch is already protected:
 
-### 3.3 Old branches (optional)
+```powershell
+git switch -c task/T0.1-docs
+git push -u origin task/T0.1-docs
+```
 
-`add-readme` and `seo-phase1` were fully merged into `main` when checked. You may delete them on GitHub (**Code → branches** list).
+Open a pull request with base `Final-production`, then **Create a merge commit**.
 
-### 3.4 Finish T00
+**Never add these files to `main` before launch.** The old site publishes every file in the repo.
 
-- [ ] Tag `v1-legacy` visible on GitHub
-- [ ] Files on `Final-production`, not on `main`
-- [ ] Branch protection set (section 4)
-- [ ] Netlify branch deploy added (section 5.1)
-- [ ] Client questions sent (section 11)
-- [ ] OpenCode checked (section 6)
+### 3.4 Finish T0
+
+- [ ] T0.1.1 Files on `Final-production`
+- [ ] T0.1.2 Branch protection (section 4)
+- [ ] T0.1.3 Netlify test site (section 5.1)
+- [ ] T0.1.4 OpenCode safety tested (sections 6.1 and 6.2)
+- [ ] T0.1.5 Model chosen (section 6.3)
+- [ ] T0.2.1 Client questions sent (section 11)
+
+You do not edit `PROGRESS.md` yourself: in the first AI session, say which of these are done, and the AI records it.
 
 ---
 
 ## 4. GitHub protection
 
-Do this **after** the T00 push.
+### 4.1 Now (T0.1.2)
 
 **Settings → Branches → Add branch protection rule** (classic rule). Make one for `main` and one for `Final-production`:
 
@@ -140,9 +152,19 @@ Do this **after** the T00 push.
 | Do not allow bypassing the above settings | **On**. Without this, a push using your login, including one made by the AI, is still accepted |
 | Allow force pushes, allow deletions | Off |
 
-**Settings → General → Pull Requests:** allow **squash merging** and **merge commits**. Leave "Automatically delete head branches" **off**, so a release never removes `Final-production`.
+**Settings → General → Pull Requests:** **Allow merge commits** on. **Allow squash merging** off, so you cannot squash by mistake. Leave "Automatically delete head branches" **off**, so a release never removes `Final-production`.
 
 From now on, even your own edits to these branches go through a pull request.
+
+**Test it safely, on GitHub only.** Switch to `main`, open `README.md`, click the pencil, type a space and click **Commit changes**. GitHub must offer only a new branch and pull request, not a direct commit. **Cancel.** Do the same on `Final-production`. Never test by pushing to `main` from your computer.
+
+### 4.2 After T1.2.5: require the robot check
+
+The check appears in the list only after it has run once, on the T1.2 pull request.
+
+In the rule for **`Final-production` only**, turn on **Require status checks to pass before merging**, search for `check`, select it and save. A pull request with a red check can then not be merged.
+
+Do **not** require it on `main` yet: the old site has no check, so an urgent live fix could never be merged. Add it to `main` after launch.
 
 GitHub Free offers branch protection for **public** repos. See section 16 before making it private.
 
@@ -157,9 +179,9 @@ GitHub Free offers branch protection for **public** repos. See section 16 before
 3. Choose **Let me add individual branches**, add `Final-production`, save.
 4. Keep Deploy Previews on.
 
-Netlify builds a [preview for a pull request](https://docs.netlify.com/deploy/deploy-types/deploy-previews/) only when its base is the production branch or a branch with branch deploys, so this step gives every task a preview.
+Netlify builds a [preview for a pull request](https://docs.netlify.com/deploy/deploy-types/deploy-previews/) only when its base is the production branch or a branch with branch deploys, so this step gives every pull request a preview.
 
-Until T01 is merged, the test site shows the **old** website, and its form writes to the **live** sheet. Do not test the form there.
+Today the test site shows the unfinished new website. Its enquiry address accepts anything and saves nothing until T10.1, so do not rely on it.
 
 A branch deploy [can be indexed by search engines](https://docs.netlify.com/deploy/deploy-types/branch-deploys/). The new site blocks this itself (plan section 22).
 
@@ -167,7 +189,7 @@ A branch deploy [can be indexed by search engines](https://docs.netlify.com/depl
 
 Check your plan under the team's billing page. On [credit plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), Free has 300 credits a month, a production deploy costs 15, previews and branch deploys are free, and sites pause when credits run out.
 
-### 5.3 Environment variables (before T10)
+### 5.3 Environment variables (before T10.1.5)
 
 **Project configuration → Environment variables.** Give each variable a different value per deploy context.
 
@@ -188,24 +210,24 @@ Copy the test secret from Cloudflare's [test keys page](https://developers.cloud
 
 ### 5.4 Local testing (optional)
 
-To try the form on your computer, create `.env.local` in the project folder using the names in `.env.example` and the **test** values. Git ignores it after T01. The AI must not open it.
+To try the form on your computer, create `.env.local` in the project folder using the names in `.env.example` and the **test** values. Git ignores it. The AI must not open it.
 
 ---
 
-## 6. OpenCode
+## 6. OpenCode and model
 
-### 6.1 Check it
+### 6.1 Check it (T0.1.4)
 
 ```powershell
 cd $HOME\Documents\Thriveni-Enterprise
 opencode --version
 ```
 
-OpenCode reads `AGENTS.md` [automatically](https://opencode.ai/docs/rules/). In your first session ask: *"Which instruction files have you loaded, and which branch does a task start from?"* It should name `AGENTS.md` and `Final-production`.
+OpenCode reads `AGENTS.md` [automatically](https://opencode.ai/docs/rules/). In your first session ask: *"Which instruction files have you loaded, and which branch does a part start from?"* It should name `AGENTS.md` and `Final-production`.
 
-### 6.2 Safety settings (recommended)
+### 6.2 Safety settings
 
-Create `opencode.jsonc` in the project's top folder. Use the block that matches your version. These rules are a safety net, not a guarantee; GitHub protection is the real lock.
+Create `opencode.jsonc` in the project's top folder. Use the block that matches your version. These rules are a safety net, not a guarantee; GitHub protection and the automatic checks are the real locks.
 
 Version 2 ([permissions](https://opencode.ai/docs/permissions/)):
 
@@ -220,6 +242,9 @@ Version 2 ([permissions](https://opencode.ai/docs/permissions/)):
     { "action": "shell", "resource": "git push -f *", "effect": "deny" },
     { "action": "shell", "resource": "git merge *", "effect": "ask" },
     { "action": "shell", "resource": "netlify *", "effect": "deny" },
+    { "action": "edit", "resource": "*design/*", "effect": "deny" },
+    { "action": "edit", "resource": "*tests/visual/*", "effect": "ask" },
+    { "action": "edit", "resource": "*design.test.ts", "effect": "ask" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
     { "action": "read", "resource": "*.env.example", "effect": "allow" },
@@ -245,99 +270,158 @@ Version 1 ([permissions](https://opencode.ai/v1/docs/permissions/)):
       "git merge *": "ask",
       "netlify *": "deny"
     },
+    "edit": { "*": "allow", "*design/*": "deny", "*tests/visual/*": "ask", "*design.test.ts": "ask" },
     "read": { "*": "allow", "*.env": "deny", "*.env.*": "deny", "*.env.example": "allow" },
     "skill": { "*": "allow", "*hallmark*": "deny" }
   }
 }
 ```
 
-**Test it:** ask the AI to run `git push --dry-run origin main`. It should be refused. (`--dry-run` changes nothing even if it runs.)
+The two `tests` lines make OpenCode ask before it touches a comparison check. Allow it only in T1.2.1 and T1.2.4, when the files are first created. At any other time, refuse and ask why.
 
-### 6.3 Models
+**Test it:**
+1. Ask the AI to run `git push --dry-run origin main`. It should be refused. (`--dry-run` changes nothing even if it runs.)
+2. Ask it to add an empty line to `design/hero.html` with its edit tool. It should be refused. Then check that `git status` is clean; if not, run `git restore design/`.
 
-- Pick **one fixed strong model** for T03, T04, T09 and T10. An automatic "any free model" route can change model in the middle of a task and drift from the design.
-- Simpler tasks can use free models.
+### 6.3 One fixed strong model (T0.1.5)
+
+- Pick **one strong model and use it for every sub-task**. Do not use an automatic "any free model" route: the model can change in the middle of the work.
+- Prefer a model that can **see pictures**. Test it: attach any screenshot and ask what it shows. Write the model name and yes or no in the first AI session, so it is recorded in `PROGRESS.md`.
+- If it cannot see pictures, **you** look at the pictures for every visual sub-task.
+- If a sub-task fails twice, try a stronger model in a new session, or bring the error and pictures to a stronger assistant.
 - Free providers may keep what you send. Send code only, never keys or customer details.
 
 ---
 
-## 7. The task loop (repeat for every task)
+## 7. The work loop
 
-**1. Start fresh.** In PowerShell, update first:
+A **part** (T1.1) has several **sub-tasks** (T1.1.1, T1.1.2 …). One part = one branch = one pull request. One sub-task = one AI session = one commit.
+
+### 7.1 Start a part
 
 ```powershell
+cd $HOME\Documents\Thriveni-Enterprise
 git switch Final-production
 git pull
+npm ci
 ```
 
-Then open a new OpenCode session in the project folder and paste, changing the number:
+### 7.2 For each sub-task
+
+**1.** Open a **new** OpenCode session and paste, changing the number:
 
 ```
-Follow AGENTS.md. Do task T01 only.
+Follow AGENTS.md. Do sub-task T1.1.1 only.
 First tell me your plan, then wait for my OK.
 ```
 
-**2. Read the plan it gives.** It should name only that task. Say OK or correct it. If your version has a Plan agent, use it for this step, then switch to Build.
+**2.** Read the plan. It must name only that sub-task. Say OK or correct it.
 
-**3. Let it finish.** It should end with: Changed, Checked and how, Not checked, Left to do, CONFIRM items, What you should do next.
+**3.** Let it finish. It must report: Sub-task, Changed, Proof, Not checked, Left to do, CONFIRM items, What you should do next.
 
-**4. Look yourself.**
+**4.** Check it yourself (about five minutes). Run only the commands that exist so far (see `AGENTS.md`):
 
 ```powershell
-npm run dev
+git log --oneline -3      # one new commit that starts with the sub-task ID
+git show --stat HEAD      # the files changed: nothing unexpected, nothing in design/
+npm run test
+npm run e2e               # from T1.2.2
+npm run shots             # from T1.2.3
+npm run compare           # from T1.2.4 (see the note below)
+explorer proof            # open the pictures
+npm run dev               # look at the site; stop with Ctrl+C
 ```
 
-Open the address it prints.
+- **If the AI says "passed" and your command says "failed", believe your command.** Send it the output.
+- `compare`: the hero checks must pass from T3.3.1, the footer checks from T4.1.3. Before that, failures are expected. When a check fails, open the `3-difference` picture: red shows what differs.
+- Builds and tests may change `next-env.d.ts` (and, until T1.1.3, `tsconfig.tsbuildinfo`). Undo that: `git restore next-env.d.ts tsconfig.tsbuildinfo` (after T1.1.3 name only the first).
+- Your first time on this computer, from T1.2.2: `npx playwright install chromium`.
 
-**5. Push.** Tell the AI: *"Push the task branch."* Approve the push when asked. Check the branch name starts with `task/`.
+**5.** If something is wrong, say so in the same session with the output or a screenshot. If the AI left a box unticked because it needs your check, do the check, tell it the result and ask it to **record the proof** (a small commit such as `T1.2.1: record proof`). Then close the session and do the next sub-task in a new one. **Do not switch branches** between sub-tasks of one part.
 
-**6. Open a pull request on GitHub.**
+### 7.3 Finish a part
+
+**1.** Tell the AI: *"Push the task branch."* Approve the push when asked. Check the branch name starts with `task/`.
+
+**2.** Open a pull request on GitHub.
 
 | Field | Value |
 | --- | --- |
 | **base** | `Final-production`. GitHub suggests `main`: **change it** |
-| compare | `task/Txx-name` |
-| title | `T03: hero` (must start with the task number) |
+| compare | for example `task/T1.1-styling` |
+| title | for example `T1.1: styling, fonts and clean-up` |
 
-**Giving the AI a file** (logo, photo): after it has created the task branch, copy the file into the folder it names and tell it.
+**3.** Review.
 
-**Ticking your boxes:** when you have checked something, tell the AI, for example *"I checked the hero on my phone, tick my T03 boxes."* It commits that on the task branch before you merge. Report your T00 checks in the T01 session.
+- [ ] The `check` job is green (from T1.2.5). From T3.3.1 its pictures are under the job's artifacts (`proof`)
+- [ ] The Netlify preview looks right on your phone and computer
+- [ ] **Commits** shows one commit for each sub-task
+- [ ] **Files changed:** nothing in `design/`; test files changed only when a sub-task adds them; no keys, real names or numbers
+- [ ] `PROGRESS.md` has a proof line for every tick, and no AI sub-task of this part is left unticked
 
-**7. Review.**
+T1.2.5 is proved only here: when the check is green, tell the AI and have it commit `T1.2.5: record proof`, then push again.
 
-- [ ] Open the preview link Netlify adds to the pull request, on your phone and computer
-- [ ] Compare with the task's "Done when" in the plan
-- [ ] Under **Files changed**: no keys, no real names or numbers, nothing unrelated, `design/` unchanged
-- [ ] `PROGRESS.md` is honest about what was not checked
+**4.** Do your own sub-tasks of this part on the preview. Then, in an AI session on the branch, say for example *"I approve the hero, record T3.3.2"*, and push again.
 
-**8. Fix or merge.** Problems: describe them to the AI on the same branch, with a screenshot, then push again. Good: **Squash and merge**, then **Delete branch**.
+**5.** Merge with **Create a merge commit** (not squash), then **Delete branch**.
 
-To abandon a bad attempt, close the pull request, delete that task branch and start a new session.
+To abandon a bad attempt: close the pull request, delete that task branch on GitHub and on your computer (`git switch Final-production`, then `git branch -D task/...`), and start the part again.
+
+### 7.4 Break it on purpose (T1.2.1 and T1.2.2)
+
+A check is worth something only if it can fail. You do these two tests yourself, because the AI is not allowed to touch those files.
+
+**T1.2.1:** open `design\footer.html` in Notepad, add a space anywhere, save. Then:
+
+```powershell
+npm run test          # must FAIL on design/footer.html
+git restore design/
+npm run test          # passes again
+```
+
+**T1.2.2:**
+
+```powershell
+Rename-Item postcss.config.mjs postcss.off
+npm run e2e           # the 4 page checks must FAIL
+Rename-Item postcss.off postcss.config.mjs
+npm run e2e           # passes again
+git status            # postcss.config.mjs is not listed
+```
+
+Tell the AI both results so it can record the proof.
 
 ---
 
-## 8. Your job in each task
+## 8. Your job in each part
 
-| Task | You do | Before merging, confirm |
+| Part | You do | Before merging, confirm |
 | --- | --- | --- |
-| T00 | Section 3 | Section 3.4 |
-| T01 | Push, open the first pull request | Build passes; preview shows a blank page |
-| T02 | Look at `/styleguide` on the preview | Colours and buttons match the hero design |
-| T03 | **Approve the hero** on a real phone and a computer | Side by side with `design\hero.html`; plan 9.7 |
-| T04 | **Approve the footer** | Word reads Thriveni; hover only on letters; menu works |
-| T05 | Check service lists with the client (answer can come later) | No invented items |
-| T06 | Give tariff and subsidy answers | Savings stay hidden until you verify them |
-| T07 | Give confirmed prices and GST | Others say "Get a quote" |
-| T08 | Give text, photos, reviews, FAQ approval | No placeholders visible |
-| T09 | Deploy the **test** script (section 9) | Test email arrives and reads well on a phone |
-| T10 | Add Netlify variables (5.3) first | One test enquiry: one sheet row, one email |
-| T11 | First download the WhatsApp logo (section 12) to `public/images/brand/whatsapp.svg` or `.png`; then test popup and buttons on real phones | Plan 16.4 |
-| T12 | Provide photos and logo files (section 12) | Sharp images, no layout jump |
-| T13 | Send the privacy text for approval (needed before launch) | Old page links redirect correctly |
-| T14 | Section 13 | Section 13 checks pass |
-| T15 | Section 14 | Live test lead received |
+| T0 | Sections 3 to 6 and 11 | Section 3.4 |
+| T1.1 | Push, pull request | The page on the preview is styled; fonts look like the hero design |
+| T1.2 | Require the check (4.2) after it turns green | `npm run e2e` passes; `npm run compare` fails with clear messages |
+| T2.1 | Look at `/styleguide` | Buttons work when clicked near the edge |
+| T3.1 | Compare drawing and map with `design\hero.html` | Nothing in the drawing is missing |
+| T3.2 | Try tabs, Pause, menu, Copy on your phone | Behaves like the design |
+| T3.3 | **Approve the hero** (T3.3.2) | `compare` passes the hero; plan 9.7 |
+| T4.1 | **Approve the footer** (T4.1.4) | Word reads Thriveni; effect only on letters |
+| T4.2 | Click every header and footer link on a phone | Each goes somewhere; menu closes properly |
+| T5.1 | Check service lists with the client (answer can come later) | Drawings show on phones; no invented items |
+| T6.1 | Give tariff and subsidy answers when you have them | Typing 300 stays 300; no saving or subsidy shown while unverified |
+| T6.2 | Look on phone and computer | Panels change with the size |
+| T7.1 | Give confirmed prices and GST when you have them | No made-up inclusions; "Get a quote" |
+| T8.1 | Give text, photos, reviews, FAQ approval | No placeholders visible |
+| T9.1 | Deploy the **test** script (section 9) | Test email arrives and reads well on a phone |
+| T10.1 | Turnstile (10), Netlify variables (5.3) | One test enquiry: one sheet row, one email |
+| T11.1 | Before T11.1.3 save the WhatsApp logo (section 12) as `public/images/brand/whatsapp.svg` or `.png`; then test on real phones | Plan 16.4 |
+| T12.1 | Provide photos (section 12) | Sharp images, no layout jump |
+| T13.1 | Send the privacy text for approval (needed before launch) | Old page links redirect correctly |
+| T14.1 | Section 13 | Section 13 checks pass |
+| T15.1 | Section 14 | Live test lead received |
 
-T09 can start any time after T01. A client answer that is late does not stop the next task, only the launch. If another task was merged meanwhile, ask the AI to update the T09 branch from `Final-production` and keep both sets of notes.
+**Giving the AI a file** (logo, photo): after it is on the part's branch, copy the file into the folder it names and tell it.
+
+T9.1 can start any time after T1.2. A client answer that is late does not stop work, only the launch. If another part was merged while one is open, ask the AI to bring the open branch up to date from `Final-production` and keep both sets of notes.
 
 **Confirming facts:** give the AI the confirmed value in words ("2 kW price is …, GST extra, confirmed by the client today"). Only then may it set a `confirmed` or `verified` setting to `true`.
 
@@ -345,7 +429,7 @@ T09 can start any time after T01. A client answer that is late does not stop the
 
 ## 9. Apps Script
 
-The AI writes the code into `apps-script/` during T09. You create and run it in Google.
+The AI writes the code into `apps-script/` during T9.1. You create and run it in Google.
 
 ### 9.1 Which Google account
 
@@ -361,7 +445,7 @@ $b = New-Object byte[] 32
 [Convert]::ToBase64String($b)
 ```
 
-### 9.3 Create the test copy (T09)
+### 9.3 Create the test copy (T9.1.4)
 
 1. Create a new Google Sheet named `Thriveni leads TEST`. Its ID is the long text between `/d/` and `/edit` in the address.
 2. Open https://script.google.com → **New project** → name it `thriveni-leads-test`.
@@ -381,7 +465,7 @@ $b = New-Object byte[] 32
 7. Google asks for permission. For your own new script it may say the app is unverified: choose **Advanced**, continue to your project, and allow. Do this only for code you reviewed.
 8. **Deploy → New deployment → Web app**. Execute as **Me**. Who has access: **Anyone**. Copy the address ending in `/exec`.
 
-### 9.4 Test it
+### 9.4 Test it (T9.1.5)
 
 ```powershell
 $url = Read-Host "Test script URL"
@@ -405,7 +489,7 @@ Free Google accounts allow [100 email recipients a day](https://developers.googl
 
 ---
 
-## 10. Turnstile (before T10)
+## 10. Turnstile (before T10.1.4)
 
 1. Create a free Cloudflare account → **Turnstile** → add a widget.
 2. Hostnames: `thrivenienterprise.com` and `www.thrivenienterprise.com`.
@@ -416,7 +500,7 @@ You do not need to move your domain to Cloudflare. Previews use the test keys.
 
 ---
 
-## 11. Ask the client (send in T00)
+## 11. Ask the client (T0.2.1)
 
 Copy this message:
 
@@ -462,9 +546,9 @@ Send the privacy text (plan Appendix A) with question 12.
 
 ---
 
-## 13. Testing (T14)
+## 13. Testing (T14.1.5)
 
-On the `Final-production` test site, with a real Android phone and an iPhone if you can borrow one:
+On the preview of the **T14.1 pull request** (before merging it), with a real Android phone and an iPhone if you can borrow one:
 
 - [ ] Hero: tabs, tapping layers, sun moves with Solar, Pause and Play
 - [ ] Footer: effect only on the letters; page still scrolls
@@ -481,13 +565,14 @@ To retest the popup, use a private window, or clear the site's data in the brows
 
 ---
 
-## 14. Launch and rollback (T15)
+## 14. Launch and rollback (T15.1)
 
 Choose a quiet time when you have an hour.
 
 **Before**
 
 - [ ] Plan section 25 checklist complete
+- [ ] The release pull request's `check` job is green
 - [ ] Client has approved the site on the test address
 - [ ] Netlify credits available
 - [ ] In Netlify **Deploys**, note the date of the current live deploy (your way back)
@@ -505,7 +590,8 @@ Choose a quiet time when you have an hour.
 7. Search Console: submit `sitemap.xml` (if the site is not verified there, add it first; any DNS record is an **addition**, change nothing else).
 8. Update Google Business Profile links.
 9. Tell the client where leads arrive and how to use the Follow-up column.
-10. Mark T15 done in `PROGRESS.md` (through a small pull request into `Final-production`).
+10. Add the required `check` to the `main` branch rule (4.2).
+11. Mark T15.1 done in `PROGRESS.md` (through a small pull request into `Final-production`).
 
 **If something is badly wrong**
 
@@ -547,8 +633,15 @@ Do it after launch, when work is quiet. Two things can change:
 
 | Problem | Try |
 | --- | --- |
-| AI redesigns things | Close the session. Start a new one with a stronger fixed model. Remind it: port the design files |
-| AI starts a second task | Stop it. "Do only Txx" |
+| AI redesigns or simplifies things | Close the session. New session with the fixed strong model: "Port by copying, plan 7.1" |
+| AI starts a second sub-task | Stop it. "Do only T1.1.1" |
+| AI says passed, your command fails | Send it your output. If it happens again, change the model |
+| AI wants to change a test or `design/` | Refuse. Ask it why the page differs, and fix the page |
+| Design test fails | `git restore design/`. If already committed, ask for help before merging |
+| `compare` fails | Open `proof\compare\…-3-difference.png`; give the AI the three pictures |
+| `e2e` says the port is in use | Close other terminals; in Task Manager end leftover **Node.js** processes |
+| Tests cannot find a browser | `npx playwright install chromium` |
+| The AI cannot see pictures | You open them and describe what is wrong, or use a model that can |
 | Pull request shows hundreds of files | Check the base is `Final-production` |
 | Push rejected on a protected branch | Correct: push a `task/` branch instead |
 | Build fails on Netlify, passes locally | Open the deploy log; check Node 24 and the variables for that context |

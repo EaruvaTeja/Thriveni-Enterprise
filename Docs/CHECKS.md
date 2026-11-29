@@ -1,0 +1,658 @@
+# CHECKS.md: ready-made setup and test code
+
+**Version 3.0, 29 November 2026.** Used by the sub-tasks in `PLAN.md` section 24.
+
+## How to use this file
+
+- Copy each file **exactly**: same path, same content. Do not "improve" it.
+- **Never change a check to make it pass.** Never skip, delete or loosen one. If a check looks wrong, stop and tell Teja.
+- The only changes allowed are the ones this file tells you to add later.
+- Tried on 28 and 29 November 2026 on a copy of this repo (commit `67853be`) on a Linux test machine, with stand-in fonts and a webpack build. Not tried: Windows, Netlify, GitHub Actions. If a step fails for you, report the exact error. Do not work around it silently.
+
+| Section | Used in |
+| --- | --- |
+| 1 Connect Tailwind | T1.1.1 |
+| 2 Fonts and base styles | T1.1.2 |
+| 3 Update packages | T1.1.4 |
+| 4 Guard the design files | T1.2.1 |
+| 5 Browser checks | T1.2.2 |
+| 6 Pictures | T1.2.3 |
+| 7 Design comparison | T1.2.4 |
+| 8 Link, button and id tests | T2.1.1, T4.2.4, T5.1.2 |
+| 9 Robot check on GitHub | T1.2.5, T3.3.1, T4.1.3 |
+
+---
+
+## 1. Connect Tailwind (T1.1.1)
+
+Without this step Tailwind builds nothing and the page has no styles.
+
+```bash
+npm install --save-exact -D @tailwindcss/postcss@4.3.5
+```
+
+Use the same version as `tailwindcss` in `package.json`.
+
+New file in the top folder:
+
+**`postcss.config.mjs`**
+
+```js
+const config = { plugins: { '@tailwindcss/postcss': {} } }
+export default config
+```
+
+In `app/globals.css`:
+
+1. Directly below `@import "tailwindcss";` add:
+
+```css
+/* the browser test uses this class to prove Tailwind is connected */
+@source inline("sr-only");
+```
+
+2. Delete the whole `@layer utilities { ... }` block (the hand-written `.bg-bg`, `.text-soft` and similar classes).
+3. In `app/privacy/page.tsx` change `text-soft` to `text-[var(--soft)]`.
+4. Search `app/` and `components/` for any other use of the removed classes (`bg-bg`, `bg-paper`, `bg-white-custom`, `text-ink`, `text-green`, `text-deep`, `text-error`, `border-line`, `border-field`, `border-edge`) and write them the same way, for example `bg-[var(--paper)]`.
+
+---
+
+## 2. Fonts and base styles (T1.1.2)
+
+### `app/layout.tsx`
+
+Change the three font definitions to these, and put the three `.variable` classes on `<html>`, not on `<body>`:
+
+```tsx
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--ff-bricolage",
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--ff-instrument",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--ff-plex",
+  display: "swap",
+});
+```
+
+```tsx
+    <html
+      lang="en"
+      className={`scroll-smooth ${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="antialiased">{children}</body>
+    </html>
+```
+
+No `weight` line for the first two: they are variable fonts, and the design uses the optical size of Bricolage.
+
+### `app/globals.css`
+
+1. Below the `@source` line add:
+
+```css
+@theme inline {
+  --font-sans: var(--ff-instrument), system-ui, sans-serif;
+  --font-instrument: var(--ff-instrument), system-ui, sans-serif;
+  --font-bricolage: var(--ff-bricolage), 'Arial Narrow', sans-serif;
+  --font-mono: var(--ff-plex), ui-monospace, Menlo, monospace;
+}
+```
+
+2. At the top of the existing `:root` block add:
+
+```css
+    --display: var(--ff-bricolage), 'Arial Narrow', system-ui, sans-serif;
+    --body: var(--ff-instrument), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: var(--ff-plex), ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    color-scheme: light;
+```
+
+These are the same names the design files use, so their styles can be copied unchanged.
+
+3. Replace the `body` rule with these two rules:
+
+```css
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #BFEBCF;
+  color: var(--ink);
+}
+```
+
+### `app/styleguide/page.tsx`
+
+Replace every `font-[family-name:var(--font-bricolage)]` with `font-bricolage`.
+
+---
+
+## 3. Update packages (T1.1.4)
+
+Run these three commands in this order. The first removes old tools that block the update.
+
+```bash
+npm uninstall vitest @vitejs/plugin-react @typescript-eslint/eslint-plugin @typescript-eslint/parser
+npm install --save-exact react@19.3.1 react-dom@19.3.1
+npm install --save-exact -D vitest@5.1.2 @playwright/test@1.63.0 tailwindcss@4.3.5 @tailwindcss/postcss@4.3.5 postcss@8.5.34 eslint@9.39.5 @types/node@24.19.4 @types/react@19.3.3 @types/react-dom@19.3.0
+```
+
+Then run `npm run lint`, `typecheck`, `test`, `build` and `npm audit`.
+
+- These are the exact versions that were tested. Newer releases may exist (for example Playwright); update them later in a separate task, with Teja's approval.
+- ESLint 9 prints a "no longer supported" notice. Keep it: moving to a newer major needs Teja's approval.
+- TypeScript stays at its current version. Do not run `npm audit fix --force`.
+
+---
+
+## 4. Guard the design files (T1.2.1)
+
+**`vitest.config.mjs`**
+
+```js
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
+  test: { include: ['tests/unit/**/*.test.ts'] },
+})
+```
+
+**`tests/unit/design.test.ts`**
+
+```ts
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+
+// Fingerprints of the files Teja approved. Change one only when Teja approves a new design.
+const APPROVED = {
+  'design/hero.html': 'fdf4615862ff9db2a4aaa79d79860042bc444721593bcad39ad0f7c5a07ab232',
+  'design/footer.html': '415a225bd458d43a0cb1eb9e5f6357af6a7d615afc441f42987104a50d91fa24',
+}
+
+describe('approved design files', () => {
+  for (const [file, fingerprint] of Object.entries(APPROVED)) {
+    it(file + ' is unchanged', () => {
+      const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
+      expect(createHash('sha256').update(text).digest('hex')).toBe(fingerprint)
+    })
+  }
+})
+```
+
+In `package.json` change the `test` script to `"test": "vitest run"`.
+
+If this test fails, someone changed an approved design. Put it back with `git restore design/`. If it is already committed, tell Teja. Never edit the fingerprints.
+
+---
+
+## 5. Browser checks (T1.2.2)
+
+Replace the old `playwright.config.ts`:
+
+**`playwright.config.ts`**
+
+```ts
+import { defineConfig, devices } from '@playwright/test'
+
+export default defineConfig({
+  testDir: './tests',
+  testMatch: '**/*.spec.ts',
+  forbidOnly: !!process.env.CI,
+  workers: 1,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL: 'http://localhost:3100' },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  webServer: {
+    command: 'npm run build && npx next start -p 3100',
+    url: 'http://localhost:3100',
+    reuseExistingServer: false,
+    timeout: 240_000,
+  },
+})
+```
+
+**`tests/e2e/smoke.spec.ts`**
+
+```ts
+import { expect, test } from '@playwright/test'
+
+for (const width of [1440, 1024, 390, 320]) {
+  test(`home page is styled and fits at ${width}px`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.evaluate(() => document.fonts.ready)
+
+    const look = await page.evaluate(() => {
+      // "sr-only" works only when Tailwind really builds its classes (see globals.css)
+      const probe = document.body.appendChild(document.createElement('div'))
+      probe.className = 'sr-only'
+      const utility = getComputedStyle(probe).position
+      probe.remove()
+      return {
+        utility,
+        background: getComputedStyle(document.body).backgroundColor,
+        bodyFont: getComputedStyle(document.body).fontFamily,
+        headingFont: getComputedStyle(document.querySelector('h1')!).fontFamily,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      }
+    })
+
+    expect(look.utility).toBe('absolute')
+    expect(look.background).toBe('rgb(235, 238, 232)')
+    expect(look.bodyFont).toContain('Instrument Sans')
+    expect(look.headingFont).toContain('Bricolage Grotesque')
+    expect(look.overflow).toBeLessThanOrEqual(0)
+    await expect(page.locator('h1')).toBeInViewport()
+    expect(errors).toEqual([])
+  })
+}
+```
+
+In `package.json` change the `e2e` script to `"e2e": "playwright test tests/e2e"`. Install the test browser once:
+
+```bash
+npx playwright install chromium
+```
+
+The tests build the site and start it on port 3100 by themselves. If they say the port is in use, stop the other program first.
+
+---
+
+## 6. Pictures (T1.2.3)
+
+**`tests/shots/shots.spec.ts`**
+
+```ts
+import { test } from '@playwright/test'
+
+// Saves pictures into proof/ so a person can look at them. It checks nothing by itself.
+for (const path of ['/', '/styleguide']) {
+  for (const width of [1440, 1024, 390, 320]) {
+    test(`picture of ${path} at ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
+      const response = await page.goto(path, { waitUntil: 'networkidle' })
+      test.skip(response?.status() === 404, 'page not built')
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(800)
+      const name = path === '/' ? 'home' : path.slice(1)
+      await page.screenshot({ path: `proof/${name}-${width}-first-screen.png` })
+      await page.screenshot({ path: `proof/${name}-${width}-full.png`, fullPage: true })
+    })
+  }
+}
+```
+
+Add the script `"shots": "playwright test tests/shots"`. Pictures appear in `proof/`, which Git ignores.
+
+---
+
+## 7. Design comparison (T1.2.4)
+
+These checks open the approved design file and your built page side by side, then compare shapes, links, buttons and pixels. Pictures go to `proof/compare/`: `1-design`, `2-built` and `3-difference` (red marks what differs). The limit is 0.3% differing pixels.
+
+**`tests/visual/compare.ts`**
+
+```ts
+import { expect, type Page, type TestInfo } from '@playwright/test'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+export const WIDTHS = [1440, 1024, 390, 320]
+const LIMIT = 0.3 // highest share of differing pixels, in percent
+
+/** The site's own font files, so both pages are drawn with exactly the same letters. */
+async function siteFonts(built: Page) {
+  const rules = await built.evaluate(() =>
+    [...document.styleSheets].flatMap((sheet) =>
+      [...sheet.cssRules]
+        .filter((rule) => rule instanceof CSSFontFaceRule)
+        .map((rule) => ({ css: rule.cssText, base: sheet.href ?? location.href })),
+    ),
+  )
+  const faces: string[] = []
+  for (const { css, base } of rules) {
+    let face = css
+    for (const [whole, link] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
+      const file = await built.request.get(new URL(link, base).href)
+      expect(file.ok(), `font file ${link}`).toBeTruthy()
+      face = face.replace(whole, `url(data:font/woff2;base64,${(await file.body()).toString('base64')})`)
+    }
+    faces.push(face)
+  }
+  return faces.join('\n')
+}
+
+export async function openBoth(design: Page, built: Page, file: string, width: number) {
+  for (const page of [design, built]) {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
+  }
+  await built.goto('/', { waitUntil: 'networkidle' })
+  const fonts = await siteFonts(built)
+  await design.route('**/fonts.googleapis.com/**', (route) =>
+    route.fulfill({ contentType: 'text/css', body: fonts, headers: { 'access-control-allow-origin': '*' } }),
+  )
+  await design.goto(pathToFileURL(path.resolve(file)).href, { waitUntil: 'networkidle' })
+  for (const page of [design, built]) {
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(1000)
+  }
+}
+
+/** Names of the links and buttons a visitor can see in the top part of the page. */
+export const visibleControls = (page: Page, within: string, height = Number.MAX_SAFE_INTEGER) =>
+  page.evaluate(
+    ([selector, limit]) =>
+      [...document.querySelectorAll<HTMLElement>(selector as string)]
+        .filter((el) => {
+          const box = el.getBoundingClientRect()
+          return (
+            box.width > 0 &&
+            box.top + window.scrollY < (limit as number) &&
+            el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+            !el.closest('[data-added], [data-fix]')
+          )
+        })
+        .map((el) => (el.textContent?.trim() || el.getAttribute('aria-label') || '').replace(/\s+/g, ' '))
+        .sort(),
+    [within, height] as const,
+  )
+
+/** Both pages must lay out again after a style is added. */
+export async function settle(...pages: Page[]) {
+  for (const page of pages) {
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+    await page.waitForTimeout(600)
+  }
+}
+
+export async function expectSameLook(design: Buffer, built: Buffer, name: string, scratch: Page, info: TestInfo) {
+  const result = await scratch.evaluate(
+    async ([first, second]) => {
+      const load = (data: string) =>
+        new Promise<HTMLImageElement>((resolve, reject) => {
+          const image = new Image()
+          image.onload = () => resolve(image)
+          image.onerror = reject
+          image.src = 'data:image/png;base64,' + data
+        })
+      const [a, b] = await Promise.all([load(first), load(second)])
+      const width = Math.max(a.width, b.width)
+      const height = Math.max(a.height, b.height)
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const context = canvas.getContext('2d', { willReadFrequently: true })!
+      const read = (image: HTMLImageElement) => {
+        context.clearRect(0, 0, width, height)
+        context.drawImage(image, 0, 0)
+        return context.getImageData(0, 0, width, height).data
+      }
+      const left = read(a)
+      const right = read(b)
+      const output = context.createImageData(width, height)
+      let different = 0
+      for (let i = 0; i < left.length; i += 4) {
+        let gap = 0
+        for (let c = 0; c < 4; c++) gap = Math.max(gap, Math.abs(left[i + c] - right[i + c]))
+        const bad = gap > 10
+        if (bad) different++
+        output.data[i] = bad ? 220 : 160 + left[i] * 0.37
+        output.data[i + 1] = bad ? 30 : 160 + left[i + 1] * 0.37
+        output.data[i + 2] = bad ? 30 : 160 + left[i + 2] * 0.37
+        output.data[i + 3] = 255
+      }
+      context.putImageData(output, 0, 0)
+      return { percent: (different * 100) / (width * height), diff: canvas.toDataURL('image/png').split(',')[1] }
+    },
+    [design.toString('base64'), built.toString('base64')],
+  )
+
+  mkdirSync('proof/compare', { recursive: true })
+  writeFileSync(`proof/compare/${name}-1-design.png`, design)
+  writeFileSync(`proof/compare/${name}-2-built.png`, built)
+  writeFileSync(`proof/compare/${name}-3-difference.png`, Buffer.from(result.diff, 'base64'))
+  info.annotations.push({ type: 'difference', description: `${result.percent.toFixed(2)}%` })
+  console.log(`${name}: ${result.percent.toFixed(2)}% different (limit ${LIMIT}%)`)
+  expect(result.percent, `${name}: see proof/compare`).toBeLessThanOrEqual(LIMIT)
+}
+```
+
+**`tests/visual/hero.spec.ts`**
+
+```ts
+import { expect, test, type Page } from '@playwright/test'
+import { WIDTHS, expectSameLook, openBoth, settle, visibleControls } from './compare'
+
+// The approved fixes of PLAN section 7 that change how the hero looks.
+const FIXES = `
+#house .lb{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media (max-width:360px){h1{font-size:3rem}.cmd code{font-size:.8rem;padding-left:12px;padding-right:8px}.cmd button{padding:0 12px}}
+`
+
+const shapes = (page: Page) =>
+  page.evaluate(() => {
+    const count = (selector: string) => document.querySelectorAll(selector).length
+    const parts = 'polygon, polyline, line, circle, text'
+    return {
+      house: count(`#house :is(${parts})`),
+      eraser: count(`#eraser :is(${parts})`),
+      mapLabels: count('#map text'),
+      mapLines: [...document.querySelectorAll('#map path')].map((p) => p.getAttribute('d')).join('|'),
+      tabs: count('#home .tab'),
+      steps: count('#home .steps li'),
+    }
+  })
+
+for (const width of WIDTHS) {
+  test(`hero matches the design at ${width}px`, async ({ context }, info) => {
+    const design = await context.newPage()
+    const built = await context.newPage()
+    await openBoth(design, built, 'design/hero.html', width)
+
+    await design.addStyleTag({ content: FIXES })
+    if ((await built.locator('a[href$="#work"]').count()) === 0) {
+      await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
+    }
+    await built.addStyleTag({ content: '[data-added]{display:none!important}' })
+    await settle(design, built)
+
+    // soft: report every difference, and still take the pictures
+    expect.soft(await shapes(built), 'shapes in the drawing and map').toEqual(await shapes(design))
+
+    const height = Math.ceil((await design.locator('#home').boundingBox())!.height)
+    const clip = { x: 0, y: 0, width, height }
+    expect
+      .soft(await visibleControls(built, 'a, button', height), 'visible links and buttons')
+      .toEqual(await visibleControls(design, 'a, button', height))
+    const a = await design.screenshot({ fullPage: true, clip })
+    const b = await built.screenshot({ fullPage: true, clip })
+    await expectSameLook(a, b, `hero-${width}`, await context.newPage(), info)
+  })
+}
+```
+
+**`tests/visual/footer.spec.ts`**
+
+```ts
+import { expect, test } from '@playwright/test'
+import { WIDTHS, expectSameLook, openBoth, settle, visibleControls } from './compare'
+
+for (const width of WIDTHS) {
+  test(`footer matches the design at ${width}px`, async ({ context }, info) => {
+    const design = await context.newPage()
+    const built = await context.newPage()
+    await openBoth(design, built, 'design/footer.html', width)
+
+    // F4: no full-screen minimum height
+    await design.addStyleTag({ content: '.foot{min-height:0!important}' })
+    if ((await built.locator('#site-footer a[href$="#work"]').count()) === 0) {
+      await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
+    }
+    // hide what later tasks add on purpose
+    await built.addStyleTag({
+      content: '[data-added],[data-sticky]{display:none!important}#site-footer{--float-space:0px!important}',
+    })
+    await settle(design, built)
+
+    await expect(built.locator('#site-footer'), 'the page needs an element with id site-footer').toHaveCount(1)
+    // soft: report a link difference, and still take the pictures
+    expect
+      .soft(await visibleControls(built, '#site-footer a'), 'visible footer links')
+      .toEqual(await visibleControls(design, '.foot a'))
+    const a = await design.locator('.foot').screenshot()
+    const b = await built.locator('#site-footer').screenshot()
+    await expectSameLook(a, b, `footer-${width}`, await context.newPage(), info)
+  })
+}
+```
+
+Add the script `"compare": "playwright test tests/visual"`.
+
+**On the day you add them, all 8 checks fail.** That is correct: the hero is rebuilt in T3 and the footer in T4. They find your page through the same ids and class names as the design. The rules for passing them are in `PLAN.md` section 7.2.
+
+The hero check always saves the pictures, even when shapes or links differ, so you can look side by side from the first day. The footer check saves pictures only once `#site-footer` exists (T4.1.1). Report a percentage only when the output prints one.
+
+---
+
+## 8. Link, button and id tests
+
+Each file goes in only at the sub-task shown, because it fails before that.
+
+**T2.1.1**
+
+**`tests/e2e/controls.spec.ts`**
+
+```ts
+import { expect, test } from '@playwright/test'
+
+// A link that looks like a button is one <a>. Nothing clickable sits inside something else clickable.
+for (const path of ['/', '/styleguide']) {
+  test(`no link or button inside another on ${path}`, async ({ page }) => {
+    const response = await page.goto(path, { waitUntil: 'networkidle' })
+    test.skip(response?.status() === 404, 'page not built')
+    const nested = await page.evaluate(() =>
+      [...document.querySelectorAll('a button, button a, a a, button button')].map((el) => el.textContent?.trim()),
+    )
+    expect(nested).toEqual([])
+  })
+}
+```
+
+**T4.2.4**
+
+**`tests/e2e/links.spec.ts`**
+
+```ts
+import { expect, test } from '@playwright/test'
+
+test('every link to a part of the page has somewhere to go', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const links = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href]')]
+      .map((a) => a.getAttribute('href')!)
+      .filter((href) => href.startsWith('#') || href.startsWith('/#'))
+      .map((href) => ({ href, found: !!document.getElementById(href.slice(href.indexOf('#') + 1)) })),
+  )
+  expect(links.length).toBeGreaterThan(0)
+  expect(links.filter((link) => !link.found).map((link) => link.href)).toEqual([])
+})
+```
+
+**T5.1.2**
+
+**`tests/e2e/ids.spec.ts`**
+
+```ts
+import { expect, test } from '@playwright/test'
+
+for (const width of [1440, 390]) {
+  test(`no id is used twice at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const repeated = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map((el) => el.id)
+      return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
+    })
+    expect(repeated).toEqual([])
+  })
+}
+```
+
+### Tests you write yourself
+
+- Browser tests go in `tests/e2e/`, unit tests in `tests/unit/`.
+- Find things the way a visitor does: by role and name (`getByRole('button', { name: 'Solar' })`).
+- Prove each new test works: break the feature for a moment, see the test fail, restore it. Say that you did.
+- A test never contains `skip` or `only`, and never just waits and passes.
+
+---
+
+## 9. Robot check on GitHub (T1.2.5)
+
+**`.github/workflows/check.yml`**
+
+```yaml
+name: check
+on:
+  pull_request:
+    branches: [Final-production, main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof
+          path: proof/
+          if-no-files-found: ignore
+```
+
+Later, add one line directly below `- run: npm run e2e`, with the same indentation:
+
+- in T3.3.1: `- run: npx playwright test tests/visual/hero.spec.ts`
+- in T4.1.3, below that: `- run: npx playwright test tests/visual/footer.spec.ts`
+
+From T3.3.1 the comparison pictures can be downloaded from the finished check on GitHub (artifact `proof`). Before that there is no artifact; that is normal.
