@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.2.4 done** (comparison checks; they fail until T3 and T4, as expected). Next: T1.2.5 (GitHub check; Teja does the GitHub part)
-| Next action | Read plan section 24 for T1.2.5 before starting
-| Task branch | `task/T1.2.4-compare` (pushed after this commit) |
+| Current sub-task | **T1.2.5 committed, waiting for Teja** (GitHub check must run green on the pull request, then he marks it required on Final-production)
+| Next action | Teja: open the pull request `task/T1.2.5-github-check` into `Final-production`, wait for the `check` job, add it as required on `Final-production`, then tell Claude. Claude then records the proof
+| Task branch | `task/T1.2.5-github-check` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.5 Robot check on GitHub
+
+- Added `.github/workflows/check.yml` exactly as CHECKS 9. YAML parses.
+- Not run yet: the job runs only on a pull request into Final-production or main. Teja does the GitHub steps (DEVELOPER 4.2 and 8).
+
 
 ### 29 November 2026: T1.2.4 Design comparison
 

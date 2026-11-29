@@ -90,7 +90,7 @@
 - [x] **T1.2.4** Design comparison
   - Proof: `tests/visual/compare.ts`, `hero.spec.ts`, `footer.spec.ts` and the `compare` script added. Run through the sandbox config (webpack build; `npm run compare` itself is not runnable here, see T1.2.2): "8 failed", as expected until T3 and T4. Hero: "hero-1440: 19.88% different", "hero-1024: 20.01%", "hero-390: 34.03%", "hero-320: 35.88%" (limit 0.3%). Footer: "the page needs an element with id site-footer" (no footer id yet). Hero soft failures also show shapes and visible links differing. Pictures: 12 hero files in `proof/compare/`. Opened `hero-1440-3-difference`: red marks the missing drawing, map, sun and tabs, and the doubled headline and buttons from the old hero. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: the footer pictures (saved only once the footer id exists, T4.1.1).
 - [ ] **T1.2.5** Robot check on GitHub
-  - Proof:
+  - Proof: `.github/workflows/check.yml` added exactly as CHECKS 9. YAML parses (`on` pull_request to Final-production and main; steps lint, typecheck, test, playwright install, e2e, artifact upload). **Not checked by Claude:** the job itself has not run (it runs only on a pull request, and GitHub is not reachable from here). **Waiting for Teja (DEVELOPER 4.2 and 8):** open the pull request from this branch into `Final-production`, wait for the `check` job, then add it as a required check on `Final-production` only, and confirm here. Box stays unticked until then.
 
 ### T2 Design system repair
 
