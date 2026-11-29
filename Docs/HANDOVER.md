@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T3.3.2 approved by Teja** (hero). T3.3.1 done; CI hero check green on f3f93ae. Next: T4.1.1 to T4.1.3 once T3.3 is merged into Final-production |
-| Next action | Teja merges `task/T3.3-hero-check` into Final-production (the T4.1 rule needs T3.3.2 in its log). Then Claude starts T4.1.1 to T4.1.3 on `task/T4.1-footer`. Open for Teja: two small marks at 320 px; F11 (sticky header) not built |
-| Task branch | `task/T3.3-hero-check` (pushed with the approval record). Final-production is at `ce24af7` (T3.2 merged) |
+| Current sub-task | **T4.1 footer, partly done**: T4.1.1 ticked; T4.1.2 and T4.1.3 code pushed but not ticked (footer compare failing). Next: Teja's decision on the hero's fractional heights |
+| Next action | Teja merges `task/T4.1-footer` to test locally. Decide: (1) accept the footer with the known compare gap, or (2) send the hero's fractional heights to design review. Until then T4.1.2 and T4.1.3 stay unticked |
+| Task branch | `task/T4.1-footer` at `9e75757` (pushed). Not in Final-production yet |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,15 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T4.1 footer code pushed; compare still failing
+
+- Commits on `task/T4.1-footer`: `3bc68cd` T4.1.1 layout; `50245f7` T4.1.2 wordmark; `9e75757` T4.1.3 ring and footer e2e test.
+- Proof: typecheck and lint 0 errors; full e2e 29 passed; `tests/e2e/footer.spec.ts` 2 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%.
+- Footer compare fails: 1440 5.16%, 1024 0.53%, 390 6.95%, 320 7.90% (limit 0.3%). Root cause: fractional page position of the footer, from the hero's content heights. At 1024 the wordmark, brand and tagline match exactly; links and copyright are 1 px off.
+- Tried: a hero-only CSS rounding trial was dropped. The heights come from many line heights and `clamp()` sizes; a fix changes the approved hero's typography.
+- Footer compare line not added to `check.yml` (it would turn CI red). Add it once the compare passes.
+- Sandbox note: the sandbox configs run `next start` without a build. Rebuild with `npm run build` before comparing.
 
 ### 29 November 2026: CI hero check green
 

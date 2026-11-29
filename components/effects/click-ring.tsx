@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 
 // The ring of dark "+" characters that grows from a press (design/hero.html, plan 9.5).
 // Driven by time (fix F7): it reaches its full size in 420 ms on any screen rate.
-// Not shown with reduced motion. Used by the hero; the footer uses it too (plan section 5).
+// Not shown with reduced motion. Used by the hero and by the footer (plan section 5).
+// `area` is the section whose presses start the ring; the canvas sits inside it.
 
 const CW = 7 // grid cell, px
 const CH = 12
@@ -12,12 +13,12 @@ const RING_MS = 420
 const RING_MAX = 200 // radius, px
 const INK = '15, 29, 24'
 
-export function ClickRing() {
+export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const hero = canvas?.closest<HTMLElement>('#home') ?? canvas?.parentElement
+    const hero = canvas?.closest<HTMLElement>(area) ?? canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     if (!canvas || !hero || !ctx) return
     if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
@@ -84,7 +85,7 @@ export function ClickRing() {
     layout()
     hero.addEventListener('pointerdown', onPress)
     window.addEventListener('resize', layout)
-    void document.fonts?.ready.then(layout)
+    void document.fonts?.ready.then(layout, () => undefined) // a failed font load must not surface as a page error
 
     return () => {
       cancelAnimationFrame(frame)
@@ -92,7 +93,7 @@ export function ClickRing() {
       hero.removeEventListener('pointerdown', onPress)
       window.removeEventListener('resize', layout)
     }
-  }, [])
+  }, [area])
 
-  return <canvas ref={ref} id="ascii" aria-hidden="true" />
+  return <canvas ref={ref} id={id} aria-hidden="true" />
 }
