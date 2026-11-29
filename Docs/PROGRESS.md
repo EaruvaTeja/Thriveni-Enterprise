@@ -81,16 +81,16 @@
 
 #### T1.2 Automatic checks
 
-- [ ] **T1.2.1** Guard the design files
-  - Proof:
-- [ ] **T1.2.2** Browser checks
-  - Proof:
-- [ ] **T1.2.3** Pictures command
-  - Proof:
-- [ ] **T1.2.4** Design comparison
-  - Proof:
+- [x] **T1.2.1** Guard the design files
+  - Proof: `npm run test` exit 0: "Test Files 6 passed (6)", "Tests 15 passed (15)" (13 existing and 2 new design checks). Hashes of `design/hero.html` and `design/footer.html` checked against the fingerprints in the test: both match. Rehearsal in a throwaway copy (not the repo): one added space in `design/hero.html` makes "design/hero.html is unchanged" fail ("Tests 1 failed | 14 passed"). Lint exit 0; typecheck exit 0; build exit 0. Teja confirmed in chat (29 November, 10:05 IST) that the test fails with a space added anywhere in `design/hero.html`; he approved this. Claude also tested in a throwaway copy with one space at the start, middle and end of `design/hero.html`: each gives "Tests 1 failed | 14 passed (15)".
+- [x] **T1.2.2** Browser checks
+  - Proof: `playwright.config.ts` and `tests/e2e/smoke.spec.ts` (4 widths) added; `e2e` script is `playwright test tests/e2e`. Result: 4 passed (6.0s) against a webpack build with the local font stand-in. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Rehearsal in a throwaway copy: PostCSS config moved away and rebuilt: "4 failed" (`position` "static", expected "absolute"). **Sandbox limits, not in the repo:** `npm run e2e` as written fails here because its build uses Turbopack, which cannot use the font stand-in; the same specs were run with the server started from a webpack build. The `npx playwright install chromium` step was not run: the sandbox browser already matches 1.63.0. Teja confirmed in chat (29 November, 10:20 IST) that he renamed `postcss.config.mjs`, saw the 4 tests fail, and renamed it back.
+- [x] **T1.2.3** Pictures command
+  - Proof: `npm run shots` (sandbox: same specs run against a webpack build, as in T1.2.2): "8 passed (17.0s)"; 16 pictures in `proof/` (home and styleguide at 1440, 1024, 390, 320; first screen and full page). Opened: home 1440, 1024, 390 and 320 first screen; home 390 full page. Seen: fonts, background and layout match the earlier checks; at 320 px the header button "Get a quote" wraps to two lines and the hero buttons stack; at 390 px the section label "Construction" sits at the screen edge with no 16 px gutter, and the tabs are cut off on the right. These come from the old page code and are fixed in later parts (T2 to T5). Not opened: styleguide pictures and the 1024 and 320 full pages. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not available yet: `npm run compare`.
+- [x] **T1.2.4** Design comparison
+  - Proof: `tests/visual/compare.ts`, `hero.spec.ts`, `footer.spec.ts` and the `compare` script added. Run through the sandbox config (webpack build; `npm run compare` itself is not runnable here, see T1.2.2): "8 failed", as expected until T3 and T4. Hero: "hero-1440: 19.88% different", "hero-1024: 20.01%", "hero-390: 34.03%", "hero-320: 35.88%" (limit 0.3%). Footer: "the page needs an element with id site-footer" (no footer id yet). Hero soft failures also show shapes and visible links differing. Pictures: 12 hero files in `proof/compare/`. Opened `hero-1440-3-difference`: red marks the missing drawing, map, sun and tabs, and the doubled headline and buttons from the old hero. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: the footer pictures (saved only once the footer id exists, T4.1.1).
 - [ ] **T1.2.5** Robot check on GitHub
-  - Proof:
+  - Proof: `.github/workflows/check.yml` added exactly as CHECKS 9. YAML parses (`on` pull_request to Final-production and main; steps lint, typecheck, test, playwright install, e2e, artifact upload). **Not checked by Claude:** the job itself has not run (it runs only on a pull request, and GitHub is not reachable from here). **Waiting for Teja (DEVELOPER 4.2 and 8):** open the pull request from this branch into `Final-production`, wait for the `check` job, then add it as a required check on `Final-production` only, and confirm here. Box stays unticked until then.
 
 ### T2 Design system repair
 

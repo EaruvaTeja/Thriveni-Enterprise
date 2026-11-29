@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T1.1.4 done** (packages pinned). Part T1.1 is complete on its sub-task branches and needs Teja's merge before part T1.2 starts |
-| Next action | Teja merges the T1.1 branch chain into Final-production (his step). Then T1.2.1 starts from the merged code |
-| Task branch | `task/T1.1.4-update-packages` (pushed after this commit) |
+| Current sub-task | **T1.2.5 committed, waiting for Teja** (GitHub check must run green on the pull request, then he marks it required on Final-production)
+| Next action | Teja: open the pull request `task/T1.2.5-github-check` into `Final-production`, wait for the `check` job, add it as required on `Final-production`, then tell Claude. Claude then records the proof
+| Task branch | `task/T1.2.5-github-check` (pushed after this commit) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,41 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 29 November 2026: T1.2.5 Robot check on GitHub
+
+- Added `.github/workflows/check.yml` exactly as CHECKS 9. YAML parses.
+- Not run yet: the job runs only on a pull request into Final-production or main. Teja does the GitHub steps (DEVELOPER 4.2 and 8).
+
+
+### 29 November 2026: T1.2.4 Design comparison
+
+- Added `tests/visual/compare.ts`, `hero.spec.ts`, `footer.spec.ts`, and the `compare` script. Files copied from CHECKS 7.
+- Ran through the sandbox config: 8 failed, as the plan expects. Hero differs by 19.9% to 35.9%; the footer has no `#site-footer` yet.
+- Pictures in `proof/compare/` (ignored by Git).
+
+
+### 29 November 2026: T1.2.3 Pictures command
+
+- Added `tests/shots/shots.spec.ts` and the `shots` script. `proof/` is ignored by Git.
+- Sandbox: `npm run shots` cannot build here (same as `e2e`). Same specs ran against a webpack build: 8 passed, 16 pictures.
+- Pictures opened and recorded in PROGRESS. Visible old-code issues (320 header wrap, 390 section label edge, tabs cut off) belong to later parts.
+
+
+### 29 November 2026: T1.2.2 Browser checks
+
+- Teja confirmed the T1.2.1 break test in chat, so T1.2.1 is ticked (proof: three positions tested in a copy).
+- Added `playwright.config.ts`, `tests/e2e/smoke.spec.ts` (4 widths), and the `e2e` script.
+- Teja confirmed the PostCSS break test in chat, so T1.2.2 is ticked.
+- Sandbox: `npm run e2e` cannot build here (Turbopack and the font stand-in). The same specs ran against a webpack build: 4 passed. Needs a real run on Teja's machine and on the Netlify preview.
+
+
+### 29 November 2026: T1.2.1 Guard the design files
+
+- Merged T1.1 into Final-production (`292fbc2`), checked: contains all five T1.1 commits, code identical to T1.1.4.
+- Added `vitest.config.mjs`, `tests/unit/design.test.ts`, and set the test script to `vitest run` (no more `--passWithNoTests`, so an empty run fails).
+- Teja confirmed the break test in chat. Claude also checked a space at the start, middle and end of `design/hero.html` in a throwaway copy: all fail.
+
 
 ### 29 November 2026: T1.1.4 Update packages
 
