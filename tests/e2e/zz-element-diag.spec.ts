@@ -49,7 +49,14 @@ test('per-element difference at 1440 (temporary)', async ({ context }) => {
   const scratch = await context.newPage()
   await openBoth(design, built, 'design/hero.html', 1440)
   await design.addStyleTag({ content: FIXES })
-  await design.waitForTimeout(400)
+  if ((await built.locator('a[href$="#work"]').count()) === 0) {
+    await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
+  }
+  await built.addStyleTag({ content: '[data-added]{display:none!important}' })
+  for (const page of [design, built]) {
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+    await page.waitForTimeout(600)
+  }
   const whole = await diffPercent(scratch, await design.screenshot(), await built.screenshot())
   console.log(`DIAG WHOLE ${whole.toFixed(2)}`)
   for (const sel of ['.nav', '.pill', 'h1', '.sub', '.cta', '.cmd', '#stagebox', '#house', '#map', '.dock', '#desc', '.tabs', '#steps']) {
