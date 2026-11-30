@@ -29,7 +29,7 @@
 | T4.2 | Sections, header and links | todo | | | |
 | T5.1 | Services section | todo | | | |
 | T6.1 | Rules and inputs | done | | | |
-| T6.2 | Look | todo | | | |
+| T6.2 | Look | done | | | |
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | todo | | | |
@@ -186,8 +186,8 @@
 
 - [x] **T6.2.1** Layout and messages
   - Proof: pictures at 1440, 1024, 390 and 320 px opened (`proof/calculator-*.png`): inputs left, results with dashed leaders right; phone shows inputs, then results. At 320 the value wraps inside its row (fixed in this sub-task). Tab order checked by script: units, slider, smaller, larger, quote link. Focus ring look not checked by hand. e2e `calculator.spec.ts` 8 passed (no eyebrow label, figures, quote link data, phone order, size buttons by keyboard). Messages 11.5 match the plan text.
-- [ ] **T6.2.2** Roof drawing
-  - Proof:
+- [x] **T6.2.2** Roof drawing
+  - Proof: `roofPanelCount` = round(kW × 2), at most 20; `buildSolarRoof` draws exactly that many panels (unit `roof.test.ts`, 6 passed; break check with round(kW) fails). Pictures opened: 1440, 1024, 390, 320 at 3 kW (6 panels, below the results on phones); 1440 at 10 kW (20 panels, caption "20 panels"). e2e roof test follows the size (6 → 7 panels). Full e2e 59 passed; unit 45 passed; typecheck and lint clean.
 
 ### T7 Pricing
 
@@ -378,7 +378,7 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
 | Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | open |
 | Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
-| No roof drawing | T6.2.2 | open |
+| No roof drawing | T6.2.2 | fixed |
 | Made-up plan inclusions and "Popular" labels | T7.1.1 | open |
 | Form API accepts anything (stub) | T10.1.3 | open |
 | Old README | T14.1.4 | open |

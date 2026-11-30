@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T6.2.1 done on `task/T6.2.1-calculator-layout` (chained on T6.1). T6.2.2 roof drawing next, on `task/T6.2-calculator-look` |
-| Next action | T6.2.2 roof drawing (`round(kW × 2)` panels, max 20, caption). Teja merges the latest branch, which contains T6.1 and T6.2. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
-| Task branch | `task/T6.2.1-calculator-layout` (T6.1.1, T6.1.2, T6.2.1). Latest will be `task/T6.2-calculator-look` |
+| Current sub-task | T6 calculator complete (T6.1, T6.2) on chained branches. Latest: `task/T6.2-calculator-look` (T6.1.1, T6.1.2, T6.2.1, T6.2.2) |
+| Next action | Teja merges `task/T6.2-calculator-look` (contains all of T6). Next AI part is T7.1 (pricing), not started. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
+| Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T6.2.2 roof drawing
+
+- `lib/iso.ts`: `roofPanelCount(kw)` = round(kW × 2), max 20; `buildSolarRoof(count)` draws a flat roof slab and panels in a 5 × 5 grid, row by row, in the plan 6.2 resting colours.
+- `components/sections/calculator-roof.tsx`: draws it; the picture frame stays fixed as panels are added. Caption "Drawing is illustrative. N panels." Above the results on desktop, below them on phones.
+- Proof: unit `roof.test.ts` 6 passed (break check fails); e2e roof test follows 6 → 7 panels; full e2e 59 passed; unit 45 passed; typecheck and lint clean. Pictures at 1440, 1024, 390, 320 and 10 kW opened.
+- Not checked: real phone; roof is a flat slab, not a pitched roof (the hero uses the same flat solar layer).
 
 ### 30 November 2026: T6.2.1 layout and messages
 

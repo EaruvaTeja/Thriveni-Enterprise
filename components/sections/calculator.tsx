@@ -4,6 +4,7 @@ import React, { useState, useSyncExternalStore } from 'react'
 import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown } from '@/lib/estimate'
 import { solarConfig } from '@/content/solar'
 import { buttonVariants } from '@/components/ui/button'
+import { SolarRoof } from './calculator-roof'
 
 // The date does not change while the page is open, so nothing needs to be subscribed to.
 const noSubscribe = () => () => {}
@@ -233,7 +234,11 @@ export const CalculatorSection: React.FC = () => {
         </div>
 
         {/* Right: results with leader lines (plan 11.1) */}
-        <div className="lg:pl-6">
+        <div className="lg:pl-6 flex flex-col">
+          {/* The roof sits above the results on desktop and below them on phones (plan 11.1) */}
+          <div className="order-last lg:order-first mt-10 mb-10 lg:mt-0 lg:mb-12">
+            <SolarRoof kw={currentKw} />
+          </div>
           <h3 className="font-bricolage text-2xl font-bold tracking-tight mb-8">
             Suggested solar solution
           </h3>

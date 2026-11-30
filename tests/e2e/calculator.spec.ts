@@ -93,3 +93,12 @@ test('the size buttons work from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page.getByText('3.5 kW', { exact: true }).first()).toBeVisible()
 })
+
+test('the roof shows round(kW × 2) panels and follows the size', async ({ page }) => {
+  await page.goto('/')
+  const roof = page.getByRole('img', { name: /Roof with \d+ panels/ })
+  await expect(roof).toHaveAttribute('aria-label', 'Roof with 6 panels')
+  await expect(page.locator('#calculator figcaption')).toHaveText('Drawing is illustrative. 6 panels.')
+  await page.getByRole('button', { name: 'Larger system' }).click()
+  await expect(roof).toHaveAttribute('aria-label', 'Roof with 7 panels')
+})
