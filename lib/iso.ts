@@ -4,16 +4,10 @@
 export type LayerKey = "solar" | "cons" | "plan" | "acc" | "web";
 export type AllLayerKey = LayerKey | "sun";
 
+import { serviceByIsoKey } from "../content/services";
+
 export const STACK: LayerKey[] = ["acc", "plan", "cons", "solar"];
 export const KEYS: LayerKey[] = ["solar", "cons", "plan", "acc", "web"];
-
-export const LAYER_INFOS: Record<LayerKey, [string, string]> = {
-  solar: ["Solar", "Rooftop solar designed around your roof."],
-  cons: ["Construction", "Homes and buildings, floor by floor."],
-  plan: ["Drawings", "Plans and AutoCAD drawings, ready to build from."],
-  acc: ["Accounts", "Tally accounting, kept in order."],
-  web: ["Websites", "Fast websites that turn visits into enquiries."],
-};
 
 export const S = 34;
 export const OX = 330;
@@ -109,7 +103,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
 
   // Websites: a browser window floating behind the house (drawn first).
   const webAnchor = P(4.2, Y, 3.4);
-  const web: ShapeNode[] = label("Websites", 0, 0, webAnchor);
+  const web: ShapeNode[] = label(serviceByIsoKey("web").name, 0, 0, webAnchor);
   const q = (list: ShapeNode[], x0: number, x1: number, z0: number, z1: number, className: string) =>
     poly(list, [[x0, Y, z0], [x1, Y, z0], [x1, Y, z1], [x0, Y, z1]], className);
   q(web, -0.2, 4.2, 1.5, 5.3, "t");
@@ -142,7 +136,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("sun", selected, selected === "solar" ? -30 : -6, sun));
 
   // Accounts: ledger slab with lines and Dr, Cr, Bal.
-  const acc: ShapeNode[] = label("Accounts", 3.5, 0.25);
+  const acc: ShapeNode[] = label(serviceByIsoKey("acc").name, 3.5, 0.25);
   box(acc, -3.5, -3.5, 0, 3.5, 3.5, 0.5);
   for (let r = 0; r < 6; r++) ln(acc, [[-3, -2.6 + r * 1.04, 0.5], [3, -2.6 + r * 1.04, 0.5]]);
   ln(acc, [[-1.1, -3, 0.5], [-1.1, 3, 0.5]]);
@@ -153,7 +147,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("acc", selected, stackOffset("acc"), acc));
 
   // Drawings: plan sheet with walls and a dimension line.
-  const plan: ShapeNode[] = label("Drawings", 3.2, 0.56);
+  const plan: ShapeNode[] = label(serviceByIsoKey("plan").name, 3.2, 0.56);
   box(plan, -3.2, -3.2, 0.5, 3.2, 3.2, 0.62);
   ln(plan, [[-2.4, -2.4, 0.62], [2.4, -2.4, 0.62], [2.4, 2.4, 0.62], [-2.4, 2.4, 0.62], [-2.4, -2.4, 0.62]], "wl");
   ln(plan, [[0, -2.4, 0.62], [0, 0.4, 0.62]], "wl");
@@ -165,7 +159,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("plan", selected, stackOffset("plan"), plan));
 
   // Construction: two-storey block with windows and a door.
-  const cons: ShapeNode[] = label("Construction", 2.4, 2.1);
+  const cons: ShapeNode[] = label(serviceByIsoKey("cons").name, 2.4, 2.1);
   box(cons, -2.4, -2.4, 0.62, 2.4, 2.4, 3.62);
   ln(cons, [[2.4, -2.4, 2.12], [2.4, 2.4, 2.12], [-2.4, 2.4, 2.12]]);
   const wd = (f: boolean, c: number, za: number, zb: number, className = "win") => {
@@ -187,7 +181,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("cons", selected, stackOffset("cons"), cons));
 
   // Solar: roof with nine panels, each with two lines.
-  const solar: ShapeNode[] = label("Solar", 2.8, 3.9);
+  const solar: ShapeNode[] = label(serviceByIsoKey("solar").name, 2.8, 3.9);
   box(solar, -2.8, -2.8, 3.62, 2.8, 2.8, 3.9);
   for (let a = 0; a < 3; a++) {
     for (let b = 0; b < 3; b++) {
@@ -219,4 +213,73 @@ export function buildEraser(): ShapeNode[] {
     props: { ...group.props, className: "ly" },
     children: group.children && withoutHit(group.children),
   }));
+}
+
+// T5.1.2: one layer on its own, for the services drawings (plan 10). It comes from the same
+// buildHouse() the hero draws, so both match. The labels, the text and the sun's hit circle are left out.
+const DROP_CLASSES = new Set(["lb", "lbl", "dotl", "hit"]);
+
+function drawable(nodes: ShapeNode[]): ShapeNode[] {
+  return nodes.flatMap((node) => {
+    if (node.tag === "text") return [];
+    const classes = String(node.props.className ?? "").split(" ");
+    if (classes.some((c) => DROP_CLASSES.has(c))) return [];
+    return [{ ...node, children: node.children ? drawable(node.children) : undefined }];
+  });
+}
+
+export function layerNodes(key: LayerKey): ShapeNode[] {
+  return buildHouse(key)
+    .filter((group) => {
+      const k = group.props["data-k"];
+      return k === key || (key === "solar" && k === "sun");
+    })
+    .map((group) => ({
+      ...group,
+      // The exploded offset belongs to the hero; a service drawing sits where it is drawn.
+      props: { ...group.props, style: {} },
+      children: drawable(group.children ?? []),
+    }));
+}
+
+export interface DrawingBounds {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  points: [number, number][];
+}
+
+/** Box and corner points of a set of shapes, for sizing the drawing and placing leader lines. */
+export function nodesBounds(nodes: ShapeNode[]): DrawingBounds {
+  const out: DrawingBounds = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, points: [] };
+  const add = (x: number, y: number) => {
+    out.x0 = Math.min(out.x0, x);
+    out.y0 = Math.min(out.y0, y);
+    out.x1 = Math.max(out.x1, x);
+    out.y1 = Math.max(out.y1, y);
+    out.points.push([x, y]);
+  };
+  const walk = (list: ShapeNode[]) => {
+    for (const node of list) {
+      const p = node.props;
+      if (typeof p.points === "string") {
+        for (const pair of p.points.trim().split(/\s+/)) {
+          const [x, y] = pair.split(",").map(Number);
+          add(x, y);
+        }
+      }
+      if (typeof p.x1 === "number" && typeof p.y1 === "number" && typeof p.x2 === "number" && typeof p.y2 === "number") {
+        add(p.x1, p.y1);
+        add(p.x2, p.y2);
+      }
+      if (typeof p.cx === "number" && typeof p.cy === "number" && typeof p.r === "number") {
+        add(p.cx - p.r, p.cy - p.r);
+        add(p.cx + p.r, p.cy + p.r);
+      }
+      if (node.children) walk(node.children);
+    }
+  };
+  walk(nodes);
+  return out;
 }

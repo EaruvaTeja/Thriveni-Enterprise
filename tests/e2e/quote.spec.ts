@@ -24,7 +24,8 @@ test('a quote link saves its values and sends te:prefill, then reaches the conta
   expect(JSON.parse(saved ?? 'null')).toMatchObject({ service, source: 'services' })
   const event = await page.evaluate(() => (window as unknown as { prefill: unknown }).prefill)
   expect(event).toMatchObject({ service, source: 'services' })
-  await page.waitForTimeout(800) // smooth scroll to the contact section
-  const top = await page.locator('#contact').evaluate((el) => el.getBoundingClientRect().top)
-  expect(top).toBeLessThan(200)
+  // Wait for the smooth scroll to settle at the contact section.
+  await expect
+    .poll(() => page.locator('#contact').evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
+    .toBeLessThan(200)
 })

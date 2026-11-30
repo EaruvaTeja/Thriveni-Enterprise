@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T4.2 complete on chained branches: T4.2.2, T4.2.3, T4.2.4 (latest, `task/T4.2.4-quote-links`, includes all). Next: Teja merges T4.2.4 to Final-production |
+| Current sub-task | T5.1 services complete on chained branches: T5.1.1, T5.1.2, T5.1.3 (latest, `task/T5.1.3-rows-links`, includes all). Next: Teja merges T5.1.3 to Final-production |
 | Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
 | Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,17 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T5.1.3 rows and links
+
+- See prices opens the matching pricing tab (`te:prices`). Ask about this saves the service. Solar has Estimate your savings to #calculator. Button labels in `content/services.ts`.
+- Proof: e2e 50 passed; unit 29 passed; hero compare passes. Keyboard checked by code (focus), not by hand with Tab.
+- Open: 1024 and 320 service pictures not opened; header on /privacy and 404; Pricing and About tones; hero fractional heights (footer compare 390 and 320).
+
+### 30 November 2026: T5.1.2 service drawings
+
+- One layer per service from `lib/iso.ts`, leader labels from the service list. Desktop: sticky panel, one layer at a time. Phones: a drawing on every row.
+- Proof: e2e 46 passed (ids, services); unit 29 passed; hero compare passes. Pictures at 1440 and 390 checked; 1024 and 320 not yet opened.
 
 ### 30 November 2026: T4.2.4 quote links
 

@@ -7,18 +7,14 @@ import { MapCuts } from './map-cuts'
 import { HeroMotion } from './hero-motion'
 import { HeroHeader } from './hero-header'
 import { ClickRing } from '@/components/effects/click-ring'
+import { SERVICES } from '@/content/services'
 
 // Markup copied from design/hero.html (plan 7.1): same tags, ids and class names.
 // The drawing, contour map and motion are filled in by T3.1.2, T3.1.3 and T3.2.
 // The initial state is the design's state after its first selection: "Construction".
 
-const TABS = [
-  { label: 'Solar', line: 'Rooftop solar designed around your roof.' },
-  { label: 'Construction', line: 'Homes and buildings, floor by floor.' },
-  { label: 'Drawings', line: 'Plans and AutoCAD drawings, ready to build from.' },
-  { label: 'Accounts', line: 'Tally accounting, kept in order.' },
-  { label: 'Websites', line: 'Fast websites that turn visits into enquiries.' },
-]
+// One list for the whole site: content/services.ts (plan 10, T5.1.1).
+const TABS = SERVICES.map((s) => ({ label: s.name, line: s.line }))
 const INITIAL_TAB = 1
 
 const STEPS = ['Tell us what you need', 'Site visit or call', 'Clear written quote', 'Build and support']

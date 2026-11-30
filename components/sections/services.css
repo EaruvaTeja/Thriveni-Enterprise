@@ -1,0 +1,29 @@
+/* The house drawing inside the services section. These are the hero's drawing rules (hero.css)
+   copied under .svc-drawing (plan 7.1), so the same shapes get the same colours. */
+/* No display here: the responsive utilities (md:hidden) must win, so display is set with Tailwind. */
+.svc-drawing { height: auto; overflow: visible; }
+.svc-drawing polygon, .svc-drawing polyline { stroke: var(--edge); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; transition: fill .35s; }
+.svc-drawing .t { fill: #F8FAF5; }
+.svc-drawing .a { fill: #E6EBE2; }
+.svc-drawing .b { fill: #DAE1D7; }
+.svc-drawing .win { fill: #DEE6DF; }
+.svc-drawing .pv { fill: #8AA297; }
+.svc-drawing .door { fill: #6C8377; }
+.svc-drawing .ln, .svc-drawing .pl, .svc-drawing .wl { fill: none; }
+.svc-drawing .ln { opacity: .65; stroke-width: 1; }
+.svc-drawing .pl { stroke: #D3E0D8; stroke-width: 1; }
+.svc-drawing .wl { stroke-width: 2; }
+.svc-drawing .dot { fill: var(--bg); stroke: var(--edge); stroke-width: 1; }
+.svc-drawing .sun { fill: #F3D597; stroke: var(--edge); stroke-width: 1.15; }
+.svc-drawing .lbl { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 3; }
+.svc-drawing .dotl { fill: var(--bg); stroke: var(--edge); stroke-width: 1.2; }
+.svc-drawing .lb { font: 500 12px var(--mono); fill: var(--ink); }
+/* The layer on show is drawn in mint with a darker outline, as in the hero (plan 9.2). */
+.svc-drawing .ly polygon, .svc-drawing .ly polyline:not(.pl) { stroke: #2F4A3E; }
+.svc-drawing .ly .t { fill: #E3F3E8; }
+.svc-drawing .ly .a { fill: #C7E8D2; }
+.svc-drawing .ly .b { fill: #AADBBB; }
+.svc-drawing .ly .win { fill: #F6FBF7; }
+.svc-drawing .ly .pv { fill: #6BAA89; }
+.svc-drawing .ly .door { fill: #4F7563; }
+.svc-drawing .ly .dotl { fill: var(--green); }

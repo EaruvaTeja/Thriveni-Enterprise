@@ -1,5 +1,6 @@
 'use client'
 
+import { SERVICES } from '@/content/services'
 import React, { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tabs } from '@/components/ui/tabs'
@@ -11,13 +12,7 @@ import { Section } from '@/components/layout/section'
 
 export default function StyleguidePage() {
   const [activeTab, setActiveTab] = useState('solar')
-  const tabOptions = [
-    { id: 'solar', label: 'Solar' },
-    { id: 'construction', label: 'Construction' },
-    { id: 'drawings', label: 'Drawings' },
-    { id: 'accounts', label: 'Accounts' },
-    { id: 'websites', label: 'Websites' },
-  ]
+  const tabOptions = SERVICES.map((s) => ({ id: s.id, label: s.name }))
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] pb-24">
