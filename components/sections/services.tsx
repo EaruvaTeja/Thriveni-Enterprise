@@ -1,9 +1,10 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
-import { SERVICES, ServiceItem } from '@/content/services'
+import { SERVICES, SERVICE_ACTIONS, ServiceItem } from '@/content/services'
 import { buttonVariants } from '@/components/ui/button'
 import { LayerDrawing } from './services-drawing'
+import { openPriceTab } from '@/lib/prices'
 
 // Plan 10: ruled rows on the left; on desktop a sticky drawing of the layer in view on the right;
 // on phones every row has its own drawing. The row in the middle of the screen is active; hover or
@@ -88,14 +89,24 @@ export const ServicesSection: React.FC = () => {
                     ))}
                   </ul>
 
-                  {/* Action triggers: filled in by T5.1.3 */}
+                  {/* Actions: the price link opens the matching tab; the quote link saves the service (15.4). */}
                   <div className="flex flex-wrap gap-3 mt-2">
-                    <a href="#pricing" className={buttonVariants({ variant: "secondary", size: "header" })}>
-                      See prices
+                    <a
+                      href="#pricing"
+                      onClick={() => openPriceTab(service.id)}
+                      className={buttonVariants({ variant: "secondary", size: "header" })}
+                    >
+                      {SERVICE_ACTIONS.seePrices}
                     </a>
                     <a href="#contact" data-quote data-service={service.id} data-source="services" className={buttonVariants({ variant: "primary", size: "header" })}>
-                      Ask about this
+                      {SERVICE_ACTIONS.askAbout}
                     </a>
+                    {/* Only Solar has a savings estimate (plan 10). */}
+                    {service.id === 'solar' && (
+                      <a href="#calculator" className={buttonVariants({ variant: "secondary", size: "header" })}>
+                        {SERVICE_ACTIONS.estimateSavings}
+                      </a>
+                    )}
                   </div>
                 </div>
               )

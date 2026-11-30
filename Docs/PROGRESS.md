@@ -169,7 +169,8 @@
 - [x] **T5.1.2** Drawing for one service
   - Proof: `lib/iso.ts` `layerNodes`, `nodesBounds` (unit `tests/unit/layer.test.ts`, 6 passed). `tests/e2e/ids.spec.ts` (2 passed) and `tests/e2e/services.spec.ts` (2 passed: phone rows each show a drawing; desktop shows one). Full e2e 46 passed; unit 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. Pictures in `proof/services-*.png`: 1440 and 390 opened and checked (desktop panel shows one layer with leader labels; phone rows each have a drawing). 1024 and 320 pictures made but not opened yet.
   - Proof:
-- [ ] **T5.1.3** Rows and links
+- [x] **T5.1.3** Rows and links
+  - Proof: `tests/e2e/services.spec.ts` (4 new tests): "See prices" opens the Websites tab; "Ask about this" saves `accounts` in `te.quote.v1`; Solar's "Estimate your savings" goes to #calculator (only Solar has it); focus on a row's link shows that row's drawing on desktop. Full e2e 50 passed; unit 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. Not checked: keyboard focus was set in code, not with the Tab key; tabbing by hand is still to do.
   - Proof:
 
 ### T6 Solar calculator

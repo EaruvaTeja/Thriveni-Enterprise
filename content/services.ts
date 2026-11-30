@@ -50,3 +50,10 @@ export function serviceByIsoKey(key: ServiceItem['isoKey']): ServiceItem {
   if (!found) throw new Error(`No service for drawing layer ${key}`)
   return found
 }
+
+// Button labels of the service rows (plan 10). Kept here so the components hold no business text.
+export const SERVICE_ACTIONS = {
+  seePrices: 'See prices',
+  askAbout: 'Ask about this',
+  estimateSavings: 'Estimate your savings',
+} as const

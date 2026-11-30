@@ -1,17 +1,29 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { PRICING_PLANS, ServiceId } from '@/content/pricing'
 import { Tabs } from '@/components/ui/tabs'
 import { buttonVariants } from '@/components/ui/button'
 import { SERVICES } from '@/content/services'
+import { PRICES_EVENT } from '@/lib/prices'
 
 // The tabs come from the one service list (content/services.ts, T5.1.1).
 const TABS: { id: ServiceId; label: string }[] = SERVICES.map((s) => ({ id: s.id, label: s.name }))
 
 export const PricingSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ServiceId>('solar')
+
+  // "See prices" in a service row opens its tab (plan 10).
+  useEffect(() => {
+    const open = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail
+      const tab = TABS.find((t) => t.id === id)
+      if (tab) setActiveTab(tab.id)
+    }
+    window.addEventListener(PRICES_EVENT, open)
+    return () => window.removeEventListener(PRICES_EVENT, open)
+  }, [])
 
   const currentPlans = PRICING_PLANS.filter((p) => p.service === activeTab)
 
