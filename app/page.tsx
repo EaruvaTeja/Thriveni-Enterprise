@@ -6,7 +6,10 @@ import { SiteFooter } from '@/components/footer/site-footer'
 export default function Page() {
   return (
     <>
-      <main>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Sections />
       </main>

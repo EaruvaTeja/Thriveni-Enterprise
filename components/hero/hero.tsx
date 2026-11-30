@@ -35,6 +35,8 @@ export const Hero: React.FC = () => {
       </div>
       <ClickRing />
 
+      <div className="navholder">
+        <div className="navbar" data-sticky>
       <div className="nav wrap">
         <a className="brand" href="#home">
           <i />
@@ -66,6 +68,8 @@ export const Hero: React.FC = () => {
         <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+      </div>
+        </div>
       </div>
 
       <div className="main wrap">

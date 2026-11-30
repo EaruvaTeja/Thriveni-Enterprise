@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T4.2.1 done** on `task/T4.2-shell` (section list, About and Contact headings, 404). Footer approved by Teja (T4.1.4). Next: T4.2.2 sticky header |
+| Current sub-task | T4.2.2 done (sticky header). Doing T4.2.3 mobile menu, then T4.2.4 quote links, on chained branches |
 | Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
 | Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T4.2.2 sticky header
+
+- Branch `task/T4.2.2-sticky-header`: navholder and navbar wrapper, sticky script, current-section marker, skip link, scroll offset.
+- Proof: `tests/e2e/sticky-header.spec.ts` 4 tests; full e2e 36 passed; hero compare passes at all four widths.
+- Not done: header on /privacy and the 404 page (plan 19.4). Decision needed.
 
 ### 29 November 2026: T4.1.4 footer approved; T4.2.1 section list and 404
 
