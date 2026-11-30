@@ -9,6 +9,15 @@ import { Textarea } from '@/components/ui/textarea'
 import { LeaderLine } from '@/components/ui/leader-line'
 import { TextControl } from '@/components/ui/text-control'
 import { Section } from '@/components/layout/section'
+import { QuoteSheet } from '@/components/sections/quote-sheet'
+import type { Plan } from '@/content/pricing'
+
+// Plainly fake sample plans for checking the quote sheet layout (plan 12, T7.1.2). Not prices.
+const SAMPLE_PLANS: Plan[] = [
+  { id: 'sample-a', service: 'solar', name: 'Sample plan A', price: 1000, prefix: 'from', unit: 'Sample unit', includes: ['Sample item one', 'Sample item two'], excludes: ['Sample exclusion'], gst: 'included', confirmed: true },
+  { id: 'sample-b', service: 'solar', name: 'Sample plan B', price: 2000, prefix: 'from', unit: 'Sample unit', includes: ['Sample item one'], excludes: [], gst: 'extra', confirmed: true },
+  { id: 'sample-c', service: 'solar', name: 'Sample plan C', price: 3000, prefix: 'fixed', unit: 'Sample unit', includes: ['Sample item one', 'Sample item two', 'Sample item three'], excludes: ['Sample exclusion'], gst: 'included', confirmed: true },
+]
 
 export default function StyleguidePage() {
   const [activeTab, setActiveTab] = useState('solar')
@@ -114,6 +123,10 @@ export default function StyleguidePage() {
           </div>
         </div>
       </div>
+
+      <Section tone="bg" title="Quote Sheet (sample)" subtitle="Sample figures to check the layout only. These are not prices.">
+        <QuoteSheet plans={SAMPLE_PLANS} caption="Sample quote sheet, not prices" />
+      </Section>
 
       <Section tone="paper" title="Section Component" subtitle="Alternative paper tone with standard left header layout and bottom rule.">
         <p className="text-[var(--soft)]">

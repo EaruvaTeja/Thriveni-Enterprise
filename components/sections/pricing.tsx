@@ -1,15 +1,32 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { PRICING_PLANS, ServiceId } from '@/content/pricing'
+import { PRICES_UPDATED, type Plan, type ServiceId } from '@/content/pricing'
+import { canShowPrice, plansFor, confirmedPlansFor } from '@/lib/pricing'
 import { Tabs } from '@/components/ui/tabs'
 import { buttonVariants } from '@/components/ui/button'
 import { SERVICES } from '@/content/services'
 import { PRICES_EVENT } from '@/lib/prices'
+import { QuoteSheet } from './quote-sheet'
 
 // The tabs come from the one service list (content/services.ts, T5.1.1).
 const TABS: { id: ServiceId; label: string }[] = SERVICES.map((s) => ({ id: s.id, label: s.name }))
+
+function PlanNames({ plans }: { plans: Plan[] }) {
+  return (
+    <ul className="list-none p-0 m-0 max-w-xl border-t border-[var(--line)]">
+      {plans.map((plan) => (
+        <li
+          key={plan.id}
+          className="flex items-baseline justify-between gap-6 py-4 border-b border-dashed border-[var(--line)] font-instrument text-[var(--ink)]"
+        >
+          <span className="font-bricolage text-xl font-semibold">{plan.name}</span>
+          <span className="font-mono text-sm text-[var(--soft)]">{plan.unit}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export const PricingSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ServiceId>('solar')
@@ -25,7 +42,9 @@ export const PricingSection: React.FC = () => {
     return () => window.removeEventListener(PRICES_EVENT, open)
   }, [])
 
-  const currentPlans = PRICING_PLANS.filter((p) => p.service === activeTab)
+  const activeLabel = TABS.find((t) => t.id === activeTab)?.label ?? ''
+  const confirmed = confirmedPlansFor(activeTab)
+  const unconfirmed = plansFor(activeTab).filter((plan) => !canShowPrice(plan))
 
   return (
     <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--paper)]">
@@ -42,103 +61,37 @@ export const PricingSection: React.FC = () => {
 
         {/* Service Tabs */}
         <div className="mb-12 overflow-x-auto pb-2">
-          <Tabs
-            tabs={TABS}
-            activeTab={activeTab}
-            onChange={(id) => setActiveTab(id as ServiceId)}
-          />
+          <Tabs tabs={TABS} activeTab={activeTab} onChange={(id) => setActiveTab(id as ServiceId)} />
         </div>
 
-        {/* Quote Sheet */}
-        {currentPlans.length === 0 ? (
-          <div className="bg-[var(--white)] border border-[var(--line)] rounded-3xl p-12 text-center text-[var(--soft)]">
-            Prices are customized for this service. <Link href="#contact" data-quote data-service="other" data-source="pricing" className="underline text-[var(--ink)]">Get a quote</Link>.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentPlans.map((plan) => (
-              <div
-                key={plan.id}
-                className={`relative bg-[var(--white)] border rounded-3xl p-8 flex flex-col justify-between shadow-sm transition-all duration-200 ${
-                  plan.popular
-                    ? 'border-[var(--green)] ring-2 ring-[var(--green)]/20'
-                    : 'border-[var(--line)]'
-                }`}
-              >
-                {plan.popular && (
-                  <span className="absolute -top-3 left-8 px-3 py-0.5 rounded-full bg-[var(--green)] text-[var(--ink)] font-mono text-xs font-bold uppercase tracking-wider">
-                    Popular
-                  </span>
-                )}
-
-                <div>
-                  <h3 className="font-bricolage text-2xl font-bold text-[var(--ink)] m-0 mb-2">
-                    {plan.name}
-                  </h3>
-                  <div className="font-mono text-2xl md:text-3xl font-bold text-[var(--ink)] mb-1">
-                    {plan.confirmed && plan.price !== null ? (
-                      <>
-                        {plan.prefix === 'from' && <span className="text-sm font-normal text-[var(--soft)] mr-1">from</span>}
-                        ₹{plan.price.toLocaleString('en-IN')}
-                        <span className="text-xs font-normal text-[var(--soft)] ml-1">/ {plan.unit}</span>
-                      </>
-                    ) : (
-                      <span className="text-xl font-instrument font-medium text-[var(--soft)]">Get a quote</span>
-                    )}
-                  </div>
-                  {plan.confirmed && plan.gst && (
-                    <p className="font-mono text-xs text-[var(--soft)] mb-6">
-                      GST {plan.gst}
-                    </p>
-                  )}
-
-                  {/* Includes List */}
-                  <div className="mt-6 pt-6 border-t border-[var(--line)]">
-                    <p className="font-instrument font-semibold text-xs text-[var(--soft)] uppercase tracking-wider mb-3">
-                      Includes
-                    </p>
-                    <ul className="list-none p-0 m-0 space-y-2 font-instrument text-sm text-[var(--ink)]">
-                      {plan.includes.map((inc) => (
-                        <li key={inc} className="flex items-start gap-2">
-                          <span className="text-[var(--green)] font-bold">✓</span>
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Excludes List */}
-                  {plan.excludes && plan.excludes.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-[var(--line)]">
-                      <p className="font-instrument font-semibold text-xs text-[var(--soft)] uppercase tracking-wider mb-2">
-                        Not included
-                      </p>
-                      <ul className="list-none p-0 m-0 space-y-1.5 font-instrument text-sm text-[var(--soft)]">
-                        {plan.excludes.map((exc) => (
-                          <li key={exc} className="flex items-start gap-2">
-                            <span className="text-[var(--soft)]">·</span>
-                            <span>{exc}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-[var(--line)]">
-                  <Link href="#contact" data-quote data-service={plan.service} data-message={`Plan: ${plan.name}`} data-source="pricing" className={buttonVariants({ className: "w-full" })}>
-                    Get this quote
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Confirmed plans get the quote sheet (plan 12, T7.1.2) */}
+        {confirmed.length > 0 && (
+          <>
+            <QuoteSheet plans={confirmed} caption={`Prices for ${activeLabel}`} />
+            {PRICES_UPDATED && (
+              <p className="mt-8 font-mono text-xs text-[var(--soft)] text-right">Prices updated {PRICES_UPDATED}</p>
+            )}
+          </>
         )}
 
-        {/* Pricing Update Stamp */}
-        <p className="mt-8 font-mono text-xs text-[var(--soft)] text-right">
-          Prices updated November 2026
-        </p>
+        {/* Plans without a confirmed price: names and units only (plan 12) */}
+        {unconfirmed.length > 0 && <PlanNames plans={unconfirmed} />}
+
+        {/* One "Get a quote" button for the tab when no plan has a price to show */}
+        {confirmed.length === 0 && (
+          <div className="mt-10">
+            <a
+              href="#contact"
+              data-quote
+              data-service={activeTab}
+              data-source="pricing"
+              data-message={`Pricing: ${activeLabel}`}
+              className={buttonVariants({ className: 'w-full sm:w-auto' })}
+            >
+              Get a quote
+            </a>
+          </div>
+        )}
       </div>
     </section>
   )
