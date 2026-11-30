@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { KEYS, LAYER_INFOS, STACK } from '@/lib/iso'
+import { KEYS, STACK } from '@/lib/iso'
+import { serviceByIsoKey } from '@/content/services'
 
 // Port of the design script (design/hero.html, plan 7.1 item 6, 9.2, 9.3 and 9.6): the layer
 // pick() with its tab, layer and sun listeners, Pause/Play, and the step strip. It moves and
@@ -77,7 +78,7 @@ export function HeroMotion(): null {
       setLayer(G.sun, `translateY(${key === 'solar' ? -30 : -6}px)`, key === 'solar')
       tabs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === n)))
 
-      const [name, line] = LAYER_INFOS[key]
+      const { name, line } = serviceByIsoKey(key)
       const strong = document.createElement('strong')
       strong.textContent = name
       const span = document.createElement('span')

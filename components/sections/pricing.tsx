@@ -5,14 +5,10 @@ import Link from 'next/link'
 import { PRICING_PLANS, ServiceId } from '@/content/pricing'
 import { Tabs } from '@/components/ui/tabs'
 import { buttonVariants } from '@/components/ui/button'
+import { SERVICES } from '@/content/services'
 
-const TABS: { id: ServiceId; label: string }[] = [
-  { id: 'solar', label: 'Solar' },
-  { id: 'construction', label: 'Construction' },
-  { id: 'drawings', label: 'Drawings' },
-  { id: 'accounts', label: 'Accounts' },
-  { id: 'websites', label: 'Websites' },
-]
+// The tabs come from the one service list (content/services.ts, T5.1.1).
+const TABS: { id: ServiceId; label: string }[] = SERVICES.map((s) => ({ id: s.id, label: s.name }))
 
 export const PricingSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ServiceId>('solar')

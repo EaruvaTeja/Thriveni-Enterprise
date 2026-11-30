@@ -163,7 +163,8 @@
 
 #### T5.1 Services section
 
-- [ ] **T5.1.1** One service list
+- [x] **T5.1.1** One service list
+  - Proof: `content/services.ts` is the only list. Hero tabs and description, hero motion, pricing tabs, styleguide and the drawing labels read it (`serviceByIsoKey`). Grep for service names in components finds no second list. Unit tests 23 passed; full e2e 42 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%.
   - Proof:
 - [ ] **T5.1.2** Drawing for one service
   - Proof:

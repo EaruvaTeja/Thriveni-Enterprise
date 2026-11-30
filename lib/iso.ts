@@ -4,16 +4,10 @@
 export type LayerKey = "solar" | "cons" | "plan" | "acc" | "web";
 export type AllLayerKey = LayerKey | "sun";
 
+import { serviceByIsoKey } from "../content/services";
+
 export const STACK: LayerKey[] = ["acc", "plan", "cons", "solar"];
 export const KEYS: LayerKey[] = ["solar", "cons", "plan", "acc", "web"];
-
-export const LAYER_INFOS: Record<LayerKey, [string, string]> = {
-  solar: ["Solar", "Rooftop solar designed around your roof."],
-  cons: ["Construction", "Homes and buildings, floor by floor."],
-  plan: ["Drawings", "Plans and AutoCAD drawings, ready to build from."],
-  acc: ["Accounts", "Tally accounting, kept in order."],
-  web: ["Websites", "Fast websites that turn visits into enquiries."],
-};
 
 export const S = 34;
 export const OX = 330;
@@ -109,7 +103,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
 
   // Websites: a browser window floating behind the house (drawn first).
   const webAnchor = P(4.2, Y, 3.4);
-  const web: ShapeNode[] = label("Websites", 0, 0, webAnchor);
+  const web: ShapeNode[] = label(serviceByIsoKey("web").name, 0, 0, webAnchor);
   const q = (list: ShapeNode[], x0: number, x1: number, z0: number, z1: number, className: string) =>
     poly(list, [[x0, Y, z0], [x1, Y, z0], [x1, Y, z1], [x0, Y, z1]], className);
   q(web, -0.2, 4.2, 1.5, 5.3, "t");
@@ -142,7 +136,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("sun", selected, selected === "solar" ? -30 : -6, sun));
 
   // Accounts: ledger slab with lines and Dr, Cr, Bal.
-  const acc: ShapeNode[] = label("Accounts", 3.5, 0.25);
+  const acc: ShapeNode[] = label(serviceByIsoKey("acc").name, 3.5, 0.25);
   box(acc, -3.5, -3.5, 0, 3.5, 3.5, 0.5);
   for (let r = 0; r < 6; r++) ln(acc, [[-3, -2.6 + r * 1.04, 0.5], [3, -2.6 + r * 1.04, 0.5]]);
   ln(acc, [[-1.1, -3, 0.5], [-1.1, 3, 0.5]]);
@@ -153,7 +147,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("acc", selected, stackOffset("acc"), acc));
 
   // Drawings: plan sheet with walls and a dimension line.
-  const plan: ShapeNode[] = label("Drawings", 3.2, 0.56);
+  const plan: ShapeNode[] = label(serviceByIsoKey("plan").name, 3.2, 0.56);
   box(plan, -3.2, -3.2, 0.5, 3.2, 3.2, 0.62);
   ln(plan, [[-2.4, -2.4, 0.62], [2.4, -2.4, 0.62], [2.4, 2.4, 0.62], [-2.4, 2.4, 0.62], [-2.4, -2.4, 0.62]], "wl");
   ln(plan, [[0, -2.4, 0.62], [0, 0.4, 0.62]], "wl");
@@ -165,7 +159,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("plan", selected, stackOffset("plan"), plan));
 
   // Construction: two-storey block with windows and a door.
-  const cons: ShapeNode[] = label("Construction", 2.4, 2.1);
+  const cons: ShapeNode[] = label(serviceByIsoKey("cons").name, 2.4, 2.1);
   box(cons, -2.4, -2.4, 0.62, 2.4, 2.4, 3.62);
   ln(cons, [[2.4, -2.4, 2.12], [2.4, 2.4, 2.12], [-2.4, 2.4, 2.12]]);
   const wd = (f: boolean, c: number, za: number, zb: number, className = "win") => {
@@ -187,7 +181,7 @@ export function buildHouse(selected: LayerKey = "cons"): ShapeNode[] {
   out.push(layerGroup("cons", selected, stackOffset("cons"), cons));
 
   // Solar: roof with nine panels, each with two lines.
-  const solar: ShapeNode[] = label("Solar", 2.8, 3.9);
+  const solar: ShapeNode[] = label(serviceByIsoKey("solar").name, 2.8, 3.9);
   box(solar, -2.8, -2.8, 3.62, 2.8, 2.8, 3.9);
   for (let a = 0; a < 3; a++) {
     for (let b = 0; b < 3; b++) {

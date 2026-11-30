@@ -43,3 +43,10 @@ export const SERVICES: ServiceItem[] = [
     isoKey: 'web',
   },
 ]
+
+// Find a service by its drawing layer (lib/iso.ts). Throws if the layer is unknown, so a typo fails at build.
+export function serviceByIsoKey(key: ServiceItem['isoKey']): ServiceItem {
+  const found = SERVICES.find((s) => s.isoKey === key)
+  if (!found) throw new Error(`No service for drawing layer ${key}`)
+  return found
+}
