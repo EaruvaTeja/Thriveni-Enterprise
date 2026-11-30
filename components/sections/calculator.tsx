@@ -13,6 +13,10 @@ export const CalculatorSection: React.FC = () => {
   const [units, setUnits] = useState<number>(300)
   const [bill, setBill] = useState<number>(1790)
   const [customKw, setCustomKw] = useState<number | null>(null)
+  // Typed text is a draft until the box is left or Enter is pressed. Applying each key at once
+  // would clamp 300 to the minimum on the first "3" (plan T6.1.2).
+  const [unitsDraft, setUnitsDraft] = useState<string | null>(null)
+  const [billDraft, setBillDraft] = useState<string | null>(null)
 
   // Plan 11.3: the subsidy date is checked with the visitor's own clock in the browser.
   // The server render says hidden; the browser's answer comes after load, so no hydration error.
@@ -42,6 +46,23 @@ export const CalculatorSection: React.FC = () => {
     setBill(b)
     setUnits(unitsFromBill(b))
     setCustomKw(null) // Reset custom size on bill change
+  }
+
+  // Apply what was typed. Text that is not a number is dropped and the last good value stays.
+  const commitUnitsDraft = () => {
+    if (unitsDraft !== null) {
+      const n = parseInt(unitsDraft, 10)
+      if (!Number.isNaN(n)) handleUnitsChange(n)
+    }
+    setUnitsDraft(null)
+  }
+
+  const commitBillDraft = () => {
+    if (billDraft !== null) {
+      const n = parseInt(billDraft, 10)
+      if (!Number.isNaN(n)) handleBillChange(n)
+    }
+    setBillDraft(null)
   }
 
   // Suggested and current sizes
@@ -112,8 +133,14 @@ export const CalculatorSection: React.FC = () => {
                 <input
                   id="units-input"
                   type="number"
-                  value={units}
-                  onChange={(e) => handleUnitsChange(parseInt(e.target.value) || 0)}
+                  min={50}
+                  max={2000}
+                  value={unitsDraft ?? units}
+                  onChange={(e) => setUnitsDraft(e.target.value)}
+                  onBlur={commitUnitsDraft}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') commitUnitsDraft()
+                  }}
                   className="w-20 text-right px-2 py-1 rounded border border-[var(--line)] font-mono text-sm focus:outline-none focus:border-[var(--ink)]"
                 />
               </div>
@@ -128,29 +155,38 @@ export const CalculatorSection: React.FC = () => {
               />
             </div>
 
-            <div>
-              <div className="flex justify-between items-baseline mb-2.5">
-                <label htmlFor="bill-input" className="font-medium text-sm text-[var(--ink)]">
-                  Monthly Electricity Bill (₹)
-                </label>
+            {/* Plan 11.3: the bill input stays hidden until the tariff is verified */}
+            {solarConfig.tariffVerified && (
+              <div>
+                <div className="flex justify-between items-baseline mb-2.5">
+                  <label htmlFor="bill-input" className="font-medium text-sm text-[var(--ink)]">
+                    Monthly Electricity Bill (₹)
+                  </label>
+                  <input
+                    id="bill-input"
+                    type="number"
+                    min={200}
+                    max={20000}
+                    value={billDraft ?? bill}
+                    onChange={(e) => setBillDraft(e.target.value)}
+                    onBlur={commitBillDraft}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') commitBillDraft()
+                    }}
+                    className="w-24 text-right px-2 py-1 rounded border border-[var(--line)] font-mono text-sm focus:outline-none focus:border-[var(--ink)]"
+                  />
+                </div>
                 <input
-                  id="bill-input"
-                  type="number"
+                  type="range"
+                  min="200"
+                  max="20000"
+                  step="100"
                   value={bill}
-                  onChange={(e) => handleBillChange(parseInt(e.target.value) || 0)}
-                  className="w-24 text-right px-2 py-1 rounded border border-[var(--line)] font-mono text-sm focus:outline-none focus:border-[var(--ink)]"
+                  onChange={(e) => handleBillChange(parseInt(e.target.value))}
+                  className="w-full accent-[var(--ink)] h-1 cursor-pointer bg-[var(--line)] rounded-lg appearance-none"
                 />
               </div>
-              <input
-                type="range"
-                min="200"
-                max="20000"
-                step="100"
-                value={bill}
-                onChange={(e) => handleBillChange(parseInt(e.target.value))}
-                className="w-full accent-[var(--ink)] h-1 cursor-pointer bg-[var(--line)] rounded-lg appearance-none"
-              />
-            </div>
+            )}
 
             {/* Editable system size selection adjustment */}
             <div className="pt-4 border-t border-[var(--line)] flex justify-between items-center">

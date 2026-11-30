@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T6.1.1 done (settings and sums). T6.1.2 (inputs) next on the same branch |
-| Next action | Finish T6.1.2, push `task/T6.1-calculator` only when Teja says so, then stop before T6.2. Open for Teja: tariff and subsidy need client confirmation before the flags go true; the `[CONFIRM]` items in plan 11.3 and 11.5 |
+| Current sub-task | T6.1 complete on `task/T6.1-calculator` (T6.1.1 and T6.1.2). Stopped before T6.2 |
+| Next action | Teja pushes review and merges T6.1 when ready. Next AI sub-task is T6.2.1 (layout and messages), not started. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
 | Task branch | `task/T6.1-calculator` from `origin/Final-production` at `09843eb` (T5.1.3 merged) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -62,7 +62,16 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - `lib/estimate.ts`: sums unchanged (they match plan 11.6). Added `roundDownTo10` (money shown rounded down to ₹10) and `subsidyStillShown` (through the expiry day, local midnight after).
 - Calculator reads the date in the browser with `useSyncExternalStore` (server render hidden, so no hydration error).
 - Proof: unit 39 passed; typecheck and lint clean; e2e `calculator.spec.ts` passes with the flags false and fails when `tariffVerified` is forced true.
-- Open: typing (T6.1.2), hiding the bill input (T6.1.2). The `[CONFIRM]` items of plan 11.3 and 11.5 (tariff order, subsidy figures, vendor registration) are still open for Teja.
+- Open: the `[CONFIRM]` items of plan 11.3 and 11.5 (tariff order, subsidy figures, vendor registration) are still open for Teja. Until they are confirmed, the flags stay false and the calculator shows only size and roof space.
+
+### 30 November 2026: T6.1.2 inputs
+
+- Number boxes keep typed text as a draft; the value is applied on leaving the box or pressing Enter. Text that is not a number is dropped.
+- The bill input is hidden while `tariffVerified` is false.
+- `tests/e2e/calculator.spec.ts`: 4 tests (no savings, subsidy or bill input while unverified; typing 300 gives 300; 5 limited to 50; no hydration error).
+- Proof: e2e calculator 4 passed; full e2e 54 passed; unit 39 passed; break check fails as expected (tariff flag forced on plus per-key clamp put back; restored afterwards).
+- Not checked: the subsidy date path in the browser end to end (flag off, so the subsidy never shows). Covered by the unit tests on both sides of midnight. Hero and footer compare not run (calculator is not in them). Real phone and Tab-key keyboard not checked by hand.
+- Full lint: only warnings are in `.sandbox-fonts/` (local sandbox files, not in the repo).
 
 ### 30 November 2026: T5.1.3 rows and links
 

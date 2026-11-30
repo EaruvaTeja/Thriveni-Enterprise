@@ -28,7 +28,7 @@
 | T4.1 | Footer (rebuild by porting) | todo | | | |
 | T4.2 | Sections, header and links | todo | | | |
 | T5.1 | Services section | todo | | | |
-| T6.1 | Rules and inputs | todo | | | |
+| T6.1 | Rules and inputs | done | | | |
 | T6.2 | Look | todo | | | |
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
@@ -179,8 +179,8 @@
 
 - [x] **T6.1.1** Settings and sums
   - Proof: unit 39 passed (all 8 rows of 11.6 with `it.each`, bill examples 300/1000/1790/3640, ₹10 rounding, subsidy date either side of midnight). Typecheck and lint clean. e2e `calculator.spec.ts` 1 passed with the flags false; with `tariffVerified` forced true the same test fails, then restored and passes again.
-- [ ] **T6.1.2** Inputs
-  - Proof:
+- [x] **T6.1.2** Inputs
+  - Proof: e2e `calculator.spec.ts` 4 passed (flags off: no bill input, no savings, no subsidy; typing 300 gives 300 and the slider and "Suggested size: 3 kW" follow; 5 limited to 50 when the box is left; no hydration error). Break check: with the tariff flag forced true and the per-key clamp put back, 3 of 4 fail, then restored. Full e2e 54 passed. Typecheck, lint (own files) clean; unit 39 passed. Date rule proved in unit tests on both sides of midnight; the browser date path is not seen end to end because the subsidy flag is off.
 
 #### T6.2 Look
 
@@ -377,7 +377,7 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | Built footer is invented, no character wordmark | T4.1 | open |
 | Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
 | Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | open |
-| Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1 | open |
+| Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
 | No roof drawing | T6.2.2 | open |
 | Made-up plan inclusions and "Popular" labels | T7.1.1 | open |
 | Form API accepts anything (stub) | T10.1.3 | open |
