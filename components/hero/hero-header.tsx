@@ -99,18 +99,22 @@ export function HeroHeader(): null {
     })
     updateBar()
 
-    // Menu: closes on a link, on Escape and on a tap outside (F12). Escape returns focus to the
-    // button; a followed link moves on to its section, so focus is not forced back to the button.
+    // Menu (F12): closes on a link, on Escape and on a tap outside, and focus goes back to the
+    // menu button after a link or Escape. preventScroll keeps the page at the section just followed.
     const setMenu = (open: boolean) => {
       sheet.classList.toggle('open', open)
       burger.setAttribute('aria-expanded', String(open))
     }
     listen(burger, 'click', () => setMenu(!sheet.classList.contains('open')))
-    listen(sheet, 'click', () => setMenu(false))
+    listen(sheet, 'click', () => {
+      setMenu(false)
+      // The link's own navigation runs after this click, so focus is set once it has finished.
+      later(0, () => burger.focus({ preventScroll: true }))
+    })
     listen(window, 'keydown', (e) => {
       if ((e as KeyboardEvent).key === 'Escape' && sheet.classList.contains('open')) {
         setMenu(false)
-        burger.focus()
+        burger.focus({ preventScroll: true })
       }
     })
     listen(document, 'pointerdown', (e) => {

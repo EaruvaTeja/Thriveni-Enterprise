@@ -154,8 +154,8 @@
   - Proof: `tests/e2e/sections.spec.ts` (3 tests) and full e2e 32 passed (sandbox, rebuilt first). Header, menu and footer `#` links all resolve to sections; `/this-page-does-not-exist` returns 404 and shows "This page has moved." with Home, Services and Contact. `content/site.ts` has `SECTIONS`; About and Contact added (heading only; Contact has Call and WhatsApp). Tones per 8.1: Services and Pricing changed to paper. Hero compare 0.00 / 0.00 / 0.10 / 0.11%. Footer compare now 0.00% at 1440, 0.01% at 1024, 6.95% at 390, 8.53% at 320 (still failing at 390 and 320; the fractional offset moved with the new sections). Not checked: pictures of the new About and Contact sections.
 - [x] **T4.2.2** Sticky header
   - Proof: `tests/e2e/sticky-header.spec.ts` (4 tests) and full e2e 36 passed after a rebuild. Bar is fixed after the hero's top leaves by 160 px, hides going down, shows going up, marks the section in view (aria-current), skip link is first in tab order and goes to #main. Hero compare 0.00 / 0.00 / 0.10 / 0.11%. Footer compare unchanged: 0.00 / 0.01 / 6.95 / 8.53%. Not done: the header on /privacy and the 404 page (plan 19.4): the header styles are scoped under .hero and need their own styling; to be decided.
-- [ ] **T4.2.3** Mobile menu
-  - Proof:
+- [x] **T4.2.3** Mobile menu
+  - Proof: `tests/e2e/mobile-menu.spec.ts` (3 tests) and full e2e 39 passed after a rebuild. Link closes the menu, focus goes back to the burger and the page stays at the section; Escape closes and returns focus; a tap outside closes. Not checked on a real phone.
 - [ ] **T4.2.4** Quote links
   - Proof:
 
