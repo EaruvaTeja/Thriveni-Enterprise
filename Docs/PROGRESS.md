@@ -184,8 +184,8 @@
 
 #### T6.2 Look
 
-- [ ] **T6.2.1** Layout and messages
-  - Proof:
+- [x] **T6.2.1** Layout and messages
+  - Proof: pictures at 1440, 1024, 390 and 320 px opened (`proof/calculator-*.png`): inputs left, results with dashed leaders right; phone shows inputs, then results. At 320 the value wraps inside its row (fixed in this sub-task). Tab order checked by script: units, slider, smaller, larger, quote link. Focus ring look not checked by hand. e2e `calculator.spec.ts` 8 passed (no eyebrow label, figures, quote link data, phone order, size buttons by keyboard). Messages 11.5 match the plan text.
 - [ ] **T6.2.2** Roof drawing
   - Proof:
 

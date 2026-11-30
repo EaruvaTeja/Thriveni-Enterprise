@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T6.1 complete on `task/T6.1-calculator` (T6.1.1 and T6.1.2). Stopped before T6.2 |
-| Next action | Teja pushes review and merges T6.1 when ready. Next AI sub-task is T6.2.1 (layout and messages), not started. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
-| Task branch | `task/T6.1-calculator` from `origin/Final-production` at `09843eb` (T5.1.3 merged) |
+| Current sub-task | T6.2.1 done on `task/T6.2.1-calculator-layout` (chained on T6.1). T6.2.2 roof drawing next, on `task/T6.2-calculator-look` |
+| Next action | T6.2.2 roof drawing (`round(kW × 2)` panels, max 20, caption). Teja merges the latest branch, which contains T6.1 and T6.2. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
+| Task branch | `task/T6.2.1-calculator-layout` (T6.1.1, T6.1.2, T6.2.1). Latest will be `task/T6.2-calculator-look` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T6.2.1 layout and messages
+
+- Calculator follows plan 11.1: inputs left; results right as dashed leader rows (`LeaderRow`); quote button below; phones show inputs, then results. Eyebrow label above the heading removed; subtitle and quote message now match the plan text.
+- Size buttons and slider have accessible names. Number boxes unchanged from T6.1.2.
+- Proof: pictures at 1440, 1024, 390, 320 (`proof/calculator-*.png`, not committed); e2e calculator 8 passed; Tab order by script; lint and typecheck clean.
+- Not checked: focus ring look by hand; real phone.
 
 ### 30 November 2026: T6.1.1 settings and sums
 

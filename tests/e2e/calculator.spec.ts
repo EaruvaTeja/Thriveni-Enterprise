@@ -56,3 +56,40 @@ test('the calculator renders without a hydration error', async ({ page }) => {
   const hydration = problems.filter((text) => /hydrat|did not match|#418|#423|#425/i.test(text))
   expect(hydration).toEqual([])
 })
+
+test('no small label above the heading, and the leader rows show the figures', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  await expect(section.getByRole('heading', { name: 'How much solar does your roof need?' })).toBeVisible()
+  await expect(section.getByText('Calculate your system')).toHaveCount(0)
+
+  await expect(section.getByText('Suggested system size')).toBeVisible()
+  await expect(section.getByText('3.0 kW', { exact: true }).first()).toBeVisible()
+  await expect(section.getByText('about 324 sq ft')).toBeVisible()
+})
+
+test('the quote link carries the calculator values as data, not in the address', async ({ page }) => {
+  await page.goto('/')
+  const link = page.getByRole('link', { name: 'Get an exact quote' })
+  await expect(link).toHaveAttribute('href', '#contact')
+  await expect(link).toHaveAttribute('data-quote', 'true')
+  await expect(link).toHaveAttribute('data-service', 'solar')
+  await expect(link).toHaveAttribute('data-source', 'calculator')
+  await expect(link).toHaveAttribute('data-message', 'Calculator: 300 units a month, 3 kW.')
+})
+
+test('on a phone the inputs come before the results', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const inputs = await page.locator('#units-input').boundingBox()
+  const results = await page.getByRole('heading', { name: 'Suggested solar solution' }).boundingBox()
+  expect(inputs && results && inputs.y < results.y).toBe(true)
+})
+
+test('the size buttons work from the keyboard', async ({ page }) => {
+  await page.goto('/')
+  const larger = page.getByRole('button', { name: 'Larger system' })
+  await larger.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('3.5 kW', { exact: true }).first()).toBeVisible()
+})

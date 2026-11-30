@@ -8,6 +8,18 @@ import { buttonVariants } from '@/components/ui/button'
 // The date does not change while the page is open, so nothing needs to be subscribed to.
 const noSubscribe = () => () => {}
 
+// One result line with a leader: a small dot, a dashed line, then the figure (plan 6.1 and 11.1).
+function LeaderRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span aria-hidden="true" className="w-2 h-2 rounded-full border border-[var(--edge)] shrink-0" />
+      <span className="text-[var(--soft)] text-sm shrink-0">{label}</span>
+      <span aria-hidden="true" className="flex-1 min-w-4 border-b border-dashed border-[var(--edge)]" />
+      <span className="font-mono text-lg font-medium text-[var(--ink)] min-w-0 text-right leading-snug">{value}</span>
+    </div>
+  )
+}
+
 export const CalculatorSection: React.FC = () => {
   const [property, setProperty] = useState<'home' | 'business'>('home')
   const [units, setUnits] = useState<number>(300)
@@ -80,27 +92,23 @@ export const CalculatorSection: React.FC = () => {
     })
   }
 
-  // Exact quote hash-link
-
   return (
     <section className="py-24 border-b border-[var(--line)] bg-[var(--bg)]" id="calculator">
       <div className="max-w-[1360px] mx-auto px-[clamp(16px,4vw,40px)] grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
         {/* Left Input Box */}
         <div className="border border-[var(--line)] rounded-2xl bg-[var(--white)] p-6 sm:p-8 shadow-sm">
-          <span className="font-mono text-xs text-[var(--soft)] tracking-wider uppercase block mb-2">
-            Calculate your system
-          </span>
           <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-tight mb-3">
             How much solar does your roof need?
           </h2>
           <p className="font-instrument text-[var(--soft)] text-sm sm:text-base leading-relaxed mb-8">
-            Move the slider to match your electricity use or monthly bill.
+            Move the slider to match your electricity use.
           </p>
 
           {/* Property Type Toggle */}
           <div className="grid grid-cols-2 gap-2 p-1 border border-[var(--line)] rounded-full bg-[var(--paper)] mb-8">
             <button
               type="button"
+              aria-pressed={property === 'home'}
               onClick={() => setProperty('home')}
               className={`py-2 rounded-full font-medium text-sm transition-all cursor-pointer ${
                 property === 'home'
@@ -112,6 +120,7 @@ export const CalculatorSection: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={property === 'business'}
               onClick={() => setProperty('business')}
               className={`py-2 rounded-full font-medium text-sm transition-all cursor-pointer ${
                 property === 'business'
@@ -146,6 +155,7 @@ export const CalculatorSection: React.FC = () => {
               </div>
               <input
                 type="range"
+                aria-label="Monthly electricity used, in units"
                 min="50"
                 max="2000"
                 step="10"
@@ -178,6 +188,7 @@ export const CalculatorSection: React.FC = () => {
                 </div>
                 <input
                   type="range"
+                  aria-label="Monthly electricity bill, in rupees"
                   min="200"
                   max="20000"
                   step="100"
@@ -197,17 +208,19 @@ export const CalculatorSection: React.FC = () => {
               <div className="flex items-center gap-2 border border-[var(--line)] rounded-full p-1 bg-[var(--paper)]">
                 <button
                   type="button"
+                  aria-label="Smaller system"
                   onClick={() => handleSizeAdjust('prev')}
                   disabled={currentKw <= 1}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--white)] border border-[var(--line)] hover:bg-[var(--line)] disabled:opacity-45 transition-colors font-semibold"
                 >
                   −
                 </button>
-                <span className="font-mono text-sm px-2.5 min-w-[50px] text-center font-semibold">
+                <span className="font-mono text-sm px-2.5 min-w-[50px] text-center font-semibold whitespace-nowrap">
                   {currentKw.toFixed(1)} kW
                 </span>
                 <button
                   type="button"
+                  aria-label="Larger system"
                   onClick={() => handleSizeAdjust('next')}
                   disabled={currentKw >= 10}
                   className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--white)] border border-[var(--line)] hover:bg-[var(--line)] disabled:opacity-45 transition-colors font-semibold"
@@ -219,53 +232,40 @@ export const CalculatorSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Output results with leader lines */}
+        {/* Right: results with leader lines (plan 11.1) */}
         <div className="lg:pl-6">
           <h3 className="font-bricolage text-2xl font-bold tracking-tight mb-8">
-            Suggested Solar Solution
+            Suggested solar solution
           </h3>
 
           <div className="space-y-6">
-            <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
-              <span className="text-[var(--soft)] text-sm">Suggested system size</span>
-              <span className="font-mono text-lg font-medium text-[var(--ink)]">
-                {currentKw.toFixed(1)} kW
-              </span>
-            </div>
-
-            <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
-              <span className="text-[var(--soft)] text-sm">Roof space required</span>
-              <span className="font-mono text-lg font-medium text-[var(--ink)]">
-                about {res.roofArea} sq ft
-              </span>
-            </div>
-
+            <LeaderRow label="Suggested system size" value={`${currentKw.toFixed(1)} kW`} />
+            <LeaderRow label="Roof space required" value={`about ${res.roofArea} sq ft`} />
             {property === 'home' && showSavings && (
-              <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
-                <span className="text-[var(--soft)] text-sm">Estimated savings</span>
-                <span className="font-mono text-lg font-medium text-[var(--ink)]">
-                  about ₹{roundDownTo10(res.savingPerMonth).toLocaleString('en-IN')}/month
-                </span>
-              </div>
+              <LeaderRow
+                label="Estimated savings"
+                value={`about ₹${roundDownTo10(res.savingPerMonth).toLocaleString('en-IN')}/month`}
+              />
             )}
-
             {property === 'home' && showSubsidy && res.subsidyAmount > 0 && (
-              <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
-                <span className="text-[var(--soft)] text-sm">Central government subsidy</span>
-                <span className="font-mono text-lg font-medium text-[var(--ink)]">
-                  ₹{res.subsidyAmount.toLocaleString('en-IN')}
-                </span>
-              </div>
+              <LeaderRow label="Central government subsidy" value={`₹${res.subsidyAmount.toLocaleString('en-IN')}`} />
             )}
           </div>
 
           <div className="mt-8">
-            <a href="#contact" data-quote data-service="solar" data-source="calculator" data-message={`Calculator Estimate: ${units} units/month, ${currentKw} kW system size.`} className={buttonVariants({ className: "w-full" })}>
+            <a
+              href="#contact"
+              data-quote
+              data-service="solar"
+              data-source="calculator"
+              data-message={`Calculator: ${units} units a month, ${currentKw} kW.`}
+              className={buttonVariants({ className: 'w-full' })}
+            >
               Get an exact quote
             </a>
           </div>
 
-          {/* Informational footnotes messages */}
+          {/* Informational footnotes messages (plan 11.5) */}
           <div className="mt-8 space-y-3 font-instrument text-xs text-[var(--soft)] leading-relaxed">
             <p>
               * Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.
