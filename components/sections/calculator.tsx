@@ -1,9 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
-import { suggestedKw, estimate, energy, unitsFromBill } from '@/lib/estimate'
+import React, { useState, useSyncExternalStore } from 'react'
+import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown } from '@/lib/estimate'
 import { solarConfig } from '@/content/solar'
 import { buttonVariants } from '@/components/ui/button'
+
+// The date does not change while the page is open, so nothing needs to be subscribed to.
+const noSubscribe = () => () => {}
 
 export const CalculatorSection: React.FC = () => {
   const [property, setProperty] = useState<'home' | 'business'>('home')
@@ -11,16 +14,17 @@ export const CalculatorSection: React.FC = () => {
   const [bill, setBill] = useState<number>(1790)
   const [customKw, setCustomKw] = useState<number | null>(null)
 
-  // Verify if subsidy is expired in visitor's browser (F8 & Plan 11.3)
-  const isSubsidyExpired = (() => {
-    try {
-      const today = new Date()
-      const expiry = new Date(solarConfig.subsidyExpiryDate)
-      return today > expiry
-    } catch {
-      return false
-    }
-  })()
+  // Plan 11.3: the subsidy date is checked with the visitor's own clock in the browser.
+  // The server render says hidden; the browser's answer comes after load, so no hydration error.
+  const subsidyOpen = useSyncExternalStore(
+    noSubscribe,
+    () => subsidyStillShown(new Date(), solarConfig.subsidyExpiryDate),
+    () => false,
+  )
+
+  // Plan 11.3: savings need a confirmed tariff; the subsidy needs a confirmed subsidy and a date still in range.
+  const showSavings = solarConfig.tariffVerified
+  const showSubsidy = solarConfig.subsidyVerified && subsidyOpen
 
   if (!solarConfig.enabled) return null
 
@@ -200,16 +204,16 @@ export const CalculatorSection: React.FC = () => {
               </span>
             </div>
 
-            {property === 'home' && (
+            {property === 'home' && showSavings && (
               <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
                 <span className="text-[var(--soft)] text-sm">Estimated savings</span>
                 <span className="font-mono text-lg font-medium text-[var(--ink)]">
-                  about ₹{Math.floor(res.savingPerMonth)}/month
+                  about ₹{roundDownTo10(res.savingPerMonth).toLocaleString('en-IN')}/month
                 </span>
               </div>
             )}
 
-            {property === 'home' && !isSubsidyExpired && res.subsidyAmount > 0 && (
+            {property === 'home' && showSubsidy && res.subsidyAmount > 0 && (
               <div className="flex justify-between items-end border-b border-dashed border-[var(--line)] pb-2">
                 <span className="text-[var(--soft)] text-sm">Central government subsidy</span>
                 <span className="font-mono text-lg font-medium text-[var(--ink)]">
@@ -245,9 +249,9 @@ export const CalculatorSection: React.FC = () => {
                 For larger systems, talk to us.
               </p>
             )}
-            {property === 'home' && !isSubsidyExpired && (
+            {property === 'home' && showSubsidy && solarConfig.subsidyCheckedOn && (
               <p>
-                * For eligible homes, installed by a registered vendor with Indian-made (DCR) panels. Checked 2026.
+                * For eligible homes, installed by a registered vendor with Indian-made (DCR) panels. Checked {solarConfig.subsidyCheckedOn}.
               </p>
             )}
           </div>

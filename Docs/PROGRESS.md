@@ -177,8 +177,8 @@
 
 #### T6.1 Rules and inputs
 
-- [ ] **T6.1.1** Settings and sums
-  - Proof:
+- [x] **T6.1.1** Settings and sums
+  - Proof: unit 39 passed (all 8 rows of 11.6 with `it.each`, bill examples 300/1000/1790/3640, ₹10 rounding, subsidy date either side of midnight). Typecheck and lint clean. e2e `calculator.spec.ts` 1 passed with the flags false; with `tariffVerified` forced true the same test fails, then restored and passes again.
 - [ ] **T6.1.2** Inputs
   - Proof:
 

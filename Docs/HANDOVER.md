@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T5.1 services complete on chained branches: T5.1.1, T5.1.2, T5.1.3 (latest, `task/T5.1.3-rows-links`, includes all). Next: Teja merges T5.1.3 to Final-production |
-| Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
-| Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
+| Last updated | 30 November 2026, by Claude (plan version 3.0) |
+| Current sub-task | T6.1.1 done (settings and sums). T6.1.2 (inputs) next on the same branch |
+| Next action | Finish T6.1.2, push `task/T6.1-calculator` only when Teja says so, then stop before T6.2. Open for Teja: tariff and subsidy need client confirmation before the flags go true; the `[CONFIRM]` items in plan 11.3 and 11.5 |
+| Task branch | `task/T6.1-calculator` from `origin/Final-production` at `09843eb` (T5.1.3 merged) |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T6.1.1 settings and sums
+
+- `content/solar.ts`: `tariffVerified` and `subsidyVerified` are `false`; `registeredVendor` removed; `subsidyCheckedOn` added (null until checked). Savings show only when the tariff flag is true; the subsidy only when the subsidy flag is true and the date is still in range.
+- `lib/estimate.ts`: sums unchanged (they match plan 11.6). Added `roundDownTo10` (money shown rounded down to ₹10) and `subsidyStillShown` (through the expiry day, local midnight after).
+- Calculator reads the date in the browser with `useSyncExternalStore` (server render hidden, so no hydration error).
+- Proof: unit 39 passed; typecheck and lint clean; e2e `calculator.spec.ts` passes with the flags false and fails when `tariffVerified` is forced true.
+- Open: typing (T6.1.2), hiding the bill input (T6.1.2). The `[CONFIRM]` items of plan 11.3 and 11.5 (tariff order, subsidy figures, vendor registration) are still open for Teja.
 
 ### 30 November 2026: T5.1.3 rows and links
 

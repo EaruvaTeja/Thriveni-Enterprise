@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { unitsFromBill, suggestedKw, subsidy, estimate } from '../../lib/estimate'
+import { unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown } from '../../lib/estimate'
 
 describe('Solar Calculator pure functions (estimate.ts)', () => {
   it('calculates energy bills and units correctly', () => {
@@ -49,5 +49,46 @@ describe('Solar Calculator pure functions (estimate.ts)', () => {
     expect(res3.savingPerMonth).toBe(1537.5)
     expect(res3.savingPerYear).toBe(18450)
     expect(res3.subsidyAmount).toBe(60000)
+  })
+
+  // Plan 11.6: every row of the test table.
+  const table: Array<{ units: number; kw: number; month: number; year: number; subsidy: number; roof: number }> = [
+    { units: 100, kw: 1, month: 252.5, year: 3030, subsidy: 30000, roof: 108 },
+    { units: 150, kw: 1.5, month: 580, year: 6960, subsidy: 45000, roof: 162 },
+    { units: 200, kw: 2, month: 820, year: 9840, subsidy: 60000, roof: 216 },
+    { units: 250, kw: 2.5, month: 1405, year: 16860, subsidy: 69000, roof: 270 },
+    { units: 300, kw: 3, month: 1790, year: 21480, subsidy: 78000, roof: 324 },
+    { units: 300, kw: 2, month: 1537.5, year: 18450, subsidy: 60000, roof: 216 },
+    { units: 500, kw: 5, month: 3640, year: 43680, subsidy: 78000, roof: 540 },
+    { units: 1000, kw: 10, month: 8490, year: 101880, subsidy: 78000, roof: 1080 },
+  ]
+
+  it.each(table)('matches plan 11.6 for $units units at $kw kW', (row) => {
+    const res = estimate(row.units, row.kw, 'home')
+    expect(res.savingPerMonth).toBe(row.month)
+    expect(res.savingPerYear).toBe(row.year)
+    expect(res.subsidyAmount).toBe(row.subsidy)
+    expect(res.roofArea).toBe(row.roof)
+  })
+
+  it('rounds money down to the nearest ₹10', () => {
+    expect(roundDownTo10(252.5)).toBe(250)
+    expect(roundDownTo10(1537.5)).toBe(1530)
+    expect(roundDownTo10(1790)).toBe(1790)
+    expect(roundDownTo10(1790 - 1e-12)).toBe(1790)
+    expect(roundDownTo10(1789.99)).toBe(1780)
+    expect(roundDownTo10(9.99)).toBe(0)
+    expect(roundDownTo10(0)).toBe(0)
+  })
+
+  it('shows the subsidy through its expiry day and not after', () => {
+    const expiry = '2027-03-31'
+    // Last moment of the expiry day in the visitor's own clock: still shown.
+    expect(subsidyStillShown(new Date(2027, 2, 31, 23, 59, 59, 999), expiry)).toBe(true)
+    // Midnight starting 1 April: hidden.
+    expect(subsidyStillShown(new Date(2027, 3, 1, 0, 0, 0, 0), expiry)).toBe(false)
+    // One millisecond either side of that midnight.
+    expect(subsidyStillShown(new Date(2027, 3, 1, 0, 0, 0, -1), expiry)).toBe(true)
+    expect(subsidyStillShown(new Date(2027, 3, 1, 0, 0, 0, 1), expiry)).toBe(false)
   })
 })
