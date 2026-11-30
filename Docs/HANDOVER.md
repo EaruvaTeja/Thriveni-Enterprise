@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T7.1.1 done on `task/T7.1.1-pricing-data`. T7.1.2 (quote sheet) next, then T7.1.3 (tabs and links) on `task/T7.1-pricing` (latest) |
+| Current sub-task | T7.1.2 done on `task/T7.1.2-quote-sheet` (chained on T7.1.1). T7.1.3 (tabs and links) next, on `task/T7.1-pricing` (latest) |
 | Next action | Continue the T7.1 chain. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T7.1.2 quote sheet
+
+- `components/sections/quote-sheet.tsx`: ruled table (desktop, up to four plans) and stacked blocks (phones). "Get this quote" per plan (`data-quote`, source pricing, message "Plan: <name>").
+- Pricing shows the sheet for confirmed plans only; unconfirmed plans in the same tab stay as names with units. "Prices updated" comes from `PRICES_UPDATED` (null until Teja confirms prices), so it never shows untrue.
+- `/styleguide`: sample sheet with plainly fake figures, labelled "not prices".
+- Proof: e2e quote-sheet 3 passed; full e2e 68 passed; typecheck and lint clean; pictures at 1440, 1024, 390, 320 (sample) opened.
+- Decision for Teja: a tab with only some plans confirmed shows the confirmed ones in the sheet and the rest by name. Tell me if you want it different.
 
 ### 30 November 2026: T7.1.1 honest pricing data
 

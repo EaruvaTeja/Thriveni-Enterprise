@@ -14,6 +14,9 @@ export type Plan = {
   confirmed: boolean
 }
 
+// Shown as "Prices updated <month year>" only with a confirmed sheet. Set by Teja when prices are confirmed.
+export const PRICES_UPDATED: string | null = null
+
 // Plan 12. The names and units are the proposed ones. Nothing is confirmed yet, so no price,
 // inclusion, exclusion or "popular" label is written here. The client supplies those (plan 12 table).
 export const PRICING_PLANS: Plan[] = [
