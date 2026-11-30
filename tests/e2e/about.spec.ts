@@ -1,0 +1,29 @@
+import { expect, test } from '@playwright/test'
+
+// T8.1.2 (plan 13.2): the About layout with the draft text, no numbers, no leader-line facts yet.
+
+test.use({ viewport: { width: 1440, height: 900 } })
+
+test('About shows the heading and the draft text, with no [CONFIRM] marker', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#about')
+  await expect(section.getByRole('heading', { name: 'A Hyderabad team you can call' })).toBeVisible()
+  await expect(section.getByText('works on rooftop solar, home construction and AutoCAD drawings in Hyderabad')).toBeVisible()
+  await expect(section.getByText(/CONFIRM/)).toHaveCount(0)
+  await expect(section.locator('img')).toHaveCount(0)
+})
+
+test('About shows no leader-line facts while none are verified', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#about .border-dashed')).toHaveCount(0)
+  await expect(page.locator('#about').getByText(/\d/)).toHaveCount(0)
+})
+
+test('About stacks to one column on a phone without horizontal scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const section = page.locator('#about')
+  await expect(section.getByRole('heading', { name: 'A Hyderabad team you can call' })).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+  expect(overflow).toBe(false)
+})

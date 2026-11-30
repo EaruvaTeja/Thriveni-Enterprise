@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T8.1.1 done on `task/T8.1.1-work`. T8.1.2 About next, then T8.1.3 Reviews, then T8.1.4 FAQ on `task/T8.1-content` (latest) |
+| Current sub-task | T8.1.2 done on `task/T8.1.2-about`. T8.1.3 Reviews next, then T8.1.4 FAQ on `task/T8.1-content` (latest, for Final-production) |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T8.1.2 about
+
+- `content/about.ts`: heading, draft text (no numbers), `ABOUT_FACTS` empty. `lib/about.ts`: only verified facts, at most three.
+- `components/sections/about.tsx`: two columns on desktop, one on phone, text only (no team photo yet).
+- Flag for Teja: the About draft text is shown as the plan 27 default. Approve or replace it (`[CONFIRM]`).
+- Proof: see PROGRESS T8.1.2. Not checked: real phone; team photo (none).
 
 ### 1 December 2026: T8.1.1 work
 
