@@ -283,3 +283,45 @@ export function nodesBounds(nodes: ShapeNode[]): DrawingBounds {
   walk(nodes);
   return out;
 }
+
+// Solar calculator roof (plan 11.1, T6.2.2). Panels: round(kW × 2), at most 20.
+export const ROOF_PANEL_MAX = 20;
+const ROOF_GRID = 5; // 5 × 5 cells hold the maximum of 20 panels with room to spare
+const ROOF_HALF = 2.8;
+const ROOF_Z_TOP = 3.9;
+const ROOF_Z_BOTTOM = 3.0;
+
+export function roofPanelCount(kw: number): number {
+  return Math.min(ROOF_PANEL_MAX, Math.max(0, Math.round(kw * 2)));
+}
+
+/** A flat roof slab with `count` panels placed row by row, in the design's resting colours (plan 6.2). */
+export function buildSolarRoof(count: number): ShapeNode[] {
+  const h = ROOF_HALF;
+  const top = ROOF_Z_TOP;
+  const bottom = ROOF_Z_BOTTOM;
+  const face = (points: Vec3[], fill: string): ShapeNode => ({
+    tag: "polygon",
+    props: { points: pts(points), fill, stroke: "#4B6358", strokeWidth: 0.05, strokeLinejoin: "round" },
+  });
+
+  const nodes: ShapeNode[] = [
+    face([[-h, -h, bottom], [h, -h, bottom], [h, h, bottom], [-h, h, bottom]], "#DAE1D7"),
+    face([[h, -h, bottom], [h, h, bottom], [h, h, top], [h, -h, top]], "#E6EBE2"),
+    face([[-h, h, bottom], [h, h, bottom], [h, h, top], [-h, h, top]], "#DAE1D7"),
+    face([[-h, -h, top], [h, -h, top], [h, h, top], [-h, h, top]], "#F8FAF5"),
+  ];
+
+  const cell = (2 * h) / ROOF_GRID;
+  const inset = 0.12;
+  for (let i = 0; i < Math.min(count, ROOF_PANEL_MAX); i++) {
+    const row = Math.floor(i / ROOF_GRID);
+    const col = i % ROOF_GRID;
+    const x0 = -h + col * cell + inset;
+    const y0 = -h + row * cell + inset;
+    const x1 = x0 + cell - 2 * inset;
+    const y1 = y0 + cell - 2 * inset;
+    nodes.push(face([[x0, y0, top], [x1, y0, top], [x1, y1, top], [x0, y1, top]], "#8AA297"));
+  }
+  return nodes;
+}

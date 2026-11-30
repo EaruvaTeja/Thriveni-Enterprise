@@ -99,3 +99,17 @@ export function estimate(
     subsidyAmount,
   };
 }
+
+// Plan 11.4: money is shown rounded down to the nearest ₹10. The epsilon stops
+// float noise such as 1789.9999999 from dropping a whole ten.
+export function roundDownTo10(amount: number): number {
+  return Math.floor(amount / 10 + 1e-9) * 10;
+}
+
+// Plan 11.3: the subsidy stays on through its expiry day and goes at local midnight after it.
+// `now` is the visitor's clock, so the check follows their calendar, not the build's.
+export function subsidyStillShown(now: Date, expiryDate: string): boolean {
+  const [year, month, day] = expiryDate.split('-').map(Number);
+  const dayAfterExpiry = new Date(year, month - 1, day + 1);
+  return now.getTime() < dayAfterExpiry.getTime();
+}

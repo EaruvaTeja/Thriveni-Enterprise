@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T5.1 services complete on chained branches: T5.1.1, T5.1.2, T5.1.3 (latest, `task/T5.1.3-rows-links`, includes all). Next: Teja merges T5.1.3 to Final-production |
-| Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
-| Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
+| Last updated | 30 November 2026, by Claude (plan version 3.0) |
+| Current sub-task | T6 calculator complete (T6.1, T6.2) on chained branches. Latest: `task/T6.2-calculator-look` (T6.1.1, T6.1.2, T6.2.1, T6.2.2) |
+| Next action | Teja merges `task/T6.2-calculator-look` (contains all of T6). Next AI part is T7.1 (pricing), not started. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
+| Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,37 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T6.2.2 roof drawing
+
+- `lib/iso.ts`: `roofPanelCount(kw)` = round(kW × 2), max 20; `buildSolarRoof(count)` draws a flat roof slab and panels in a 5 × 5 grid, row by row, in the plan 6.2 resting colours.
+- `components/sections/calculator-roof.tsx`: draws it; the picture frame stays fixed as panels are added. Caption "Drawing is illustrative. N panels." Above the results on desktop, below them on phones.
+- Proof: unit `roof.test.ts` 6 passed (break check fails); e2e roof test follows 6 → 7 panels; full e2e 59 passed; unit 45 passed; typecheck and lint clean. Pictures at 1440, 1024, 390, 320 and 10 kW opened.
+- Not checked: real phone; roof is a flat slab, not a pitched roof (the hero uses the same flat solar layer).
+
+### 30 November 2026: T6.2.1 layout and messages
+
+- Calculator follows plan 11.1: inputs left; results right as dashed leader rows (`LeaderRow`); quote button below; phones show inputs, then results. Eyebrow label above the heading removed; subtitle and quote message now match the plan text.
+- Size buttons and slider have accessible names. Number boxes unchanged from T6.1.2.
+- Proof: pictures at 1440, 1024, 390, 320 (`proof/calculator-*.png`, not committed); e2e calculator 8 passed; Tab order by script; lint and typecheck clean.
+- Not checked: focus ring look by hand; real phone.
+
+### 30 November 2026: T6.1.1 settings and sums
+
+- `content/solar.ts`: `tariffVerified` and `subsidyVerified` are `false`; `registeredVendor` removed; `subsidyCheckedOn` added (null until checked). Savings show only when the tariff flag is true; the subsidy only when the subsidy flag is true and the date is still in range.
+- `lib/estimate.ts`: sums unchanged (they match plan 11.6). Added `roundDownTo10` (money shown rounded down to ₹10) and `subsidyStillShown` (through the expiry day, local midnight after).
+- Calculator reads the date in the browser with `useSyncExternalStore` (server render hidden, so no hydration error).
+- Proof: unit 39 passed; typecheck and lint clean; e2e `calculator.spec.ts` passes with the flags false and fails when `tariffVerified` is forced true.
+- Open: the `[CONFIRM]` items of plan 11.3 and 11.5 (tariff order, subsidy figures, vendor registration) are still open for Teja. Until they are confirmed, the flags stay false and the calculator shows only size and roof space.
+
+### 30 November 2026: T6.1.2 inputs
+
+- Number boxes keep typed text as a draft; the value is applied on leaving the box or pressing Enter. Text that is not a number is dropped.
+- The bill input is hidden while `tariffVerified` is false.
+- `tests/e2e/calculator.spec.ts`: 4 tests (no savings, subsidy or bill input while unverified; typing 300 gives 300; 5 limited to 50; no hydration error).
+- Proof: e2e calculator 4 passed; full e2e 54 passed; unit 39 passed; break check fails as expected (tariff flag forced on plus per-key clamp put back; restored afterwards).
+- Not checked: the subsidy date path in the browser end to end (flag off, so the subsidy never shows). Covered by the unit tests on both sides of midnight. Hero and footer compare not run (calculator is not in them). Real phone and Tab-key keyboard not checked by hand.
+- Full lint: only warnings are in `.sandbox-fonts/` (local sandbox files, not in the repo).
 
 ### 30 November 2026: T5.1.3 rows and links
 
