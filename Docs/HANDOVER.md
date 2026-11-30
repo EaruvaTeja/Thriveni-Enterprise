@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T6 calculator complete (T6.1, T6.2) on chained branches. Latest: `task/T6.2-calculator-look` (T6.1.1, T6.1.2, T6.2.1, T6.2.2) |
-| Next action | Teja merges `task/T6.2-calculator-look` (contains all of T6). Next AI part is T7.1 (pricing), not started. Open for Teja: tariff and subsidy need client confirmation before the flags go true (plan 11.3 `[CONFIRM]` items and the vendor question in 11.5) |
+| Current sub-task | T7.1.1 done on `task/T7.1.1-pricing-data`. T7.1.2 (quote sheet) next, then T7.1.3 (tabs and links) on `task/T7.1-pricing` (latest) |
+| Next action | Continue the T7.1 chain. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,16 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T7.1.1 honest pricing data
+
+- `content/pricing.ts`: plans are the names and units of plan 12. Nothing confirmed; no price, inclusion, exclusion or "Popular" anywhere. Old made-up data removed.
+- `lib/pricing.ts`: `canShowPrice` = confirmed, price set and GST set (plan 12 rule).
+- `components/sections/pricing.tsx`: each tab lists plan names and units, one "Get a quote" button (`data-quote`, source pricing). The "Prices updated" line is not shown while nothing is confirmed (it would be untrue). Decision for Teja: show it only when a confirmed price exists, which T7.1.2 does.
+- Proof: unit 8 passed (break check fails); e2e pricing 6 passed; full e2e 65 passed; pictures 1440, 1024, 390, 320 opened.
+- Verification of the merged state (bd6e612): typecheck and lint clean; unit 45 passed; build; e2e 59 passed; hero compare 0.00%, 0.00%, 0.10%, 0.11%; footer compare 0.16%, 0.18%, 0.23%, 6.14% (320 px fails the 0.3% limit, known open item).
+- **Teja's standing note on images (30 Nov):** he gives permission to generate premium, realistic images where needed (logo, service and project images), matching the website. Conflicts to settle before any are made: plan 13.1 (work photos real only, never AI), 21.2 (real photos never AI), 21.3 (AI pictures only optional, never presented as completed work), and decision D13. The logo is built in code from the wordmark (plan 21.1). Nothing has been generated.
+- Not checked: real phone; keyboard focus look by hand.
 
 ### 30 November 2026: T6.2.2 roof drawing
 

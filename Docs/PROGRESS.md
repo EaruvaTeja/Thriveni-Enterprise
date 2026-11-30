@@ -193,8 +193,8 @@
 
 #### T7.1 Pricing section
 
-- [ ] **T7.1.1** Honest data
-  - Proof:
+- [x] **T7.1.1** Honest data
+  - Proof: unit `pricing.test.ts` 8 passed (plan names per service match plan 12; no price, inclusion, exclusion or "popular" on an unconfirmed plan; price rule needs price and GST; break check with the rule forced true fails 3 tests). e2e `pricing.spec.ts` 6 passed (each tab: its plan names, one "Get a quote", no "Popular", no ₹; keyboard opens a tab). Pictures at 1440, 1024, 390, 320 opened. Full e2e 65 passed.
 - [ ] **T7.1.2** Quote sheet
   - Proof:
 - [ ] **T7.1.3** Tabs and links
@@ -379,7 +379,7 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | open |
 | Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
 | No roof drawing | T6.2.2 | fixed |
-| Made-up plan inclusions and "Popular" labels | T7.1.1 | open |
+| Made-up plan inclusions and "Popular" labels | T7.1.1 | fixed |
 | Form API accepts anything (stub) | T10.1.3 | open |
 | Old README | T14.1.4 | open |
 | Design files not tested on real phones or Safari | T3.3.2, T4.1.4, T14.1.5 | open |
