@@ -85,7 +85,7 @@ export const ServicesSection: React.FC = () => {
                     <a href="#pricing" className={buttonVariants({ variant: "secondary", size: "header" })}>
                       See prices
                     </a>
-                    <a href={`#contact?service=${service.id}`} className={buttonVariants({ variant: "primary", size: "header" })}>
+                    <a href="#contact" data-quote data-service={service.id} data-source="services" className={buttonVariants({ variant: "primary", size: "header" })}>
                       Ask about this
                     </a>
                   </div>

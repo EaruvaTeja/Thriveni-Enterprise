@@ -56,7 +56,6 @@ export const CalculatorSection: React.FC = () => {
   }
 
   // Exact quote hash-link
-  const quoteMailLink = `#contact?service=solar&msg=Calculator Estimate: ${units} units/month, ${currentKw} kW system size.`
 
   return (
     <section className="py-24 border-b border-[var(--line)] bg-[var(--bg)]" id="calculator">
@@ -221,7 +220,7 @@ export const CalculatorSection: React.FC = () => {
           </div>
 
           <div className="mt-8">
-            <a href={quoteMailLink} className={buttonVariants({ className: "w-full" })}>
+            <a href="#contact" data-quote data-service="solar" data-source="calculator" data-message={`Calculator Estimate: ${units} units/month, ${currentKw} kW system size.`} className={buttonVariants({ className: "w-full" })}>
               Get an exact quote
             </a>
           </div>

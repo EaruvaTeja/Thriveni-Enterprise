@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T4.2.3 done (mobile menu). Doing T4.2.4 quote links |
+| Current sub-task | T4.2 complete on chained branches: T4.2.2, T4.2.3, T4.2.4 (latest, `task/T4.2.4-quote-links`, includes all). Next: Teja merges T4.2.4 to Final-production |
 | Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
 | Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T4.2.4 quote links
+
+- Quote links now use `href="#contact"` plus data attributes (plan 15.4). `lib/quote.ts` saves the values and sends `te:prefill`.
+- Proof: `tests/e2e/links.spec.ts` and `tests/e2e/quote.spec.ts`; full e2e 42 passed; hero compare passes.
+- Open: header on /privacy and 404 (plan 19.4); Pricing and About tones; hero fractional heights (footer compare 390 and 320).
 
 ### 30 November 2026: T4.2.3 mobile menu
 
