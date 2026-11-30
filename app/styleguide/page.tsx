@@ -13,6 +13,8 @@ import { QuoteSheet } from '@/components/sections/quote-sheet'
 import type { Plan } from '@/content/pricing'
 import { WorkGrid } from '@/components/sections/work-grid'
 import type { WorkPhoto } from '@/content/work'
+import { ReviewList } from '@/components/sections/reviews'
+import type { Review } from '@/content/reviews'
 
 // Plain placeholder boxes, to show the Work grid and lightbox behaviour. Not photos.
 const WORK_PLACEHOLDERS: WorkPhoto[] = [
@@ -27,6 +29,13 @@ const SAMPLE_PLANS: Plan[] = [
   { id: 'sample-a', service: 'solar', name: 'Sample plan A', price: 1000, prefix: 'from', unit: 'Sample unit', includes: ['Sample item one', 'Sample item two'], excludes: ['Sample exclusion'], gst: 'included', confirmed: true },
   { id: 'sample-b', service: 'solar', name: 'Sample plan B', price: 2000, prefix: 'from', unit: 'Sample unit', includes: ['Sample item one'], excludes: [], gst: 'extra', confirmed: true },
   { id: 'sample-c', service: 'solar', name: 'Sample plan C', price: 3000, prefix: 'fixed', unit: 'Sample unit', includes: ['Sample item one', 'Sample item two', 'Sample item three'], excludes: ['Sample exclusion'], gst: 'included', confirmed: true },
+]
+
+// Plain sample text for checking the review layout (plan 13.3). Not reviews; never shown on the live site.
+const REVIEW_SAMPLES: Review[] = [
+  { id: 's1', quote: 'Sample quote one, for layout only.', name: 'Sample name', area: 'Sample area', service: 'solar', permissionOnFile: true },
+  { id: 's2', quote: 'Sample quote two, for layout only.', name: 'Sample name', area: 'Sample area', service: 'construction', permissionOnFile: true },
+  { id: 's3', quote: 'Sample quote three, for layout only.', name: 'Sample name', area: 'Sample area', service: 'drawings', permissionOnFile: true },
 ]
 
 export default function StyleguidePage() {
@@ -136,6 +145,10 @@ export default function StyleguidePage() {
 
       <Section tone="bg" title="Work grid (placeholders)" subtitle="Placeholder boxes, not photos. Filter pills appear when two services have photos.">
         <WorkGrid photos={WORK_PLACEHOLDERS} />
+      </Section>
+
+      <Section tone="paper" title="Review layout (sample)" subtitle="Sample text, not reviews. The live section stays hidden until a real review has written permission.">
+        <ReviewList reviews={REVIEW_SAMPLES} />
       </Section>
 
       <Section tone="bg" title="Quote Sheet (sample)" subtitle="Sample figures to check the layout only. These are not prices.">

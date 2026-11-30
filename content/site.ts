@@ -20,7 +20,7 @@ export const SECTIONS = {
   pricing: true,
   work: true, // the section hides itself until three real photos exist (plan 13.1)
   about: true,
-  reviews: false,
+  reviews: true, // the section hides itself until a review has written permission (plan 13.3)
   faq: false,
   contact: true,
 } as const

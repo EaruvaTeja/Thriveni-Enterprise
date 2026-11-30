@@ -208,8 +208,8 @@
   - Proof: live site has no Work section (e2e; break check with three photos added makes it fail). `/styleguide` placeholder grid: 4 placeholder boxes, filter pills (two services), lightbox opens, arrows move (1 of 4 → 2 of 4 → 1 of 4), Escape closes (e2e work 3 passed). Unit `work.test.ts` 3 passed (three confirmed photos needed; unconfirmed and file-less photos do not count). Pictures opened at 1440, 1024, 390, 320. Full e2e 72 passed; unit 54 passed; typecheck and lint clean.
 - [x] **T8.1.2** About
   - Proof: `tests/e2e/about.spec.ts` 3 passed (heading and draft text shown, no CONFIRM text, no image, no numbers, no leader-line facts, phone no horizontal scroll). `tests/unit/about.test.ts` 3 passed (facts shown only when verified, blank ones dropped, at most three). Break check: a verified fact makes the no-facts test fail (1 failed), restored (3 passed). Pictures opened at 1440 and 390. Full e2e 75 passed; unit 57 passed; typecheck and lint clean. Draft copy is shown per plan 27 default (no numbers) and needs Teja's approval.
-- [ ] **T8.1.3** Reviews
-  - Proof:
+- [x] **T8.1.3** Reviews
+  - Proof: `tests/unit/reviews.test.ts` 4 passed (no review without written permission or with blank fields; at most three; hidden when none). `tests/e2e/reviews.spec.ts` 2 passed (live site has no Reviews section; /styleguide shows three ruled sample quotes, no carousel). Break check: one review with permission makes the live-site test fail (1 failed), restored. Pictures opened at 1440 and 390. Full e2e and unit run recorded in the commit.
 - [ ] **T8.1.4** FAQ
   - Proof:
 

@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T8.1.2 done on `task/T8.1.2-about`. T8.1.3 Reviews next, then T8.1.4 FAQ on `task/T8.1-content` (latest, for Final-production) |
+| Current sub-task | T8.1.3 done on `task/T8.1.3-reviews`. T8.1.4 FAQ next on `task/T8.1-content` (latest, for Final-production) |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T8.1.3 reviews
+
+- `content/reviews.ts`: empty list; each review needs `permissionOnFile: true`. `lib/reviews.ts`: up to three, hidden when none.
+- `components/sections/reviews.tsx`: ruled layout, heading "Reviews" (plan gives no heading; flag for Teja). No nav or footer link to Reviews exists, so none needed hiding.
+- `/styleguide` shows sample text (labelled, not reviews).
+- Not checked: real phone; real reviews (none yet).
 
 ### 1 December 2026: T8.1.2 about
 
