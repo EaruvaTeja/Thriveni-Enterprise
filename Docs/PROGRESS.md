@@ -204,8 +204,8 @@
 
 #### T8.1 Content sections
 
-- [ ] **T8.1.1** Work
-  - Proof:
+- [x] **T8.1.1** Work
+  - Proof: live site has no Work section (e2e; break check with three photos added makes it fail). `/styleguide` placeholder grid: 4 placeholder boxes, filter pills (two services), lightbox opens, arrows move (1 of 4 → 2 of 4 → 1 of 4), Escape closes (e2e work 3 passed). Unit `work.test.ts` 3 passed (three confirmed photos needed; unconfirmed and file-less photos do not count). Pictures opened at 1440, 1024, 390, 320. Full e2e 72 passed; unit 54 passed; typecheck and lint clean.
 - [ ] **T8.1.2** About
   - Proof:
 - [ ] **T8.1.3** Reviews

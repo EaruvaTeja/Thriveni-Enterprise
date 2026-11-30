@@ -11,6 +11,16 @@ import { TextControl } from '@/components/ui/text-control'
 import { Section } from '@/components/layout/section'
 import { QuoteSheet } from '@/components/sections/quote-sheet'
 import type { Plan } from '@/content/pricing'
+import { WorkGrid } from '@/components/sections/work-grid'
+import type { WorkPhoto } from '@/content/work'
+
+// Plain placeholder boxes, to show the Work grid and lightbox behaviour. Not photos.
+const WORK_PLACEHOLDERS: WorkPhoto[] = [
+  { id: 'p1', service: 'solar', alt: 'Placeholder 1', src: null, area: 'Area', size: 'Size', year: 'Year', confirmed: true },
+  { id: 'p2', service: 'construction', alt: 'Placeholder 2', src: null, area: 'Area', size: 'Size', year: 'Year', confirmed: true },
+  { id: 'p3', service: 'solar', alt: 'Placeholder 3', src: null, area: 'Area', size: 'Size', year: 'Year', confirmed: true },
+  { id: 'p4', service: 'construction', alt: 'Placeholder 4', src: null, area: 'Area', size: 'Size', year: 'Year', confirmed: true },
+]
 
 // Plainly fake sample plans for checking the quote sheet layout (plan 12, T7.1.2). Not prices.
 const SAMPLE_PLANS: Plan[] = [
@@ -123,6 +133,10 @@ export default function StyleguidePage() {
           </div>
         </div>
       </div>
+
+      <Section tone="bg" title="Work grid (placeholders)" subtitle="Placeholder boxes, not photos. Filter pills appear when two services have photos.">
+        <WorkGrid photos={WORK_PLACEHOLDERS} />
+      </Section>
 
       <Section tone="bg" title="Quote Sheet (sample)" subtitle="Sample figures to check the layout only. These are not prices.">
         <QuoteSheet plans={SAMPLE_PLANS} caption="Sample quote sheet, not prices" />

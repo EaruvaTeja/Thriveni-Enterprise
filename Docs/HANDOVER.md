@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T7 pricing complete (T7.1.1, T7.1.2, T7.1.3). Latest: `task/T7.1-pricing` |
+| Current sub-task | T8.1.1 done on `task/T8.1.1-work`. T8.1.2 About next, then T8.1.3 Reviews, then T8.1.4 FAQ on `task/T8.1-content` (latest) |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T8.1.1 work
+
+- `content/work.ts`: photo list, empty (no real photos yet). `lib/work.ts`: needs three confirmed photos with files; filter pills need two services.
+- `components/sections/work.tsx` hides itself (renders nothing) until then. Grid and lightbox in `work-grid.tsx` (the lightbox is a native dialog: focus trap, Escape, focus return).
+- `/styleguide` shows the placeholder grid (plain boxes, labelled placeholder, not photos).
+- Proof: see PROGRESS T8.1.1. Not checked: real phone; real photos (none yet); keyboard focus look.
+- Decision: caption dashed line hides on phones so the meta text wraps under the service name.
 
 ### 30 November 2026: T7.1.3 tabs and links
 
