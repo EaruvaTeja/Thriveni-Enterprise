@@ -15,9 +15,10 @@ test('a link closes the menu, puts focus back on the button and keeps the sectio
   await expect(sheet).not.toHaveClass(/\bopen\b/)
   await expect(burger).toBeFocused()
   await expect(page).toHaveURL(/#pricing$/)
-  await page.waitForTimeout(800) // smooth scroll to the section
-  const top = await page.locator('#pricing').evaluate((el) => el.getBoundingClientRect().top)
-  expect(top).toBeLessThan(200)
+  // Wait for the smooth scroll to settle at the section.
+  await expect
+    .poll(() => page.locator('#pricing').evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
+    .toBeLessThan(200)
 })
 
 test('Escape closes the menu and returns focus to the button', async ({ page }) => {

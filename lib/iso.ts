@@ -214,3 +214,72 @@ export function buildEraser(): ShapeNode[] {
     children: group.children && withoutHit(group.children),
   }));
 }
+
+// T5.1.2: one layer on its own, for the services drawings (plan 10). It comes from the same
+// buildHouse() the hero draws, so both match. The labels, the text and the sun's hit circle are left out.
+const DROP_CLASSES = new Set(["lb", "lbl", "dotl", "hit"]);
+
+function drawable(nodes: ShapeNode[]): ShapeNode[] {
+  return nodes.flatMap((node) => {
+    if (node.tag === "text") return [];
+    const classes = String(node.props.className ?? "").split(" ");
+    if (classes.some((c) => DROP_CLASSES.has(c))) return [];
+    return [{ ...node, children: node.children ? drawable(node.children) : undefined }];
+  });
+}
+
+export function layerNodes(key: LayerKey): ShapeNode[] {
+  return buildHouse(key)
+    .filter((group) => {
+      const k = group.props["data-k"];
+      return k === key || (key === "solar" && k === "sun");
+    })
+    .map((group) => ({
+      ...group,
+      // The exploded offset belongs to the hero; a service drawing sits where it is drawn.
+      props: { ...group.props, style: {} },
+      children: drawable(group.children ?? []),
+    }));
+}
+
+export interface DrawingBounds {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  points: [number, number][];
+}
+
+/** Box and corner points of a set of shapes, for sizing the drawing and placing leader lines. */
+export function nodesBounds(nodes: ShapeNode[]): DrawingBounds {
+  const out: DrawingBounds = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, points: [] };
+  const add = (x: number, y: number) => {
+    out.x0 = Math.min(out.x0, x);
+    out.y0 = Math.min(out.y0, y);
+    out.x1 = Math.max(out.x1, x);
+    out.y1 = Math.max(out.y1, y);
+    out.points.push([x, y]);
+  };
+  const walk = (list: ShapeNode[]) => {
+    for (const node of list) {
+      const p = node.props;
+      if (typeof p.points === "string") {
+        for (const pair of p.points.trim().split(/\s+/)) {
+          const [x, y] = pair.split(",").map(Number);
+          add(x, y);
+        }
+      }
+      if (typeof p.x1 === "number" && typeof p.y1 === "number" && typeof p.x2 === "number" && typeof p.y2 === "number") {
+        add(p.x1, p.y1);
+        add(p.x2, p.y2);
+      }
+      if (typeof p.cx === "number" && typeof p.cy === "number" && typeof p.r === "number") {
+        add(p.cx - p.r, p.cy - p.r);
+        add(p.cx + p.r, p.cy + p.r);
+      }
+      if (node.children) walk(node.children);
+    }
+  };
+  walk(nodes);
+  return out;
+}

@@ -166,7 +166,8 @@
 - [x] **T5.1.1** One service list
   - Proof: `content/services.ts` is the only list. Hero tabs and description, hero motion, pricing tabs, styleguide and the drawing labels read it (`serviceByIsoKey`). Grep for service names in components finds no second list. Unit tests 23 passed; full e2e 42 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%.
   - Proof:
-- [ ] **T5.1.2** Drawing for one service
+- [x] **T5.1.2** Drawing for one service
+  - Proof: `lib/iso.ts` `layerNodes`, `nodesBounds` (unit `tests/unit/layer.test.ts`, 6 passed). `tests/e2e/ids.spec.ts` (2 passed) and `tests/e2e/services.spec.ts` (2 passed: phone rows each show a drawing; desktop shows one). Full e2e 46 passed; unit 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. Pictures in `proof/services-*.png`: 1440 and 390 opened and checked (desktop panel shows one layer with leader labels; phone rows each have a drawing). 1024 and 320 pictures made but not opened yet.
   - Proof:
 - [ ] **T5.1.3** Rows and links
   - Proof:
