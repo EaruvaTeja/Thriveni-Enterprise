@@ -197,8 +197,8 @@
   - Proof: unit `pricing.test.ts` 8 passed (plan names per service match plan 12; no price, inclusion, exclusion or "popular" on an unconfirmed plan; price rule needs price and GST; break check with the rule forced true fails 3 tests). e2e `pricing.spec.ts` 6 passed (each tab: its plan names, one "Get a quote", no "Popular", no ₹; keyboard opens a tab). Pictures at 1440, 1024, 390, 320 opened. Full e2e 65 passed.
 - [x] **T7.1.2** Quote sheet
   - Proof: `QuoteSheet` shows only plans that pass `canShowPrice`; live site shows no sheet (e2e, and break check: treating all plans as confirmed fails it). Styleguide sample with plainly fake figures (₹1,000 / 2,000 / 3,000, labelled "not prices"): table at 1440 and 1024, stacked blocks at 390 and 320; pictures opened at all four widths. e2e `quote-sheet.spec.ts` 3 passed (desktop table and link data, phone blocks, live site). Full e2e 68 passed.
-- [ ] **T7.1.3** Tabs and links
-  - Proof:
+- [x] **T7.1.3** Tabs and links
+  - Proof: tabs come from the one service list (`SERVICES`). "See prices" opens the matching tab (e2e services, mouse and keyboard). "Get a quote" on a tab and "Get this quote" in the sheet carry data-quote, service, source pricing and a message; a click saves them (e2e: tab Accounts saves `{service:'accounts', message:'Pricing: Accounts', source:'pricing'}`; break check with the source changed fails). Keyboard: tabs open with Enter (e2e). No new pictures: no visible change in this sub-task. Full e2e 69 passed; unit 51 passed; typecheck and lint clean.
 
 ### T8 Work, About, Reviews, FAQ
 

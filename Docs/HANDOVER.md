@@ -11,8 +11,8 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T7.1.2 done on `task/T7.1.2-quote-sheet` (chained on T7.1.1). T7.1.3 (tabs and links) next, on `task/T7.1-pricing` (latest) |
-| Next action | Continue the T7.1 chain. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below |
+| Current sub-task | T7 pricing complete (T7.1.1, T7.1.2, T7.1.3). Latest: `task/T7.1-pricing` |
+| Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T7.1.3 tabs and links
+
+- No new component. Added one e2e test: "Get a quote" on the Accounts tab saves the right service, message and source for the form (break-checked).
+- Existing tests cover "See prices" (mouse and keyboard) and the tabs (keyboard).
+- Proof: full e2e 69 passed; unit 51 passed; typecheck and lint clean. No pictures: no visible change.
+- Branch chain: `task/T7.1.1-pricing-data` → `task/T7.1.2-quote-sheet` → `task/T7.1-pricing` (latest, all of T7).
 
 ### 30 November 2026: T7.1.2 quote sheet
 

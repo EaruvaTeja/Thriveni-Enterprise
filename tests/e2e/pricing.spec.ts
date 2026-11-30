@@ -38,3 +38,15 @@ test('the pricing tabs can be reached and opened from the keyboard', async ({ pa
   await expect(construction).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#pricing').getByText('Premium', { exact: true })).toBeVisible()
 })
+
+test('"Get a quote" on a tab saves that tab for the enquiry form (plan 15.4)', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#pricing')
+  await section.getByRole('tab', { name: 'Accounts' }).click()
+  const button = section.getByRole('link', { name: 'Get a quote' })
+  await expect(button).toHaveAttribute('data-service', 'accounts')
+  await expect(button).toHaveAttribute('href', '#contact')
+  await button.click()
+  const saved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('te.quote.v1') ?? 'null'))
+  expect(saved).toEqual({ service: 'accounts', message: 'Pricing: Accounts', source: 'pricing' })
+})
