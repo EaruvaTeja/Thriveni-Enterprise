@@ -51,25 +51,70 @@ export function HeroHeader(): null {
       listen(a, 'pointerenter', () => slide(a))
       listen(a, 'focus', () => slide(a))
     })
-    listen(pill, 'pointerleave', () => {
-      ind.style.opacity = '0'
-    })
-    listen(pill, 'focusout', () => {
-      ind.style.opacity = '0'
-    })
+    // The section in view keeps its highlight when the pointer or focus leaves the links (8.2).
+    let current: HTMLElement | null = null
+    const restore = () => {
+      if (current) slide(current)
+      else ind.style.opacity = '0'
+    }
+    listen(pill, 'pointerleave', restore)
+    listen(pill, 'focusout', restore)
+    const pillLinks = [...pill.querySelectorAll<HTMLElement>('a')]
+    let inView: string | null = null
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inView = e.target.id
+          else if (inView === e.target.id) inView = null
+        }
+        const link = pillLinks.find((a) => a.getAttribute('href') === (inView ? `#${inView}` : '')) ?? null
+        current = link
+        pillLinks.forEach((a) => a.removeAttribute('aria-current'))
+        if (link) link.setAttribute('aria-current', 'true')
+        restore()
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+    document.querySelectorAll('#services, #calculator, #pricing, #about, #contact').forEach((el) => sectionObserver.observe(el))
 
-    // Menu: closes on a link, on Escape and on a tap outside (F12). Escape returns focus to the
-    // button; a followed link moves on to its section, so focus is not forced back to the button.
+    // Sticky bar (8.2): fixed after the hero's top 160 px leave the screen; hides going down,
+    // shows going up. It never hides while a link has focus or the menu is open.
+    const navbar = document.querySelector<HTMLElement>('.navbar')
+    let lastY = window.scrollY
+    let frame = 0
+    const updateBar = () => {
+      frame = 0
+      if (!navbar) return
+      const y = window.scrollY
+      const stuck = hero.getBoundingClientRect().top <= -160
+      navbar.toggleAttribute('data-stuck', stuck)
+      const busy = sheet.classList.contains('open') || navbar.contains(document.activeElement)
+      if (!stuck || busy) navbar.removeAttribute('data-hidden')
+      else if (y > lastY + 2) navbar.setAttribute('data-hidden', '')
+      else if (y < lastY - 2) navbar.removeAttribute('data-hidden')
+      lastY = y
+    }
+    listen(window, 'scroll', () => {
+      if (!frame) frame = window.requestAnimationFrame(updateBar)
+    })
+    updateBar()
+
+    // Menu (F12): closes on a link, on Escape and on a tap outside, and focus goes back to the
+    // menu button after a link or Escape. preventScroll keeps the page at the section just followed.
     const setMenu = (open: boolean) => {
       sheet.classList.toggle('open', open)
       burger.setAttribute('aria-expanded', String(open))
     }
     listen(burger, 'click', () => setMenu(!sheet.classList.contains('open')))
-    listen(sheet, 'click', () => setMenu(false))
+    listen(sheet, 'click', () => {
+      setMenu(false)
+      // The link's own navigation runs after this click, so focus is set once it has finished.
+      later(0, () => burger.focus({ preventScroll: true }))
+    })
     listen(window, 'keydown', (e) => {
       if ((e as KeyboardEvent).key === 'Escape' && sheet.classList.contains('open')) {
         setMenu(false)
-        burger.focus()
+        burger.focus({ preventScroll: true })
       }
     })
     listen(document, 'pointerdown', (e) => {
@@ -107,6 +152,8 @@ export function HeroHeader(): null {
     })
 
     return () => {
+      sectionObserver.disconnect()
+      if (frame) window.cancelAnimationFrame(frame)
       for (const id of timers) window.clearTimeout(id)
       timers.clear()
       for (const [target, type, fn] of listeners) target.removeEventListener(type, fn)

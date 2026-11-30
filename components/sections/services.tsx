@@ -36,7 +36,7 @@ export const ServicesSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="relative border-b border-[var(--line)] bg-[var(--bg)] px-[clamp(16px,4vw,40px)] py-[clamp(48px,8vh,96px)]"
+      className="relative border-b border-[var(--line)] bg-[var(--paper)] px-[clamp(16px,4vw,40px)] py-[clamp(48px,8vh,96px)]"
     >
       <div className="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_48%] gap-12 items-start">
         {/* Left Side: Service Rows */}
@@ -85,7 +85,7 @@ export const ServicesSection: React.FC = () => {
                     <a href="#pricing" className={buttonVariants({ variant: "secondary", size: "header" })}>
                       See prices
                     </a>
-                    <a href={`#contact?service=${service.id}`} className={buttonVariants({ variant: "primary", size: "header" })}>
+                    <a href="#contact" data-quote data-service={service.id} data-source="services" className={buttonVariants({ variant: "primary", size: "header" })}>
                       Ask about this
                     </a>
                   </div>

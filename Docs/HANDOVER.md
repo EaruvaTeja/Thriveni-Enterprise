@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 29 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | **T4.1 footer, partly done**: T4.1.1 ticked; T4.1.2 and T4.1.3 code pushed but not ticked (footer compare failing). Next: Teja's decision on the hero's fractional heights |
-| Next action | Teja merges `task/T4.1-footer` to test locally. Decide: (1) accept the footer with the known compare gap, or (2) send the hero's fractional heights to design review. Until then T4.1.2 and T4.1.3 stay unticked |
-| Task branch | `task/T4.1-footer` at `9e75757` (pushed). Not in Final-production yet |
+| Current sub-task | T4.2 complete on chained branches: T4.2.2, T4.2.3, T4.2.4 (latest, `task/T4.2.4-quote-links`, includes all). Next: Teja merges T4.2.4 to Final-production |
+| Next action | Push `task/T4.2-shell` when Teja says so. Then T4.2.2. Open for Teja: hero fractional heights (footer compare 390 and 320 still fail); Pricing and About are both paper tone in 8.1 |
+| Task branch | `task/T4.2-shell` (T4.1.4 record and T4.2.1). Final-production at `ce6ce51` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,31 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 30 November 2026: T4.2.4 quote links
+
+- Quote links now use `href="#contact"` plus data attributes (plan 15.4). `lib/quote.ts` saves the values and sends `te:prefill`.
+- Proof: `tests/e2e/links.spec.ts` and `tests/e2e/quote.spec.ts`; full e2e 42 passed; hero compare passes.
+- Open: header on /privacy and 404 (plan 19.4); Pricing and About tones; hero fractional heights (footer compare 390 and 320).
+
+### 30 November 2026: T4.2.3 mobile menu
+
+- Branch `task/T4.2.3-mobile-menu`: focus returns to the burger after a link or Escape (preventScroll), via a short timer so the link's own navigation finishes first.
+- Proof: `tests/e2e/mobile-menu.spec.ts` 3 tests; full e2e 39 passed.
+
+### 30 November 2026: T4.2.2 sticky header
+
+- Branch `task/T4.2.2-sticky-header`: navholder and navbar wrapper, sticky script, current-section marker, skip link, scroll offset.
+- Proof: `tests/e2e/sticky-header.spec.ts` 4 tests; full e2e 36 passed; hero compare passes at all four widths.
+- Not done: header on /privacy and the 404 page (plan 19.4). Decision needed.
+
+### 29 November 2026: T4.1.4 footer approved; T4.2.1 section list and 404
+
+- Teja approved the footer in chat. Recorded in `T4.1.4: record footer approval` (commit `8665843`).
+- T4.2.1: `SECTIONS` in `content/site.ts`; About (heading only) and Contact (heading, Call, WhatsApp) added; 404 page now says "This page has moved." with Home, Services and Contact.
+- Proof: `tests/e2e/sections.spec.ts` 3 tests; full e2e 32 passed after a rebuild; typecheck and lint 0 errors.
+- Footer compare after the new sections: 1440 0.00%, 1024 0.01%, 390 6.95%, 320 8.53%. The fractional offset changes with the sections above; it is not a fix.
+- Open: Pricing and About are both paper tone (plan 8.1 table). Teja to confirm or ask for a change.
 
 ### 29 November 2026: T4.1 footer code pushed; compare still failing
 

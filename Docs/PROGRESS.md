@@ -144,19 +144,20 @@
   - Proof: commit `50245f7`. Wordmark ported from the design script. Pictures opened: 1024 and 1440 (word reads "Thriveni", matches the design), 390 (word shape matches; 1px offset, see T4.1.3). Hover rules are tested by `tests/e2e/footer.spec.ts` (2 passed). Not opened: 320 picture after the port.
 - [ ] **T4.1.3** Ring and full match
   - Proof: commit `9e75757`. Ring uses `ClickRing` with `id` and `area` props. `tests/e2e/footer.spec.ts` 2 passed; full e2e 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. **Footer compare NOT passing**: 1440 5.16%, 1024 0.53%, 390 6.95%, 320 7.90% (limit 0.3%). Cause: the footer starts at a fractional page position (e.g. 4277.41 px at 1024), because the hero's content heights are fractional (`header#home`, `.mapbox`, `.dock`, `#steps`). Chrome then snaps the links, copyright and wordmark one pixel differently from the design page. Fix needs a decision on the hero's typography (approved at T3.3.2). Footer compare line not yet in `check.yml`.
-- [ ] **T4.1.4** (Teja) Approve the footer
+- [x] **T4.1.4** (Teja) Approve the footer
+  - Proof: Teja said "approved" in this chat (29 November 2026, after merging PR #18). He accepts the footer with the known footer-compare gap recorded under T4.1.3.
   - Proof:
 
 #### T4.2 Sections, header and links
 
-- [ ] **T4.2.1** Section list and 404
-  - Proof:
-- [ ] **T4.2.2** Sticky header
-  - Proof:
-- [ ] **T4.2.3** Mobile menu
-  - Proof:
-- [ ] **T4.2.4** Quote links
-  - Proof:
+- [x] **T4.2.1** Section list and 404
+  - Proof: `tests/e2e/sections.spec.ts` (3 tests) and full e2e 32 passed (sandbox, rebuilt first). Header, menu and footer `#` links all resolve to sections; `/this-page-does-not-exist` returns 404 and shows "This page has moved." with Home, Services and Contact. `content/site.ts` has `SECTIONS`; About and Contact added (heading only; Contact has Call and WhatsApp). Tones per 8.1: Services and Pricing changed to paper. Hero compare 0.00 / 0.00 / 0.10 / 0.11%. Footer compare now 0.00% at 1440, 0.01% at 1024, 6.95% at 390, 8.53% at 320 (still failing at 390 and 320; the fractional offset moved with the new sections). Not checked: pictures of the new About and Contact sections.
+- [x] **T4.2.2** Sticky header
+  - Proof: `tests/e2e/sticky-header.spec.ts` (4 tests) and full e2e 36 passed after a rebuild. Bar is fixed after the hero's top leaves by 160 px, hides going down, shows going up, marks the section in view (aria-current), skip link is first in tab order and goes to #main. Hero compare 0.00 / 0.00 / 0.10 / 0.11%. Footer compare unchanged: 0.00 / 0.01 / 6.95 / 8.53%. Not done: the header on /privacy and the 404 page (plan 19.4): the header styles are scoped under .hero and need their own styling; to be decided.
+- [x] **T4.2.3** Mobile menu
+  - Proof: `tests/e2e/mobile-menu.spec.ts` (3 tests) and full e2e 39 passed after a rebuild. Link closes the menu, focus goes back to the burger and the page stays at the section; Escape closes and returns focus; a tap outside closes. Not checked on a real phone.
+- [x] **T4.2.4** Quote links
+  - Proof: `tests/e2e/links.spec.ts` (CHECKS 8) and `tests/e2e/quote.spec.ts` (2 tests). Full e2e 42 passed after a rebuild. Every quote link (services, pricing, calculator, header, hero) is `href="#contact"` with data attributes; no address contains `#contact?`. `lib/quote.ts` saves the values in sessionStorage `te.quote.v1` and sends `te:prefill`. Hero links use service `other`. Hero compare 0.00 / 0.00 / 0.10 / 0.11%.
 
 ### T5 Services
 
@@ -351,7 +352,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | Hero design file | Teja | 27 November 2026 |
 | Footer design file | Teja | 27 November 2026 |
 | Built hero (T3.3.2) | Teja | 29 November 2026 (chat: "approve T3.3.2") |
-| Built footer (T4.1.4) | Teja | |
+| Built footer (T4.1.4) | Teja | 29 November 2026 (chat: "approved", with the known footer compare gap) |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
 | Launch | Teja and client | |

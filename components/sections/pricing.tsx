@@ -20,7 +20,7 @@ export const PricingSection: React.FC = () => {
   const currentPlans = PRICING_PLANS.filter((p) => p.service === activeTab)
 
   return (
-    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--bg)]">
+    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--paper)]">
       <div className="max-w-[1360px] mx-auto px-4 md:px-10">
         {/* Heading */}
         <div className="mb-12">
@@ -44,7 +44,7 @@ export const PricingSection: React.FC = () => {
         {/* Quote Sheet */}
         {currentPlans.length === 0 ? (
           <div className="bg-[var(--white)] border border-[var(--line)] rounded-3xl p-12 text-center text-[var(--soft)]">
-            Prices are customized for this service. <Link href="#contact" className="underline text-[var(--ink)]">Get a quote</Link>.
+            Prices are customized for this service. <Link href="#contact" data-quote data-service="other" data-source="pricing" className="underline text-[var(--ink)]">Get a quote</Link>.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -118,7 +118,7 @@ export const PricingSection: React.FC = () => {
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-[var(--line)]">
-                  <Link href={`#contact?service=${plan.service}&message=Plan:${plan.name}`} className={buttonVariants({ className: "w-full" })}>
+                  <Link href="#contact" data-quote data-service={plan.service} data-message={`Plan: ${plan.name}`} data-source="pricing" className={buttonVariants({ className: "w-full" })}>
                     Get this quote
                   </Link>
                 </div>

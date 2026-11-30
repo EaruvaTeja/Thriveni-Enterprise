@@ -12,3 +12,15 @@ const WHATSAPP_NUMBER = '919704618853'
 export const WHATSAPP_HERO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hi Thriveni Enterprise, I would like to know about your services.',
 )}`
+
+// Plan 8.1: which sections show. Work, Reviews and FAQ stay hidden until T8 (fix F9).
+export const SECTIONS = {
+  services: true,
+  calculator: true,
+  pricing: true,
+  work: false,
+  about: true,
+  reviews: false,
+  faq: false,
+  contact: true,
+} as const

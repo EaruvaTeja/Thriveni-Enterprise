@@ -35,6 +35,8 @@ export const Hero: React.FC = () => {
       </div>
       <ClickRing />
 
+      <div className="navholder">
+        <div className="navbar" data-sticky>
       <div className="nav wrap">
         <a className="brand" href="#home">
           <i />
@@ -52,7 +54,7 @@ export const Hero: React.FC = () => {
           <a className="btn btn-secondary btn-sm" href={PHONE_TEL}>
             Call us
           </a>
-          <a className="btn btn-primary btn-sm" href="#contact">
+          <a className="btn btn-primary btn-sm" href="#contact" data-quote data-service="other" data-source="header">
             Get a quote
           </a>
           <button className="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
@@ -67,6 +69,8 @@ export const Hero: React.FC = () => {
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
+        </div>
+      </div>
 
       <div className="main wrap">
         <h1>
@@ -75,7 +79,7 @@ export const Hero: React.FC = () => {
         </h1>
         <p className="sub">Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team. Tally accounting and websites too.</p>
         <div className="cta">
-          <a className="btn btn-primary" href="#contact">
+          <a className="btn btn-primary" href="#contact" data-quote data-service="other" data-source="hero">
             Get a free quote
           </a>
           <a className="btn btn-secondary" href={WHATSAPP_HERO_URL} target="_blank" rel="noopener noreferrer">

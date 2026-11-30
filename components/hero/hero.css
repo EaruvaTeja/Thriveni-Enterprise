@@ -164,3 +164,12 @@
   :where(.hero) .cmd code { font-size: .8rem; padding-left: 12px; padding-right: 8px; }
   :where(.hero) .cmd button { padding: 0 12px; }
 }
+
+/* T4.2.2 sticky header (plan 8.2). The holder keeps 76 px so nothing jumps when the bar turns fixed. */
+.hero { z-index: 20; }
+:where(.hero) .navholder { position: relative; height: 76px; }
+.navbar { position: relative; width: 100%; transition: transform .3s var(--ease); }
+.navbar[data-stuck] { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+.navbar[data-stuck] .nav { background: rgba(235,238,232,.94); }
+.navbar[data-stuck][data-hidden] { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .navbar { transition: none; } }
