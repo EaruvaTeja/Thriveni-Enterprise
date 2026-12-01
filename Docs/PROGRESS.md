@@ -33,7 +33,7 @@
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
-| T10.1 | Form and API | in progress | | | |
+| T10.1 | Form and API | AI done; waiting for Teja's T10.1.5 test enquiry | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
@@ -242,7 +242,7 @@
   - Proof: Turnstile in `components/lead/turnstile.tsx` (script loads only when the form is within 400 px; token asked at submit time with `appearance: execute`; reset after every attempt; 20 s wait for a token). Server check in `lib/turnstile.ts` (Cloudflare siteverify with the secret, no IP sent) and `lib/lead-api.ts` (missing or refused token → 403 BOT before any script call; Cloudflare unreachable → 502 UPSTREAM). Trap field tested in the browser and in the API. `tests/unit/lead-api.test.ts` 23 passed (token rules, Cloudflare call, token not forwarded). `tests/e2e/lead-form.spec.ts` 15 passed with a stand-in for Cloudflare's script (refused token sends nothing; token reaches the request). `tests/unit/no-secrets.test.ts` 8 passed: no Apps Script ID or address, sheet ID, Turnstile real key, value after a variable name, or private key in any tracked file; `.env.example` has six names and no values. Break checks: refused token accepted → 1 test fails; token dropped from the browser request → 1 test fails; both restored. Full e2e 95 passed (built with Cloudflare's public test site key set on the command line only); unit 125 passed; typecheck clean; lint 0 errors (2 existing React Hook Form warnings). Not checked: a real Turnstile widget on a live preview (needs Teja's keys, T10.1.5); real Cloudflare verification.
   - CI fix (after PR #26 check run 46590857069 failed 10 form tests): CI builds without `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, so the widget never loaded. The widget now loads without a key and, with no key, fails closed (no token, nothing sent). Re-checked with a no-key build like CI: `tests/e2e/lead-form.spec.ts` 15 passed; full e2e 95 passed; unit 125 passed; lint 0 errors, 1 warning (React Hook Form `watch`, accepted).
 - [ ] **T10.1.5** (Teja) Real test enquiry
-  - Proof:
+  - Proof: waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `1x00000000000000000000AA`; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked by the AI yet: a real Turnstile widget on a live preview, real Cloudflare verification, real Apps Script on the test copy (Teja, T9.1.4 and 9.1.5 done).
 
 ### T11 Popup and floating buttons
 
