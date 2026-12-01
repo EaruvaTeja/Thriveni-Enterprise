@@ -4,9 +4,40 @@ import { expect, test, type Page, type Route } from '@playwright/test'
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
+test.beforeEach(async ({ page }) => {
+  await mockTurnstile(page, 'pass')
+})
+
 const SUBMISSION_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
+// A stand-in for Cloudflare's script: "pass" returns a token, "refuse" returns an error (plan 15.3).
+async function mockTurnstile(page: Page, mode: 'pass' | 'refuse' = 'pass') {
+  await page.route('**/challenges.cloudflare.com/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: `window.turnstile = {
+        render: function (el, opts) { window.__ts = opts; return 'w1' },
+        execute: function () {
+          var o = window.__ts;
+          setTimeout(function () {
+            ${mode === 'pass' ? "o.callback('fake-turnstile-token')" : "o['error-callback']('fake')"};
+          }, 5)
+        },
+        reset: function () {}
+      };`,
+    }),
+  )
+}
+
+// The widget loads when the form is near the screen (plan 15.3), so scroll there and wait for it.
+async function readyForm(page: Page) {
+  await page.locator('#contact form').scrollIntoViewIfNeeded()
+  await page.waitForFunction(() => typeof (window as unknown as { turnstile?: unknown }).turnstile !== 'undefined')
+}
+
 async function fillValid(page: Page) {
+  await readyForm(page)
   const form = page.locator('#contact form')
   await form.locator('#lead-name').fill('Test Person')
   await form.locator('#lead-phone').fill('9000000000')
@@ -122,7 +153,18 @@ test('Try again reuses the same submission ID, and success follows it', async ({
   expect(bodies[1].submissionId).toBe(bodies[0].submissionId)
 })
 
-test('the request carries the form values, a source and no trap value', async ({ page }) => {
+test('a refused Turnstile token sends nothing and shows the failure state', async ({ page }) => {
+  const bodies: unknown[] = []
+  await page.unroute('**/challenges.cloudflare.com/**')
+  await mockTurnstile(page, 'refuse')
+  await mockApi(page, ok, bodies)
+  await page.goto('/')
+  await (await fillValid(page)).getByRole('button', { name: 'Request a callback' }).click()
+  await expect(page.locator('#contact [role="alert"]')).toContainText("We couldn't send that")
+  expect(bodies).toEqual([])
+})
+
+test('the request carries the Turnstile token, the form values and a source', async ({ page }) => {
   const bodies: Array<Record<string, string>> = []
   await mockApi(page, ok, bodies)
   await page.goto('/')
@@ -131,7 +173,7 @@ test('the request carries the form values, a source and no trap value', async ({
   await form.getByRole('button', { name: 'Request a callback' }).click()
   await expect(page.getByRole('status')).toBeVisible()
   // The phone is sent as the 10 digits the schema saves (plan 15.2).
-  expect(bodies[0]).toMatchObject({ name: 'Test Person', phone: '9000000000', service: 'solar', source: 'direct', company_website: '' })
+  expect(bodies[0]).toMatchObject({ name: 'Test Person', phone: '9000000000', service: 'solar', source: 'direct', company_website: '', turnstileToken: 'fake-turnstile-token' })
 })
 
 test('a filled trap field stops the send in the browser', async ({ page }) => {
@@ -151,6 +193,7 @@ test('"Get a quote" on the Accounts tab selects Accounts, adds its message once,
   await page.goto('/')
   await page.locator('#pricing').getByRole('tab', { name: 'Accounts' }).click()
   await page.locator('#pricing').getByRole('link', { name: 'Get a quote' }).click()
+  await readyForm(page)
   const form = page.locator('#contact form')
   await expect(form.locator('#lead-service')).toHaveValue('accounts')
   await expect(form.locator('#lead-message')).toHaveValue('Pricing: Accounts')

@@ -1,4 +1,5 @@
 import { leadSchema } from '@/lib/lead-schema'
+import { verifyTurnstile } from '@/lib/turnstile'
 
 // Plan 18.2: the website side of a lead. Pure apart from the script call, so tests can mock it.
 export const MAX_BODY_BYTES = 10 * 1024
@@ -23,6 +24,8 @@ export interface LeadApiConfig {
   scriptKey?: string
   fetchImpl?: typeof fetch
   timeoutMs?: number
+  turnstileSecret?: string
+  turnstileFetch?: typeof fetch
 }
 
 const fail = (status: number, code: LeadApiCode): LeadApiResult => ({ status, body: { ok: false, code } })
@@ -61,6 +64,20 @@ export async function handleLeadRequest(input: LeadApiInput, config: LeadApiConf
   const checked = leadSchema.safeParse(parsed)
   if (!checked.success) return fail(400, 'VALIDATION')
   const lead = checked.data
+
+  // Plan 18.1: the Turnstile token is checked before anything is saved. A missing token is a bot.
+  const token = (parsed as Record<string, unknown>).turnstileToken
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return fail(403, 'BOT')
+  if (!config.turnstileSecret) {
+    console.error('lead api: turnstile secret missing')
+    return fail(502, 'UPSTREAM')
+  }
+  const verdict = await verifyTurnstile(token, config.turnstileSecret, config.turnstileFetch)
+  if (verdict === 'refused') return fail(403, 'BOT')
+  if (verdict === 'unreachable') {
+    console.error('lead api: turnstile check unreachable')
+    return fail(502, 'UPSTREAM')
+  }
 
   if (!config.scriptUrl || !config.scriptKey) {
     // Logs say which setting is missing, never its value (plan 18.2: never log details).

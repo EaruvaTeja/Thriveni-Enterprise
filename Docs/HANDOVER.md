@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.3 done on `task/T10.1.3-api-route`. T10.1.4 spam protection (Turnstile) next, then it is the latest for Final-production. Teja's T9 steps and T10.1.5 wait until after the merge |
+| Current sub-task | T10.1.4 done on `task/T10.1.4-spam` (latest for Final-production; contains T10.1.1 to T10.1.4). Teja then does his T9 steps and T10.1.5 (Netlify variables, one test enquiry). Teja's Netlify variables must include `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (preview: Cloudflare test keys) |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.4 spam protection
+
+- Turnstile widget (client), server verification with Cloudflare, trap field in both browser and API.
+- Flags for Teja: the Turnstile script address and the Cloudflare verification address are public Cloudflare URLs written in two files (`components/lead/turnstile.tsx`, `lib/turnstile.ts`). They are not secrets; AGENTS asks that script URLs stay out of files, so please confirm you accept this.
+- No secret is in the repo (scan test passes). The site key and secret come from Netlify variables only.
+- Tests use the public Cloudflare test site key set on the build command line only.
 
 ### 1 December 2026: T10.1.3 API route
 

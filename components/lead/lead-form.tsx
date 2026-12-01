@@ -10,6 +10,7 @@ import {
 import { readQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/content/site'
 import { buttonVariants } from '@/components/ui/button'
+import { Turnstile, type TurnstileHandle } from '@/components/lead/turnstile'
 
 type Status = 'idle' | 'sending' | 'success' | 'failure'
 
@@ -25,6 +26,7 @@ export const LeadForm: React.FC = () => {
   const sourceRef = useRef<string>('direct')
   const submissionRef = useRef<string | null>(null)
   const sendingRef = useRef(false)
+  const turnstile = useRef<TurnstileHandle>(null)
 
   const {
     register, handleSubmit, setValue, getValues, watch, formState: { errors }, reset,
@@ -71,6 +73,15 @@ export const LeadForm: React.FC = () => {
     setStatus('sending')
     if (!submissionRef.current) submissionRef.current = newSubmissionId()
 
+    // A token is asked for at submit time; each one works once (plan 15.3).
+    const token = await turnstile.current?.execute()
+    if (!token) {
+      turnstile.current?.reset()
+      sendingRef.current = false
+      setStatus('failure')
+      return
+    }
+
     let ok = false
     try {
       const response = await fetch('/api/lead', {
@@ -80,6 +91,7 @@ export const LeadForm: React.FC = () => {
           ...data,
           submissionId: submissionRef.current,
           source: sourceRef.current,
+          turnstileToken: token,
         }),
       })
       const body = (await response.json().catch(() => null)) as { ok?: boolean } | null
@@ -88,6 +100,7 @@ export const LeadForm: React.FC = () => {
       ok = false
     } finally {
       sendingRef.current = false
+      turnstile.current?.reset()
     }
 
     if (ok) {
@@ -163,6 +176,8 @@ export const LeadForm: React.FC = () => {
           <textarea id="lead-message" rows={4} className={`${FIELD} h-auto py-3`} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'lead-message-error' : undefined} {...register('message')} />
           {errors.message && <span id="lead-message-error" className={ERROR}>{errors.message.message}</span>}
         </div>
+
+        <Turnstile ref={turnstile} />
 
         {/* Trap field (plan 15.2): hidden from people and screen readers, must stay empty. */}
         <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>

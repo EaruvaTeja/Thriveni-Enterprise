@@ -13,6 +13,7 @@ export async function POST(request: Request) {
     {
       scriptUrl: process.env.APPS_SCRIPT_URL,
       scriptKey: process.env.APPS_SCRIPT_KEY,
+      turnstileSecret: process.env.TURNSTILE_SECRET_KEY,
     },
   )
   return NextResponse.json(result.body, { status: result.status })

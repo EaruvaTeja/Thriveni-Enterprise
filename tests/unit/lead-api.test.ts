@@ -5,9 +5,12 @@ import { handleLeadRequest, MAX_BODY_BYTES } from '../../lib/lead-api'
 const SCRIPT = 'https://script.example.test/fake'
 const KEY = 'fake-key-for-tests-0000'
 const SUBMISSION = '3f1c5a2e-8b7d-4c1e-9a0f-2b3c4d5e6f70'
+const SECRET = 'fake-turnstile-secret-0000'
+const TOKEN = 'fake-turnstile-token'
 const body = {
   name: 'Test Person', phone: '+91 90000 00000', email: '', location: 'Test area',
   service: 'solar', message: 'Test only', source: 'direct', company_website: '', submissionId: SUBMISSION,
+  turnstileToken: TOKEN,
 }
 const request = (overrides: Partial<typeof body> = {}, raw?: string) => ({
   contentType: 'application/json',
@@ -17,7 +20,12 @@ const request = (overrides: Partial<typeof body> = {}, raw?: string) => ({
 })
 const scriptReply = (json: unknown, status = 200) =>
   vi.fn(async () => new Response(typeof json === 'string' ? json : JSON.stringify(json), { status }))
-const config = (fetchImpl: typeof fetch, extra: object = {}) => ({ scriptUrl: SCRIPT, scriptKey: KEY, fetchImpl, ...extra })
+// Cloudflare's answer. By default the token passes.
+const verifier = (success: boolean | 'http' = true) =>
+  vi.fn(async () => (success === 'http' ? new Response('{}', { status: 500 }) : new Response(JSON.stringify({ success }), { status: 200 }))) as unknown as typeof fetch
+const config = (fetchImpl: typeof fetch, extra: object = {}) => ({
+  scriptUrl: SCRIPT, scriptKey: KEY, fetchImpl, turnstileSecret: SECRET, turnstileFetch: verifier(), ...extra,
+})
 
 describe('junk requests are refused before the script is called', () => {
   it('refuses another origin and a missing origin with BOT', async () => {
@@ -52,6 +60,56 @@ describe('junk requests are refused before the script is called', () => {
     const fetchImpl = scriptReply({ ok: true })
     expect((await handleLeadRequest(request({ phone: '12345' }), config(fetchImpl)))).toEqual({ status: 400, body: { ok: false, code: 'VALIDATION' } })
     expect(fetchImpl).not.toHaveBeenCalled()
+  })
+})
+
+describe('Turnstile (plan 15.3 and 18.1)', () => {
+  it('a missing or empty token is BOT, and nothing is called', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    const verify = verifier()
+    const noToken = JSON.stringify({ ...body, turnstileToken: undefined })
+    expect(await handleLeadRequest(request({}, noToken), config(fetchImpl, { turnstileFetch: verify }))).toEqual({ status: 403, body: { ok: false, code: 'BOT' } })
+    expect(await handleLeadRequest(request({ turnstileToken: '' }), config(fetchImpl, { turnstileFetch: verify }))).toMatchObject({ status: 403 })
+    expect(fetchImpl).not.toHaveBeenCalled()
+    expect(verify).not.toHaveBeenCalled()
+  })
+
+  it('a refused token is BOT and the script is not called', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    expect(await handleLeadRequest(request(), config(fetchImpl, { turnstileFetch: verifier(false) }))).toEqual({ status: 403, body: { ok: false, code: 'BOT' } })
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('Cloudflare unreachable is UPSTREAM, never a success', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    expect(await handleLeadRequest(request(), config(fetchImpl, { turnstileFetch: verifier('http') }))).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
+    const broken = vi.fn(async () => { throw new TypeError('offline') }) as unknown as typeof fetch
+    expect(await handleLeadRequest(request(), config(fetchImpl, { turnstileFetch: broken }))).toMatchObject({ status: 502 })
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('a missing secret is UPSTREAM and nothing is called', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    expect(await handleLeadRequest(request(), config(fetchImpl, { turnstileSecret: undefined }))).toMatchObject({ status: 502 })
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('sends the secret and token to Cloudflare, never a visitor IP', async () => {
+    const verify = verifier()
+    await handleLeadRequest(request(), config(scriptReply({ ok: true }), { turnstileFetch: verify }))
+    const [url, init] = (verify as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0]
+    expect(url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify')
+    const sent = new URLSearchParams(String(init.body))
+    expect(sent.get('secret')).toBe(SECRET)
+    expect(sent.get('response')).toBe(TOKEN)
+    expect(sent.has('remoteip')).toBe(false)
+  })
+
+  it('the token is not forwarded to the script', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    await handleLeadRequest(request(), config(fetchImpl))
+    const sent = String((fetchImpl as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0][1].body)
+    expect(sent).not.toContain(TOKEN)
   })
 })
 
@@ -141,6 +199,7 @@ describe('the script call', () => {
       const text = JSON.stringify(reply)
       expect(text).not.toContain(KEY)
       expect(text).not.toContain(SCRIPT)
+      expect(text).not.toContain(SECRET)
       expect(Object.keys(reply.body).sort()).toEqual(['code', 'ok'])
     }
   })
