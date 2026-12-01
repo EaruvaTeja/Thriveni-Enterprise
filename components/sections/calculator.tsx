@@ -95,9 +95,9 @@ export const CalculatorSection: React.FC = () => {
 
   return (
     <section className="py-24 border-b border-[var(--line)] bg-[var(--bg)]" id="calculator">
-      <div className="max-w-[1360px] mx-auto px-[clamp(16px,4vw,40px)] grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div className="max-w-[1360px] mx-auto px-[clamp(16px,4vw,40px)] grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
         {/* Left Input Box */}
-        <div className="border border-[var(--line)] rounded-2xl bg-[var(--white)] p-6 sm:p-8 shadow-sm">
+        <div className="border border-[var(--line)] rounded-2xl bg-[var(--white)] p-6 sm:p-8 shadow-sm flex flex-col">
           <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-tight mb-3">
             How much solar does your roof need?
           </h2>
@@ -133,8 +133,9 @@ export const CalculatorSection: React.FC = () => {
             </button>
           </div>
 
-          {/* Slabs / Input sliders */}
-          <div className="space-y-6">
+          {/* Slabs / Input sliders: centred in the free height of the card */}
+          <div className="flex-1 flex flex-col">
+            <div className="my-auto space-y-6">
             <div>
               <div className="flex justify-between items-baseline mb-2.5">
                 <label htmlFor="units-input" className="font-medium text-sm text-[var(--ink)]">
@@ -200,8 +201,10 @@ export const CalculatorSection: React.FC = () => {
               </div>
             )}
 
+            </div>
+
             {/* Editable system size selection adjustment */}
-            <div className="pt-4 border-t border-[var(--line)] flex justify-between items-center">
+            <div className="pt-4 mt-auto border-t border-[var(--line)] flex justify-between items-center">
               <div>
                 <p className="font-medium text-sm text-[var(--ink)]">Adjust System Size</p>
                 <p className="font-mono text-xs text-[var(--soft)]">Suggested size: {sKw} kW</p>
