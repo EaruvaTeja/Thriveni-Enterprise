@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.4 done on `task/T10.1.4-spam` (latest for Final-production; contains T10.1.1 to T10.1.4). Teja then does his T9 steps and T10.1.5 (Netlify variables, one test enquiry). Teja's Netlify variables must include `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` (preview: Cloudflare test keys) |
+| Current sub-task | T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,11 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.5 branch
+
+- Records only in this commit: the T10.1.5 steps are written in PROGRESS for Teja. The box stays unticked until he sends one test enquiry and reports it.
+- Branch order: `task/T10.1.4-spam` (CI fix merged with Final-production) → `task/T9.1-email-ui` (email layout and records of T9.1.4 and T9.1.5) → `task/T10.1.5-test-enquiry`.
 
 ### 1 December 2026: T9 email layout
 
