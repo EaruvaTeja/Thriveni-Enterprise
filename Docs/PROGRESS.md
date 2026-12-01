@@ -32,7 +32,7 @@
 | T6.2 | Look | done | | | |
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
-| T9.1 | New script on a test sheet | AI done, waiting for Teja (T9.1.4, T9.1.5) | | | |
+| T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
 | T10.1 | Form and API | in progress | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
@@ -220,13 +220,13 @@
 - [x] **T9.1.1** Saving leads
   - Proof: `apps-script/Code.gs` written (rules 1 to 7 of 18.3 marked in comments). Checked with a local mock harness (not committed, not run in Google): valid lead saved; repeat `submissionId` gets the same ID with no new row; wrong or missing key → AUTH; bad name, phone, service, email, 2,000-character message, filled trap field, non-JSON → VALIDATION; lock busy → BUSY; text starting `=` saved with a leading apostrophe; Telugu and emoji saved. Not checked: real Google Sheets and lock behaviour (T9.1.5). `Code.gs` calls `sendLeadEmail_`, defined in `Email.gs` (T9.1.2).
 - [x] **T9.1.2** Email and retries
-  - Proof: `apps-script/Email.gs` written per 18.4. Mock harness (not committed, not run in Google): email sent and row SENT; a failed send leaves PENDING, and the timer retry sends it (SENT on attempt 2); a hand-typed blank row is sent by the timer; no quota keeps the row unchanged and uses no attempt; the fifth failed attempt sets FAILED with exactly one alert; user text is escaped in the HTML, so `<b>` and `&` show as text; Reply-To is set only when an email is given; subject is `New enquiry: <Service> | <Name> | <Location or "Location not given">`. Not checked: real MailApp, real quota, and how the mail looks on a phone (T9.1.5).
+  - Proof: `apps-script/Email.gs` written per 18.4. Mock harness (not committed, not run in Google): email sent and row SENT; a failed send leaves PENDING, and the timer retry sends it (SENT on attempt 2); a hand-typed blank row is sent by the timer; no quota keeps the row unchanged and uses no attempt; the fifth failed attempt sets FAILED with exactly one alert; user text is escaped in the HTML, so `<b>` and `&` show as text; Reply-To is set only when an email is given; subject is `New enquiry: <Service> | <Name> | <Location or "Location not given">`. Not checked: real MailApp and real quota (T9.1.4 and T9.1.5 results below). Email layout updated in the T9 email-UI commit: renders checked from the email HTML at 390 px (phone, 2x) and 1280 px (desktop); pictures in `proof/`, not committed. Name and service at the top, three full-width action buttons (stack on a phone), details table, message in its own block, a reply hint. Escaping checked: `<b>` in a message shows as text.
 - [x] **T9.1.3** Setup
   - Proof: `apps-script/Setup.gs` (setupSheet, installTrigger, sendTestEmail) and `apps-script/appsscript.json` (time zone Asia/Kolkata, V8, web app executes as owner, access Anyone, three scopes). Secret scan of `apps-script/`: no key, sheet ID, address or phone number in any file. JSON parses; all `.gs` files pass a syntax check. Not checked: running any of these in Google (T9.1.4). The sheet's own time zone must be set to Asia/Kolkata by hand (DEVELOPER 9.3 step added to the Teja steps).
-- [ ] **T9.1.4** (Teja) Deploy the test copy
-  - Proof:
-- [ ] **T9.1.5** (Teja) Script tests
-  - Proof:
+- [x] **T9.1.4** (Teja) Deploy the test copy
+  - Proof: Teja reported in chat (1 December 2026) that the test copy is deployed on his personal temporary email, with a test sheet. One valid lead returned `"ok": true` and the email arrived. Test address and key kept by Teja, not written here.
+- [x] **T9.1.5** (Teja) Script tests
+  - Proof: Teja reported (1 December 2026), from PowerShell against the test copy: 1 valid → ok (TE-3F6B9FCF); 2a name missing, 2b phone missing, 2c service missing → VALIDATION; 3a bad phone, 3b bad email → VALIDATION; 4 wrong key → AUTH; 5 name starting `=` → ok; 6 2,000-character message → VALIDATION; 7 Telugu and emoji → ok; 8a and 8b same submissionId → ok, same ID both times (one row); 9 two leads at once → ok, two different IDs; 10 email failure, then retry → done (Teja). 11 and 12 (lead email read on phone and PC) → ok; Teja asked for a better email look, now done in the T9 email-layout commit, to be looked at again. Not checked by the AI: the live sheet and live script (not used, by design).
 
 ### T10 Lead form
 
@@ -341,7 +341,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | FAQ approval, response time | T8.1 | waiting | |
 | Hours, address, areas, WhatsApp number | T8.1, T11.1 | waiting | |
 | Email field optional or required | T10.1 | waiting | |
-| Lead email recipients, developer alert email | T9.1 | waiting | Set in script properties only |
+| Lead email recipients, developer alert email | T9.1 | test copy uses Teja's temporary email; client email at launch | Set in script properties only |
 | Old sheet column meanings; sheet owner account | T9.1 | waiting | |
 | Netlify plan | T1.1 | waiting | |
 | Privacy approval, retention period, contact person | T13.1, launch | waiting | |
