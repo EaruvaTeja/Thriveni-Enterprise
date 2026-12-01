@@ -1,8 +1,14 @@
-# Next.js on Netlify: no publish folder here. Netlify's Next.js runtime serves the site.
-# A publish folder of ".next" served the raw build folder and gave "Page not found".
+# Next.js on Netlify.
+# The Netlify Next.js runtime (plugin below) builds the server and serves the app.
+# Without it, Netlify deployed the repository root as a static site (no index.html),
+# so every page showed Page not found (deploy log: "Starting to deploy site from '/'").
 [build]
   command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   # Matches the only Node version shown in Netlify's Dependency management (22).
   NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

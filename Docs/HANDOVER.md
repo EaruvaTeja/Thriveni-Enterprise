@@ -56,6 +56,10 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 1 December 2026: T10.1.7 Netlify runtime fix
+
+- T10.1.6 removed the publish folder, but the deploy then used the repository root as a static site (no index.html) and no Next.js runtime ran. `netlify.toml` now sets publish `.next` and the `@netlify/plugin-nextjs` plugin. Teja merges `task/T10.1.7-netlify-plugin`, checks the preview, and pastes the deploy log if it still fails.
+
 ### 1 December 2026: T10.1.6 Netlify preview fix
 
 - Preview links showed Page not found because `netlify.toml` set `publish = ".next"`. Removed it and set Node to 22 (the only version Netlify's screen offers). Teja merges `task/T10.1.6-netlify-preview`, checks the preview, and pastes the deploy log if it still fails.
