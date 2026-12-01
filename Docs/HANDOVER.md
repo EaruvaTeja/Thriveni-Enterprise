@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.1 done on `task/T10.1.1-shared-rules`. T10.1.2 form next, then T10.1.3 API and T10.1.4 spam protection, on the chain. T10.1.4 is the latest for Final-production. Teja's T9 steps and T10.1.5 wait until after the merge |
+| Current sub-task | T10.1.2 done on `task/T10.1.2-form`. T10.1.3 API route next, then T10.1.4 spam protection (latest for Final-production). Teja's T9 steps and T10.1.5 wait until after the merge |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.2 form
+
+- Contact section: heading "Tell us what you need", form on a white sheet, leader lines for phone, WhatsApp, email and area. Hours and address hidden (plan 27).
+- Form states per 15.3. The browser uses the same rules as the server (`formSchema` in `lib/lead-form.ts`).
+- Flags: consent line shows without the privacy link until T13.1.3. The email field stays optional (`[CONFIRM]`). Email contact line uses the address from plan 15.1.
+- Not checked: Turnstile (T10.1.4), real API (T10.1.3), real phones.
 
 ### 1 December 2026: T10.1.1 shared rules
 

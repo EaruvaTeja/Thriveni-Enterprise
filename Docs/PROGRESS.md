@@ -234,8 +234,8 @@
 
 - [x] **T10.1.1** Shared rules
   - Proof: `lib/lead-schema.ts` (one Zod schema for the form and `/api/lead`: name, phone, service, location, email, message, submissionId, source, trap field). `tests/unit/lead-schema.test.ts` 21 passed (every field rule of 15.2, phone normalisation, trap field, source default). Break check: phone accepting any leading digit makes 1 test fail; restored (21 passed). Typecheck and lint clean. Email stays optional (`[CONFIRM client accepts optional]`).
-- [ ] **T10.1.2** Form
-  - Proof:
+- [x] **T10.1.2** Form
+  - Proof: `components/lead/lead-form.tsx` (five states of 15.3; success only on `ok: true`; one submission ID reused on Try again; typed values kept for the tab), `lib/lead-form.ts` (helpers), `components/sections/contact.tsx` (15.1 layout; hours and address hidden per plan 27; consent line without the privacy link until T13.1.3). `tests/unit/lead-form.test.ts` 8 passed. `tests/e2e/lead-form.spec.ts` 14 passed with `/api/lead` mocked (idle; checking with focus; bad email sends nothing; sending locks and a double click sends once; success; failure with details kept, Try again and WhatsApp; 200 without ok true is failure; Try again reuses the ID; request body; trap refuses; Get a quote on Accounts; Ask about this; draft kept after reload; 320 px no overflow). Break check: any 2xx counted as success → 1 test fails, restored. Pictures opened: contact at 390 and failure state at 390; 1440 and 320 captured. Not checked: real Turnstile (T10.1.4); real `/api/lead` with the script (T10.1.3); keyboard focus look; real phones.
 - [ ] **T10.1.3** API route
   - Proof:
 - [ ] **T10.1.4** Spam protection
