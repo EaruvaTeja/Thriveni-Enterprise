@@ -56,6 +56,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 1 December 2026: T9 email layout
+
+- `apps-script/Email.gs`: new lead email layout using the site's colours. Buttons are table rows (Outlook shows them). Phone and desktop renders checked.
+- Test copy still sends to Teja's personal temporary email, as agreed. The client's business email, the live sheet and live script come at the very end (launch).
+- Not checked: the new email in Gmail and Outlook on a real phone (Teja to look after this branch is deployed).
+
 ### 1 December 2026: T10.1.4 CI fix
 
 - PR #26 check failed: CI has no Turnstile site key, so the form tests waited forever for the widget. Fixed in `components/lead/turnstile.tsx`: the widget loads and fails closed without a key.
