@@ -32,7 +32,7 @@
 | T6.2 | Look | done | | | |
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
-| T9.1 | New script on a test sheet | todo | | | |
+| T9.1 | New script on a test sheet | in progress | | | |
 | T10.1 | Form and API | todo | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
@@ -217,8 +217,8 @@
 
 #### T9.1 New script on a test sheet
 
-- [ ] **T9.1.1** Saving leads
-  - Proof:
+- [x] **T9.1.1** Saving leads
+  - Proof: `apps-script/Code.gs` written (rules 1 to 7 of 18.3 marked in comments). Checked with a local mock harness (not committed, not run in Google): valid lead saved; repeat `submissionId` gets the same ID with no new row; wrong or missing key → AUTH; bad name, phone, service, email, 2,000-character message, filled trap field, non-JSON → VALIDATION; lock busy → BUSY; text starting `=` saved with a leading apostrophe; Telugu and emoji saved. Not checked: real Google Sheets and lock behaviour (T9.1.5). `Code.gs` calls `sendLeadEmail_`, defined in `Email.gs` (T9.1.2).
 - [ ] **T9.1.2** Email and retries
   - Proof:
 - [ ] **T9.1.3** Setup

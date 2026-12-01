@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T8 complete on `task/T8.1-content` (latest; contains T8.1.1 to T8.1.4). Teja merges this branch into Final-production. Open: confirm About, Reviews heading, FAQ answers (all drafts) |
+| Current sub-task | T9.1.1 done on `task/T9.1.1-saving-leads`. T9.1.2 email next, then T9.1.3 setup, on `task/T9.1-apps-script` (latest). Teja then does T9.1.4 and T9.1.5 |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T9.1.1 saving leads
+
+- `apps-script/Code.gs`: doGet (health text), doPost, validate_, sanitise (leading apostrophe), saveLead_ (tryLock, duplicate skip, random Lead ID, IST date, flush).
+- Nothing secret in the file: the key, sheet ID and addresses come from script properties.
+- Checked with a local mock only. Google itself is not checked yet.
 
 ### 1 December 2026: T8.1.4 FAQ (end of T8)
 
