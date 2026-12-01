@@ -249,6 +249,11 @@
 
 - [x] **T10.1.5** (Teja) Real test enquiry
   - Proof: Teja reported in chat on 1 December 2026: "T10.1.5 done: one row, one email". Test enquiry on the Final-production test site (preview) with the test copy of the sheet and script. Sheet: one new row, Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt. Email: one, received. Note: the row shows service **Construction**, not the Solar named in the steps; Teja accepted the result as a delivery test. Steps used (for reference): waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `1x00000000000000000000AA`; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked: real Cloudflare verification (the preview uses the test key, which shows "For testing only"); the real live script and sheet (T15.1.2).
+
+### T11 Popup and floating buttons
+
+#### T11.1 Popup and buttons
+
 - [ ] **T11.1.1** Popup rules
   - Proof:
 - [ ] **T11.1.2** Popup look
