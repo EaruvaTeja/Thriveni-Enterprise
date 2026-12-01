@@ -8,6 +8,7 @@ import { PricingSection } from './pricing'
 import { WorkSection } from './work'
 import { AboutSection } from './about'
 import { ReviewsSection } from './reviews'
+import { FaqSection } from './faq'
 import { ContactSection } from './contact'
 
 export const Sections: React.FC = () => {
@@ -19,6 +20,7 @@ export const Sections: React.FC = () => {
       {SECTIONS.work && <WorkSection />}
       {SECTIONS.about && <AboutSection />}
       {SECTIONS.reviews && <ReviewsSection />}
+      {SECTIONS.faq && <FaqSection />}
       {SECTIONS.contact && <ContactSection />}
     </>
   )

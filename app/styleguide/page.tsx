@@ -15,6 +15,8 @@ import { WorkGrid } from '@/components/sections/work-grid'
 import type { WorkPhoto } from '@/content/work'
 import { ReviewList } from '@/components/sections/reviews'
 import type { Review } from '@/content/reviews'
+import { FaqList } from '@/components/sections/faq'
+import type { FaqItem } from '@/content/faq'
 
 // Plain placeholder boxes, to show the Work grid and lightbox behaviour. Not photos.
 const WORK_PLACEHOLDERS: WorkPhoto[] = [
@@ -36,6 +38,14 @@ const REVIEW_SAMPLES: Review[] = [
   { id: 's1', quote: 'Sample quote one, for layout only.', name: 'Sample name', area: 'Sample area', service: 'solar', permissionOnFile: true },
   { id: 's2', quote: 'Sample quote two, for layout only.', name: 'Sample name', area: 'Sample area', service: 'construction', permissionOnFile: true },
   { id: 's3', quote: 'Sample quote three, for layout only.', name: 'Sample name', area: 'Sample area', service: 'drawings', permissionOnFile: true },
+]
+
+// Plain sample text for checking the FAQ layout (plan 14). Not answers; never shown on the live site.
+const FAQ_SAMPLES: FaqItem[] = [
+  { id: 'f1', group: 'solar', question: 'Sample question one?', answer: 'Sample answer one, for layout only.', confirmed: true },
+  { id: 'f2', group: 'solar', question: 'Sample question two?', answer: 'Sample answer two, for layout only.', confirmed: true },
+  { id: 'f3', group: 'general', question: 'Sample question three?', answer: 'Sample answer three, for layout only.', confirmed: true },
+  { id: 'f4', group: 'general', question: 'Sample question four?', answer: 'Sample answer four, for layout only.', confirmed: true },
 ]
 
 export default function StyleguidePage() {
@@ -149,6 +159,10 @@ export default function StyleguidePage() {
 
       <Section tone="paper" title="Review layout (sample)" subtitle="Sample text, not reviews. The live section stays hidden until a real review has written permission.">
         <ReviewList reviews={REVIEW_SAMPLES} />
+      </Section>
+
+      <Section tone="bg" title="FAQ layout (sample)" subtitle="Sample text, not answers. The live FAQ stays hidden until four answers are confirmed.">
+        <FaqList items={FAQ_SAMPLES} />
       </Section>
 
       <Section tone="bg" title="Quote Sheet (sample)" subtitle="Sample figures to check the layout only. These are not prices.">

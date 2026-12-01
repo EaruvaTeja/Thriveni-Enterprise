@@ -21,6 +21,6 @@ export const SECTIONS = {
   work: true, // the section hides itself until three real photos exist (plan 13.1)
   about: true,
   reviews: true, // the section hides itself until a review has written permission (plan 13.3)
-  faq: false,
+  faq: true, // the section hides itself until four answers are confirmed (plan 14)
   contact: true,
 } as const

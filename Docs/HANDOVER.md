@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T8.1.3 done on `task/T8.1.3-reviews`. T8.1.4 FAQ next on `task/T8.1-content` (latest, for Final-production) |
+| Current sub-task | T8 complete on `task/T8.1-content` (latest; contains T8.1.1 to T8.1.4). Teja merges this branch into Final-production. Open: confirm About, Reviews heading, FAQ answers (all drafts) |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T8.1.4 FAQ (end of T8)
+
+- `content/faq.ts`: eight draft answers, all unconfirmed, grouped Solar and General. `lib/faq.ts`: shows only confirmed answers, needs four, and the subsidy answer also needs `subsidyVerified` and the expiry date.
+- `components/sections/faq.tsx`: native details and summary (no client JS), plus and minus as text, max 760 px.
+- Flag: the subsidy date check runs at build time on the server. The plan wants the visitor's browser date, which needs a small client gate. FAQ is not a listed client component in plan section 5, so this is for Teja to decide. It has no effect until the subsidy is verified.
+- Proof: see PROGRESS T8.1.4. Full e2e 80 passed. Not checked: real phone; keyboard focus look.
 
 ### 1 December 2026: T8.1.3 reviews
 
