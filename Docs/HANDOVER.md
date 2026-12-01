@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T9.1.2 done on `task/T9.1.2-email`. T9.1.3 setup next, on `task/T9.1-apps-script` (latest). Then Teja does T9.1.4 and T9.1.5 |
+| Current sub-task | T9.1 AI sub-tasks done on `task/T9.1-apps-script` (latest; contains T9.1.1 to T9.1.3). Teja does T9.1.4 (deploy the test copy) and T9.1.5 (script tests) by hand, then tells the AI. Then the AI records both. Sheet time zone Asia/Kolkata must be set by hand |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T9.1.3 setup
+
+- `apps-script/Setup.gs`: setupSheet (Leads tab, headers, frozen row, Follow-up list), installTrigger (every 5 minutes), sendTestEmail.
+- `apps-script/appsscript.json`: time zone, scopes, web app settings. No IDs or addresses in any file (scanned).
+- Teja must set the sheet's own time zone to Asia/Kolkata (rule 5).
+- Not checked in Google yet.
 
 ### 1 December 2026: T9.1.2 email and retries
 

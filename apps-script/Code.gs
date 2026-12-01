@@ -147,6 +147,8 @@ function saveLead_(lead) {
     }
   }
 
+  // Rule 5: a real Date, shown in the sheet's own time zone. That must be Asia/Kolkata (File > Settings,
+  // DEVELOPER 9.3), because a script cannot set it.
   var leadId = 'TE-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase();
   var row = last + 1;
   sheet.getRange(row, COL.PHONE).setNumberFormat('@');
