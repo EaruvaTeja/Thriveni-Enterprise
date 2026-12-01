@@ -10,20 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.6 Netlify preview fix (`task/T10.1.6-netlify-preview`), then T10.1.5 test. Earlier: T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
-| Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
-| Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
-| Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
-
----
-
-**Start the first AI session with this message** (after T0.1)
-
-```
-Follow AGENTS.md. Do sub-task T1.1.1 only.
-First tell me your plan, then wait for my OK.
-```
+| Last updated | 1 December 2026, by Claude (plan version 3.0) |
+| Current sub-task | T6.2.3 calculator balance (`task/T6.2.3-calculator-balance`, on top of `task/T10.1.5-record`). T10.1.5 is done (Teja's test: one row, one email). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
+| Next action | Teja merges in this order: (1) `task/T10.1.5-record` into Final-production, (2) `task/T6.2.3-calculator-balance` into Final-production. Then checks the calculator on the preview. Open for Teja: the empty space in Contact and Pricing (see open questions); the tariff and subsidy confirmations and prices from the client; the image question; footer compare at 320 px (6.14%). Next AI task is T11, only after Teja says so |
+| Task branch | `task/T6.2.3-calculator-balance` (latest) |
+| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
 
@@ -57,6 +48,10 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T6.2.3 calculator balance
+
+- The calculator input card now stretches to the height of the results column on desktop, and the inputs sit centred in it (the old gap below the card is gone). Phones are unchanged. Tests: calculator e2e 9 passed, unit 125 passed.
 
 ### 1 December 2026: T10.1.5 test enquiry recorded
 

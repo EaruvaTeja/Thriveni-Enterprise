@@ -189,6 +189,9 @@
 - [x] **T6.2.2** Roof drawing
   - Proof: `roofPanelCount` = round(kW × 2), at most 20; `buildSolarRoof` draws exactly that many panels (unit `roof.test.ts`, 6 passed; break check with round(kW) fails). Pictures opened: 1440, 1024, 390, 320 at 3 kW (6 panels, below the results on phones); 1440 at 10 kW (20 panels, caption "20 panels"). e2e roof test follows the size (6 → 7 panels). Full e2e 59 passed; unit 45 passed; typecheck and lint clean.
 
+- [x] **T6.2.3** Balanced layout
+  - Proof: calculator grid stretches the input card to the results column height (`items-stretch`), the card is a flex column, the size row sits at its bottom and the inputs are centred in the free height (`components/sections/calculator.tsx`). Before and after pictures at 1440 opened: the old card ended about 200 px above the results and left a gap below it; now the card fills the column. Pictures at 1024 and 320 opened: 1024 balanced; 320 unchanged (single column, card not stretched). `npx playwright test tests/e2e/calculator.spec.ts` 9 passed; unit 125 passed; typecheck clean; lint 0 errors. Not checked: a real iPhone or Safari.
+
 ### T7 Pricing
 
 #### T7.1 Pricing section
