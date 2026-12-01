@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
+| Current sub-task | T10.1.6 Netlify preview fix (`task/T10.1.6-netlify-preview`), then T10.1.5 test. Earlier: T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,11 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.6 Netlify preview fix
+
+- Preview links showed Page not found because `netlify.toml` set `publish = ".next"`. Removed it and set Node to 22 (the only version Netlify's screen offers). Teja merges `task/T10.1.6-netlify-preview`, checks the preview, and pastes the deploy log if it still fails.
+- Apps Script test: the `source` value `website-contact-form` is not allowed; use `direct` (or popup, hero, header, floating, services, calculator, pricing).
 
 ### 1 December 2026: T10.1.5 branch
 
