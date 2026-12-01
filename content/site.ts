@@ -13,14 +13,14 @@ export const WHATSAPP_HERO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encode
   'Hi Thriveni Enterprise, I would like to know about your services.',
 )}`
 
-// Plan 8.1: which sections show. Work, Reviews and FAQ stay hidden until T8 (fix F9).
+// Plan 8.1: which sections show. Work, Reviews and FAQ hide themselves until they have real content (T8).
 export const SECTIONS = {
   services: true,
   calculator: true,
   pricing: true,
-  work: false,
+  work: true, // the section hides itself until three real photos exist (plan 13.1)
   about: true,
-  reviews: false,
-  faq: false,
+  reviews: true, // the section hides itself until a review has written permission (plan 13.3)
+  faq: true, // the section hides itself until four answers are confirmed (plan 14)
   contact: true,
 } as const
