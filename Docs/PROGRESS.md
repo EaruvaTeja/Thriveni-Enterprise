@@ -33,7 +33,7 @@
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
-| T10.1 | Form and API | AI done; waiting for Teja's T10.1.5 test enquiry | | | |
+| T10.1 | Form and API | done (T10.1.5 reported by Teja on 1 December 2026) | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
@@ -247,13 +247,8 @@
 - [x] **T10.1.7** Netlify runtime fix (follow-up to T10.1.6)
   - Proof: deploy log of Final-production at 494b994 showed `Starting to deploy site from '/'` (128 files, repository root), no Next.js runtime step, so the root has no index.html and every page showed Page not found. `netlify.toml` now sets `publish = ".next"` and loads `@netlify/plugin-nextjs`. Checks: `npm run build` passes locally; the live preview is for Teja to check after merge (paste the deploy log if still failing).
 
-- [ ] **T10.1.5** (Teja) Real test enquiry
-  - Proof: waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `1x00000000000000000000AA`; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked by the AI yet: a real Turnstile widget on a live preview, real Cloudflare verification, real Apps Script on the test copy (Teja, T9.1.4 and 9.1.5 done).
-
-### T11 Popup and floating buttons
-
-#### T11.1 Popup and buttons
-
+- [x] **T10.1.5** (Teja) Real test enquiry
+  - Proof: Teja reported in chat on 1 December 2026: "T10.1.5 done: one row, one email". Test enquiry on the Final-production test site (preview) with the test copy of the sheet and script. Sheet: one new row, Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt. Email: one, received. Note: the row shows service **Construction**, not the Solar named in the steps; Teja accepted the result as a delivery test. Steps used (for reference): waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `1x00000000000000000000AA`; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked: real Cloudflare verification (the preview uses the test key, which shows "For testing only"); the real live script and sheet (T15.1.2).
 - [ ] **T11.1.1** Popup rules
   - Proof:
 - [ ] **T11.1.2** Popup look
@@ -383,11 +378,11 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | Footer design file overwritten | T0.1.1 | open |
 | Built footer is invented, no character wordmark | T4.1 | open |
 | Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
-| Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | open |
+| Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | fixed (T5.1.2, T5.1.3) |
 | Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
 | No roof drawing | T6.2.2 | fixed |
 | Made-up plan inclusions and "Popular" labels | T7.1.1 | fixed |
-| Form API accepts anything (stub) | T10.1.3 | open |
+| Form API accepts anything (stub) | T10.1.3 | fixed |
 | Old README | T14.1.4 | open |
 | Design files not tested on real phones or Safari | T3.3.2, T4.1.4, T14.1.5 | open |
 
