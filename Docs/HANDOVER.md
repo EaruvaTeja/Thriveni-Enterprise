@@ -56,6 +56,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 1 December 2026: T10.1.4 CI fix
+
+- PR #26 check failed: CI has no Turnstile site key, so the form tests waited forever for the widget. Fixed in `components/lead/turnstile.tsx`: the widget loads and fails closed without a key.
+- Checked with a no-key build, the same as CI: full e2e 95 passed.
+- Branch brought up to date with Final-production so PR #26 is no longer out of date.
+
 ### 1 December 2026: T10.1.4 spam protection
 
 - Turnstile widget (client), server verification with Cloudflare, trap field in both browser and API.

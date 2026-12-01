@@ -29,7 +29,7 @@ export const LeadForm: React.FC = () => {
   const turnstile = useRef<TurnstileHandle>(null)
 
   const {
-    register, handleSubmit, setValue, getValues, watch, formState: { errors }, reset,
+    register, handleSubmit, setValue, getValues, watch, formState: { errors },
   } = useForm<FormValues, unknown, FormPayload>({
     defaultValues: EMPTY_FORM,
     resolver: leadResolver as unknown as Resolver<FormValues, unknown, FormPayload>,

@@ -51,7 +51,9 @@ export const Turnstile = forwardRef<TurnstileHandle>(function Turnstile(_props, 
   const waiting = useRef<((token: string | null) => void) | null>(null)
 
   useEffect(() => {
-    if (!SITE_KEY || !container.current) return
+    // The script loads even without a site key: Cloudflare then reports an error, no token comes back,
+    // and the form fails closed. That keeps the CI build (no key) and the live site behaving the same way.
+    if (!container.current) return
     const target = container.current
     let cancelled = false
 
@@ -105,7 +107,7 @@ export const Turnstile = forwardRef<TurnstileHandle>(function Turnstile(_props, 
 
   useImperativeHandle(ref, () => ({
     execute() {
-      if (!SITE_KEY || !window.turnstile || !widgetId.current) return Promise.resolve(null)
+      if (!window.turnstile || !widgetId.current) return Promise.resolve(null)
       return new Promise<string | null>((resolve) => {
         const finish = (token: string | null) => {
           clearTimeout(timer)
