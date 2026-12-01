@@ -219,8 +219,8 @@
 
 - [x] **T9.1.1** Saving leads
   - Proof: `apps-script/Code.gs` written (rules 1 to 7 of 18.3 marked in comments). Checked with a local mock harness (not committed, not run in Google): valid lead saved; repeat `submissionId` gets the same ID with no new row; wrong or missing key → AUTH; bad name, phone, service, email, 2,000-character message, filled trap field, non-JSON → VALIDATION; lock busy → BUSY; text starting `=` saved with a leading apostrophe; Telugu and emoji saved. Not checked: real Google Sheets and lock behaviour (T9.1.5). `Code.gs` calls `sendLeadEmail_`, defined in `Email.gs` (T9.1.2).
-- [ ] **T9.1.2** Email and retries
-  - Proof:
+- [x] **T9.1.2** Email and retries
+  - Proof: `apps-script/Email.gs` written per 18.4. Mock harness (not committed, not run in Google): email sent and row SENT; a failed send leaves PENDING, and the timer retry sends it (SENT on attempt 2); a hand-typed blank row is sent by the timer; no quota keeps the row unchanged and uses no attempt; the fifth failed attempt sets FAILED with exactly one alert; user text is escaped in the HTML, so `<b>` and `&` show as text; Reply-To is set only when an email is given; subject is `New enquiry: <Service> | <Name> | <Location or "Location not given">`. Not checked: real MailApp, real quota, and how the mail looks on a phone (T9.1.5).
 - [ ] **T9.1.3** Setup
   - Proof:
 - [ ] **T9.1.4** (Teja) Deploy the test copy
