@@ -33,7 +33,7 @@
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | AI done, waiting for Teja (T9.1.4, T9.1.5) | | | |
-| T10.1 | Form and API | todo | | | |
+| T10.1 | Form and API | in progress | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
@@ -232,14 +232,15 @@
 
 #### T10.1 Form and API
 
-- [ ] **T10.1.1** Shared rules
-  - Proof:
-- [ ] **T10.1.2** Form
-  - Proof:
-- [ ] **T10.1.3** API route
-  - Proof:
-- [ ] **T10.1.4** Spam protection
-  - Proof:
+- [x] **T10.1.1** Shared rules
+  - Proof: `lib/lead-schema.ts` (one Zod schema for the form and `/api/lead`: name, phone, service, location, email, message, submissionId, source, trap field). `tests/unit/lead-schema.test.ts` 21 passed (every field rule of 15.2, phone normalisation, trap field, source default). Break check: phone accepting any leading digit makes 1 test fail; restored (21 passed). Typecheck and lint clean. Email stays optional (`[CONFIRM client accepts optional]`).
+- [x] **T10.1.2** Form
+  - Proof: `components/lead/lead-form.tsx` (five states of 15.3; success only on `ok: true`; one submission ID reused on Try again; typed values kept for the tab), `lib/lead-form.ts` (helpers), `components/sections/contact.tsx` (15.1 layout; hours and address hidden per plan 27; consent line without the privacy link until T13.1.3). `tests/unit/lead-form.test.ts` 8 passed. `tests/e2e/lead-form.spec.ts` 14 passed with `/api/lead` mocked (idle; checking with focus; bad email sends nothing; sending locks and a double click sends once; success; failure with details kept, Try again and WhatsApp; 200 without ok true is failure; Try again reuses the ID; request body; trap refuses; Get a quote on Accounts; Ask about this; draft kept after reload; 320 px no overflow). Break check: any 2xx counted as success → 1 test fails, restored. Pictures opened: contact at 390 and failure state at 390; 1440 and 320 captured. Not checked: real Turnstile (T10.1.4); real `/api/lead` with the script (T10.1.3); keyboard focus look; real phones.
+- [x] **T10.1.3** API route
+  - Proof: `lib/lead-api.ts` (18.2 logic, script call with 15 s timeout, redirect followed, non-JSON answer → UPSTREAM, codes mapped to 200, 400, 403, 502, 504) and `app/api/lead/route.ts` (thin POST wrapper; settings from Netlify variables by name only). `tests/unit/lead-api.test.ts` 17 passed with a mocked script: trap filled → success and no call; other origin or no origin → 403 BOT; wrong content type, bad JSON, non-object, over 10 KB, failed rules → 400; script codes VALIDATION→400, AUTH/BUSY/SERVER→502; non-JSON and network failure → 502; never answers → 504; timeout then retry with the same submissionId; missing settings → 502; no reply carries the key or script address. Break check: trap rule off → 1 test fails; restored (17 passed). Real build: `/api/lead` compiles; curl: no origin → 403 BOT, text/plain → 400, no settings → 502 UPSTREAM, filled trap → 200, GET → 405. Not checked: Turnstile (T10.1.4); real script (T10.1.5, after T9 steps).
+- [x] **T10.1.4** Spam protection
+  - Proof: Turnstile in `components/lead/turnstile.tsx` (script loads only when the form is within 400 px; token asked at submit time with `appearance: execute`; reset after every attempt; 20 s wait for a token). Server check in `lib/turnstile.ts` (Cloudflare siteverify with the secret, no IP sent) and `lib/lead-api.ts` (missing or refused token → 403 BOT before any script call; Cloudflare unreachable → 502 UPSTREAM). Trap field tested in the browser and in the API. `tests/unit/lead-api.test.ts` 23 passed (token rules, Cloudflare call, token not forwarded). `tests/e2e/lead-form.spec.ts` 15 passed with a stand-in for Cloudflare's script (refused token sends nothing; token reaches the request). `tests/unit/no-secrets.test.ts` 8 passed: no Apps Script ID or address, sheet ID, Turnstile real key, value after a variable name, or private key in any tracked file; `.env.example` has six names and no values. Break checks: refused token accepted → 1 test fails; token dropped from the browser request → 1 test fails; both restored. Full e2e 95 passed (built with Cloudflare's public test site key set on the command line only); unit 125 passed; typecheck clean; lint 0 errors (2 existing React Hook Form warnings). Not checked: a real Turnstile widget on a live preview (needs Teja's keys, T10.1.5); real Cloudflare verification.
+  - CI fix (after PR #26 check run 46590857069 failed 10 form tests): CI builds without `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, so the widget never loaded. The widget now loads without a key and, with no key, fails closed (no token, nothing sent). Re-checked with a no-key build like CI: `tests/e2e/lead-form.spec.ts` 15 passed; full e2e 95 passed; unit 125 passed; lint 0 errors, 1 warning (React Hook Form `watch`, accepted).
 - [ ] **T10.1.5** (Teja) Real test enquiry
   - Proof:
 

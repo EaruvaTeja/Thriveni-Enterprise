@@ -8,7 +8,9 @@ export const FOOTER_TAGLINE =
   'Thriveni is a Hyderabad team for rooftop solar, construction, drawings, accounts and websites.'
 
 // Plan 16.3. [CONFIRM this number is on WhatsApp]
-const WHATSAPP_NUMBER = '919704618853'
+export const WHATSAPP_NUMBER = '919704618853'
+// Plan 15.1: shown as a plain email link in the contact section.
+export const EMAIL_ADDRESS = 'thrivenienterprise@gmail.com'
 export const WHATSAPP_HERO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hi Thriveni Enterprise, I would like to know about your services.',
 )}`
