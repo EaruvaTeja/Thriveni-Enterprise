@@ -33,7 +33,7 @@
 | T7.1 | Pricing section | todo | | | |
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | AI done, waiting for Teja (T9.1.4, T9.1.5) | | | |
-| T10.1 | Form and API | todo | | | |
+| T10.1 | Form and API | in progress | | | |
 | T11.1 | Popup and buttons | todo | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
@@ -232,8 +232,8 @@
 
 #### T10.1 Form and API
 
-- [ ] **T10.1.1** Shared rules
-  - Proof:
+- [x] **T10.1.1** Shared rules
+  - Proof: `lib/lead-schema.ts` (one Zod schema for the form and `/api/lead`: name, phone, service, location, email, message, submissionId, source, trap field). `tests/unit/lead-schema.test.ts` 21 passed (every field rule of 15.2, phone normalisation, trap field, source default). Break check: phone accepting any leading digit makes 1 test fail; restored (21 passed). Typecheck and lint clean. Email stays optional (`[CONFIRM client accepts optional]`).
 - [ ] **T10.1.2** Form
   - Proof:
 - [ ] **T10.1.3** API route
