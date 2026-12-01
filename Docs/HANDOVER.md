@@ -49,12 +49,20 @@ First tell me your plan, then wait for my OK.
 | Is Thriveni a registered PM Surya Ghar vendor? | Client | 27 Nov |
 | Is +91 97046 18853 on WhatsApp? | Client | 27 Nov |
 | Netlify plan type | Teja | 27 Nov |
+| Contact section: the right column is short (call, WhatsApp, email, location). Fill it with more when the client confirms hours and address, or leave it as it is? | Teja and client | 1 Dec |
+| Pricing: the right side stays empty until the client confirms prices (plan 12). Nothing to do until then | Client | 1 Dec |
 
 Full list: "Client inputs" in `PROGRESS.md`.
 
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.5 test enquiry recorded
+
+- Teja's test enquiry worked: one row in the test sheet (Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt) and one email. T10.1.5 ticked. The row says Construction, not Solar as the steps asked; the delivery itself works.
+- Known problems table corrected: T5.1 and T10.1.3 items are fixed.
+- Layout notes from Teja's review: the services drawing is sticky by design (it stays on screen while the rows scroll and changes with the active row); the calculator balance is fixed in T6.2.3; the pricing and contact right-hand space waits for client content (open questions above); the "For testing only" Cloudflare box is the test key and must be replaced at launch (T15.1.2).
 
 ### 1 December 2026: T10.1.7 Netlify runtime fix
 
