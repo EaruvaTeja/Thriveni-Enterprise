@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 30 November 2026, by Claude (plan version 3.0) |
-| Current sub-task | T10.1.2 done on `task/T10.1.2-form`. T10.1.3 API route next, then T10.1.4 spam protection (latest for Final-production). Teja's T9 steps and T10.1.5 wait until after the merge |
+| Current sub-task | T10.1.3 done on `task/T10.1.3-api-route`. T10.1.4 spam protection (Turnstile) next, then it is the latest for Final-production. Teja's T9 steps and T10.1.5 wait until after the merge |
 | Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
 | Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 1 December 2026: T10.1.3 API route
+
+- `lib/lead-api.ts`: the 18.2 rules and reply codes. `app/api/lead/route.ts`: POST wrapper only.
+- Settings are read as `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` from the Netlify variables. Nothing is read from `.env`.
+- Cross-origin or no-origin requests get 403 BOT (18.2 names no code for this, so BOT was chosen; flag for Teja).
+- Turnstile is not checked yet (T10.1.4).
 
 ### 1 December 2026: T10.1.2 form
 

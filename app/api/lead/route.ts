@@ -1,5 +1,19 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server'
+import { handleLeadRequest } from '@/lib/lead-api'
 
-export async function POST() {
-  return NextResponse.json({ ok: true });
+// Plan 18.2: POST only. The script address and key come from Netlify variables (plan 22), never from the browser.
+export async function POST(request: Request) {
+  const result = await handleLeadRequest(
+    {
+      contentType: request.headers.get('content-type'),
+      origin: request.headers.get('origin'),
+      host: request.headers.get('host'),
+      rawBody: await request.text(),
+    },
+    {
+      scriptUrl: process.env.APPS_SCRIPT_URL,
+      scriptKey: process.env.APPS_SCRIPT_KEY,
+    },
+  )
+  return NextResponse.json(result.body, { status: result.status })
 }
