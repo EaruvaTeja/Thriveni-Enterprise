@@ -29,8 +29,8 @@ const WORD: Letter[] = [
     w: 76,
     d: 'M0 27H22L38 76L54 27H76L50 100H26Z',
     patch: [
-      [44, 27, 76, 100, '@'],
-      [24, 70, 44, 100, '@'],
+      [44, 27, 76, 100, '#'],
+      [24, 70, 44, 100, '#'],
     ],
   },
   {
@@ -60,13 +60,10 @@ const LETTERS = WORD.reduce((a, l) => a + l.w, 0)
 const BASE: Record<string, [number, number, number]> = {
   '%': [15, 29, 24],
   '#': [15, 29, 24],
-  '@': [15, 29, 24],
-  '*': [62, 82, 72],
-  ':': [111, 156, 134],
-  '·': [128, 152, 139],
+  '.': [128, 152, 139],
 }
-const GREEN: [number, number, number] = [52, 176, 112]
-const DENSER: Record<string, string> = { ':': '*', '*': '%', '%': '#', '#': '@', '@': '@' }
+const GREEN: [number, number, number] = [31, 122, 74]
+const DENSER: Record<string, string> = { '%': '#', '#': '%', '.': '.' }
 
 function rgba(c: [number, number, number], a?: number) {
   return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'
@@ -120,7 +117,7 @@ export function AsciiWordmark({ label }: { label: string }) {
       cx.clearRect(0, 0, W, H)
       cx.drawImage(still, 0, 0, W, H)
       if (amp < 0.02) return
-      const R = Math.max(520, Math.pow(chh * 2.4, 2))
+      const R = Math.max(300, Math.pow(chh * 3, 2))
       const reach = Math.sqrt(R * 3)
       const hit: [Cell, number, number, number][] = []
       for (
@@ -245,10 +242,10 @@ export function AsciiWordmark({ label }: { label: string }) {
       const labelW = sx.measureText(label).width
       const beside = W - labelW - 56 >= W * 0.62 // label beside the word, or under it
       const wordW = beside ? Math.min(W - labelW - 56, W * 0.72) : W * 0.97
-      const tall = W < 520 ? 1.45 : W < 700 ? 1.2 : 1 // taller letters on phones
+      const tall = W < 520 ? 1.15 : W < 700 ? 1.2 : 1 // taller letters on phones
       const gap = tall > 1 ? 14 : 8
       const s = wordW / (LETTERS + gap * (WORD.length - 1))
-      const perStem = (20 * s) / 5 >= 5.5 ? 5 : (20 * s) / 4 >= 4.8 ? 4 : 3 // characters across one stem
+      const perStem = Math.max(4, Math.round((20 * s) / 5.6)) // characters across one stem
       cw = (20 * s) / perStem
       chh = (cw * 12) / 7
       const capH = 100 * s * tall
@@ -288,7 +285,7 @@ export function AsciiWordmark({ label }: { label: string }) {
             for (let i = 0; i < SX; i++) sum += px[((r * SY + j) * oc.width + c * SX + i) * 4 + 3]
           }
           const cov = sum / (SX * SY * 255)
-          let ch = cov >= 0.8 ? '%' : cov >= 0.42 ? '*' : cov >= (tall > 1 ? 0.18 : 0.1) ? ':' : ''
+          let ch = cov >= 0.8 ? '%' : cov >= 0.42 ? '#' : cov >= (tall > 1 ? 0.18 : 0.1) ? '.' : ''
           if (ch === '%') {
             const ux = ((c + 0.5) * cw) / s
             const uy = ((r + 0.5) * chh - top) / (s * tall)
@@ -303,10 +300,32 @@ export function AsciiWordmark({ label }: { label: string }) {
         }
       }
 
+      // drop stray single dots (anti-aliasing specks) that touch no other character
+      for (let r = 0; r <= base; r++) {
+        for (let c = 0; c < cols; c++) {
+          const q0 = grid[r * cols + c]
+          if (!q0 || q0.ch !== '.') continue
+          let near = false
+          for (let dr = -1; dr <= 1 && !near; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              const nr = r + dr
+              const nc = c + dc
+              if ((!dr && !dc) || nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue
+              const n2 = grid[nr * cols + nc]
+              if (n2 && n2.ch !== '.') {
+                near = true
+                break
+              }
+            }
+          }
+          if (!near) grid[r * cols + c] = undefined
+        }
+      }
+
       // 2. dotted baseline, then the copyright line at its end
       const dotEnd = beside ? W - labelW - 14 : W
       for (let c = 0; c < cols; c++) {
-        if (!grid[base * cols + c] && (c + 1) * cw <= dotEnd) grid[base * cols + c] = { c, r: base, ch: '·' }
+        if (!grid[base * cols + c] && (c + 1) * cw <= dotEnd) grid[base * cols + c] = { c, r: base, ch: '.' }
       }
       sx.clearRect(0, 0, W, H)
       sx.textAlign = 'center'

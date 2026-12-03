@@ -319,6 +319,17 @@
 
 ---
 
+### T16 Final designs (Teja's six finals, 3 December 2026)
+
+Teja finalised six designs and asked for them to be ported in one go: `design/hero.html`, `footer.html`, `services.html`, `pricing.html`, `about.html`, `contact.html` (the last four are new in `design/`). Branch `task/T16-final-designs`. This is outside the numbered plan; it replaces the look of T5 to T8, T10 (form markup) and the floating buttons of T11.1.3.
+
+- [x] **T16.1** Port the six finals
+  - Proof: `npm run lint` 0 errors (5 warnings, 2 of them existing React Hook Form ones); `npm run typecheck` clean; `npm test` 125 passed; `npm run build` compiled; `npm run e2e` all passed after the tests below were rewritten (hero, ids, controls, links, smoke unchanged); `npm run compare`: hero 0.00% / 0.00% / 0.00% / 0.11% (1440, 1024, 390, 320), footer 0.00% / 0.16% / 0.19% / 0.19%, all under the 0.3% limit; `npm run shots` 8 passed. Pictures opened at 1440, 1024, 390 and 320 px for Services, Calculator, Prices, About, Contact and the footer; no sideways scroll at 1440, 1024, 390, 320.
+  - Changed on purpose: `design/hero.html` and `design/footer.html` replaced by Teja's finals and the two fingerprints in `tests/unit/design.test.ts` updated (Teja approved these designs in this chat); four new files in `design/`. Rewritten e2e tests (the DOM changed by design): `services`, `calculator`, `pricing`, `faq`, `about`, `lead-form` (service picker, one-name success text, error block), `work` (button now scoped), `hero-acceptance` (ids `motion` and `copy`). `design.test.ts` fingerprints are the only edit to a CHECKS file.
+  - Kept from the old site, not from the designs: prices show only when confirmed (all plans say "Quote after a call"); calculator savings, bill input and the government panel stay hidden until `solarConfig.tariffVerified` and `subsidyVerified` are true; the FAQ stays hidden until four answers have `confirmed: true` in `content/faq.ts` (16 answers are in, all unconfirmed); sample prices and the "Show sample prices" switch of the pricing final are not in the site; the form is the real lead form (Turnstile, `/api/lead`, draft, quote prefill), not the demo send.
+  - Not checked: a real phone; a real Turnstile widget; screen reader; the four About pictures are drawings in `public/images/` (`about-*.svg`), to be replaced by real photos (T12).
+  - [CONFIRM] hit: About text and the 16 FAQ answers (wording is Teja's final, still unconfirmed by the client).
+
 ## Chosen AI model (T0.1.5)
 
 | | |

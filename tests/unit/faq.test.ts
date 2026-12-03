@@ -4,7 +4,7 @@ import { shownFaq, faqVisible, FAQ_MIN_CONFIRMED } from '../../lib/faq'
 
 // Plan 14: only confirmed answers show; the section needs at least four; the subsidy answer follows its flag.
 const item = (id: string, over: Partial<FaqItem> = {}): FaqItem => ({
-  id, group: 'general', question: 'Q?', answer: 'A.', confirmed: true, ...over,
+  id, group: 'working', question: 'Q?', answer: 'A.', confirmed: true, ...over,
 })
 
 describe('faq visibility', () => {

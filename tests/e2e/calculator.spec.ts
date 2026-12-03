@@ -11,13 +11,12 @@ test('unverified tariff and subsidy: no savings, no subsidy, no bill input', asy
   await expect(page.locator('#units-input')).toBeVisible()
 
   await expect(page.locator('#bill-input')).toHaveCount(0)
-  await expect(page.getByText('Estimated savings')).toHaveCount(0)
-  await expect(page.getByText('Central government subsidy')).toHaveCount(0)
-  await expect(page.getByText('Registered vendor', { exact: false })).toHaveCount(0)
+  await expect(page.locator('#calculator').getByText(/saves about|Energy charges now/)).toHaveCount(0)
+  await expect(page.locator('#calculator').getByText(/subsidy|Government support/i)).toHaveCount(0)
 
   // The size and roof figures still show, because they do not depend on the tariff.
-  await expect(page.getByText('Suggested system size')).toBeVisible()
-  await expect(page.getByText('Roof space required')).toBeVisible()
+  await expect(page.getByText('Suggested system', { exact: true })).toBeVisible()
+  await expect(page.getByText(/sq ft of roof/)).toBeVisible()
 })
 
 test('typing 300 in the units box gives 300', async ({ page }) => {
@@ -32,7 +31,7 @@ test('typing 300 in the units box gives 300', async ({ page }) => {
 
   await units.press('Enter')
   await expect(units).toHaveValue('300')
-  await expect(page.locator('#calculator input[type="range"]').first()).toHaveValue('300')
+  await expect(page.locator('#rg')).toHaveValue('300')
   await expect(page.getByText('Suggested size: 3 kW')).toBeVisible()
 })
 
@@ -57,15 +56,12 @@ test('the calculator renders without a hydration error', async ({ page }) => {
   expect(hydration).toEqual([])
 })
 
-test('no small label above the heading, and the leader rows show the figures', async ({ page }) => {
+test('the heading, the size and the roof space show', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
   await expect(section.getByRole('heading', { name: 'How much solar does your roof need?' })).toBeVisible()
-  await expect(section.getByText('Calculate your system')).toHaveCount(0)
-
-  await expect(section.getByText('Suggested system size')).toBeVisible()
-  await expect(section.getByText('3.0 kW', { exact: true }).first()).toBeVisible()
-  await expect(section.getByText('about 324 sq ft')).toBeVisible()
+  await expect(section.locator('.kw')).toHaveText('3.0')
+  await expect(section.getByText('about 6 panels and 324 sq ft of roof')).toBeVisible()
 })
 
 test('the quote link carries the calculator values as data, not in the address', async ({ page }) => {
@@ -82,7 +78,7 @@ test('on a phone the inputs come before the results', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   const inputs = await page.locator('#units-input').boundingBox()
-  const results = await page.getByRole('heading', { name: 'Suggested solar solution' }).boundingBox()
+  const results = await page.locator('#res').boundingBox()
   expect(inputs && results && inputs.y < results.y).toBe(true)
 })
 
@@ -94,11 +90,9 @@ test('the size buttons work from the keyboard', async ({ page }) => {
   await expect(page.getByText('3.5 kW', { exact: true }).first()).toBeVisible()
 })
 
-test('the roof shows round(kW × 2) panels and follows the size', async ({ page }) => {
+test('the panel tiles show round(kW × 2) panels and follow the size', async ({ page }) => {
   await page.goto('/')
-  const roof = page.getByRole('img', { name: /Roof with \d+ panels/ })
-  await expect(roof).toHaveAttribute('aria-label', 'Roof with 6 panels')
-  await expect(page.locator('#calculator figcaption')).toHaveText('Drawing is illustrative. 6 panels.')
+  await expect(page.locator('#calculator .pn.on')).toHaveCount(6)
   await page.getByRole('button', { name: 'Larger system' }).click()
-  await expect(roof).toHaveAttribute('aria-label', 'Roof with 7 panels')
+  await expect(page.locator('#calculator .pn.on')).toHaveCount(7)
 })

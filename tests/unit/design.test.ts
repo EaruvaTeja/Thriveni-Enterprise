@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 
 // Fingerprints of the files Teja approved. Change one only when Teja approves a new design.
 const APPROVED = {
-  'design/hero.html': 'fdf4615862ff9db2a4aaa79d79860042bc444721593bcad39ad0f7c5a07ab232',
-  'design/footer.html': '415a225bd458d43a0cb1eb9e5f6357af6a7d615afc441f42987104a50d91fa24',
+  'design/hero.html': 'd5b589255e4717b2b08455293bb6c0890eb1c67f0fc3d49a7181a7c28e3f7bf7',
+  'design/footer.html': '1702b67e6f46e214f3fc3df96f527b16961964d9eb062b04cac06e37d0559a00',
 }
 
 describe('approved design files', () => {

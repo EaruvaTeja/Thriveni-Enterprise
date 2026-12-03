@@ -41,7 +41,7 @@ async function fillValid(page: Page) {
   const form = page.locator('#contact form')
   await form.locator('#lead-name').fill('Test Person')
   await form.locator('#lead-phone').fill('9000000000')
-  await form.locator('#lead-service').selectOption('solar')
+  await form.locator('.tl', { hasText: 'Solar' }).click()
   return form
 }
 
@@ -71,7 +71,7 @@ test('checking: empty submit shows the errors and moves focus to the first field
   await expect(form.getByText('Enter your name')).toBeVisible()
   await expect(form.getByText('Enter a 10-digit mobile number')).toBeVisible()
   await expect(form.locator('#lead-service-error')).toHaveText('Choose a service')
-  await expect(page.locator('#lead-name')).toBeFocused()
+  await expect(form.locator('input[name="svc"]').first()).toBeFocused()
 })
 
 test('checking: a bad email shows its message and nothing is sent', async ({ page }) => {
@@ -101,7 +101,7 @@ test('sending: the button says Sending…, is locked, and a double click sends o
   await expect(sending).toBeDisabled()
   await sending.click({ force: true })
   release()
-  await expect(page.getByText('Thank you, Test Person. We have your request.')).toBeVisible()
+  await expect(page.getByText('Thank you, Test. We have your request.')).toBeVisible()
   expect(bodies.length).toBe(1)
 })
 
@@ -109,8 +109,8 @@ test('success: shown only for ok true, with Call and WhatsApp', async ({ page })
   await mockApi(page, ok)
   await page.goto('/')
   await (await fillValid(page)).getByRole('button', { name: 'Request a callback' }).click()
-  const thanks = page.getByRole('status')
-  await expect(thanks).toHaveText(/Thank you, Test Person\. We have your request\./)
+  const thanks = page.locator('#contact .ok')
+  await expect(thanks).toHaveText(/Thank you, Test\. We have your request\./)
   await expect(thanks.getByRole('link', { name: /Call \+91/ })).toHaveAttribute('href', 'tel:+919704618853')
   await expect(thanks.getByRole('link', { name: 'WhatsApp' })).toBeVisible()
 })
@@ -120,10 +120,10 @@ test('failure: a server error shows the message, keeps the details and offers Tr
   await page.goto('/')
   const form = await fillValid(page)
   await form.getByRole('button', { name: 'Request a callback' }).click()
-  await expect(page.locator('#contact [role="alert"]')).toContainText("We couldn't send that. Your details are still here.")
+  await expect(page.locator('#contact .ferr')).toContainText("We couldn\u2019t send that. Your details are still here.")
   await expect(form.locator('#lead-name')).toHaveValue('Test Person')
   await expect(form.getByRole('button', { name: 'Try again' })).toBeVisible()
-  const wa = form.getByRole('link', { name: 'Send on WhatsApp' })
+  const wa = form.getByRole('link', { name: 'Send it on WhatsApp' })
   await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/919704618853\?text=/)
   expect(decodeURIComponent((await wa.getAttribute('href')) ?? '')).toContain('Name: Test Person')
 })
@@ -132,8 +132,8 @@ test('failure: a 200 answer without ok true is still a failure', async ({ page }
   await mockApi(page, (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' }))
   await page.goto('/')
   await (await fillValid(page)).getByRole('button', { name: 'Request a callback' }).click()
-  await expect(page.locator('#contact [role="alert"]')).toBeVisible()
-  await expect(page.getByRole('status')).toHaveCount(0)
+  await expect(page.locator('#contact .ferr')).toBeVisible()
+  await expect(page.locator('#contact .ok')).toHaveCount(0)
 })
 
 test('Try again reuses the same submission ID, and success follows it', async ({ page }) => {
@@ -147,7 +147,7 @@ test('Try again reuses the same submission ID, and success follows it', async ({
   const form = await fillValid(page)
   await form.getByRole('button', { name: 'Request a callback' }).click()
   await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.getByText('Thank you, Test Person. We have your request.')).toBeVisible()
+  await expect(page.getByText('Thank you, Test. We have your request.')).toBeVisible()
   expect(bodies.length).toBe(2)
   expect(bodies[0].submissionId).toMatch(SUBMISSION_RE)
   expect(bodies[1].submissionId).toBe(bodies[0].submissionId)
@@ -160,7 +160,7 @@ test('a refused Turnstile token sends nothing and shows the failure state', asyn
   await mockApi(page, ok, bodies)
   await page.goto('/')
   await (await fillValid(page)).getByRole('button', { name: 'Request a callback' }).click()
-  await expect(page.locator('#contact [role="alert"]')).toContainText("We couldn't send that")
+  await expect(page.locator('#contact .ferr')).toContainText('send that')
   expect(bodies).toEqual([])
 })
 
@@ -171,7 +171,7 @@ test('the request carries the Turnstile token, the form values and a source', as
   const form = await fillValid(page)
   await form.locator('#lead-phone').fill('+91 90000 00000')
   await form.getByRole('button', { name: 'Request a callback' }).click()
-  await expect(page.getByRole('status')).toBeVisible()
+  await expect(page.locator('#contact .ok')).toBeVisible()
   // The phone is sent as the 10 digits the schema saves (plan 15.2).
   expect(bodies[0]).toMatchObject({ name: 'Test Person', phone: '9000000000', service: 'solar', source: 'direct', company_website: '', turnstileToken: 'fake-turnstile-token' })
 })
@@ -191,22 +191,23 @@ test('"Get a quote" on the Accounts tab selects Accounts, adds its message once,
   const bodies: Array<Record<string, string>> = []
   await mockApi(page, ok, bodies)
   await page.goto('/')
-  await page.locator('#pricing').getByRole('tab', { name: 'Accounts' }).click()
-  await page.locator('#pricing').getByRole('link', { name: 'Get a quote' }).click()
+  await page.locator('#pricing').getByRole('button', { name: 'Accounts', exact: true }).click()
+  await page.locator('#pricing').getByRole('link', { name: 'Get a quote' }).first().click()
   await readyForm(page)
   const form = page.locator('#contact form')
   await expect(form.locator('#lead-service')).toHaveValue('accounts')
-  await expect(form.locator('#lead-message')).toHaveValue('Pricing: Accounts')
+  await expect(form.locator('#lead-message')).toHaveValue('Pricing: Accounts, Setup')
   await form.locator('#lead-name').fill('Test Person')
   await form.locator('#lead-phone').fill('9000000000')
   await form.getByRole('button', { name: 'Request a callback' }).click()
-  await expect(page.getByRole('status')).toBeVisible()
-  expect(bodies[0]).toMatchObject({ service: 'accounts', message: 'Pricing: Accounts', source: 'pricing' })
+  await expect(page.locator('#contact .ok')).toBeVisible()
+  expect(bodies[0]).toMatchObject({ service: 'accounts', message: 'Pricing: Accounts, Setup', source: 'pricing' })
 })
 
 test('"Ask about this" on a service selects that service', async ({ page }) => {
   await page.goto('/')
-  await page.locator('#service-accounts a', { hasText: 'Ask about this' }).click()
+  await page.locator('#services').getByRole('tab', { name: /Accounts/ }).first().click()
+  await page.locator('#services a', { hasText: 'Ask about this' }).click()
   await expect(page.locator('#contact form #lead-service')).toHaveValue('accounts')
 })
 

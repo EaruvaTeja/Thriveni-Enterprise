@@ -10,13 +10,24 @@ test('About shows the heading and the draft text, with no [CONFIRM] marker', asy
   await expect(section.getByRole('heading', { name: 'A Hyderabad team you can call' })).toBeVisible()
   await expect(section.getByText('works on rooftop solar, home construction and AutoCAD drawings in Hyderabad')).toBeVisible()
   await expect(section.getByText(/CONFIRM/)).toHaveCount(0)
-  await expect(section.locator('img')).toHaveCount(0)
+  // The four pictures are drawings kept in /public/images until real photos replace them.
+  await expect(section.locator('img')).toHaveCount(4)
+  for (const img of await section.locator('img').all()) await expect(img).toHaveAttribute('alt', /.+/)
 })
 
 test('About shows no leader-line facts while none are verified', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#about .border-dashed')).toHaveCount(0)
-  await expect(page.locator('#about').getByText(/\d/)).toHaveCount(0)
+  await expect(page.locator('#about .at li')).toHaveCount(3)
+})
+
+test('About has the five services, the three-step plan and the closing band with Call and WhatsApp', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#help .hc')).toHaveCount(5)
+  await expect(page.locator('#how .stp3 li')).toHaveCount(3)
+  const band = page.locator('#cta')
+  await expect(band.getByRole('link', { name: /Call/ })).toHaveAttribute('href', 'tel:+919704618853')
+  await expect(band.getByRole('link', { name: 'WhatsApp' })).toBeVisible()
 })
 
 test('About stacks to one column on a phone without horizontal scroll', async ({ page }) => {

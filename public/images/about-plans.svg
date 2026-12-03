@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#F6F8F3"/>
+      <rect x="36" y="30" width="244" height="216" fill="#FDFEFB" stroke="#0F1D18" stroke-width="2.5"/>
+      <g fill="none" stroke="#0F1D18" stroke-width="4" stroke-linejoin="round"><rect x="64" y="66" width="188" height="150"/><path d="M146 66v82M64 148h92M200 148h52M200 148v68"/></g>
+      <g stroke="#1D6B45" stroke-width="2" fill="none"><path d="M64 52h188M64 46v12M252 46v12"/><path d="M146 148a22 22 0 0 0 22 22" stroke-dasharray="3 4"/><path d="M200 190a20 20 0 0 1 20-20" stroke-dasharray="3 4"/></g>
+      <text x="158" y="44" font-family="Instrument Sans,Arial,sans-serif" font-size="13" fill="#1D6B45">30 ft</text>
+      <g fill="#62CE8F" stroke="#0F1D18" stroke-width="2"><rect x="96" y="96" width="24" height="18"/><rect x="206" y="84" width="30" height="30"/></g>
+      <g transform="rotate(14 330 150)"><rect x="306" y="40" width="44" height="214" rx="5" fill="#62CE8F" stroke="#0F1D18" stroke-width="2.5"/><path d="M306 64h14M306 88h22M306 112h14M306 136h22M306 160h14M306 184h22M306 208h14M306 232h22" stroke="#0F1D18" stroke-width="2"/></g>
+      <g transform="rotate(-38 70 268)"><rect x="40" y="262" width="150" height="14" fill="#FDFEFB" stroke="#0F1D18" stroke-width="2.5"/><path d="M190 262l22 7-22 7z" fill="#0F1D18"/><rect x="40" y="262" width="16" height="14" fill="#62CE8F" stroke="#0F1D18" stroke-width="2.5"/></g>
+    </svg>
