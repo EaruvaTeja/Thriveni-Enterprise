@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 30 November 2026, by Claude (plan version 3.0) |
+| Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
 | Current sub-task | T16 final designs (`task/T16-final-designs`, ported, waiting for Teja's review and merge). Before that: T10.1.6 Netlify preview fix (`task/T10.1.6-netlify-preview`), then T10.1.5 test. Earlier: T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
-| Next action | Teja merges `task/T7.1-pricing` (contains all of T7). Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST for each plan (plan 12); the image question below; footer compare at 320 px (6.14%) |
-| Task branch | `task/T6.2-calculator-look` (latest). Earlier links: `task/T6.2.1-calculator-layout`, `task/T6.1-calculator` |
+| Next action | Teja opens the pull request `task/T16-final-designs` into `Final-production`, checks the Netlify preview (checklist in `Docs/DEVELOPER.md`, last section), then merges. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
+| Task branch | `task/T16-final-designs` |
 | Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -55,6 +55,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 4 December 2026: T16 audit, tests and docs
+
+- Calculator wording moved to `content/solar.ts`; the registered-vendor, DCR and "Checked" footnote is back. New tests: `tests/unit/final-content.test.ts`, `tests/e2e/final-designs.spec.ts`; `tests/unit/design.test.ts` now guards all six design files.
+- One line added to `tests/visual/hero.spec.ts`: the final hero design has its own Contact and WhatsApp pill, so the compare hides it on the design side too (the built pill is already hidden by `data-added`). With the pill visible on both sides the hero matched at 0.00 / 0.00 / 0.00 / 0.11%.
+- Docs updated: `AGENTS.md`, `README.md`, `Docs/PLAN.md` (T16 update block), `Docs/CHECKS.md`, `Docs/DEVELOPER.md`, `Docs/PROGRESS.md`. There are no HTML files in `Docs/`; the HTML files are the six in `design/`.
+- Not done: the old `T10.1.5-record` and `T6.2.3-calculator-balance` branches (Teja says they were merged; git shows differences, so check the merged pull requests).
 
 ### 3 December 2026: T16 final designs
 

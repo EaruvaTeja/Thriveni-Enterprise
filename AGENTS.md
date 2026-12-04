@@ -33,7 +33,7 @@ The owner is **Teja**. He prefers simple language and a clear recommendation.
 
 1. Teja's message in this session.
 2. This file.
-3. `Docs/PLAN.md` and `Docs/CHECKS.md`. For how the hero and footer look and behave: plan section 7 first, then the files in `design/`, then the plan text.
+3. `Docs/PLAN.md` and `Docs/CHECKS.md`. For how the page looks and behaves: plan section 7 first, then the files in `design/` (all six finals, see the T16 note at the top of the plan), then the plan text.
 4. Skills and plugins. **A skill never overrides 1 to 3.**
 
 If two of these disagree, say so and ask. Do not pick silently.
@@ -118,11 +118,11 @@ Some proof is only possible afterwards: a GitHub check, a test Teja does, pictur
 | Path | Holds |
 | --- | --- |
 | `app/` | Pages, `api/lead`, metadata files |
-| `components/` | `layout`, `hero`, `footer`, `effects`, `sections`, `lead`, `ui` |
+| `components/` | `layout`, `hero`, `footer`, `effects`, `sections`, `lead`, `ui`, `v4` (shared parts and `te4.css` for the final designs), `floating` (Contact and WhatsApp buttons) |
 | `content/` | All business text, prices, settings |
 | `lib/` | Pure functions with tests |
 | `apps-script/` | Google Apps Script source |
-| `design/` | Approved designs. **Read only** |
+| `design/` | Approved designs: `hero`, `footer`, `services`, `pricing`, `about`, `contact` (.html). **Read only** |
 | `Docs/` | Plan, checks, progress, handover, developer guide (capital D) |
 | `tests/` | `unit`, `e2e`, `visual`, `shots` |
 | `proof/` | Test pictures. Never committed |
@@ -131,7 +131,7 @@ Some proof is only possible afterwards: a GitHub check, a test Teja does, pictur
 
 | Use when it fits | Do not use in this project |
 | --- | --- |
-| `systematic-debugging` | `hallmark`, `frontend-design` for the hero or footer (already approved) |
+| `systematic-debugging` | `hallmark`, `frontend-design` for anything in `design/` (all six are already approved) |
 | `test-driven-development` (for `lib/` and the lead schema) | `brainstorming`, `writing-plans` (the plan exists) |
 | `verification-before-completion` (every sub-task) | `using-git-worktrees`, `finishing-a-development-branch` (follow the git rules above) |
 | `nextjs-patterns`, `vercel-react-best-practices` | `subagent-driven-development`, `dispatching-parallel-agents` (one sub-task, one agent) |

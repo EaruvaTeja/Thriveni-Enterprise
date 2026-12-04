@@ -330,6 +330,11 @@ Teja finalised six designs and asked for them to be ported in one go: `design/he
   - Not checked: a real phone; a real Turnstile widget; screen reader; the four About pictures are drawings in `public/images/` (`about-*.svg`), to be replaced by real photos (T12).
   - [CONFIRM] hit: About text and the 16 FAQ answers (wording is Teja's final, still unconfirmed by the client).
 
+- [x] **T16.2** Careful audit, tests and docs (4 December 2026)
+  - Changed: calculator notes and government-panel wording moved to `content/solar.ts` and the "registered vendor, Indian-made (DCR) panels, Checked {date}" footnote restored; new `tests/unit/final-content.test.ts` (12 tests) and `tests/e2e/final-designs.spec.ts` (12 tests: no sideways scroll at 1440, 1024, 390, 320; floating buttons; footer links; phone dropdowns; About band); `tests/unit/design.test.ts` now guards all six design files; one line added to `tests/visual/hero.spec.ts` (hides the design's own `.fc` pill, see `Docs/CHECKS.md` 8b); docs updated: `AGENTS.md`, `README.md` (was about the old static site), `Docs/PLAN.md` (T16 update block), `Docs/CHECKS.md`, `Docs/DEVELOPER.md`, `Docs/PROGRESS.md`, `Docs/HANDOVER.md`.
+  - Proof: see the commit message and the report; `npm run lint` 0 errors; `npm run typecheck` clean; `npm test` 141 passed; `npm run e2e` 109 passed; `npm run compare` 8 passed (hero 0.00 / 0.00 / 0.00 / 0.11%, footer 0.00 / 0.16 / 0.19 / 0.19%); `npm run shots` 8 passed. A new test was shown to fail when its feature was broken (start lines in `content/services.ts`; floating `data-source`).
+  - Not checked: a real phone; real Turnstile; screen reader; Netlify preview (Teja does this after the pull request).
+
 ## Chosen AI model (T0.1.5)
 
 | | |

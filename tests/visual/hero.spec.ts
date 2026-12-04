@@ -32,6 +32,9 @@ for (const width of WIDTHS) {
       await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
     }
     await built.addStyleTag({ content: '[data-added]{display:none!important}' })
+    // T16: the final hero design has its own Contact and WhatsApp pill. The built one is hidden above
+    // (it is checked by tests/e2e/final-designs.spec.ts), so hide the design's too and compare the rest.
+    await design.addStyleTag({ content: '.fc{display:none!important}' })
     await settle(design, built)
 
     // soft: report every difference, and still take the pictures
