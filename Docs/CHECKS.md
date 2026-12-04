@@ -636,6 +636,15 @@ These tests already exist in the repo. Do not loosen them.
 | `tests/e2e/services.spec.ts`, `calculator.spec.ts`, `pricing.spec.ts`, `about.spec.ts`, `faq.spec.ts`, `lead-form.spec.ts`, `work.spec.ts` | Rewritten for the new markup. The gating rules did not change |
 | `tests/visual/hero.spec.ts`, `footer.spec.ts` | Built hero and footer against the new design files, limit 0.3% |
 
+Services (T18), same method as the hero:
+
+| File | What it proves |
+| --- | --- |
+| `tests/unit/services-style.test.ts` | Every CSS declaration of `design/services.html` is in `components/v4/te4.css` with the same value; `h3` is bold |
+| `tests/e2e/services-design-parity.spec.ts` | Design and built page get the same clicks and keys; the open service, roles, words, buttons and the place of 20 kinds of part match within 1 px at 1440, 1024, 390, 320 |
+| `tests/visual/services.spec.ts` | "Start from what you want" and "What we do" against the design, Solar open and Websites open, limit 0.3%. The built section is moved to the same fraction of a pixel as the design's, because it sits under the hero |
+| `tests/e2e/services.spec.ts` | Start lines, tabs, phone list, See prices, calculator link, About cards open their service, "Pairs well with" |
+
 Hero compare note (T16): the final hero design has its own Contact and WhatsApp pill. `tests/visual/hero.spec.ts` hides the built pill (`data-added`) and now also hides the design's `.fc`, one line, approved with the new hero. With the pill visible on both sides the hero matched the design at 0.00%, 0.00%, 0.00% and 0.11%; the pill itself is checked by `tests/e2e/final-designs.spec.ts`.
 
 Footer compare note: `.foot` has `will-change: transform` and the floating pill has `data-added`, so the compare ignores it.

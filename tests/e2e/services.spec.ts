@@ -74,3 +74,44 @@ test('Solar has the savings estimate link, and it leads to the calculator', asyn
     .poll(() => page.locator('#calculator').evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
     .toBeLessThan(200)
 })
+
+// T18: the "What we help with" cards in About carry data-go="<service>". They used to scroll to the
+// section and leave Solar open, whatever card was pressed.
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+]) {
+  test(`an About card opens its own service at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    for (const [id, title] of [
+      ['accounts', 'Accounts'],
+      ['construction', 'Construction'],
+      ['solar', 'Solar'],
+    ]) {
+      await page.locator(`#help a[data-go="${id}"]`).scrollIntoViewIfNeeded()
+      await page.locator(`#help a[data-go="${id}"]`).click()
+      await expect(page.locator(`#t-${id}`)).toHaveAttribute('data-on', 'true')
+      if (width > 900) await expect(page.locator('#dp h3')).toHaveText(title)
+      else await expect(page.locator(`#t-${id}`)).toHaveAttribute('aria-expanded', 'true') // the title is hidden on phones
+      await expect(page.locator(`#t-${id}`)).toBeFocused()
+      // the opened service must end up below the sticky header, not hidden behind it
+      await expect
+        .poll(() => page.locator(`#t-${id}`).evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
+        .toBeGreaterThan(40)
+      await expect
+        .poll(() => page.locator(`#t-${id}`).evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
+        .toBeLessThan(400)
+    }
+  })
+}
+
+test('"Pairs well with" opens the other service', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.locator('#t-solar').click()
+  const first = page.locator('#dp .cl button').first()
+  const target = await first.getAttribute('data-go')
+  expect(target).toBeTruthy()
+  await first.click()
+  await expect(page.locator(`#t-${target}`)).toHaveAttribute('data-on', 'true')
+})
