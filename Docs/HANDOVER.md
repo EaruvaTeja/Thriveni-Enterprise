@@ -11,10 +11,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T16 final designs (`task/T16-final-designs`, ported, waiting for Teja's review and merge). Before that: T10.1.6 Netlify preview fix (`task/T10.1.6-netlify-preview`), then T10.1.5 test. Earlier: T10.1.5 branch on top of the T9 email branch, for Teja to test on the test site. Teja merges this branch last, after T10.1.4 and the T9 email layout. T10.1.5 box waits for Teja's test enquiry |
+| Current sub-task | T16 final designs (`task/T16-final-designs`, pull request #33, waiting for Teja's preview check and merge). T10.1.5 is done (Teja's test: one row, one email). T6.2.3 and T10.1.5-record are merged (PRs #32 and #31). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
 | Next action | Teja opens the pull request `task/T16-final-designs` into `Final-production`, checks the Netlify preview (checklist in `Docs/DEVELOPER.md`, last section), then merges. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
 | Task branch | `task/T16-final-designs` |
-| Blocked by | Nothing for T1.1.2. T0.1.4 and T0.1.5 are deferred by Teja |
+| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
 
@@ -49,6 +49,8 @@ First tell me your plan, then wait for my OK.
 | Is Thriveni a registered PM Surya Ghar vendor? | Client | 27 Nov |
 | Is +91 97046 18853 on WhatsApp? | Client | 27 Nov |
 | Netlify plan type | Teja | 27 Nov |
+| Contact section: the right column is short (call, WhatsApp, email, location). Fill it with more when the client confirms hours and address, or leave it as it is? | Teja and client | 1 Dec |
+| Pricing: the right side stays empty until the client confirms prices (plan 12). Nothing to do until then | Client | 1 Dec |
 
 Full list: "Client inputs" in `PROGRESS.md`.
 
@@ -61,7 +63,7 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Calculator wording moved to `content/solar.ts`; the registered-vendor, DCR and "Checked" footnote is back. New tests: `tests/unit/final-content.test.ts`, `tests/e2e/final-designs.spec.ts`; `tests/unit/design.test.ts` now guards all six design files.
 - One line added to `tests/visual/hero.spec.ts`: the final hero design has its own Contact and WhatsApp pill, so the compare hides it on the design side too (the built pill is already hidden by `data-added`). With the pill visible on both sides the hero matched at 0.00 / 0.00 / 0.00 / 0.11%.
 - Docs updated: `AGENTS.md`, `README.md`, `Docs/PLAN.md` (T16 update block), `Docs/CHECKS.md`, `Docs/DEVELOPER.md`, `Docs/PROGRESS.md`. There are no HTML files in `Docs/`; the HTML files are the six in `design/`.
-- Not done: the old `T10.1.5-record` and `T6.2.3-calculator-balance` branches (Teja says they were merged; git shows differences, so check the merged pull requests).
+- Final-production moved on (PRs #31 and #32: T10.1.5 record, T6.2.3 calculator balance). Merged into this branch on 4 December; the T6.2.3 layout change was for the old calculator, which T16 replaces, so the new calculator was kept.
 
 ### 3 December 2026: T16 final designs
 
@@ -70,7 +72,16 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Page titles inside the single page are `h2`; the hero keeps the only `h1`.
 - Hidden until the client confirms: prices, calculator savings and subsidy, FAQ (all in `content/`). Flip `confirmed: true` per FAQ answer; set `tariffVerified` / `subsidyVerified` in `content/solar.ts`; fill price, `gst` and `confirmed` per plan in `content/pricing.ts`.
 - About pictures are SVG drawings in `public/images/about-*.svg`; replace by photos with the same file names or change `content/about.ts`.
-- Unmerged older branches still exist (`task/T10.1.5-record`, `task/T6.2.3-calculator-balance`); merge or drop them before this one, see the PR text.
+
+### 1 December 2026: T6.2.3 calculator balance
+
+- The calculator input card now stretches to the height of the results column on desktop, and the inputs sit centred in it (the old gap below the card is gone). Phones are unchanged. Tests: calculator e2e 9 passed, unit 125 passed.
+
+### 1 December 2026: T10.1.5 test enquiry recorded
+
+- Teja's test enquiry worked: one row in the test sheet (Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt) and one email. T10.1.5 ticked. The row says Construction, not Solar as the steps asked; the delivery itself works.
+- Known problems table corrected: T5.1 and T10.1.3 items are fixed.
+- Layout notes from Teja's review: the services drawing is sticky by design (it stays on screen while the rows scroll and changes with the active row); the calculator balance is fixed in T6.2.3; the pricing and contact right-hand space waits for client content (open questions above); the "For testing only" Cloudflare box is the test key and must be replaced at launch (T15.1.2).
 
 ### 1 December 2026: T10.1.7 Netlify runtime fix
 
