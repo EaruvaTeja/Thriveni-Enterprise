@@ -1,6 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { openBoth, settle } from '../visual/compare'
 
 // Final hero (T17): opens design/hero.html and the built page side by side and does the same
 // things on both, then compares what a visitor would notice: which layer is lifted, which tab is
@@ -204,7 +205,13 @@ const PARTS = [
 
 for (const width of [1440, 1024, 390, 320]) {
   test(`every part of the hero sits where the design puts it at ${width}px`, async ({ context }) => {
-    const { design, built } = await openPair(context, width, width < 600 ? 844 : 900, true)
+    // Text width decides where things sit, so both pages must be drawn with the site's own fonts:
+    // openBoth (the helper of the pixel compare) gives the design page the same font files.
+    const design = await context.newPage()
+    const built = await context.newPage()
+    await openBoth(design, built, 'design/hero.html', width)
+    await design.addStyleTag({ content: FIXES })
+    await settle(design, built)
     const boxes = (page: Page) =>
       page.evaluate((selectors) => {
         const out: Record<string, number[][]> = {}

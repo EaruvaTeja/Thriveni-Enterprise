@@ -11,7 +11,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T16 final designs (`task/T16-final-designs`, pull request #33, waiting for Teja's preview check and merge). T10.1.5 is done (Teja's test: one row, one email). T6.2.3 and T10.1.5-record are merged (PRs #32 and #31). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
+| Current sub-task | T17 final hero (`Final-hero`, pull request #34, waiting for Teja's preview check and merge). T16 is merged (pull request #33). T10.1.5 is done (Teja's test: one row, one email). T6.2.3 and T10.1.5-record are merged (PRs #32 and #31). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
 | Next action | Teja opens the pull request `task/T16-final-designs` into `Final-production`, checks the Netlify preview (checklist in `Docs/DEVELOPER.md`, last section), then merges. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
 | Task branch | `task/T16-final-designs` |
 | Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
@@ -57,6 +57,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 4 December 2026: T17 final hero
+
+- Branch `Final-hero`, pull request #34. `hero.css` now carries four styles the design has and the build lacked (button and brand transitions, `touch-action: pan-y`, pill focus ring); `.btn svg` rule copied; `call-box.tsx` (unused) removed.
+- New tests: `tests/unit/hero-style.test.ts` compares every CSS declaration of `design/hero.html` with the built styles; `tests/e2e/hero-design-parity.spec.ts` runs the design and the built page side by side. The position check uses `openBoth` from `tests/visual/compare.ts` so both pages have the same fonts; without it the design page fell back to another font and the check failed on GitHub.
+- Open: pixel compare of the other four service states; look at the floating pill over hero step 4 on a real phone; Teja's Netlify preview check.
 
 ### 4 December 2026: T16 audit, tests and docs
 

@@ -338,6 +338,16 @@ Teja finalised six designs and asked for them to be ported in one go: `design/he
   - Proof: see the commit message and the report; `npm run lint` 0 errors; `npm run typecheck` clean; `npm test` 141 passed; `npm run e2e` 109 passed; `npm run compare` 8 passed (hero 0.00 / 0.00 / 0.00 / 0.11%, footer 0.00 / 0.16 / 0.19 / 0.19%); `npm run shots` 8 passed. A new test was shown to fail when its feature was broken (start lines in `content/services.ts`; floating `data-source`).
   - Not checked: a real phone; real Turnstile; screen reader; Netlify preview (Teja does this after the pull request).
 
+### T17 Final hero (4 December 2026)
+
+Branch `Final-hero` (pull request #34 into `Final-production`). Outside the numbered plan, after T16.
+
+- [x] **T17.1** Match the final hero to `design/hero.html`
+  - Changed: `components/hero/hero.css` now has the design's button and brand transitions, `touch-action: pan-y` on the hero, the pill-shaped focus ring and the `.btn svg` rule (found by comparing every CSS declaration of the design with the built styles; the pixel compare cannot see these). Removed the unused `components/hero/call-box.tsx`. New `tests/unit/hero-style.test.ts` (4 tests) and `tests/e2e/hero-design-parity.spec.ts` (15 tests: design and built hero given the same actions, then compared; where every part sits at 1440, 1024, 390 and 320 px, with the site's own fonts on both pages).
+  - Proof: `npm run lint` 0 errors; `npm run typecheck` clean; `npm test` 145 passed; `npm run e2e` 124 passed (three parts, real fonts); hero compare 0.00% / 0.00% / 0.00% / 0.11%. Both new tests were shown to fail when the feature was broken (reverted transition and `touch-action`; layer lift 20 to 22 px and nav height 76 to 80 px).
+  - Intended differences from the design, kept: sticky header wrapper (plan 8.2), WhatsApp prefilled text (F1), phone number as a `tel:` link (F13), drawing stops moving while the hero is off screen (F8), step line starts at step 1 in CSS (JavaScript off).
+  - Not checked: a real phone. On a 390 px screen the floating Contact and WhatsApp pill sits over step 4 of the hero strip; the design file does the same, so it was left alone. `npm run shots` was not looked at. A pixel compare of the other four service states (only the resting Construction state is compared) is not written yet.
+
 ## Chosen AI model (T0.1.5)
 
 | | |
