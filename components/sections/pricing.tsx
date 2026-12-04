@@ -1,97 +1,119 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
-import { PRICES_UPDATED, type Plan, type ServiceId } from '@/content/pricing'
-import { canShowPrice, plansFor, confirmedPlansFor } from '@/lib/pricing'
-import { Tabs } from '@/components/ui/tabs'
-import { buttonVariants } from '@/components/ui/button'
+import React, { useEffect, useRef, useState } from 'react'
+import { PRICES_UPDATED, PRICE_COPY as COPY, type ServiceId } from '@/content/pricing'
 import { SERVICES } from '@/content/services'
+import { canShowPrice, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
-import { QuoteSheet } from './quote-sheet'
+import { TopicSelect } from '@/components/v4/topic-select'
 
-// The tabs come from the one service list (content/services.ts, T5.1.1).
-const TABS: { id: ServiceId; label: string }[] = SERVICES.map((s) => ({ id: s.id, label: s.name }))
+// T11 (design/pricing.html, lower half). Plan 12 still rules: a figure shows only for a confirmed plan with GST
+// stated; every other plan reads "Quote after a call". The finals' sample prices are not in the site.
 
-function PlanNames({ plans }: { plans: Plan[] }) {
-  return (
-    <ul className="list-none p-0 m-0 max-w-xl border-t border-[var(--line)]">
-      {plans.map((plan) => (
-        <li
-          key={plan.id}
-          className="flex items-baseline justify-between gap-6 py-4 border-b border-dashed border-[var(--line)] font-instrument text-[var(--ink)]"
-        >
-          <span className="font-bricolage text-xl font-semibold">{plan.name}</span>
-          <span className="font-mono text-sm text-[var(--soft)]">{plan.unit}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
+const TABS = SERVICES.map((s) => ({ key: s.id as ServiceId, label: s.name }))
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
 
 export const PricingSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ServiceId>('solar')
+  const [tab, setTab] = useState<ServiceId>('solar')
+  const tabs = useRef<HTMLDivElement>(null)
 
-  // "See prices" in a service row opens its tab (plan 10).
+  // "See prices" in a service panel opens its tab.
   useEffect(() => {
     const open = (event: Event) => {
-      const id = (event as CustomEvent<string>).detail
-      const tab = TABS.find((t) => t.id === id)
-      if (tab) setActiveTab(tab.id)
+      const id = (event as CustomEvent<string>).detail as ServiceId
+      if (TABS.some((t) => t.key === id)) setTab(id)
     }
     window.addEventListener(PRICES_EVENT, open)
     return () => window.removeEventListener(PRICES_EVENT, open)
   }, [])
 
-  const activeLabel = TABS.find((t) => t.id === activeTab)?.label ?? ''
-  const confirmed = confirmedPlansFor(activeTab)
-  const unconfirmed = plansFor(activeTab).filter((plan) => !canShowPrice(plan))
+  const plans = plansFor(tab)
+  const anyConfirmed = plans.some(canShowPrice)
 
   return (
-    <section id="pricing" className="relative py-24 border-b border-[var(--line)] bg-[var(--paper)]">
-      <div className="max-w-[1360px] mx-auto px-4 md:px-10">
-        {/* Heading */}
-        <div className="mb-12">
-          <h2 className="font-bricolage text-[clamp(2.4rem,5vw,4rem)] font-bold tracking-tight text-[var(--ink)] m-0">
-            Prices
-          </h2>
-          <p className="mt-3 font-instrument text-lg text-[var(--soft)] max-w-xl">
-            Clear starting points. Your written quote follows a call or site visit.
-          </p>
+    <section id="pricing">
+      <div className="hd">
+        <div>
+          <h2>{COPY.title}</h2>
+          <p className="lead">{COPY.lead}</p>
         </div>
-
-        {/* Service Tabs */}
-        <div className="mb-12 overflow-x-auto pb-2">
-          <Tabs tabs={TABS} activeTab={activeTab} onChange={(id) => setActiveTab(id as ServiceId)} />
-        </div>
-
-        {/* Confirmed plans get the quote sheet (plan 12, T7.1.2) */}
-        {confirmed.length > 0 && (
-          <>
-            <QuoteSheet plans={confirmed} caption={`Prices for ${activeLabel}`} />
-            {PRICES_UPDATED && (
-              <p className="mt-8 font-mono text-xs text-[var(--soft)] text-right">Prices updated {PRICES_UPDATED}</p>
-            )}
-          </>
-        )}
-
-        {/* Plans without a confirmed price: names and units only (plan 12) */}
-        {unconfirmed.length > 0 && <PlanNames plans={unconfirmed} />}
-
-        {/* One "Get a quote" button for the tab when no plan has a price to show */}
-        {confirmed.length === 0 && (
-          <div className="mt-10">
-            <a
-              href="#contact"
-              data-quote
-              data-service={activeTab}
-              data-source="pricing"
-              data-message={`Pricing: ${activeLabel}`}
-              className={buttonVariants({ className: 'w-full sm:w-auto' })}
-            >
-              Get a quote
-            </a>
-          </div>
-        )}
+      </div>
+      <TopicSelect items={TABS} value={tab} onPick={(k) => setTab(k as ServiceId)} label="Service" />
+      <div className="seg" id="pt" role="group" aria-label="Service" ref={tabs} style={{ marginBottom: 22 }}>
+        {TABS.map((t) => (
+          <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => setTab(t.key)}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <div className="pg" id="pg" aria-live="polite">
+        {plans.map((p) => {
+          const show = canShowPrice(p)
+          return (
+            <article key={p.id} className={`pc${p.popular ? ' pop' : ''}`}>
+              {p.popular && <span className="tag">{COPY.popularTag}</span>}
+              <h3>{p.name}</h3>
+              {show ? (
+                <div className="pr">
+                  {p.prefix === 'from' && <small>From</small>}
+                  {inr(p.price as number)}
+                </div>
+              ) : (
+                <div className="pr q">{COPY.quoteAfterCall}</div>
+              )}
+              <div className="un">
+                {p.unit}
+                {show && p.gst ? (p.gst === 'included' ? ', GST included' : ', plus GST') : ''}
+              </div>
+              {(p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
+                <ul>
+                  {p.includes.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                  {p.excludes?.map((i) => (
+                    <li key={i} className="x">
+                      {i}, not included
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <a
+                className={`btn ${p.popular ? 'btn-p' : 'btn-s'}`}
+                href="#contact"
+                data-quote
+                data-service={tab}
+                data-source="pricing"
+                data-message={`Pricing: ${TABS.find((t) => t.key === tab)?.label}, ${p.name}`}
+              >
+                {COPY.get}
+              </a>
+            </article>
+          )
+        })}
+        <article className="pc cu">
+          <h3>{COPY.customTitle}</h3>
+          <p>{COPY.customLead}</p>
+          <ul>
+            {COPY.customPoints.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <a className="btn btn-s" href="#contact" data-quote data-service="other" data-source="pricing">
+            {COPY.customCta}
+          </a>
+        </article>
+      </div>
+      {anyConfirmed && PRICES_UPDATED && <p className="snote">Prices updated {PRICES_UPDATED}</p>}
+      <div className="how card">
+        <h3>{COPY.howTitle}</h3>
+        <ol className="stp">
+          {COPY.how.map(([b, s]) => (
+            <li key={b}>
+              <b>{b}</b>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

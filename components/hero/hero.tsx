@@ -36,7 +36,8 @@ export const Hero: React.FC = () => {
       <div className="nav wrap">
         <a className="brand" href="#home">
           <i />
-          Thriveni
+          <span className="bn-full">Thriveni Enterprise</span>
+          <span className="bn-short">Thriveni</span>
         </a>
         <nav className="pill" id="pill" aria-label="Main">
           <span className="ind" id="ind" />
@@ -47,10 +48,10 @@ export const Hero: React.FC = () => {
           <a href="#contact">Contact</a>
         </nav>
         <div className="nr">
-          <a className="btn btn-secondary btn-sm" href={PHONE_TEL}>
+          <a className="btn btn-s sm" href={PHONE_TEL}>
             Call us
           </a>
-          <a className="btn btn-primary btn-sm" href="#contact" data-quote data-service="other" data-source="header">
+          <a className="btn btn-p sm" href="#contact" data-quote data-service="other" data-source="header">
             Get a quote
           </a>
           <button className="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
@@ -75,10 +76,10 @@ export const Hero: React.FC = () => {
         </h1>
         <p className="sub">Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team. Tally accounting and websites too.</p>
         <div className="cta">
-          <a className="btn btn-primary" href="#contact" data-quote data-service="other" data-source="hero">
+          <a className="btn btn-p" href="#contact" data-quote data-service="other" data-source="hero">
             Get a free quote
           </a>
-          <a className="btn btn-secondary" href={WHATSAPP_HERO_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-s" href={WHATSAPP_HERO_URL} target="_blank" rel="noopener noreferrer">
             WhatsApp us
           </a>
         </div>

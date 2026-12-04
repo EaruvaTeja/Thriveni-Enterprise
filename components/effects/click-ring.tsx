@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
 const CW = 7 // grid cell, px
 const CH = 12
 const RING_MS = 420
-const RING_MAX = 200 // radius, px
+const RING_MAX_FALLBACK = 120
 const INK = '15, 29, 24'
 
 export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?: string }) {
@@ -28,6 +28,7 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
     let origin = { x: 0, y: 0 }
     let startedAt = 0
     let radius = -1 // -1 means no ring is showing
+    let ringMax = RING_MAX_FALLBACK // radius in px: 84 on phones up to 130 on desktop, as the final designs do
     let frame = 0
     let running = false
 
@@ -35,7 +36,7 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
       ctx.clearRect(0, 0, width, height)
       if (radius < 0) return
       const n = Math.max(10, Math.round(radius * 0.5))
-      ctx.fillStyle = `rgba(${INK}, ${(1 - Math.pow(radius / RING_MAX, 2.4)).toFixed(2)})`
+      ctx.fillStyle = `rgba(${INK}, ${Math.max(0, 1 - Math.pow(radius / ringMax, 2.4)).toFixed(2)})`
       for (let j = 0; j < n; j++) {
         const an = (j / n) * 6.2832
         const px = Math.round((origin.x + Math.cos(an) * radius) / CW) * CW
@@ -49,6 +50,7 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = canvas.clientWidth
       height = canvas.clientHeight
+      ringMax = Math.round(Math.min(130, Math.max(84, width * 0.13)))
       canvas.width = width * dpr
       canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -58,8 +60,8 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
     }
 
     const step = (now: number) => {
-      radius = Math.min(RING_MAX, ((now - startedAt) / RING_MS) * RING_MAX)
-      if (radius >= RING_MAX) {
+      radius = Math.min(ringMax, ((now - startedAt) / RING_MS) * ringMax)
+      if (radius >= ringMax) {
         radius = -1
         running = false
         paint()

@@ -1,304 +1,344 @@
 'use client'
 
-import React, { useState, useSyncExternalStore } from 'react'
+import React, { useRef, useState, useSyncExternalStore } from 'react'
 import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown } from '@/lib/estimate'
-import { solarConfig } from '@/content/solar'
-import { buttonVariants } from '@/components/ui/button'
-import { SolarRoof } from './calculator-roof'
+import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
-// The date does not change while the page is open, so nothing needs to be subscribed to.
+// T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
+// Plan 11.3: savings, the bill input and the government panel stay hidden until the client confirms the tariff
+// and the subsidy (content/solar.ts). Size, roof space and panels never depend on them.
+
 const noSubscribe = () => () => {}
+const IN = (n: number) => Math.round(n).toLocaleString('en-IN')
+const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n))
+const PANEL_TILES = 20
 
-// One result line with a leader: a small dot, a dashed line, then the figure (plan 6.1 and 11.1).
-function LeaderRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span aria-hidden="true" className="w-2 h-2 rounded-full border border-[var(--edge)] shrink-0" />
-      <span className="text-[var(--soft)] text-sm shrink-0">{label}</span>
-      <span aria-hidden="true" className="flex-1 min-w-4 border-b border-dashed border-[var(--edge)]" />
-      <span className="font-mono text-lg font-medium text-[var(--ink)] min-w-0 text-right leading-snug">{value}</span>
-    </div>
-  )
-}
+const RANGE = {
+  units: { min: 50, max: 2000, step: 10 },
+  bill: { min: 200, max: 20000, step: 100 },
+} as const
+
+const TICKS = {
+  units: [['50', '50'], ['500', '500'], ['1,000', '1k'], ['1,500', '1.5k'], ['2,000', '2k']],
+  bill: [['₹200', '₹200'], ['₹5,000', '₹5k'], ['₹10,000', '₹10k'], ['₹15,000', '₹15k'], ['₹20,000', '₹20k']],
+} as const
 
 export const CalculatorSection: React.FC = () => {
-  const [property, setProperty] = useState<'home' | 'business'>('home')
-  const [units, setUnits] = useState<number>(300)
-  const [bill, setBill] = useState<number>(1790)
+  const [who, setWho] = useState<'home' | 'business'>('home')
+  const [by, setBy] = useState<'units' | 'bill'>('units')
+  const [units, setUnits] = useState(300)
+  const [bill, setBill] = useState(1800)
   const [customKw, setCustomKw] = useState<number | null>(null)
-  // Typed text is a draft until the box is left or Enter is pressed. Applying each key at once
-  // would clamp 300 to the minimum on the first "3" (plan T6.1.2).
-  const [unitsDraft, setUnitsDraft] = useState<string | null>(null)
-  const [billDraft, setBillDraft] = useState<string | null>(null)
+  // Typed text is a draft until the box is left or Enter is pressed (T6.1.2): "3" on the way to "300" is not clamped to 50.
+  const [draft, setDraft] = useState<string | null>(null)
+  const [flash, setFlash] = useState(false)
+  const gvh = useRef<HTMLDivElement>(null)
 
-  // Plan 11.3: the subsidy date is checked with the visitor's own clock in the browser.
-  // The server render says hidden; the browser's answer comes after load, so no hydration error.
   const subsidyOpen = useSyncExternalStore(
     noSubscribe,
     () => subsidyStillShown(new Date(), solarConfig.subsidyExpiryDate),
     () => false,
   )
-
-  // Plan 11.3: savings need a confirmed tariff; the subsidy needs a confirmed subsidy and a date still in range.
   const showSavings = solarConfig.tariffVerified
   const showSubsidy = solarConfig.subsidyVerified && subsidyOpen
 
   if (!solarConfig.enabled) return null
 
-  // Handle unit slider or input changes
-  const handleUnitsChange = (val: number) => {
-    const u = Math.min(Math.max(val, 50), 2000)
-    setUnits(u)
-    setBill(Math.round(energy(u)))
-    setCustomKw(null) // Reset custom size on units change
-  }
+  const home = who === 'home'
+  const effectiveBy = showSavings ? by : 'units'
+  const u = effectiveBy === 'units' ? units : unitsFromBill(bill)
+  const sKw = suggestedKw(u)
+  const kw = customKw ?? sKw
+  const res = estimate(u, kw, who)
+  const panels = Math.round(kw * 2)
+  const before = roundDownTo10(energy(u))
+  const after = roundDownTo10(energy(Math.max(0, u - kw * 100)))
+  const month = Math.max(0, before - after)
 
-  // Handle bill input changes
-  const handleBillChange = (val: number) => {
-    const b = Math.min(Math.max(val, 200), 20000)
-    setBill(b)
-    setUnits(unitsFromBill(b))
-    setCustomKw(null) // Reset custom size on bill change
+  const r = RANGE[effectiveBy]
+  const value = effectiveBy === 'units' ? units : bill
+  const setValue = (n: number) => {
+    const v = clamp(n, r.min, r.max)
+    if (effectiveBy === 'units') setUnits(v)
+    else setBill(v)
+    setCustomKw(null)
   }
-
-  // Apply what was typed. Text that is not a number is dropped and the last good value stays.
-  const commitUnitsDraft = () => {
-    if (unitsDraft !== null) {
-      const n = parseInt(unitsDraft, 10)
-      if (!Number.isNaN(n)) handleUnitsChange(n)
+  const commit = () => {
+    if (draft !== null) {
+      const n = parseInt(draft.replace(/\D/g, ''), 10)
+      if (!Number.isNaN(n)) setValue(n)
     }
-    setUnitsDraft(null)
+    setDraft(null)
   }
 
-  const commitBillDraft = () => {
-    if (billDraft !== null) {
-      const n = parseInt(billDraft, 10)
-      if (!Number.isNaN(n)) handleBillChange(n)
-    }
-    setBillDraft(null)
+  const switchBy = (next: 'units' | 'bill') => {
+    if (next === by) return
+    if (next === 'bill') setBill(clamp(Math.round(energy(units) / 100) * 100 || 200, 200, 20000))
+    else setUnits(clamp(Math.round(unitsFromBill(bill) / 10) * 10, 50, 2000))
+    setBy(next)
+    setCustomKw(null)
+    setDraft(null)
   }
 
-  // Suggested and current sizes
-  const sKw = suggestedKw(units)
-  const currentKw = customKw !== null ? customKw : sKw
+  const step = (d: number) => setCustomKw(clamp(kw + d, 1, 10))
+  const slab = kw <= 1 ? 0 : kw <= 2 ? 1 : 2
+  // Plan 11.5: each note shows on its own conditions, so more than one can show together.
+  const notes: string[] = []
+  if (!showSavings && !home) notes.push(NOTES.business)
+  if (home && u <= 200) notes.push(NOTES.freePower)
+  if (u > 1000) notes.push(NOTES.larger)
+  if (home && showSubsidy) {
+    notes.push(`${NOTES.subsidyFootnote}${solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''}`)
+  }
 
-  // Calculate results
-  const res = estimate(units, currentKw, property)
-
-  const handleSizeAdjust = (direction: 'prev' | 'next') => {
-    setCustomKw((prev) => {
-      const current = prev !== null ? prev : sKw
-      const nextSize = direction === 'next' ? current + 0.5 : current - 0.5
-      return Math.min(Math.max(nextSize, 1), 10)
-    })
+  const goGov = () => {
+    setFlash(false)
+    requestAnimationFrame(() => setFlash(true))
   }
 
   return (
-    <section className="py-24 border-b border-[var(--line)] bg-[var(--bg)]" id="calculator">
-      <div className="max-w-[1360px] mx-auto px-[clamp(16px,4vw,40px)] grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-        {/* Left Input Box */}
-        <div className="border border-[var(--line)] rounded-2xl bg-[var(--white)] p-6 sm:p-8 shadow-sm flex flex-col">
-          <h2 className="font-bricolage text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-            How much solar does your roof need?
-          </h2>
-          <p className="font-instrument text-[var(--soft)] text-sm sm:text-base leading-relaxed mb-8">
-            Move the slider to match your electricity use.
+    <section id="calculator">
+      <div className="hd">
+        <div>
+          <h2>How much solar does your roof need?</h2>
+          <p className="lead">
+            {showSavings
+              ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
+              : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
-
-          {/* Property Type Toggle */}
-          <div className="grid grid-cols-2 gap-2 p-1 border border-[var(--line)] rounded-full bg-[var(--paper)] mb-8">
-            <button
-              type="button"
-              aria-pressed={property === 'home'}
-              onClick={() => setProperty('home')}
-              className={`py-2 rounded-full font-medium text-sm transition-all cursor-pointer ${
-                property === 'home'
-                  ? 'bg-[var(--ink)] text-[var(--white)]'
-                  : 'text-[var(--soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              Home
-            </button>
-            <button
-              type="button"
-              aria-pressed={property === 'business'}
-              onClick={() => setProperty('business')}
-              className={`py-2 rounded-full font-medium text-sm transition-all cursor-pointer ${
-                property === 'business'
-                  ? 'bg-[var(--ink)] text-[var(--white)]'
-                  : 'text-[var(--soft)] hover:text-[var(--ink)]'
-              }`}
-            >
-              Business
-            </button>
-          </div>
-
-          {/* Slabs / Input sliders: centred in the free height of the card */}
-          <div className="flex-1 flex flex-col">
-            <div className="my-auto space-y-6">
-            <div>
-              <div className="flex justify-between items-baseline mb-2.5">
-                <label htmlFor="units-input" className="font-medium text-sm text-[var(--ink)]">
-                  Monthly Electricity Used (Units)
-                </label>
-                <input
-                  id="units-input"
-                  type="number"
-                  min={50}
-                  max={2000}
-                  value={unitsDraft ?? units}
-                  onChange={(e) => setUnitsDraft(e.target.value)}
-                  onBlur={commitUnitsDraft}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') commitUnitsDraft()
-                  }}
-                  className="w-20 text-right px-2 py-1 rounded border border-[var(--line)] font-mono text-sm focus:outline-none focus:border-[var(--ink)]"
-                />
-              </div>
-              <input
-                type="range"
-                aria-label="Monthly electricity used, in units"
-                min="50"
-                max="2000"
-                step="10"
-                value={units}
-                onChange={(e) => handleUnitsChange(parseInt(e.target.value))}
-                className="w-full accent-[var(--ink)] h-1 cursor-pointer bg-[var(--line)] rounded-lg appearance-none"
-              />
-            </div>
-
-            {/* Plan 11.3: the bill input stays hidden until the tariff is verified */}
-            {solarConfig.tariffVerified && (
-              <div>
-                <div className="flex justify-between items-baseline mb-2.5">
-                  <label htmlFor="bill-input" className="font-medium text-sm text-[var(--ink)]">
-                    Monthly Electricity Bill (₹)
-                  </label>
-                  <input
-                    id="bill-input"
-                    type="number"
-                    min={200}
-                    max={20000}
-                    value={billDraft ?? bill}
-                    onChange={(e) => setBillDraft(e.target.value)}
-                    onBlur={commitBillDraft}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') commitBillDraft()
-                    }}
-                    className="w-24 text-right px-2 py-1 rounded border border-[var(--line)] font-mono text-sm focus:outline-none focus:border-[var(--ink)]"
-                  />
-                </div>
-                <input
-                  type="range"
-                  aria-label="Monthly electricity bill, in rupees"
-                  min="200"
-                  max="20000"
-                  step="100"
-                  value={bill}
-                  onChange={(e) => handleBillChange(parseInt(e.target.value))}
-                  className="w-full accent-[var(--ink)] h-1 cursor-pointer bg-[var(--line)] rounded-lg appearance-none"
-                />
-              </div>
-            )}
-
-            </div>
-
-            {/* Editable system size selection adjustment */}
-            <div className="pt-4 mt-auto border-t border-[var(--line)] flex justify-between items-center">
-              <div>
-                <p className="font-medium text-sm text-[var(--ink)]">Adjust System Size</p>
-                <p className="font-mono text-xs text-[var(--soft)]">Suggested size: {sKw} kW</p>
-              </div>
-              <div className="flex items-center gap-2 border border-[var(--line)] rounded-full p-1 bg-[var(--paper)]">
-                <button
-                  type="button"
-                  aria-label="Smaller system"
-                  onClick={() => handleSizeAdjust('prev')}
-                  disabled={currentKw <= 1}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--white)] border border-[var(--line)] hover:bg-[var(--line)] disabled:opacity-45 transition-colors font-semibold"
-                >
-                  −
-                </button>
-                <span className="font-mono text-sm px-2.5 min-w-[50px] text-center font-semibold whitespace-nowrap">
-                  {currentKw.toFixed(1)} kW
+        </div>
+      </div>
+      <div className="cg">
+        <div className="lc">
+          <div className="in card">
+            <div className="row2">
+              <div className="sgw">
+                <span className="sgc" aria-hidden="true">
+                  Who is it for
                 </span>
-                <button
-                  type="button"
-                  aria-label="Larger system"
-                  onClick={() => handleSizeAdjust('next')}
-                  disabled={currentKw >= 10}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--white)] border border-[var(--line)] hover:bg-[var(--line)] disabled:opacity-45 transition-colors font-semibold"
-                >
+                <div className="seg" role="group" aria-label="For">
+                  {(['home', 'business'] as const).map((v) => (
+                    <button key={v} type="button" aria-pressed={who === v} onClick={() => setWho(v)}>
+                      {v === 'home' ? 'Home' : 'Business'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {showSavings && (
+                <div className="sgw">
+                  <span className="sgc" aria-hidden="true">
+                    Enter as
+                  </span>
+                  <div className="seg" role="group" aria-label="Enter by">
+                    <button type="button" aria-pressed={by === 'units'} onClick={() => switchBy('units')}>
+                      Units
+                    </button>
+                    <button type="button" aria-pressed={by === 'bill'} onClick={() => switchBy('bill')}>
+                      Bill in ₹
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+            <label className="lbl" htmlFor="units-input" id="ll">
+              {effectiveBy === 'units' ? 'Monthly electricity used' : 'Monthly electricity bill'}
+            </label>
+            <div className="big">
+              <input
+                id="units-input"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={draft ?? IN(value)}
+                onChange={(e) => {
+                  const text = e.target.value.replace(/\D/g, '')
+                  setDraft(text)
+                  const n = parseInt(text, 10)
+                  if (!Number.isNaN(n) && n >= r.min && n <= r.max) {
+                    if (effectiveBy === 'units') setUnits(n)
+                    else setBill(n)
+                    setCustomKw(null)
+                  }
+                }}
+                onBlur={commit}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') commit()
+                }}
+              />
+              <span>{effectiveBy === 'units' ? 'units' : '₹ a month'}</span>
+            </div>
+            {effectiveBy === 'bill' && <p className="ub">That is about {IN(u)} units a month.</p>}
+            <input
+              id="rg"
+              type="range"
+              aria-label="Electricity use"
+              aria-describedby="ll"
+              min={r.min}
+              max={r.max}
+              step={r.step}
+              value={value}
+              style={{ ['--p' as string]: `${((value - r.min) / (r.max - r.min)) * 100}%` }}
+              onChange={(e) => {
+                setDraft(null)
+                setValue(parseInt(e.target.value, 10))
+              }}
+            />
+            <div className="tk" aria-hidden="true">
+              {TICKS[effectiveBy].map(([long, short]) => (
+                <span key={long}>
+                  <i className="lf">{long}</i>
+                  <i className="sf">{short}</i>
+                </span>
+              ))}
+            </div>
+            <div className="step">
+              <span>System size</span>
+              <div>
+                <button type="button" aria-label="Smaller system" disabled={kw <= 1} onClick={() => step(-0.5)}>
+                  &minus;
+                </button>
+                <span className="kwv" aria-live="polite">
+                  {kw.toFixed(1)} kW
+                </span>
+                <button type="button" aria-label="Larger system" disabled={kw >= 10} onClick={() => step(0.5)}>
                   +
                 </button>
               </div>
             </div>
+            <p className="sugg">Suggested size: {sKw} kW</p>
+            {customKw !== null && (
+              <button className="rst" type="button" onClick={() => setCustomKw(null)}>
+                Back to our suggestion
+              </button>
+            )}
           </div>
+
+          {showSubsidy && home && (
+            <div className={`gv${flash ? ' flash' : ''}`} id="gvh" ref={gvh} onAnimationEnd={() => setFlash(false)}>
+              <span className="bd">{GOV.badge}</span>
+              <h3>{GOV.title}</h3>
+              <div className="sl">
+                {GOV.slabs.map((slabItem, i) => (
+                  <div key={slabItem.label} className={i === slab ? 'on' : undefined}>
+                    <small>{slabItem.label}</small>
+                    <b>
+                      <i className="lf">{slabItem.long}</i>
+                      <i className="sf">{slabItem.short}</i>
+                    </b>
+                  </div>
+                ))}
+              </div>
+              <ul>
+                {GOV.points.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <div className="el">
+                {GOV.eligible.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <p>
+                {GOV.source}{' '}
+                <a href={GOV.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {GOV.sourceLabel}
+                </a>
+                .{solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''} {GOV.farmers}
+              </p>
+            </div>
+          )}
+          {showSubsidy && !home && (
+            <div className="gv" id="gvb">
+              <span className="bd">{GOV.businessBadge}</span>
+              <h3>{GOV.businessTitle}</h3>
+              <ul>
+                {GOV.businessPoints.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
-        {/* Right: results with leader lines (plan 11.1) */}
-        <div className="lg:pl-6 flex flex-col">
-          {/* The roof sits above the results on desktop and below them on phones (plan 11.1) */}
-          <div className="order-last lg:order-first mt-10 mb-10 lg:mt-0 lg:mb-12">
-            <SolarRoof kw={currentKw} />
+        <div className="rs card" id="res">
+          <h3>Suggested system</h3>
+          <div className="kwr">
+            <span className="kw">{kw.toFixed(1)}</span>
+            <span className="ku">kW</span>
           </div>
-          <h3 className="font-bricolage text-2xl font-bold tracking-tight mb-8">
-            Suggested solar solution
-          </h3>
-
-          <div className="space-y-6">
-            <LeaderRow label="Suggested system size" value={`${currentKw.toFixed(1)} kW`} />
-            <LeaderRow label="Roof space required" value={`about ${res.roofArea} sq ft`} />
-            {property === 'home' && showSavings && (
-              <LeaderRow
-                label="Estimated savings"
-                value={`about ₹${roundDownTo10(res.savingPerMonth).toLocaleString('en-IN')}/month`}
-              />
-            )}
-            {property === 'home' && showSubsidy && res.subsidyAmount > 0 && (
-              <LeaderRow label="Central government subsidy" value={`₹${res.subsidyAmount.toLocaleString('en-IN')}`} />
-            )}
+          <p className="sg">
+            about {panels} panels and {IN(res.roofArea)} sq ft of roof
+          </p>
+          <div className="tiles" aria-hidden="true">
+            {Array.from({ length: PANEL_TILES }, (_, i) => (
+              <i key={i} className={i < panels ? 'pn on' : 'pn'} />
+            ))}
           </div>
-
-          <div className="mt-8">
-            <a
-              href="#contact"
-              data-quote
-              data-service="solar"
-              data-source="calculator"
-              data-message={`Calculator: ${units} units a month, ${currentKw} kW.`}
-              className={buttonVariants({ className: 'w-full' })}
-            >
-              Get an exact quote
-            </a>
-          </div>
-
-          {/* Informational footnotes messages (plan 11.5) */}
-          <div className="mt-8 space-y-3 font-instrument text-xs text-[var(--soft)] leading-relaxed">
-            <p>
-              * Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.
+          {showSavings && home && (
+            <div className="df">
+              <div className="m">
+                <span>Energy charges now</span>
+                <b>about ₹{IN(before)}</b>
+              </div>
+              <div className="p">
+                <span>With solar</span>
+                <b>about ₹{IN(after)}</b>
+              </div>
+            </div>
+          )}
+          {showSavings && (
+            <p className="sv">
+              {home
+                ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.`
+                : NOTES.business}
             </p>
-            {property === 'home' && units <= 200 && (
-              <p className="p-3 bg-[#FCFDFB] border border-[var(--line)] rounded-xl text-[var(--soft)]">
-                If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.
-              </p>
-            )}
-            {property === 'business' && (
-              <p className="p-3 bg-[#FCFDFB] border border-[var(--line)] rounded-xl text-[var(--soft)]">
-                Business tariffs differ. We will work out your saving.
-              </p>
-            )}
-            {units > 1000 && (
-              <p className="p-3 bg-[#FCFDFB] border border-[var(--line)] rounded-xl text-[var(--soft)]">
-                For larger systems, talk to us.
-              </p>
-            )}
-            {property === 'home' && showSubsidy && solarConfig.subsidyCheckedOn && (
-              <p>
-                * For eligible homes, installed by a registered vendor with Indian-made (DCR) panels. Checked {solarConfig.subsidyCheckedOn}.
-              </p>
-            )}
-          </div>
+          )}
+          {showSubsidy && home && res.subsidyAmount > 0 && (
+            <div className="sb">
+              <span>Central subsidy for eligible homes</span>
+              <b>up to ₹{IN(res.subsidyAmount)}</b>
+            </div>
+          )}
+          {showSubsidy && home && (
+            <a className="gsgo" href="#gvh" onClick={goGov}>
+              See government support
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+          )}
+          {notes.map((t) => (
+            <p className="mg" key={t}>
+              {t}
+            </p>
+          ))}
+          <h4 className="how-sz-t">How we worked this out</h4>
+          <ul className="how-sz">
+            <li>
+              <span>Size</span>
+              <b>Units a month ÷ {solarConfig.unitsPerKwPerMonth}, in half-kW steps</b>
+            </li>
+            <li>
+              <span>Roof</span>
+              <b>{solarConfig.roofAreaPerKwSqFt} sq ft for each kW</b>
+            </li>
+            <li>
+              <span>Panels</span>
+              <b>2 for each kW</b>
+            </li>
+          </ul>
+          <a
+            className="btn btn-g"
+            id="cq"
+            href="#contact"
+            data-quote
+            data-service="solar"
+            data-source="calculator"
+            data-message={`Calculator: ${u} units a month, ${kw} kW.`}
+          >
+            Get an exact quote
+          </a>
+          <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 # PLAN.md: Thriveni Enterprise website
 
 **Version 3.0 (master plan), 29 November 2026.** Replaces version 2.1. Tasks are now split into small sub-tasks, and T1 to T7 are redone or repaired.
-Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
+Updated 4 December 2026 for the six final designs (T16). Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
 
 ## Contents
 
@@ -9,10 +9,31 @@ Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thriveni
 
 ---
 
+## T16 update (4 December 2026): final designs
+
+Teja replaced the look of the hero, footer, services, pricing, about and contact sections with six final files, now in `design/`: `hero.html`, `footer.html`, `services.html`, `pricing.html`, `about.html`, `contact.html`. **Where this block and an older section below disagree, this block wins.** Nobody edits those six files. The test in `tests/unit/design.test.ts` protects all six.
+
+| Plan section | What the final design changes |
+| --- | --- |
+| 9 Hero, 17 Footer | New hero buttons and brand name ("Thriveni Enterprise", "Thriveni" on small screens), new footer wordmark, "Contact us" link to `#contact`, Privacy Policy link to `/privacy`. The pixel compare uses the new files (limit 0.3%) |
+| 10 Services | "Start from what you want" (five lines, each opens a service) and "What we do" (tabs on wide screens, a list on screens up to 900 px). Each service shows what is included, who it suits and what it pairs with |
+| 11 Calculator | New layout with panels, kW stepper and a "How we worked this out" list. **Rules do not change:** savings, the bill input and the government panel stay hidden until `tariffVerified` and `subsidyVerified` (and the subsidy date) are true. All sums stay in `lib/estimate.ts` |
+| 12 Pricing | Topic buttons (a dropdown on phones) and one card per plan. A price shows only when `canShowPrice(plan)` is true, otherwise "Quote after a call". The sample prices and "Show sample prices" switch in `design/pricing.html` are **not shipped** |
+| 13 About | New About section with a "Who we are" quote, "What we help with", "From plan to finished work" (three pictures), "How we work" and a "Start here" band. Pictures are placeholders in `public/images/about-*.svg`. The wording is `[CONFIRM]` until Teja approves it |
+| 14 FAQ | Four topic groups (solar, building, pricing, working). Still hidden until at least four answers are `confirmed: true` |
+| 15 Contact | New contact section and form markup. Same lead stack: React Hook Form, zod, Turnstile, `/api/lead`, draft and quote prefill. Service pills on wide screens, a dropdown on phones. New optional "location" field |
+| 16 Floating buttons | A fixed Contact and WhatsApp pill on every screen (`components/floating`). Contact saves source `floating` |
+
+New code lives in `components/v4` (shared parts and `te4.css`, the stylesheet for the services, pricing, about and contact finals, scoped under `.te4`) and `components/floating`. Business text for these sections lives in `content/` (`services.ts`, `pricing.ts`, `about.ts`, `faq.ts`, `solar.ts`).
+
+Still needed from Teja: confirm the About wording, replace the About placeholder pictures with real photos, confirm prices, tariff, subsidy and FAQ answers so those parts switch on.
+
+---
+
 ## 0. How to use this file
 
 - This is the single source for **what** to build and **why**.
-- It lives at `Docs/PLAN.md`. The approved designs are already in the repo: `design/hero.html` and `design/footer.html`. **Nobody edits them.** An automatic test protects them (T1.2.1).
+- It lives at `Docs/PLAN.md`. The approved designs are already in the repo: the six files in `design/` (see the T16 update above). **Nobody edits them.** An automatic test protects them (T1.2.1).
 - **Order of authority:** section 7 fixes → design files (look and behaviour of hero and footer) → this plan (everything else). If something is still unclear, ask Teja.
 - `[CONFIRM]` marks a fact that Teja or the client must supply. **Never invent it. Never show the marker or a placeholder on the website.** Section 27 says what to do while it is missing.
 - To change a decision, edit this file in its own commit and note it in section 2.

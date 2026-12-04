@@ -1,4 +1,4 @@
-import { FOOTER_TAGLINE, PHONE_TEL } from '@/content/site'
+import { FOOTER_TAGLINE } from '@/content/site'
 import { ClickRing } from '@/components/effects/click-ring'
 import { AsciiWordmark } from './ascii-wordmark'
 import './footer.css'
@@ -18,16 +18,26 @@ export function SiteFooter() {
         <div className="ftop">
           <a className="brand" href="#home">
             <i />
-            Thriveni
+            <span className="bn-full">Thriveni Enterprise</span>
+            <span className="bn-short">Thriveni</span>
           </a>
           <p className="ftag">{FOOTER_TAGLINE}</p>
           <nav className="flinks" aria-label="Footer">
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
             <a href="#about">About</a>
-            <a href={PHONE_TEL}>Call us</a>
+            <a href="#contact">Contact us</a>
           </nav>
-          <span className="fcopy">&copy; {year} Thriveni</span>
+          <div className="fmeta">
+            <span className="fcopy">&copy; {year} Thriveni</span>
+            <a className="fpriv" href="/privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span>Privacy Policy</span>
+            </a>
+          </div>
         </div>
         <div className="fstage" id="stage">
           <AsciiWordmark label={label} />

@@ -10,11 +10,20 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 1 December 2026, by Claude (plan version 3.0) |
-| Current sub-task | T6.2.3 calculator balance (`task/T6.2.3-calculator-balance`, on top of `task/T10.1.5-record`). T10.1.5 is done (Teja's test: one row, one email). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
-| Next action | Teja merges in this order: (1) `task/T10.1.5-record` into Final-production, (2) `task/T6.2.3-calculator-balance` into Final-production. Then checks the calculator on the preview. Open for Teja: the empty space in Contact and Pricing (see open questions); the tariff and subsidy confirmations and prices from the client; the image question; footer compare at 320 px (6.14%). Next AI task is T11, only after Teja says so |
-| Task branch | `task/T6.2.3-calculator-balance` (latest) |
+| Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
+| Current sub-task | T16 final designs (`task/T16-final-designs`, pull request #33, waiting for Teja's preview check and merge). T10.1.5 is done (Teja's test: one row, one email). T6.2.3 and T10.1.5-record are merged (PRs #32 and #31). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
+| Next action | Teja opens the pull request `task/T16-final-designs` into `Final-production`, checks the Netlify preview (checklist in `Docs/DEVELOPER.md`, last section), then merges. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
+| Task branch | `task/T16-final-designs` |
 | Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
+
+---
+
+**Start the first AI session with this message** (after T0.1)
+
+```
+Follow AGENTS.md. Do sub-task T1.1.1 only.
+First tell me your plan, then wait for my OK.
+```
 
 ---
 
@@ -48,6 +57,21 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 4 December 2026: T16 audit, tests and docs
+
+- Calculator wording moved to `content/solar.ts`; the registered-vendor, DCR and "Checked" footnote is back. New tests: `tests/unit/final-content.test.ts`, `tests/e2e/final-designs.spec.ts`; `tests/unit/design.test.ts` now guards all six design files.
+- One line added to `tests/visual/hero.spec.ts`: the final hero design has its own Contact and WhatsApp pill, so the compare hides it on the design side too (the built pill is already hidden by `data-added`). With the pill visible on both sides the hero matched at 0.00 / 0.00 / 0.00 / 0.11%.
+- Docs updated: `AGENTS.md`, `README.md`, `Docs/PLAN.md` (T16 update block), `Docs/CHECKS.md`, `Docs/DEVELOPER.md`, `Docs/PROGRESS.md`. There are no HTML files in `Docs/`; the HTML files are the six in `design/`.
+- Final-production moved on (PRs #31 and #32: T10.1.5 record, T6.2.3 calculator balance). Merged into this branch on 4 December; the T6.2.3 layout change was for the old calculator, which T16 replaces, so the new calculator was kept.
+
+### 3 December 2026: T16 final designs
+
+- Teja's six finals are ported in one branch, `task/T16-final-designs`, from `Final-production` 6c35aaf. All styles of the four section finals live in `components/v4/te4.css`, scoped under `.te4` (wrapper in `components/sections/sections.tsx`); edit that file directly. Hero and footer keep their own CSS (`components/hero/hero.css`, `components/footer/footer.css`).
+- Hero and footer designs were replaced with Teja's approval: `design/hero.html`, `design/footer.html` and the two fingerprints in `tests/unit/design.test.ts` changed together. Floating WhatsApp and Contact pill: `components/floating/` (marked `data-added` so the footer compare ignores it).
+- Page titles inside the single page are `h2`; the hero keeps the only `h1`.
+- Hidden until the client confirms: prices, calculator savings and subsidy, FAQ (all in `content/`). Flip `confirmed: true` per FAQ answer; set `tariffVerified` / `subsidyVerified` in `content/solar.ts`; fill price, `gst` and `confirmed` per plan in `content/pricing.ts`.
+- About pictures are SVG drawings in `public/images/about-*.svg`; replace by photos with the same file names or change `content/about.ts`.
 
 ### 1 December 2026: T6.2.3 calculator balance
 

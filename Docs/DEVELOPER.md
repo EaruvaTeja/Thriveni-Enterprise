@@ -653,3 +653,26 @@ Do it after launch, when work is quiet. Two things can change:
 | A key was committed or pasted somewhere | **Replace the key at once** in the script and Netlify. Deleting the file is not enough |
 
 When asking an AI for help, send the error text and a screenshot, with names, phone numbers, keys and addresses hidden.
+
+---
+
+## After T16: checking the final designs on the Netlify preview
+
+Branch `task/T16-final-designs` holds the six final designs. Where to change what:
+
+| To change | Edit |
+| --- | --- |
+| Text of Services, Prices, About, FAQ, calculator notes | `content/services.ts`, `content/pricing.ts`, `content/about.ts`, `content/faq.ts`, `content/solar.ts` |
+| Look of Services, Calculator, Prices, About, Contact | `components/v4/te4.css` (scoped under `.te4`) |
+| Look of the hero and the footer | `components/hero/hero.css`, `components/footer/footer.css` |
+| The Contact and WhatsApp buttons | `components/floating/` |
+| The files in `design/` | Never. They are Teja's approved finals and a test guards them |
+
+On the preview, check at phone width and laptop width:
+
+- [ ] The hero and footer look like the design files; the footer "Contact us" and "Privacy Policy" links work
+- [ ] Services: each "Start from what you want" line opens its service; "Ask about this" fills the form
+- [ ] Calculator: type a number of units, press Enter or click away; the kW and panels change. No savings, bill input or government panel yet (they are hidden until confirmed)
+- [ ] Prices: every plan says "Quote after a call"; the topic dropdown works on a phone
+- [ ] Contact: send one test enquiry with fake data ("Test Person", 9000000000, test@example.com); one row, one email
+- [ ] The floating Contact and WhatsApp buttons stay on screen and do not cover the form's Send button

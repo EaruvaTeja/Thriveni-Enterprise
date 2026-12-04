@@ -16,6 +16,7 @@ import type { WorkPhoto } from '@/content/work'
 import { ReviewList } from '@/components/sections/reviews'
 import type { Review } from '@/content/reviews'
 import { FaqList } from '@/components/sections/faq'
+import '@/components/v4/te4.css'
 import type { FaqItem } from '@/content/faq'
 
 // Plain placeholder boxes, to show the Work grid and lightbox behaviour. Not photos.
@@ -44,8 +45,8 @@ const REVIEW_SAMPLES: Review[] = [
 const FAQ_SAMPLES: FaqItem[] = [
   { id: 'f1', group: 'solar', question: 'Sample question one?', answer: 'Sample answer one, for layout only.', confirmed: true },
   { id: 'f2', group: 'solar', question: 'Sample question two?', answer: 'Sample answer two, for layout only.', confirmed: true },
-  { id: 'f3', group: 'general', question: 'Sample question three?', answer: 'Sample answer three, for layout only.', confirmed: true },
-  { id: 'f4', group: 'general', question: 'Sample question four?', answer: 'Sample answer four, for layout only.', confirmed: true },
+  { id: 'f3', group: 'working', question: 'Sample question three?', answer: 'Sample answer three, for layout only.', confirmed: true },
+  { id: 'f4', group: 'working', question: 'Sample question four?', answer: 'Sample answer four, for layout only.', confirmed: true },
 ]
 
 export default function StyleguidePage() {
@@ -162,7 +163,11 @@ export default function StyleguidePage() {
       </Section>
 
       <Section tone="bg" title="FAQ layout (sample)" subtitle="Sample text, not answers. The live FAQ stays hidden until four answers are confirmed.">
-        <FaqList items={FAQ_SAMPLES} />
+        <div className="te4">
+          <div className="frame">
+            <FaqList items={FAQ_SAMPLES} />
+          </div>
+        </div>
       </Section>
 
       <Section tone="bg" title="Quote Sheet (sample)" subtitle="Sample figures to check the layout only. These are not prices.">

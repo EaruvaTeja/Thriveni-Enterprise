@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#EBEEE8; --ink:#0F1D18; --soft:#47564F; --line:rgba(15,29,24,.14); --white:#FDFEFB; --green:#62CE8F; --sun:#EFCB84; --blue:#6AA6FF; --edge:#4B6358;
+  --bg:#EBEEE8; --ink:#0F1D18; --soft:#47564F; --line:rgba(15,29,24,.14); --white:#FDFEFB; --green:#62CE8F; --sun:#EFCB84; --blue:#6AA6FF; --edge:#4B6358; --hot:#1F7A4A;
   --display:'Bricolage Grotesque','Arial Narrow',system-ui,sans-serif;
   --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; --ease:cubic-bezier(.2,.8,.2,1);
@@ -17,13 +17,14 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased}
 ::selection{background:#BFEBCF;color:var(--ink)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
 
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line)}
 .mapbox{position:absolute;inset:0;z-index:-2;animation:fadein 1.6s ease both}
 #map{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 18%,#000 46%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 18%,#000 46%)}
 .cut{position:absolute;background:var(--bg)}
@@ -42,11 +43,15 @@ button{font:inherit;color:inherit}
 
 /* nav */
 .nav{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:76px;border-bottom:1px solid var(--line);background:rgba(235,238,232,.82)}
-.brand{font:700 1.5rem var(--display);letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
-.brand i{width:2px;height:26px;background:repeating-linear-gradient(180deg,var(--green) 0 5px,transparent 5px 8px)}
+.brand{font:700 1.5rem/1.1 var(--display);letter-spacing:-.04em;display:flex;align-items:center;gap:10px;transform-origin:left center;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.brand i{width:2px;height:38px;background:repeating-linear-gradient(180deg,var(--green) 0 5px,transparent 5px 8px)}
+.brand:active{transform:scale(.97)}
+@keyframes dash{to{background-position:0 8px}}
+@media (hover:hover){.brand:hover i{animation:dash .55s linear infinite}}
 .pill{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(253,254,251,.7);position:relative}
 .pill a{padding:8px 16px;border-radius:999px;font-weight:500;font-size:.95rem;color:var(--soft);transition:color .2s,transform .12s}
-.pill a:hover,.pill a:focus-visible{color:var(--ink)}.pill a:active{transform:scale(.95)}
+.pill a:focus-visible{color:var(--ink)}
+@media (hover:hover){.pill a:hover{color:var(--ink)}}.pill a:active{transform:scale(.95)}
 .ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--white);box-shadow:0 0 0 1px var(--line),0 2px 6px -2px rgba(15,29,24,.25);opacity:0;transition:transform .35s var(--ease),width .35s var(--ease),opacity .2s;pointer-events:none}
 .pill a{z-index:1}
 .nr{justify-self:end;display:flex;gap:8px;align-items:center}
@@ -55,7 +60,10 @@ button{font:inherit;color:inherit}
 .burger[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
 .burger[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 .sheet{position:absolute;z-index:6;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);top:84px;padding:8px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -16px rgba(15,29,24,.35);display:none}
-.sheet.open{display:block}.sheet a{display:block;padding:14px 16px;border-radius:10px;font-weight:500}.sheet a:hover{background:var(--bg)}
+.sheet.open{display:block}
+@media (min-width:901px){.sheet{display:none!important}}
+.sheet a{display:block;padding:14px 16px;border-radius:10px;font-weight:500}
+@media (hover:hover){.sheet a:hover{background:var(--bg)}}
 .btn,.tab,.pill a{position:relative;overflow:hidden}
 .rp{position:absolute;border-radius:50%;background:rgba(98,206,143,.5);transform:scale(0);animation:rp .65s var(--ease) forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(1);opacity:0}}
@@ -82,15 +90,16 @@ button{font:inherit;color:inherit}
 #house.nomo .in{animation:none!important}
 @keyframes bob{50%{transform:translateY(-7px)}}
 
-/* buttons: Next.js pill geometry, Claude-style quiet press */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;font:500 1rem/1 var(--body);
-  border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .12s}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--ink);color:var(--white)}
-.btn-primary:hover{background:#2B3B34}
-.btn-secondary{background:var(--white);color:var(--ink);border-color:var(--line)}
-.btn-secondary:hover{background:#F4F6F1;border-color:rgba(15,29,24,.38)}
-.btn-sm{height:40px;padding:0 18px;font-size:.95rem}
+/* buttons: same theme as the services page (.btn-p primary, .btn-s secondary, .sm small) */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:600 .98rem/1 var(--body);letter-spacing:-.005em;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s,transform .15s var(--ease)}
+.btn:active{transform:scale(.975)}.btn.sm{height:44px;padding:0 20px;font-size:.95rem}
+.btn-p{color:var(--white);background:linear-gradient(180deg,#243A31 0%,var(--ink) 100%);box-shadow:inset 0 1px 0 rgba(253,254,251,.14),0 14px 26px -16px rgba(15,29,24,.85)}
+.btn-s{color:var(--ink);background:linear-gradient(180deg,var(--white) 0%,#F2F5EF 100%);border-color:rgba(15,29,24,.16);box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(15,29,24,.55)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){
+  .btn-p:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(253,254,251,.18),0 18px 30px -16px rgba(15,29,24,.9)}
+  .btn-s:hover{transform:translateY(-1px);border-color:rgba(15,29,24,.34);box-shadow:inset 0 1px 0 #fff,0 16px 26px -18px rgba(15,29,24,.6)}
+}
 
 /* copy */
 .main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(28px,6vh,72px);padding-bottom:clamp(96px,14vh,130px)}
@@ -102,7 +111,7 @@ h1 span{display:block}
 .cmd code{flex:1;min-width:0;padding:13px 16px;font:400 .92rem/1.2 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmd code b{color:var(--soft);font-weight:400}
 .cmd button{border:0;border-left:1px solid var(--line);background:rgba(15,29,24,.04);padding:0 20px;cursor:pointer;font-weight:500;transition:background .15s}
-.cmd button:hover{background:rgba(15,29,24,.1)}
+@media (hover:hover){.cmd button:hover{background:rgba(15,29,24,.1)}}
 
 .hero{touch-action:pan-y}
 .stagebox{position:absolute;top:92px;right:0;width:56%;bottom:150px;pointer-events:auto}
@@ -120,9 +129,10 @@ h1 span{display:block}
 .mo b::before,.mo b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px}
 .mo b::before{background:var(--green)}
 .mo b::after{background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.mo:hover b::after,.mo:focus-visible b::after{transform:scaleX(1)}
+@media (hover:hover){.mo:hover b::after{transform:scaleX(1)}}
+.mo:focus-visible b::after{transform:scaleX(1)}
 .mo:active b{transform:translateY(1px)}
-.tab:hover{background:#F4F6F1;border-color:rgba(15,29,24,.38)}
+@media (hover:hover){.tab:hover{background:#F4F6F1;border-color:rgba(15,29,24,.38)}}
 .tab:active{transform:scale(.97)}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .tab[aria-pressed=true]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
@@ -147,9 +157,50 @@ h1 span{display:block}
   .main{padding-bottom:8px}
   .steps{position:relative}.steps ol{column-gap:10px}.steps span{font-size:.76rem}
 }
-@media (max-width:600px){.nr .btn-secondary{display:none}}
-@media (max-width:420px){.btn:not(.btn-sm){flex:1}}
+@media (max-width:600px){.nr .btn-s{display:none}h1{font-size:clamp(2.9rem,13.5vw,3.6rem)}}
+@media (max-width:360px){.nav{gap:8px}.brand{font-size:1.25rem}}
+@media (max-width:420px){.btn:not(.sm){flex:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* brand name: full name on screens wider than 600px, "Thriveni" only on phones */
+.bn-short{display:none}
+@media (max-width:600px){.bn-full{display:none}.bn-short{display:inline}}
+/* ===== FLOATING BUTTONS (WhatsApp + Contact us): one block, used in the hero and in the footer ===== */
+.fc{position:fixed;z-index:60;right:max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px));bottom:calc(13px + env(safe-area-inset-bottom,0px));
+  display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(253,254,251,.86);border:1px solid var(--line);
+  box-shadow:0 18px 40px -22px rgba(15,29,24,.5),0 2px 8px -4px rgba(15,29,24,.15);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  animation:fc-in .8s var(--ease) .4s backwards}
+@keyframes fc-in{from{opacity:0;transform:translateY(16px)}}
+.fc-item{position:relative;width:46px;height:46px}
+.fc-btn{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  color:var(--fc-fg);background:var(--fc-bg);border:1px solid var(--fc-bd);text-decoration:none;
+  box-shadow:0 6px 14px -8px rgba(15,29,24,.6);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .3s,border-color .3s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fc-btn svg{width:21px;height:21px;position:relative;z-index:1;transition:transform .45s var(--ease)}
+.fc-wa{--fc-bg:var(--green);--fc-fg:var(--ink);--fc-bd:transparent}
+.fc-chat{--fc-bg:var(--ink);--fc-fg:var(--white);--fc-bd:var(--ink)}
+.fc-btn:active{transform:scale(.92);transition-duration:.12s}
+.fc-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fc-rp{position:absolute;border-radius:50%;transform:scale(0);animation:fc-rp .6s var(--ease) forwards;pointer-events:none}
+.fc-wa .fc-rp{background:rgba(253,254,251,.5)}
+.fc-chat .fc-rp{background:rgba(98,206,143,.5)}
+@keyframes fc-rp{to{transform:scale(1);opacity:0}}
+.fc-ping{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--green);opacity:0;pointer-events:none;
+  animation:fc-ping 2.8s var(--ease) 1.2s 3}
+@keyframes fc-ping{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.6);opacity:0}}
+.fc-tip{position:absolute;right:0;bottom:calc(100% + 14px);padding:7px 13px;border-radius:999px;background:var(--ink);color:var(--white);
+  font:500 13px/1 var(--body);white-space:nowrap;opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .25s,transform .35s var(--ease)}
+@media (hover:hover){
+  .fc-item:hover .fc-btn{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 26px -12px rgba(15,29,24,.6)}
+  .fc-wa:hover{--fc-bg:#7ED9A4}
+  .fc-chat:hover{--fc-bg:var(--hot);--fc-bd:var(--hot)}
+  .fc-item:hover .fc-btn svg{transform:scale(1.08)}
+  .fc-wa:hover svg{transform:rotate(-8deg) scale(1.08)}
+  .fc-item:hover .fc-tip{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc *{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -158,22 +209,22 @@ h1 span{display:block}
   <canvas id="ascii" aria-hidden="true"></canvas>
 
   <div class="nav wrap">
-    <a class="brand" href="#home"><i></i>Thriveni</a>
-    <nav class="pill" id="pill" aria-label="Main"><span class="ind" id="ind"></span><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#home"><i></i><span class="bn-full">Thriveni Enterprise</span><span class="bn-short">Thriveni</span></a>
+    <nav class="pill" id="pill" aria-label="Main"><span class="ind" id="ind"></span><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <div class="nr">
-      <a class="btn btn-secondary btn-sm" href="tel:+919704618853">Call us</a>
-      <a class="btn btn-primary btn-sm" href="#contact">Get a quote</a>
+      <a class="btn btn-s sm" href="tel:+919704618853">Call us</a>
+      <a class="btn btn-p sm" href="#contact">Get a quote</a>
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
     </div>
   </div>
-  <div class="sheet" id="sheet"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="sheet" id="sheet"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 
   <div class="main wrap">
     <h1><span>Build well.</span><span>Use the sun.</span></h1>
     <p class="sub">Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team. Tally accounting and websites too.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#contact">Get a free quote</a>
-      <a class="btn btn-secondary" href="#whatsapp">WhatsApp us</a>
+      <a class="btn btn-p" href="#contact">Get a free quote</a>
+      <a class="btn btn-s" href="https://wa.me/919704618853" target="_blank" rel="noopener">WhatsApp us</a>
     </div>
     <div class="cmd"><code><b>$</b> call +91 97046 18853</code><button id="copy" type="button">Copy</button></div>
   </div>
@@ -195,6 +246,31 @@ h1 span{display:block}
   </div>
 </header>
 
+
+<!-- =====================================================================
+     FLOATING BUTTONS: WhatsApp and enquiry
+     ---------------------------------------------------------------------
+     Put this block on every page of the site (home, services, about and
+     footer). A page that has both the hero and the footer is fine: the
+     script keeps only the last copy, so one pill is shown.
+     - WhatsApp: change the number and the prefilled message in its link.
+     - Enquiry button: opens the enquiry form page (contact.html).
+     ===================================================================== -->
+<div class="fc" role="group" aria-label="Quick links">
+  <div class="fc-item">
+    <a class="fc-btn fc-chat" href="contact.html#contact" aria-label="Contact us: open the enquiry form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+    </a>
+    <span class="fc-tip" aria-hidden="true">Contact us</span>
+  </div>
+  <div class="fc-item">
+    <span class="fc-ping" aria-hidden="true"></span>
+    <a class="fc-btn fc-wa" href="https://wa.me/919704618853?text=Hi%20Thriveni%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+    <span class="fc-tip" aria-hidden="true">WhatsApp us</span>
+  </div>
+</div>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
@@ -298,7 +374,7 @@ h1 span{display:block}
   $('#map').innerHTML='<defs><filter id="pc" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs><g filter="url(#pc)">'+contours()+'</g>';
 
   /* ---------- click effect: a ring of dark characters ---------- */
-  var cv=$('#ascii'),cx=cv.getContext('2d'),CW=7,CH=12,W,H,rr=-1,rcx=0,rcy=0,sb=$('#stagebox');
+  var cv=$('#ascii'),cx=cv.getContext('2d'),CW=7,CH=12,W,H,rr=-1,rcx=0,rcy=0,MAXR=130,sb=$('#stagebox');
   var CT=$('#cuts');
   function rel0(el){var h=hero.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}}
   function place(){var r=rel0(sb);ER.style.left=r.x+'px';ER.style.top=r.y+'px';ER.style.width=r.w+'px';ER.style.height=r.h+'px';placeMotion()}
@@ -311,19 +387,20 @@ h1 span{display:block}
     html+='<i class="cut" style="left:'+(r.x-P)+'px;top:'+(r.y-P)+'px;width:'+(r.w+2*P)+'px;height:'+(r.h+2*P)+'px;border-radius:'+(br>=20?'999px':(br+P)+'px')+'"></i>'});CT.innerHTML=html}
   function layout(){
     var dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    MAXR=Math.round(Math.min(130,Math.max(84,W*.13)));/* ring size, same rule as the footer */
     cx.font='500 11px "IBM Plex Mono",monospace';cx.textBaseline='top';place();cuts();paint();
   }
   var GC='15,29,24';
   function paint(){
     cx.clearRect(0,0,W,H);if(rr<0)return;
-    var n=Math.max(10,Math.round(rr*.5));cx.fillStyle='rgba('+GC+','+(1-Math.pow(rr/200,2.4)).toFixed(2)+')';
+    var n=Math.max(10,Math.round(rr*.5));cx.fillStyle='rgba('+GC+','+Math.max(0,1-Math.pow(rr/MAXR,2.4)).toFixed(2)+')';
     for(var j=0;j<n;j++){var an=j/n*6.2832,px=Math.round((rcx+Math.cos(an)*rr)/CW)*CW,py=Math.round((rcy+Math.sin(an)*rr)/CH)*CH;cx.fillText('+',px,py);cx.fillText('+',px+.5,py)}
   }
   hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,.ly')||reduce)return;var h=hero.getBoundingClientRect(),running=rr>=0;rcx=e.clientX-h.left;rcy=e.clientY-h.top;rr=0;
-    if(!running)(function go(){rr+=8;paint();if(rr<200)requestAnimationFrame(go);else{rr=-1;paint()}})()});
+    if(!running)(function go(){rr+=MAXR/25;paint();if(rr<MAXR)requestAnimationFrame(go);else{rr=-1;paint()}})()});
   addEventListener('resize',layout);
-  layout();if(document.fonts)document.fonts.ready.then(layout);
-  if(window.ResizeObserver){var ro=new ResizeObserver(function(){place();cuts()});ro.observe(hero);ro.observe(sb)}
+  layout();if(document.fonts){document.fonts.ready.then(layout);document.fonts.load('500 12px "IBM Plex Mono"').then(layout)}
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){if(cv.clientWidth!==W||cv.clientHeight!==H)layout();else{place();cuts()}});ro.observe(hero);ro.observe(sb)}
 
   /* ---------- nav: sliding pill indicator, burger, click ripple ---------- */
   var pill=$('#pill'),ind=$('#ind'),bg=$('#burger'),sh=$('#sheet');
@@ -334,14 +411,17 @@ h1 span{display:block}
   function sheet(on){sh.classList.toggle('open',on);bg.setAttribute('aria-expanded',on)}
   bg.addEventListener('click',function(){sheet(!sh.classList.contains('open'))});
   sh.addEventListener('click',function(){sheet(false)});addEventListener('keydown',function(e){if(e.key==='Escape')sheet(false)});
+  document.addEventListener('pointerdown',function(e){if(sh.classList.contains('open')&&!e.target.closest('#sheet,#burger'))sheet(false)});
   document.addEventListener('pointerdown',function(e){var t=e.target.closest('.btn,.tab,.pill a');if(!t)return;
     var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rp';
     d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';t.appendChild(d);setTimeout(function(){d.remove()},650)});
 
-  /* copy phone */
-  $('#copy').addEventListener('click',function(){var b=this;
-    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
-    if(navigator.clipboard)navigator.clipboard.writeText('+91 97046 18853').then(done,done);else done()});
+  /* copy phone: clipboard API when available, otherwise a hidden textarea */
+  var copyBtn=$('#copy'),copyT=0,PHONE='+91 97046 18853';
+  function copyDone(ok){copyBtn.textContent=ok?'Copied':'Failed';clearTimeout(copyT);copyT=setTimeout(function(){copyBtn.textContent='Copy'},1600)}
+  function copyFallback(){var ta=document.createElement('textarea');ta.value=PHONE;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,PHONE.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();copyDone(ok)}
+  copyBtn.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(PHONE).then(function(){copyDone(true)},copyFallback);else copyFallback()});
 
   /* how a job works: the green line walks through the four steps; Pause stops it */
   var strip=$('#steps'),track=strip.querySelector('.track'),li=[].slice.call(strip.querySelectorAll('li')),step=0,held=false;
@@ -350,6 +430,23 @@ h1 span{display:block}
   li.forEach(function(l,n){l.addEventListener('pointerenter',function(){held=true;go(n)});l.addEventListener('pointerleave',function(){held=false})});
   go(0);addEventListener('resize',function(){go(step)});if(document.fonts)document.fonts.ready.then(function(){go(step)});
   setInterval(function(){if(mo&&!held&&!document.hidden)go((step+1)%4)},2600);
+})();
+</script>
+<script>
+/* floating buttons: keep only the last copy on the page, then add the click ripple */
+(function(){
+  var pills=document.querySelectorAll('.fc');
+  for(var i=0;i<pills.length-1;i++)pills[i].parentNode.removeChild(pills[i]);
+  var fc=document.querySelector('.fc');
+  if(!fc)return;
+  [].forEach.call(fc.querySelectorAll('.fc-btn'),function(btn){
+    btn.addEventListener('pointerdown',function(e){
+      var r=btn.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');
+      d.className='fc-rp';
+      d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+      btn.appendChild(d);setTimeout(function(){d.remove()},650);
+    });
+  });
 })();
 </script>
 </body>

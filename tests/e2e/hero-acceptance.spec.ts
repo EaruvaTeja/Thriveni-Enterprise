@@ -26,7 +26,7 @@ test('the keyboard can reach the tabs, Pause, the links and Copy', async ({ page
     })
     reached.push(label)
   }
-  for (const want of ['Get a quote', 'Solar', 'Accounts', 'Pause', 'Copy']) {
+  for (const want of ['Get a quote', 'Solar', 'Accounts', 'motion', 'copy']) {
     expect(reached.some((r) => r.includes(want)), `keyboard reaches "${want}"`).toBe(true)
   }
 })

@@ -11,3 +11,41 @@ export const solarConfig = {
   // Date the subsidy figures were last checked (shown with the subsidy line, plan 11.5).
   subsidyCheckedOn: null as string | null,
 }
+
+// ---- T16: wording of the calculator that makes a claim (final design, design/pricing.html). ----
+// Shown only through the flags above: the government panel when subsidyVerified, savings when tariffVerified.
+export const SOLAR_NOTES = {
+  freePower: 'If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.',
+  larger: 'For larger systems, talk to us.',
+  business: 'Business tariffs differ. We will work out your saving with you.',
+  subsidyFootnote: '* For eligible homes, installed by a registered vendor with Indian-made (DCR) panels.',
+  estimateOnly: 'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
+  estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
+} as const
+
+export const SOLAR_GOV = {
+  badge: 'Government support',
+  title: 'Your government gives you money to go solar',
+  slabs: [
+    { label: '1 kW', long: '₹30,000', short: '₹30k' },
+    { label: '2 kW', long: '₹60,000', short: '₹60k' },
+    { label: '3 kW and above', long: '₹78,000', short: '₹78k' },
+  ],
+  points: [
+    'Up to 300 units of free electricity a month from your own roof',
+    'Low-interest loans, around 7%, with no collateral, for systems up to 3 kW',
+    'We help with the application, approval and net metering',
+  ],
+  eligible: ['You own the house', 'Valid electricity connection', 'No other solar subsidy'],
+  source: 'This is the central PM Surya Ghar: Muft Bijli Yojana. Amounts can change, so check',
+  sourceUrl: 'https://pmsuryaghar.gov.in',
+  sourceLabel: 'pmsuryaghar.gov.in',
+  farmers: 'Farmers can look at PM-KUSUM for solar pumps.',
+  businessBadge: 'For businesses',
+  businessTitle: 'The home subsidy does not cover business roofs',
+  businessPoints: [
+    'Net metering can still bring your bill down',
+    'We size the system to your sanctioned load and your roof',
+    'We work out the best option for your site and put it in writing',
+  ],
+} as const

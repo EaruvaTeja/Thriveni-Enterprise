@@ -1,71 +1,76 @@
 import { expect, test } from '@playwright/test'
 
-// T5.1.2 (plan 10): drawings. Phones: every row has its own drawing. Desktop: one sticky drawing
-// shows the layer in view.
+// T11 (design/services.html): "Start from what you want" and "What we do". Wide screens show tabs and one
+// detail panel; phones show a list that opens the detail under the chosen row. See prices, Ask about this
+// and the calculator link keep their jobs.
 
-test('on a phone every service row has its own visible drawing', async ({ page }) => {
+test.use({ viewport: { width: 1440, height: 900 } })
+
+test('Start from what you want: five lines and "Something else?"', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(page.locator('#start .gb')).toHaveCount(6)
+  await expect(page.locator('#start').getByText('I want a lower power bill')).toBeVisible()
+})
+
+test('picking a line opens that service in What we do', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.locator('#start').getByRole('button', { name: /My books and GST/ }).click()
+  await expect(page.locator('#t-accounts')).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#dp h3')).toHaveText('Accounts')
+  await expect(page.locator('#dp')).toContainText('GST filing')
+})
+
+test('desktop: tabs switch the one panel, and the arrow keys move between tabs', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(page.locator('#rail [role="tab"]')).toHaveCount(5)
+  await expect(page.locator('#dp h3')).toHaveText('Solar')
+  await page.locator('#t-websites').click()
+  await expect(page.locator('#dp h3')).toHaveText('Websites')
+  await expect(page.locator('#dp')).toHaveCount(1)
+  await page.locator('#t-websites').focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('#t-solar')).toHaveAttribute('aria-selected', 'true')
+})
+
+test('phone: a list; the open service shows its detail under its own row', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/', { waitUntil: 'networkidle' })
-  const rows = page.locator('.service-row-obs')
+  const rows = page.locator('#rail .rb')
   await expect(rows).toHaveCount(5)
-  for (let i = 0; i < 5; i++) {
-    const drawing = rows.nth(i).locator('svg.svc-drawing')
-    await drawing.scrollIntoViewIfNeeded()
-    await expect(drawing).toBeVisible()
-    const box = await drawing.boundingBox()
-    expect(box?.width ?? 0).toBeGreaterThan(120)
-  }
+  await rows.nth(2).click()
+  await expect(rows.nth(2)).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#dp h3')).toHaveText('Drawings')
+  const row = await rows.nth(2).boundingBox()
+  const panel = await page.locator('#dp').boundingBox()
+  expect(row && panel && panel.y > row.y).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false)
 })
-
-test('on desktop one sticky drawing is shown, the one for the row in view', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/', { waitUntil: 'networkidle' })
-  await page.locator('#service-websites').scrollIntoViewIfNeeded()
-  await page.locator('#service-websites').hover()
-  await page.waitForTimeout(900)
-  const shown = page.locator('#services .hidden.md\\:block svg.svc-drawing')
-  await expect(shown).toHaveCount(5)
-  const visibleCount = await page.locator('#services .hidden.md\\:block > div > div').evaluateAll(
-    (nodes) => nodes.filter((n) => getComputedStyle(n).opacity === '1').length,
-  )
-  expect(visibleCount).toBe(1)
-})
-
-// T5.1.3 (plan 10): rows and links.
 
 test('See prices opens the matching pricing tab', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.locator('#service-websites a', { hasText: 'See prices' }).click()
-  await expect(page.getByRole('tab', { name: 'Websites' })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.getByRole('tab', { name: 'Solar' })).toHaveAttribute('aria-selected', 'false')
+  await page.locator('#t-websites').click()
+  await page.locator('#dp a', { hasText: 'See prices' }).click()
+  await expect(page.locator('#pricing').getByRole('button', { name: 'Websites', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#pricing').getByRole('button', { name: 'Solar', exact: true })).toHaveAttribute('aria-pressed', 'false')
 })
 
 test('Ask about this saves the right service for the quote form', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.locator('#service-accounts a', { hasText: 'Ask about this' }).click()
+  await page.locator('#t-accounts').click()
+  await page.locator('#dp a', { hasText: 'Ask about this' }).click()
   const saved = await page.evaluate(() => sessionStorage.getItem('te.quote.v1'))
   expect(JSON.parse(saved ?? 'null')).toMatchObject({ service: 'accounts', source: 'services' })
 })
 
-test('Solar has the savings estimate, and it leads to the calculator', async ({ page }) => {
+test('Solar has the savings estimate link, and it leads to the calculator', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
-  const link = page.locator('#service-solar a', { hasText: 'Estimate your savings' })
+  const link = page.locator('#dp a', { hasText: 'Estimate your savings' })
   await expect(link).toHaveAttribute('href', '#calculator')
-  await expect(page.locator('#service-construction a', { hasText: 'Estimate your savings' })).toHaveCount(0)
+  await page.locator('#t-construction').click()
+  await expect(page.locator('#dp a', { hasText: 'Estimate your savings' })).toHaveCount(0)
+  await page.locator('#t-solar').click()
   await link.click()
   await expect
     .poll(() => page.locator('#calculator').evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
     .toBeLessThan(200)
-})
-
-test('keyboard focus on a row shows that row\'s drawing on desktop', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/', { waitUntil: 'networkidle' })
-  await page.locator('#service-websites a', { hasText: 'See prices' }).focus()
-  // The drawing fades in over 700 ms; wait for the end of the fade.
-  const opacities = () =>
-    page.locator('#services .hidden.md\\:block > div > div').evaluateAll((nodes) => nodes.map((n) => getComputedStyle(n).opacity))
-  await expect.poll(async () => (await opacities())[4], { timeout: 5000 }).toBe('1')
-  const settled = await opacities()
-  expect(settled.filter((o) => o === '1')).toHaveLength(1)
 })

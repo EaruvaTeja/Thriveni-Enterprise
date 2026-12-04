@@ -46,3 +46,26 @@ export const PRICING_PLANS: Plan[] = [
   { id: 'web-business', service: 'websites', name: 'Business site', price: null, prefix: 'from', unit: 'Starting price', includes: [], gst: null, confirmed: false },
   { id: 'web-custom', service: 'websites', name: 'Custom', price: null, prefix: 'from', unit: 'Starting price', includes: [], gst: null, confirmed: false },
 ]
+
+// ---- T11: wording of the finalised Prices section (design/pricing.html) ----
+export const PRICE_COPY = {
+  title: 'Prices',
+  lead: 'Clear starting points. Your written quote follows a call or site visit.',
+  quoteAfterCall: 'Quote after a call',
+  popularTag: 'Most asked',
+  get: 'Get a quote',
+  customTitle: 'Something else?',
+  customLead: 'Every project is different. Tell us what you have in mind and we will put a price in writing.',
+  customPoints: [
+    'Mixed jobs, like a new home with solar and drawings',
+    'Extensions, repairs and upgrades',
+    'Shops, offices and apartment projects',
+  ],
+  customCta: 'Tell us about it',
+  howTitle: 'How you get a price',
+  how: [
+    ['A call or a site visit', 'Tell us what you need, or we come and look.'],
+    ['We work it out', 'Your roof, plot or project, measured properly.'],
+    ['A written quote', 'It lists what is included, what is not, and what happens next.'],
+  ],
+} as const

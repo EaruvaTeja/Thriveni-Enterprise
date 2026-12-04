@@ -8,6 +8,7 @@
 :where(.foot) {
   position: relative;
   isolation: isolate;
+  will-change: transform; /* own layer: text rows snap the same wherever the footer lands on the page (page height above is fractional) */
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -15,8 +16,9 @@
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(40px, 8vw, 104px) 0 calc(clamp(28px, 5vw, 64px) + env(safe-area-inset-bottom, 0px));
+  justify-content: flex-end;
+  /* 84px at the bottom: room for the floating pill below the copyright line */
+  padding: clamp(56px, 9vw, 120px) 0 calc(84px + env(safe-area-inset-bottom, 0px));
 }
 :where(.foot) a { color: inherit; text-decoration: none; }
 :where(.foot) :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
@@ -26,7 +28,7 @@
 :where(.foot) .ftop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr) auto;
-  grid-template-areas: "brand tag tag" "brand links copy";
+  grid-template-areas: "brand tag tag" "brand links meta";
   gap: 30px 24px;
   align-items: start;
 }
@@ -38,7 +40,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  transform-origin: left center;
+  transition: transform .2s var(--ease);
 }
+:where(.foot) .brand:active { transform: scale(.97); }
+@keyframes dash { to { background-position: 0 8px; } }
+@media (hover: hover) { :where(.foot) .brand:hover i { animation: dash .55s linear infinite; } }
 :where(.foot) .brand i {
   width: 2px;
   height: 38px;
@@ -54,18 +61,23 @@
   text-wrap: balance;
 }
 :where(.foot) .flinks { grid-area: links; display: flex; flex-wrap: wrap; gap: 10px clamp(24px, 2.6vw, 36px); }
-:where(.foot) .flinks a {
+:where(.foot) .flinks a { position: relative;
   font-weight: 500;
   font-size: 1.15rem;
   padding: 4px 0 2px;
   border-bottom: 1px solid rgba(15, 29, 24, .26);
-  transition: border-color .15s;
+  transition: color .3s var(--ease), transform .4s var(--ease), border-color .3s var(--ease);
 }
-:where(.foot) .flinks a:hover { border-color: var(--ink); }
-:where(.foot) .fcopy { grid-area: copy; font-size: 1.05rem; color: var(--soft); padding-top: 5px; white-space: nowrap; }
+@media (hover: hover) { :where(.foot) .flinks a:hover { color: var(--hot); border-color: var(--hot); transform: translateY(-2px); } }
+:where(.foot) .fmeta { grid-area: meta; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+:where(.foot) .fcopy { font-size: 1.05rem; color: var(--soft); padding-top: 5px; white-space: nowrap; }
+:where(.foot) .fpriv { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px 9px 13px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; font-size: .98rem; line-height: 1.3; white-space: nowrap; transition: color .3s var(--ease), border-color .3s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease); }
+:where(.foot) .fpriv svg { flex: none; width: 16px; height: 16px; transition: transform .4s var(--ease); }
+@media (hover: hover) { :where(.foot) .fpriv:hover { transform: translateY(-2px); color: var(--hot); border-color: var(--hot); box-shadow: 0 12px 24px -14px rgba(15,29,24,.45); } :where(.foot) .fpriv:hover svg { transform: scale(1.12); } }
+@media (pointer: coarse) { :where(.foot) .fpriv { min-height: 44px; padding-inline: 16px 19px; } }
 
 /* The stage sets the mono family so the canvas can read it (canvas cannot read CSS variables). */
-:where(.foot) .fstage { margin-top: clamp(40px, 9vw, 128px); font-family: var(--mono); }
+:where(.foot) .fstage { margin-top: clamp(36px, 7vw, 100px); font-family: var(--mono); }
 :where(.foot) #fcv {
   display: block;
   width: 100%;
@@ -80,10 +92,11 @@
 :where(.foot) .fstage:not([data-js]) #fcv { display: none; }
 
 @media (max-width: 860px) {
-  :where(.foot) .ftop { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "tag" "links" "copy"; gap: 18px; }
-  :where(.foot) .flinks { gap: 8px 28px; }
-  :where(.foot) .fcopy { padding: 6px 0 0; }
+  :where(.foot) .ftop { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "tag" "links" "meta"; gap: 18px; }
+  :where(.foot) .flinks { gap: 12px 28px; }
+  :where(.foot) .fmeta { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 18px; justify-self: stretch; width: 100%; }
+  :where(.foot) .fcopy { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.foot) * { transition: none !important; }
+  :where(.foot) * { transition: none !important; animation: none !important; }
 }

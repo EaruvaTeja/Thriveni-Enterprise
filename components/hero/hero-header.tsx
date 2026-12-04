@@ -140,15 +140,34 @@ export function HeroHeader(): null {
 
     // Copy: the phone number goes to the clipboard; the label reads "Copied" for a moment.
     const copyLabel = copy.textContent ?? 'Copy'
-    const done = () => {
-      copy.textContent = 'Copied'
+    const done = (ok: boolean) => {
+      copy.textContent = ok ? 'Copied' : 'Failed'
       later(COPIED_MS, () => {
         copy.textContent = copyLabel
       })
     }
+    // Clipboard API when the page is secure; otherwise a hidden textarea (older phones, plain http).
+    const fallback = () => {
+      const ta = document.createElement('textarea')
+      ta.value = PHONE_DISPLAY
+      ta.setAttribute('readonly', '')
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+      document.body.appendChild(ta)
+      ta.select()
+      ta.setSelectionRange(0, PHONE_DISPLAY.length)
+      let ok = false
+      try {
+        ok = document.execCommand('copy')
+      } catch {
+        ok = false
+      }
+      ta.remove()
+      done(ok)
+    }
     listen(copy, 'click', () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(PHONE_DISPLAY).then(done, done)
-      else done()
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(PHONE_DISPLAY).then(() => done(true), fallback)
+      } else fallback()
     })
 
     return () => {
