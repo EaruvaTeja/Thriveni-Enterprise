@@ -187,7 +187,7 @@ app/
   sitemap.ts  robots.ts  manifest.ts  icon.svg  apple-icon.png  opengraph-image.png
 components/
   layout/    header, mobile-menu, section, floating-actions
-  hero/      hero.css, hero, contour-map, house-stage, motion-toggle, steps-strip, call-box
+  hero/      hero.css, hero, hero-header, hero-motion, house-drawing, contour-map, map-cuts
   footer/    footer.css, site-footer, ascii-wordmark
   effects/   click-ring            (shared by hero and footer)
   sections/  services, calculator, pricing, work, about, reviews, faq, contact

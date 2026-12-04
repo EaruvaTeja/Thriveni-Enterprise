@@ -630,6 +630,8 @@ These tests already exist in the repo. Do not loosen them.
 | --- | --- |
 | `tests/unit/design.test.ts` | The six files in `design/` are unchanged |
 | `tests/unit/final-content.test.ts` | Services, prices, about and calculator wording: every service has four notes, pairs only with real services, no price or number typed into unconfirmed text, the subsidy footnote names the registered-vendor and DCR condition |
+| `tests/unit/hero-style.test.ts` | Every CSS rule and declaration of `design/hero.html` exists in the built hero styles with the same values (button and brand timings, `touch-action`, media rules). Intended differences are listed inside the test |
+| `tests/e2e/hero-design-parity.spec.ts` | The design file and the built hero get the same actions (tabs, layer hover, sun, Pause/Play, step hover, phone menu) and end in the same state; every part of the hero sits within 1 px of the design at 1440, 1024, 390 and 320 px |
 | `tests/e2e/final-designs.spec.ts` | No sideways scroll at 1440, 1024, 390 and 320 px. Floating Contact and WhatsApp stay on screen, Contact saves source `floating`. Footer "Contact us" and Privacy Policy links. Phone service dropdown and price topic dropdown (keyboard). About band links |
 | `tests/e2e/services.spec.ts`, `calculator.spec.ts`, `pricing.spec.ts`, `about.spec.ts`, `faq.spec.ts`, `lead-form.spec.ts`, `work.spec.ts` | Rewritten for the new markup. The gating rules did not change |
 | `tests/visual/hero.spec.ts`, `footer.spec.ts` | Built hero and footer against the new design files, limit 0.3% |
