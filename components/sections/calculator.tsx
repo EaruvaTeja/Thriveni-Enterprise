@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useSyncExternalStore } from 'react'
 import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown } from '@/lib/estimate'
-import { solarConfig } from '@/content/solar'
+import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
 // Plan 11.3: savings, the bill input and the government panel stay hidden until the client confirms the tariff
@@ -82,15 +82,14 @@ export const CalculatorSection: React.FC = () => {
 
   const step = (d: number) => setCustomKw(clamp(kw + d, 1, 10))
   const slab = kw <= 1 ? 0 : kw <= 2 ? 1 : 2
-  const note = !home
-    ? ''
-    : u <= 200
-      ? 'If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.'
-      : u > 1000
-        ? 'For larger systems, talk to us.'
-        : showSubsidy
-          ? 'Subsidy applies to eligible homes with a registered vendor.'
-          : ''
+  // Plan 11.5: each note shows on its own conditions, so more than one can show together.
+  const notes: string[] = []
+  if (!showSavings && !home) notes.push(NOTES.business)
+  if (home && u <= 200) notes.push(NOTES.freePower)
+  if (u > 1000) notes.push(NOTES.larger)
+  if (home && showSubsidy) {
+    notes.push(`${NOTES.subsidyFootnote}${solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''}`)
+  }
 
   const goGov = () => {
     setFlash(false)
@@ -216,48 +215,46 @@ export const CalculatorSection: React.FC = () => {
 
           {showSubsidy && home && (
             <div className={`gv${flash ? ' flash' : ''}`} id="gvh" ref={gvh} onAnimationEnd={() => setFlash(false)}>
-              <span className="bd">Government support</span>
-              <h3>Your government gives you money to go solar</h3>
+              <span className="bd">{GOV.badge}</span>
+              <h3>{GOV.title}</h3>
               <div className="sl">
-                {[['1 kW', '₹30,000', '₹30k'], ['2 kW', '₹60,000', '₹60k'], ['3 kW and above', '₹78,000', '₹78k']].map(
-                  ([label, long, short], i) => (
-                    <div key={label} className={i === slab ? 'on' : undefined}>
-                      <small>{label}</small>
-                      <b>
-                        <i className="lf">{long}</i>
-                        <i className="sf">{short}</i>
-                      </b>
-                    </div>
-                  ),
-                )}
+                {GOV.slabs.map((slabItem, i) => (
+                  <div key={slabItem.label} className={i === slab ? 'on' : undefined}>
+                    <small>{slabItem.label}</small>
+                    <b>
+                      <i className="lf">{slabItem.long}</i>
+                      <i className="sf">{slabItem.short}</i>
+                    </b>
+                  </div>
+                ))}
               </div>
               <ul>
-                <li>Up to 300 units of free electricity a month from your own roof</li>
-                <li>Low-interest loans, around 7%, with no collateral, for systems up to 3 kW</li>
-                <li>We help with the application, approval and net metering</li>
+                {GOV.points.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
               </ul>
               <div className="el">
-                <span>You own the house</span>
-                <span>Valid electricity connection</span>
-                <span>No other solar subsidy</span>
+                {GOV.eligible.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
               </div>
               <p>
-                This is the central PM Surya Ghar: Muft Bijli Yojana. Amounts can change, so check{' '}
-                <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer">
-                  pmsuryaghar.gov.in
+                {GOV.source}{' '}
+                <a href={GOV.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {GOV.sourceLabel}
                 </a>
-                .{solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''} Farmers can look at PM-KUSUM for solar pumps.
+                .{solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''} {GOV.farmers}
               </p>
             </div>
           )}
           {showSubsidy && !home && (
             <div className="gv" id="gvb">
-              <span className="bd">For businesses</span>
-              <h3>The home subsidy does not cover business roofs</h3>
+              <span className="bd">{GOV.businessBadge}</span>
+              <h3>{GOV.businessTitle}</h3>
               <ul>
-                <li>Net metering can still bring your bill down</li>
-                <li>We size the system to your sanctioned load and your roof</li>
-                <li>We work out the best option for your site and put it in writing</li>
+                {GOV.businessPoints.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
               </ul>
             </div>
           )}
@@ -293,7 +290,7 @@ export const CalculatorSection: React.FC = () => {
             <p className="sv">
               {home
                 ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.`
-                : 'Business tariffs differ. We will work out your saving with you.'}
+                : NOTES.business}
             </p>
           )}
           {showSubsidy && home && res.subsidyAmount > 0 && (
@@ -310,8 +307,11 @@ export const CalculatorSection: React.FC = () => {
               </svg>
             </a>
           )}
-          {!showSavings && !home && <p className="mg">Business tariffs differ. We will work out your saving with you.</p>}
-          {note && <p className="mg">{note}</p>}
+          {notes.map((t) => (
+            <p className="mg" key={t}>
+              {t}
+            </p>
+          ))}
           <h4 className="how-sz-t">How we worked this out</h4>
           <ul className="how-sz">
             <li>
@@ -338,10 +338,7 @@ export const CalculatorSection: React.FC = () => {
           >
             Get an exact quote
           </a>
-          <p className="fine">
-            Estimate only{showSavings ? ', based on energy charges' : ''}. Your actual figure depends on your bill, roof, sanctioned load and
-            eligibility.
-          </p>
+          <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
         </div>
       </div>
     </section>
