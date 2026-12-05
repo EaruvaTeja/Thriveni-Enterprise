@@ -26,6 +26,8 @@ Teja replaced the look of the hero, footer, services, pricing, about and contact
 
 New code lives in `components/v4` (shared parts and `te4.css`, the stylesheet for the services, pricing, about and contact finals, scoped under `.te4`) and `components/floating`. Business text for these sections lives in `content/` (`services.ts`, `pricing.ts`, `about.ts`, `faq.ts`, `solar.ts`).
 
+**Hero frozen (4 December 2026, T17).** **Services checked against its design and tested like the hero (T18, same date):** About cards open their service, the detail title is bold, and design and built page are compared in three ways (CSS values, actions, pixels). Pricing, calculator, about and contact get the same treatment next.
+
 Still needed from Teja: confirm the About wording, replace the About placeholder pictures with real photos, confirm prices, tariff, subsidy and FAQ answers so those parts switch on.
 
 ---

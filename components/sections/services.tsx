@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   SERVICES,
   SERVICE_FIT,
@@ -17,6 +17,9 @@ import { prefersReducedMotion, useMedia } from '@/components/v4/use-media'
 // T11 (design/services.html): "Start from what you want" opens a service in "What we do".
 // Wide screens: tabs on the left, detail on the right. Narrow screens: a list; the detail opens under the chosen row.
 
+const scrollToTop = (el: Element | null | undefined) =>
+  el?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+
 const nameOf = (id: ServiceId) => SERVICES.find((s) => s.id === id)?.name ?? id
 
 export const ServicesSection: React.FC = () => {
@@ -25,18 +28,31 @@ export const ServicesSection: React.FC = () => {
   const wwd = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
 
-  const scroll = (el: Element | null | undefined) =>
-    el?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  const open = useCallback(
+    (id: ServiceId) => {
+      setActive(id)
+      // wait for the panel to move under the row (narrow) before scrolling to it
+      requestAnimationFrame(() => {
+        const tab = rail.current?.querySelector<HTMLElement>(`[data-k="${id}"]`)
+        tab?.focus({ preventScroll: true })
+        scrollToTop(narrow ? tab : wwd.current)
+      })
+    },
+    [narrow],
+  )
 
-  const open = (id: ServiceId) => {
-    setActive(id)
-    // wait for the panel to move under the row (narrow) before scrolling to it
-    requestAnimationFrame(() => {
-      const tab = rail.current?.querySelector<HTMLElement>(`[data-k="${id}"]`)
-      tab?.focus({ preventScroll: true })
-      scroll(narrow ? tab : wwd.current)
-    })
-  }
+  // Links elsewhere on the page (the About cards) carry data-go="<service>": open that service here.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-go]')
+      const id = link?.dataset.go as ServiceId | undefined
+      if (!link || !id || !SERVICES.some((x) => x.id === id)) return
+      e.preventDefault()
+      open(id)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [open])
 
   const onRailKey = (e: React.KeyboardEvent) => {
     const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key]
@@ -82,7 +98,7 @@ export const ServicesSection: React.FC = () => {
           <small>{COPY.pairsWith}</small>
           <div className="cl">
             {fit.pairsWith.map((id) => (
-              <button key={id} type="button" onClick={() => open(id)}>
+              <button key={id} type="button" data-go={id} onClick={() => open(id)}>
                 {nameOf(id)}
               </button>
             ))}
@@ -182,7 +198,7 @@ export const ServicesSection: React.FC = () => {
                     tabIndex={narrow || on ? 0 : -1}
                     onClick={() => {
                       setActive(s.id)
-                      if (narrow) requestAnimationFrame(() => scroll(rail.current?.querySelector(`[data-k="${s.id}"]`)))
+                      if (narrow) requestAnimationFrame(() => scrollToTop(rail.current?.querySelector(`[data-k="${s.id}"]`)))
                     }}
                   >
                     <span className="ic">

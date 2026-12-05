@@ -348,6 +348,16 @@ Branch `Final-hero` (pull request #34 into `Final-production`). Outside the numb
   - Intended differences from the design, kept: sticky header wrapper (plan 8.2), WhatsApp prefilled text (F1), phone number as a `tel:` link (F13), drawing stops moving while the hero is off screen (F8), step line starts at step 1 in CSS (JavaScript off).
   - Not checked: a real phone. On a 390 px screen the floating Contact and WhatsApp pill sits over step 4 of the hero strip; the design file does the same, so it was left alone. `npm run shots` was not looked at. A pixel compare of the other four service states (only the resting Construction state is compared) is not written yet.
 
+### T18 Services (4 December 2026)
+
+Teja said "hero frozen" on 4 December 2026 (about 18:26 IST), so the hero (`design/hero.html`, `components/hero`) is closed. It changes only if Teja asks.
+
+- [x] **T18.1** Services section checked against `design/services.html`, bugs fixed, tests added
+  - Fixed: (1) the About "What we help with" cards (`a[data-go]`) did nothing but scroll, so Solar stayed open whatever card was pressed; `ServicesSection` now listens for them and opens the matching service. (2) The detail title (`h3`) came out in normal weight; the design relies on the browser's bold, and the site's base styles reset it. `.te4 h3` now has `font-weight: 700` (also fixes the `h3` in pricing, about and contact). (3) "Pairs well with" buttons now carry `data-go`, as in the design.
+  - New tests: `tests/unit/services-style.test.ts` (4 tests: every CSS declaration of `design/services.html` against `components/v4/te4.css`); `tests/e2e/services-design-parity.spec.ts` (14 tests: design and built page get the same clicks and keys, then the open service, roles, words, buttons and the place of 20 kinds of part are compared at 1440, 1024, 390, 320); `tests/visual/services.spec.ts` (8 tests, 16 pictures: "Start from what you want" and "What we do" with Solar open and with Websites open, limit 0.3%); 3 new tests in `tests/e2e/services.spec.ts` (About cards at 1440 and 390, "Pairs well with").
+  - Proof: `npm run lint` 0 errors (5 warnings, all older); `npm run typecheck` clean; `npm run test` 149 passed; `npm run e2e` 141 passed; `npm run compare` 16 passed: hero 0.00 / 0.00 / 0.00 / 0.11%, footer 0.00 / 0.16 / 0.19 / 0.19%, services between 0.00% and 0.13% (largest 0.13%, at 390 px); `npm run shots` 8 passed. Opened `services-services-websites-390-2-built.png`: the Websites row is open with its details under it, bold title. Showed the tests fail when broken: with the `a[data-go]` listener removed the two About-card tests fail; with the first start line's words changed the two "starts in the same state" parity tests fail; a changed hover value fails `services-style.test.ts`. The first visual run (before the `h3` fix) showed the title difference at 0.2% to 0.25%, and the pictures led to the fix.
+  - Not checked: a real phone, Safari, a screen reader; the Netlify preview (Teja does this after the pull request).
+
 ## Chosen AI model (T0.1.5)
 
 | | |
