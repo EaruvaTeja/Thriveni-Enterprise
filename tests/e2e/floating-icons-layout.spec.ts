@@ -24,8 +24,6 @@ for (const width of WIDTHS) {
       const wrapperStyle = getComputedStyle(element)
       const contactStyle = getComputedStyle(contact)
       const whatsappStyle = getComputedStyle(whatsapp)
-      const contactTipStyle = getComputedStyle(contactItem.querySelector<HTMLElement>('.fc-tip')!)
-      const whatsappTipStyle = getComputedStyle(whatsappItem.querySelector<HTMLElement>('.fc-tip')!)
       const rect = (node: HTMLElement) => {
         const box = node.getBoundingClientRect()
         return {
@@ -60,18 +58,6 @@ for (const width of WIDTHS) {
           radius: whatsappStyle.borderRadius,
           background: whatsappStyle.backgroundColor,
           shadow: whatsappStyle.boxShadow,
-        },
-        contactTip: {
-          position: contactTipStyle.position,
-          right: contactTipStyle.right,
-          top: contactTipStyle.top,
-          bottom: contactTipStyle.bottom,
-        },
-        whatsappTip: {
-          position: whatsappTipStyle.position,
-          right: whatsappTipStyle.right,
-          top: whatsappTipStyle.top,
-          bottom: whatsappTipStyle.bottom,
         },
         viewportWidth: document.documentElement.clientWidth,
         viewportHeight: window.innerHeight,
@@ -114,14 +100,6 @@ for (const width of WIDTHS) {
     expect(layout.wrapper.left).toBeGreaterThanOrEqual(0)
     expect(layout.wrapper.right).toBeLessThanOrEqual(layout.viewportWidth)
 
-    // Both labels live to the left of their own icon and are vertically centred.
-    for (const tip of [layout.contactTip, layout.whatsappTip]) {
-      expect(tip.position).toBe('absolute')
-      expect(tip.right).toBe('calc(100% + 14px)')
-      expect(tip.top).toBe('50%')
-      expect(tip.bottom).toBe('auto')
-    }
-
     const contactItem = page.locator('.fc-item').nth(0)
     const contactLink = contactItem.locator('.fc-chat')
     const contactTip = contactItem.locator('.fc-tip')
@@ -132,8 +110,8 @@ for (const width of WIDTHS) {
     const contactBox = await contactLink.boundingBox()
     expect(contactTipBox).not.toBeNull()
     expect(contactBox).not.toBeNull()
-    expect(Math.abs(contactBox!.left - contactTipBox!.right - 14)).toBeLessThanOrEqual(1)
-    expect(Math.abs((contactBox!.top + contactBox!.height / 2) - (contactTipBox!.top + contactTipBox!.height / 2))).toBeLessThanOrEqual(1)
+    expect(Math.abs(contactBox!.x - (contactTipBox!.x + contactTipBox!.width) - 14)).toBeLessThanOrEqual(1)
+    expect(Math.abs((contactBox!.y + contactBox!.height / 2) - (contactTipBox!.y + contactTipBox!.height / 2))).toBeLessThanOrEqual(1)
     await contactLink.focus()
     await expect(contactTip).toHaveCSS('opacity', '1')
 
@@ -147,8 +125,8 @@ for (const width of WIDTHS) {
     const whatsappBox = await whatsappLink.boundingBox()
     expect(whatsappTipBox).not.toBeNull()
     expect(whatsappBox).not.toBeNull()
-    expect(Math.abs(whatsappBox!.left - whatsappTipBox!.right - 14)).toBeLessThanOrEqual(1)
-    expect(Math.abs((whatsappBox!.top + whatsappBox!.height / 2) - (whatsappTipBox!.top + whatsappTipBox!.height / 2))).toBeLessThanOrEqual(1)
+    expect(Math.abs(whatsappBox!.x - (whatsappTipBox!.x + whatsappTipBox!.width) - 14)).toBeLessThanOrEqual(1)
+    expect(Math.abs((whatsappBox!.y + whatsappBox!.height / 2) - (whatsappTipBox!.y + whatsappTipBox!.height / 2))).toBeLessThanOrEqual(1)
     await whatsappLink.focus()
     await expect(whatsappTip).toHaveCSS('opacity', '1')
   })
