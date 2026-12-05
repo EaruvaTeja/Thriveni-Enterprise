@@ -76,6 +76,63 @@ async function same(design: Page, built: Page, label: string, only?: Array<keyof
   for (const key of only ?? (Object.keys(a) as Array<keyof State>)) expect(b[key], `${label}: ${key}`).toEqual(a[key])
 }
 
+async function openMotionPair(design: Page, built: Page, width: number) {
+  for (const page of [design, built]) {
+    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+  }
+  await built.goto('/', { waitUntil: 'networkidle' })
+  const faces = await built.evaluate(() => {
+    const probe = document.createElement('span')
+    probe.style.cssText = 'position:absolute;visibility:hidden'
+    document.body.appendChild(probe)
+    const familyFor = (variable: string) => {
+      probe.style.fontFamily = `var(${variable})`
+      return getComputedStyle(probe).fontFamily.split(',')[0].trim().replace(/^['"]|['"]$/g, '')
+    }
+    const aliases: Record<string, string> = {
+      [familyFor('--display')]: 'Bricolage Grotesque',
+      [familyFor('--body')]: 'Instrument Sans',
+      [familyFor('--mono')]: 'IBM Plex Mono',
+    }
+    probe.remove()
+    return {
+      aliases,
+      rules: [...document.styleSheets].flatMap((sheet) =>
+        [...sheet.cssRules]
+          .filter((rule) => rule instanceof CSSFontFaceRule)
+          .map((rule) => ({
+            css: rule.cssText,
+            base: sheet.href ?? location.href,
+            family: (rule as CSSFontFaceRule).style.fontFamily.replace(/^['"]|['"]$/g, ''),
+          })),
+      ),
+    }
+  })
+  const fonts: string[] = []
+  for (const { css, base, family } of faces.rules) {
+    let face = css
+    for (const [whole, link] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
+      const response = await built.request.get(new URL(link, base).href)
+      expect(response.ok(), `font file ${link}`).toBeTruthy()
+      face = face.replace(whole, `url(data:font/woff2;base64,${(await response.body()).toString('base64')})`)
+    }
+    // The HTML design uses the public Google Fonts family names. Re-alias every
+    // next/font-generated family so layout and click-ripple geometry are comparable too.
+    const alias = faces.aliases[family]
+    if (alias) face = face.replace(/font-family:\s*[^;]+;/, `font-family: "${alias}";`)
+    fonts.push(face)
+  }
+  await design.route('**/fonts.googleapis.com/**', (route) =>
+    route.fulfill({ contentType: 'text/css', body: fonts.join('\n'), headers: { 'access-control-allow-origin': '*' } }),
+  )
+  await design.goto(DESIGN, { waitUntil: 'networkidle' })
+  for (const page of [design, built]) {
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(1000)
+  }
+}
+
 for (const width of [1440, 390]) {
   test.describe(`at ${width}px`, () => {
     const height = width < 600 ? 844 : 900
@@ -236,4 +293,183 @@ for (const width of [1440, 1024, 390, 320]) {
       })
     }
   })
+}
+
+// The static screenshot and state tests do not see the canvas glyph font or the press-point
+// geometry of the ripple. Compare both effects against the approved design with motion enabled.
+for (const width of [1440, 390, 320]) {
+test(`the click ring and press ripple match the final design at ${width}px`, async ({ context }) => {
+  const design = await context.newPage()
+  const built = await context.newPage()
+  await openMotionPair(design, built, width)
+
+  const pressRipple = async (page: Page) => {
+    const target = page.locator('#home .cta a').first()
+    const box = await target.boundingBox()
+    if (!box) throw new Error('hero CTA has no box')
+    await target.dispatchEvent('pointerdown', {
+      pointerId: 1,
+      pointerType: 'mouse',
+      isPrimary: true,
+      bubbles: true,
+      clientX: box.x + 12,
+      clientY: box.y + 14,
+    })
+    return target.locator('span.rp').evaluate((dot) => {
+      const style = getComputedStyle(dot)
+      const element = dot as HTMLElement
+      return {
+        width: element.style.width,
+        height: element.style.height,
+        left: element.style.left,
+        top: element.style.top,
+        background: style.backgroundColor,
+        duration: style.animationDuration,
+        easing: style.animationTimingFunction,
+      }
+    })
+  }
+
+  const [designRipple, builtRipple] = await Promise.all([pressRipple(design), pressRipple(built)])
+  expect(builtRipple, 'the ripple keeps the same size, press origin and timing').toEqual(designRipple)
+
+  const installFrameStepper = (page: Page) =>
+    page.evaluate(() => {
+      const state = { nextId: 0, callbacks: new Map<number, FrameRequestCallback>() }
+      type RingTestWindow = Window & { __ringTestRaf?: typeof state }
+      ;(window as RingTestWindow).__ringTestRaf = state
+      window.requestAnimationFrame = ((callback: FrameRequestCallback) => {
+        const id = ++state.nextId
+        state.callbacks.set(id, callback)
+        return id
+      }) as typeof window.requestAnimationFrame
+      window.cancelAnimationFrame = ((id: number) => {
+        state.callbacks.delete(id)
+      }) as typeof window.cancelAnimationFrame
+    })
+
+  const flushFrame = (page: Page) =>
+    page.evaluate(() => {
+      type RingTestWindow = Window & {
+        __ringTestRaf?: { callbacks: Map<number, FrameRequestCallback> }
+      }
+      const state = (window as RingTestWindow).__ringTestRaf
+      if (!state) throw new Error('frame-stepper is not installed')
+      // A real animation frame runs every callback that was waiting when the frame started. Callbacks added
+      // while it runs wait for the next frame, so take the list first.
+      const waiting = [...state.callbacks.entries()]
+      if (waiting.length === 0) throw new Error('the click ring did not schedule its next animation frame')
+      const now = performance.now()
+      for (const [id, callback] of waiting) {
+        if (!state.callbacks.has(id)) continue // cancelled by an earlier callback in the same frame
+        state.callbacks.delete(id)
+        callback(now)
+      }
+      return state.callbacks.size
+    })
+
+  const triggerBackgroundPress = (page: Page) =>
+    page.locator('#home').evaluate((hero) => {
+      const box = hero.getBoundingClientRect()
+      hero.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          pointerId: 2,
+          pointerType: 'mouse',
+          isPrimary: true,
+          clientX: box.left + 240,
+          clientY: box.top + 260,
+        }),
+      )
+    })
+
+  const ringPixels = (page: Page) =>
+    page.locator('#ascii').evaluate(async (canvas) => {
+      const element = canvas as HTMLCanvasElement
+      const context = element.getContext('2d')
+      if (!context) throw new Error('click-ring canvas has no 2D context')
+      const dpr = element.width / element.clientWidth
+      const cropWidth = Math.min(300, element.clientWidth)
+      const cropX = Math.min(90, Math.max(0, element.clientWidth - cropWidth))
+      const x = Math.round(cropX * dpr)
+      const y = Math.round(110 * dpr)
+      const width = Math.round(cropWidth * dpr)
+      const height = Math.round(300 * dpr)
+      const bytes = context.getImageData(x, y, width, height).data
+      const stableBytes = new Uint8Array(bytes.byteLength)
+      stableBytes.set(bytes)
+      const digest = await crypto.subtle.digest('SHA-256', stableBytes)
+      const hash = [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, '0')).join('')
+      let visiblePixels = 0
+      for (let i = 3; i < bytes.length; i += 4) if (bytes[i] !== 0) visiblePixels++
+      return { canvasWidth: element.width, canvasHeight: element.height, cropWidth: width, cropHeight: height, hash, visiblePixels }
+    })
+
+  // Install a manual RAF clock so the standalone and React versions receive exactly the
+  // same number of animation frames. This removes refresh-rate and scheduler jitter.
+  await Promise.all([installFrameStepper(design), installFrameStepper(built)])
+  await Promise.all([triggerBackgroundPress(design), triggerBackgroundPress(built)])
+
+  const compareFrame = async (frame: number) => {
+    const [reference, implementation] = await Promise.all([ringPixels(design), ringPixels(built)])
+    expect(implementation.canvasWidth, `frame ${frame}: canvas width`).toBe(reference.canvasWidth)
+    // Fractional mobile CSS heights can round to adjacent backing-store pixels.
+    // The actual click-ring crop below must still match byte-for-byte.
+    expect(
+      Math.abs(implementation.canvasHeight - reference.canvasHeight),
+      `frame ${frame}: canvas backing height differs by at most one device pixel`,
+    ).toBeLessThanOrEqual(1)
+    expect(implementation.cropWidth, `frame ${frame}: pixel crop width`).toBe(reference.cropWidth)
+    expect(implementation.cropHeight, `frame ${frame}: pixel crop height`).toBe(reference.cropHeight)
+    expect(implementation.hash, `frame ${frame}: every click-ring pixel must match design/hero.html`).toBe(reference.hash)
+    expect(implementation.visiblePixels, `frame ${frame}: visible pixel coverage`).toBe(reference.visiblePixels)
+    return implementation.visiblePixels
+  }
+
+  // The original HTML paints its first MAXR/25 increment synchronously on pointerdown.
+  expect(await compareFrame(1), 'first frame appears immediately').toBeGreaterThan(0)
+  for (let frame = 2; frame <= 8; frame++) {
+    await Promise.all([flushFrame(design), flushFrame(built)])
+    expect(await compareFrame(frame), `frame ${frame} still has a visible ring`).toBeGreaterThan(0)
+  }
+
+  // A second press while the ring is moving resets its origin/radius but must not
+  // schedule a second animation loop. Compare the restarted sequence through all 25 frames.
+  const repeatPress = (page: Page) =>
+    page.locator('#home').evaluate((hero) => {
+      const box = hero.getBoundingClientRect()
+      hero.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          pointerId: 3,
+          pointerType: 'mouse',
+          isPrimary: true,
+          clientX: box.left + 220,
+          clientY: box.top + 240,
+        }),
+      )
+    })
+  await Promise.all([repeatPress(design), repeatPress(built)])
+  await Promise.all([flushFrame(design), flushFrame(built)])
+  expect(await compareFrame(1), 'repeat press immediately restarts the visible ring').toBeGreaterThan(0)
+
+  for (let frame = 2; frame <= 25; frame++) {
+    await Promise.all([flushFrame(design), flushFrame(built)])
+    const visible = await compareFrame(frame)
+    if (frame < 25) expect(visible, `restarted frame ${frame} still has a visible ring`).toBeGreaterThan(0)
+    else expect(visible, 'restarted frame 25 completes and clears the ring').toBe(0)
+  }
+
+  const pending = await Promise.all(
+    [design, built].map((page) =>
+      page.evaluate(() => {
+        type RingTestWindow = Window & {
+          __ringTestRaf?: { callbacks: Map<number, FrameRequestCallback> }
+        }
+        return (window as RingTestWindow).__ringTestRaf?.callbacks.size ?? -1
+      }),
+    ),
+  )
+  expect(pending, 'the ring schedules no extra frames after its 25th step').toEqual([0, 0])
+})
 }
