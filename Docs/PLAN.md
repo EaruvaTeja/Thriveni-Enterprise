@@ -743,7 +743,7 @@ Why it is gentle: Google [advises against dialogs that block the page](https://d
 | Label on hover and focus | "Get a quote" | "WhatsApp us" |
 | Action | **Scrolls to `#contact`** and selects the service of the section in view | Opens WhatsApp in a new tab |
 
-- Size 46 px each, with an 8 px horizontal gap: Contact on the left and WhatsApp on the right. Preserve the existing circle appearance, glyphs, individual shadow, hover/focus, ripple and labels. Position the circles at the same visible inset as the previous capsule (responsive right inset plus 6 px; bottom 19 px plus safe area). The shared `.fc` wrapper is layout-only: transparent, with no padding, border, background, shared shadow or backdrop blur.
+- Size 46 px each, with an 8 px horizontal gap: Contact on the left and WhatsApp on the right. Preserve the existing circle appearance, glyphs, individual shadow, hover/focus, ripple and labels. Position the circles at the same visible inset as the previous capsule (responsive right inset plus 7 px; bottom 20 px plus safe area). The shared `.fc` wrapper is layout-only: transparent, with no padding, border, background, shared shadow or backdrop blur.
 - After scrolling to the form: with a mouse, focus the first empty field; on touch, do not open the keyboard, give the form a 1 s green outline instead.
 - **When visible:** at 1024 px and wider, 2 s after load, sitting above the hero's step strip. Narrower: after half the hero has scrolled past, or as soon as the popup is closed.
 - **Hidden** while the popup, menu or lightbox is open, and while the contact form is on screen.

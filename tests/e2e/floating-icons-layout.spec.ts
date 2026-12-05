@@ -55,7 +55,6 @@ for (const width of WIDTHS) {
           shadow: whatsappStyle.boxShadow,
         },
         viewportWidth: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
         viewportHeight: window.innerHeight,
       }
     })
@@ -88,9 +87,10 @@ for (const width of WIDTHS) {
     expect(layout.wrapper.top).toBe(layout.contact.top)
     expect(layout.wrapper.bottom).toBe(layout.contact.bottom)
 
-    const expectedRightInset = Math.max(16, Math.min(width * 0.04, 40)) + 6
+    const expectedRightInset = Math.max(16, Math.min(width * 0.04, 40)) + 7
     expect(Math.abs(layout.viewportWidth - layout.whatsapp.right - expectedRightInset)).toBeLessThanOrEqual(1)
-    expect(Math.abs(layout.viewportHeight - layout.wrapper.bottom - 19)).toBeLessThanOrEqual(1)
-    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewportWidth)
+    expect(Math.abs(layout.viewportHeight - layout.wrapper.bottom - 20)).toBeLessThanOrEqual(1)
+    expect(layout.wrapper.left).toBeGreaterThanOrEqual(0)
+    expect(layout.wrapper.right).toBeLessThanOrEqual(layout.viewportWidth)
   })
 }

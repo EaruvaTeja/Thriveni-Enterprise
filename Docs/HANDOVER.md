@@ -61,7 +61,7 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ### 5 December 2026: floating icons — containerless horizontal layout
 
 - Teja approved a focused refinement of the existing floating Contact and WhatsApp controls. Branch `floatingIcons-final` starts from `Final-production` at `bed10ae`.
-- `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained.
+- `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained (former 6 px capsule padding plus its 1 px border are included in the new offsets).
 - `components/floating/floating-buttons.tsx`: corrected the component comment to describe independent circles rather than a pill. New `tests/e2e/floating-icons-layout.spec.ts` checks the wrapper and geometry at 320, 390, 768, 1024 and 1440 px.
 - Related plan/progress records updated. No popup, form, design file, business content or unrelated component changed.
 - Not checked yet: local lint/typecheck/unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
