@@ -21,6 +21,7 @@ export const LeadForm: React.FC = () => {
   const [doneName, setDoneName] = useState('')
   const [donePhone, setDonePhone] = useState('')
   const okRef = useRef<HTMLDivElement>(null)
+  const sendRef = useRef<HTMLButtonElement>(null)
   const sourceRef = useRef<string>('direct')
   const submissionRef = useRef<string | null>(null)
   const sendingRef = useRef(false)
@@ -126,6 +127,9 @@ export const LeadForm: React.FC = () => {
 
   useEffect(() => {
     if (status === 'success') okRef.current?.focus()
+    // The form is disabled while sending, which drops the keyboard focus. After a failure put it back on the
+    // button ("Try again"), so a keyboard user does not start again from the top of the page.
+    if (status === 'failure') sendRef.current?.focus()
   }, [status])
 
   const service = watch('service')
@@ -159,11 +163,15 @@ export const LeadForm: React.FC = () => {
   }
 
   const sending = status === 'sending'
-  const err = (id: string, message?: string) => (
-    <p className="er" id={id} role="alert">
-      {message}
-    </p>
-  )
+  // The service, name, mobile and email lines are always in the page (the design has them, and a live region
+  // that is already there is announced reliably). Location and message have none in the design, so theirs
+  // is added only when there is something to say; an empty one would add 5 px of height.
+  const err = (id: string, message?: string, always = true) =>
+    always || message ? (
+      <p className="er" id={id} role="alert">
+        {message}
+      </p>
+    ) : null
 
   return (
     <form noValidate onSubmit={handleSubmit(onValid, onInvalid)} aria-busy={sending}>
@@ -206,8 +214,8 @@ export const LeadForm: React.FC = () => {
             <label htmlFor="lead-location">
               Location <small>(optional)</small>
             </label>
-            <input id="lead-location" className="in" type="text" autoComplete="address-level2" maxLength={100} placeholder="e.g. Kukatpally" aria-invalid={!!errors.location} {...register('location')} />
-            {err('lead-location-error', errors.location?.message)}
+            <input id="lead-location" className="in" type="text" autoComplete="address-level2" maxLength={100} placeholder="e.g. Kukatpally" aria-invalid={!!errors.location} aria-describedby={errors.location ? 'lead-location-error' : undefined} {...register('location')} />
+            {err('lead-location-error', errors.location?.message, false)}
           </div>
           <div className="f" data-bad={errors.email ? '' : undefined}>
             <label htmlFor="lead-email">
@@ -221,8 +229,8 @@ export const LeadForm: React.FC = () => {
           <label htmlFor="lead-message">
             Anything else? <small>(optional)</small>
           </label>
-          <textarea id="lead-message" maxLength={1000} aria-invalid={!!errors.message} aria-describedby="lead-message-error" {...register('message')} />
-          {err('lead-message-error', errors.message?.message)}
+          <textarea id="lead-message" maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'lead-message-error' : undefined} {...register('message')} />
+          {err('lead-message-error', errors.message?.message, false)}
         </div>
 
         <Turnstile ref={turnstile} />
@@ -245,7 +253,7 @@ export const LeadForm: React.FC = () => {
           </div>
         )}
 
-        <button type="submit" className="btn btn-p send" aria-busy={sending} disabled={sending}>
+        <button type="submit" className="btn btn-p send" aria-busy={sending} disabled={sending} ref={sendRef}>
           {sending && <i className="spin" aria-hidden="true" />}
           <span>{sending ? 'Sending…' : status === 'failure' ? 'Try again' : 'Request a callback'}</span>
         </button>
