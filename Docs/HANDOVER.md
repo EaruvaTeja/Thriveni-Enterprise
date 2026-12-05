@@ -11,10 +11,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 5 December 2026, by ChatGPT through the authenticated GitHub API |
-| Current sub-task | Teja-directed floating icon refinement on `floatingIcons-final`, based on `Final-production` at `bed10ae`. Contact and WhatsApp remain independent circles in one horizontal row; only the shared capsule styling is removed. |
-| Next action | Check the `floatingIcons-final` pull request's required `check` workflow and Netlify preview. Teja reviews the horizontal controls at desktop and mobile widths, then merges if satisfied. Popup tasks T11.1.1 and T11.1.2 remain separate and open; the real-phone check is T11.1.5. |
+| Current sub-task | Teja's latest direction on `floatingIcons-final`: chat/contact on top, WhatsApp below, both as independent circles; pair shifted 4 px closer to the right edge; each hover/focus label sits left of its own icon. |
+| Next action | Check the latest commit's required `check` workflow and Netlify preview on PR #37. Teja reviews the vertical stack and label positions at desktop/mobile widths, then confirms and merges when satisfied. Popup tasks T11.1.1 and T11.1.2 remain separate and open; the real-phone check is T11.1.5. |
 | Task branch | `floatingIcons-final` |
-| Blocked by | The sandbox cannot resolve `github.com`, so no conventional local clone or local npm test run was possible. The branch is being changed through the authenticated GitHub API; CI and the Netlify preview are the available remote checks. Android/iPhone keyboard checks remain for Teja. |
+| Blocked by | The sandbox cannot resolve `github.com`, so no conventional local clone or local npm test run was possible. The branch is being changed through the authenticated GitHub API; GitHub Actions and the Netlify preview provide remote checks. Physical Android/iPhone checks remain for Teja. |
 
 ---
 
@@ -57,6 +57,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 5 December 2026: Teja correction — vertical floating icon stack
+
+- Teja corrected the desired orientation on the same open PR #37: chat/contact above, WhatsApp below. Both existing circle styles and actions remain intact.
+- Shifted the stack 4 px closer to the right edge on all viewport widths while respecting right/bottom safe areas.
+- Moved each hover/focus label to the left of its own button, 14 px away and vertically centred; keyboard focus reveals labels too.
+- Expanded the responsive Playwright coverage to 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px. The prior horizontal-only revision passed the full required GitHub Actions workflow; the new vertical revision is pending its own checks.
+- No approved design files, form behaviour, WhatsApp URL/number, popup, footer or unrelated page sections changed.
 
 ### 5 December 2026: floating icons — containerless horizontal layout
 

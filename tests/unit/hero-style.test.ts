@@ -65,7 +65,7 @@ const SHARED_BASE = new Set([
 ])
 // Teja-approved T11.1.3 override: the live floating group no longer uses the old
 // capsule from design/hero.html. The dedicated floating-icons-layout E2E test verifies
-// the transparent wrapper and independent circles at all five supported viewport widths.
+// the transparent wrapper, vertical order, right/bottom insets and labels at responsive viewport widths.
 const OWNER_APPROVED_OVERRIDES = new Set([' | .fc'])
 // Declarations that differ on purpose.
 const INTENDED: Record<string, string> = {

@@ -5,7 +5,7 @@ import type { PointerEvent } from 'react'
 import { WHATSAPP_NUMBER } from '@/content/site'
 import './floating.css'
 
-// Contact and WhatsApp circles, fixed in a horizontal row at the bottom right of every screen (T11).
+// Contact/chat sits above WhatsApp in a vertical floating stack at the bottom right (T11).
 // "Contact us" is a normal quote link: it scrolls to the form and tells the lead form where it came from.
 
 const WA_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Thriveni, I'd like a free quote.")}`
