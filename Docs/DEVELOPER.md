@@ -656,6 +656,38 @@ When asking an AI for help, send the error text and a screenshot, with names, ph
 
 ---
 
+## After T20: final Hero and Services acceptance
+
+The `final-hero_services` branch is based on Teja's requested `bed10ae` commit and its PR targets `Final-production` (never `main`). This audit keeps the approved `design/hero.html` and `design/services.html` read-only.
+
+Run from the branch checkout after `npm ci`:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run e2e
+npm run compare
+npx playwright test tests/e2e/hero-design-parity.spec.ts
+npx playwright test tests/e2e/services-design-parity.spec.ts
+```
+
+The visual suite covers Hero, Services and Footer. Services is compared with each of Solar, Construction, Drawings, Accounts and Websites open at 1440, 1024, 390 and 320 px. The Hero interaction parity test covers tab/layer selection, the sun, Pause/Play, steps, menu, button press ripple, canvas click-ring pixels on each of the 25 reference animation frames at desktop and phone widths, including a repeat press mid-animation. The comparison allows at most one device pixel of backing-store height difference from fractional mobile CSS rounding; the ring crop itself remains a byte-exact match.
+
+On the PR's Netlify preview, use a phone and a laptop:
+
+- [ ] Hero: tabs and house layers choose the same service; tapping the sun selects Solar; Pause/Play stops and resumes the intended motion; Copy copies the phone number.
+- [ ] Hero click effects: pressing a button shows its ripple from the press point; pressing the empty hero background shows the plus-ring; button presses do not also show the background ring.
+- [ ] Services: click every “Start from what you want” prompt; each must open its matching row and detail.
+- [ ] Services: open Solar, Construction, Drawings, Accounts and Websites; verify included notes, “Good for”, “Pairs well with”, and all action links.
+- [ ] Services: “Ask about this” preselects the right service in the form; “See prices” selects the same pricing tab; Solar’s savings link opens the calculator.
+- [ ] Services: test wide tabs with arrow keys and the narrow list with Tab; narrow service details appear under the selected row without sideways scrolling.
+
+Do not merge on a local report alone. Require the PR's GitHub `check` status to pass and inspect the deployed preview. Physical Safari/iOS/Android and screen-reader checks remain separate manual checks.
+
+---
+
 ## After T16: checking the final designs on the Netlify preview
 
 Branch `task/T16-final-designs` holds the six final designs. Where to change what:

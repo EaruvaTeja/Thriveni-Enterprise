@@ -2,11 +2,13 @@ import { expect, test } from '@playwright/test'
 import { WIDTHS, expectSameLook, openBoth, settle } from './compare'
 
 // Final services (T18): the built "Start from what you want" and "What we do" sections against
-// design/services.html. Two states are compared: Solar open (how the page starts) and Websites open
-// (a different detail panel, and on phones a different row). Limit 0.3%, as for the hero and footer.
+// design/services.html. Every service is compared in its open state at all four target widths.
+// Limit 0.3%, as for the hero and footer.
+
+const SERVICES = ['solar', 'construction', 'drawings', 'accounts', 'websites'] as const
 
 for (const width of WIDTHS) {
-  for (const open of ['solar', 'websites']) {
+  for (const open of SERVICES) {
     test(`services match the design at ${width}px with ${open} open`, async ({ context }, info) => {
       const design = await context.newPage()
       const built = await context.newPage()

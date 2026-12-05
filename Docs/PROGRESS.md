@@ -123,7 +123,7 @@
 - [x] **T3.2.2** Pause and steps
   - Proof: `components/hero/hero-motion.tsx` (client) adds Pause/Play under the drawing, the step line and the reduced-motion start, in the design's own timings (cycle 5.2 s, steps 2.6 s, start 450 ms; none under reduced motion). Pause stops the layer cycle, the bobbing and the steps; the choice of layer stays. The step line holds while a step is hovered. Bobbing and timers stop while the tab is hidden or the hero is off screen (fix F8). Placement of Pause follows the cut-out through the `hero:layout` event. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 24 passed (includes new `tests/e2e/hero.spec.ts` tests: Pause/Play with Enter from the keyboard, the step line moves and holds on hover, reduced motion starts on Play with no cycle); compare (hero, after rebuild): 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11%, limit 0.3%. The "Play" difference from T3.2.1 is gone. Picture opened at 390 (difference): no red marks on the drawing, the Play label or the steps. Not checked by hand: a real keyboard pass on a phone, JavaScript off (Pause needs JavaScript), and reduced motion in a real operating-system setting (the test sets it in the browser).
 - [x] **T3.2.3** Header, ring and call box
-  - Proof: `components/hero/hero-header.tsx` (client) ports the pill's sliding highlight, the menu (burger, sheet, Escape, a tap outside, a link closes it), the press ripple on buttons, tabs and pill links, and Copy → "Copied" for 1600 ms. `components/effects/click-ring.tsx` (client) is the time-driven ring of plus signs (420 ms to radius 200, not under reduced motion). The call box is server-rendered with the tel link (`data-fix`). A menu link now goes to its section and does not force focus back to the button; Escape still returns focus to the button. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 24 passed (new `tests/e2e/header.spec.ts`: 8 tests for the menu, Escape, tap outside, pill slide, Copy with clipboard, ripple removed, ring pixels on press, call box link). Failure shown: before the fix, the menu test failed with "toBeFocused … Received: inactive" (focus was on the body after a link). Compare (hero): as T3.2.2. Not checked by hand: the sticky header and current-section marker (plan 8.2, F11) are not part of this sub-task and are still open (see the table at the end of this file); a real phone's touch ripple; JavaScript off (menu and Copy need JavaScript).
+  - Proof: `components/hero/hero-header.tsx` (client) ports the pill's sliding highlight, the menu (burger, sheet, Escape, a tap outside, a link closes it), the press ripple on buttons, tabs and pill links, and Copy → "Copied" for 1600 ms. `components/effects/click-ring.tsx` (client) was initially the time-driven ring of plus signs (420 ms to radius 200); T21 later restored the approved 25-frame HTML sequence, and it is not shown under reduced motion. The call box is server-rendered with the tel link (`data-fix`). A menu link now goes to its section and does not force focus back to the button; Escape still returns focus to the button. lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; build passes; vitest 23 passed; e2e 24 passed (new `tests/e2e/header.spec.ts`: 8 tests for the menu, Escape, tap outside, pill slide, Copy with clipboard, ripple removed, ring pixels on press, call box link). Failure shown: before the fix, the menu test failed with "toBeFocused … Received: inactive" (focus was on the body after a link). Compare (hero): as T3.2.2. Not checked by hand: the sticky header and current-section marker (plan 8.2, F11) are not part of this sub-task and are still open (see the table at the end of this file); a real phone's touch ripple; JavaScript off (menu and Copy need JavaScript).
 
 #### T3.3 Match and approval
 
@@ -373,6 +373,36 @@ Branch `pricing-final` (from `Final-production` at `38bdbe7`, then merged with t
   - Kept, on purpose: prices stay "Quote after a call" until Teja confirms them in `content/pricing.ts`; the design's sample prices and "Show sample prices" switch are not in the site; no inclusions, claims or numbers were invented.
   - Not checked: real fonts (the two sandbox failures need a run on Teja's machine or Netlify); a real phone; a screen reader; the Netlify preview; `npm run shots` was not run. After the merge with T18, run `npm test`, `npm run e2e` and `npm run compare` again on a normal machine.
 
+### T20 Final Hero and Services audit (5 December 2026)
+
+Branch: `final-hero_services`, created from exact baseline `bed10aed2b572d78f8e6542a7dce4a1a29c001a5`; PR #39 is open into `Final-production`.
+
+- Scope: `design/hero.html`, `design/services.html`, their production components, shared Hero canvas effect, quote/pricing interactions, tests, CI and documentation. The six approved files in `design/` remain read-only. There are no `hero_final.html` or `services_final.html` files.
+- Finding: Hero's canvas click-ring used literal `IBM Plex Mono`, whereas the application loads its typeface through `next/font` under the generated `--mono` family. The canvas now resolves the site's actual mono stack.
+- Tests: Hero e2e adds checks for ripple origin/size/timing, button presses not triggering the background ring, plus-glyph metrics and the 420 ms elapsed-time ring. Services visual checks now cover all five open states at 1440, 1024, 390 and 320 px (20 comparisons).
+- CI: added the Services visual suite after the Hero visual suite.
+- Verification not yet complete: no local npm/build/lint/unit/Playwright run or screenshot inspection was possible in this sandbox. Required GitHub Actions, proof artifact inspection and Netlify preview remain pending. Real phones, Safari and screen reader are not checked.
+- Status: changes committed on the review branch; wait for CI and Teja's preview review before marking production-ready.
+
+
+### T21 Exact Hero click-effect parity (5 December 2026)
+
+Follow-up requested after Teja's preview review of PR #39.
+
+- Confirmed cause of the speed mismatch: the approved `design/hero.html` increments its ring radius by `MAXR / 25` once per animation-frame callback and paints the first increment synchronously during `pointerdown`. The earlier T20 implementation changed this to a 420 ms elapsed-time animation, which is not the reference behaviour and appears slower on high-refresh displays.
+- Fix: restore the approved 25-step frame loop, the immediate first paint, and the same restart-on-repeat-press behaviour. Keep the `next/font` mono-family resolution and add a `ResizeObserver` for hero size changes. The shared canvas component is also used by the footer; the approved footer design uses the same 25-step sequence.
+- Test: replace approximate time/radius tolerances with deterministic RAF stepping and SHA-256 hashes of the rendered click-ring pixel crop for all 25 frames. The same pointer positions and frame counts are applied to design and built pages; each frame must match exactly at 1440 px, 390 px and 320 px. A second press mid-animation is also compared through its full restarted 25-frame sequence. Button ripple geometry/timing comparison remains in place.
+- Verification: pending on the new PR head. Do not freeze Hero/Services until the latest CI is green and Teja confirms the updated effect in the PR preview.
+
+
+### T22 320 px click-ring test correction (5 December 2026)
+
+- Latest CI run `47519878360` had 171 E2E tests pass and one failure at the 320 px Hero click-effect comparison.
+- The failure was isolated to the strict assertion that the entire canvas backing-store heights must be identical: the standalone HTML measured 977 device pixels and the built app 978. Both implementations use the same `clientHeight × devicePixelRatio` sizing formula; the responsive section can resolve to fractional CSS heights, which round to adjacent backing-store pixels.
+- This was a test-harness geometry assumption, not a visible click-ring mismatch. Teja checked the preview and confirmed the effect matches.
+- Test correction: permit at most one device pixel of difference in the full canvas backing-store height; still require the same canvas width, same pixel-crop dimensions and exact SHA-256 equality of every ring-crop pixel on each of the 25 frames, including the repeated-press restart, at 1440, 390 and 320 px. No animation or visual styling was changed.
+- Verification: rerun the full required workflow on the new PR head. Freeze only after it passes.
+
 ## Chosen AI model (T0.1.5)
 
 | | |
@@ -433,11 +463,11 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | `.env.example` holds values; `tsconfig.tsbuildinfo` committed; packages old | T1.1.3, T1.1.4 | open |
 | No test looks at the screen; browser tests run zero tests | T1.2 | open |
 | Buttons nested in links; many buttons work only on the text | T2.1.1 | open |
-| Hero not ported: drawing, map, tabs, Pause, phone layout | T3 | open |
+| Hero not ported: drawing, map, tabs, Pause, phone layout | T3, T17 | fixed; re-audited in T20 |
 | Footer design file overwritten | T0.1.1 | open |
 | Built footer is invented, no character wordmark | T4.1 | open |
 | Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
-| Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1 | fixed (T5.1.2, T5.1.3) |
+| Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1, T16, T18 | fixed; final T20 visual audit extended to all five services |
 | Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
 | No roof drawing | T6.2.2 | fixed |
 | Made-up plan inclusions and "Popular" labels | T7.1.1 | fixed |
