@@ -65,7 +65,8 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Moved each hover/focus label to the left of its own button, 14 px away and vertically centred; keyboard focus reveals labels too.
 - Expanded the responsive Playwright coverage to 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px. The prior horizontal-only revision passed the full required GitHub Actions workflow; the new vertical revision is pending its own checks.
 - No approved design files, form behaviour, WhatsApp URL/number, popup, footer or unrelated page sections changed.
-- First vertical-revision CI run: lint passed; typecheck failed because Playwright bounding boxes expose `x/y` rather than `left/top`. The tooltip geometry test has been corrected to use `x/y/width/height` and now checks rendered placement rather than comparing the browser's computed CSS text. The first Netlify deploy preview also failed; its detailed log was not accessible through the connected tools. Rerun on the corrected commit.
+- First vertical-revision CI run: lint passed; typecheck failed because Playwright bounding boxes expose `x/y` rather than `left/top`. The test was corrected.
+- Second vertical-revision CI run: lint and typecheck passed; unit tests found four intentional tooltip declaration differences from the old design (left of icon and vertically centred). Those exact properties are now documented in `tests/unit/hero-style.test.ts` `INTENDED`; the E2E test checks measured placement. The first vertical Netlify preview failed; detailed deploy logs are not accessible through the connected tools. Rerun both checks on the current commit.
 
 ### 5 December 2026: floating icons — containerless horizontal layout
 
