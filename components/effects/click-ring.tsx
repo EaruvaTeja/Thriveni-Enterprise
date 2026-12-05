@@ -43,6 +43,17 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
       }
     }
 
+    // next/font serves the mono face under its generated family name. Resolve the
+    // site's actual --mono stack instead of asking canvas for an unloaded Google name.
+    const monoFamily = () => {
+      const probe = document.createElement('span')
+      probe.style.cssText = 'position:absolute;visibility:hidden;font-family:var(--mono)'
+      hero.appendChild(probe)
+      const family = getComputedStyle(probe).fontFamily
+      probe.remove()
+      return family || '"IBM Plex Mono", monospace'
+    }
+
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = canvas.clientWidth
@@ -52,14 +63,7 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
       canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // next/font serves the mono face under its generated family name. Resolve the
-      // site's actual --mono stack instead of asking canvas for an unloaded Google name.
-      const probe = document.createElement('span')
-      probe.style.cssText = 'position:absolute;visibility:hidden;font-family:var(--mono)'
-      hero.appendChild(probe)
-      const monoFamily = getComputedStyle(probe).fontFamily
-      probe.remove()
-      ctx.font = `500 11px ${monoFamily || '"IBM Plex Mono", monospace'}`
+      ctx.font = `500 11px ${monoFamily()}`
       ctx.textBaseline = 'top'
       paint()
     }
@@ -101,7 +105,11 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
           })
         : null
     resizeObserver?.observe(hero)
-    void document.fonts?.ready.then(layout, () => undefined) // a failed font load must not surface as a page error
+    // The design asks for the mono face by name (document.fonts.load) as well as waiting for fonts.ready: nothing
+    // on a page has to use the face for it to be loaded. Do the same for the site's resolved face.
+    // A failed font load must not surface as a page error.
+    void document.fonts?.ready.then(layout, () => undefined)
+    void document.fonts?.load(`500 12px ${monoFamily()}`).then(layout, () => undefined)
 
     return () => {
       cancelAnimationFrame(frame)
