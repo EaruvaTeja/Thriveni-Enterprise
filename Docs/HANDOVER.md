@@ -58,6 +58,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 5 December 2026: T18 final Prices section
+
+- Branch `pricing-final` from `Final-production` at `38bdbe7`. The Solar tab left "Something else?" alone on a row; `components/sections/pricing.css` now sets the columns so cards fill every row (4 columns from 1130 px, 2 from 600 px, full-width last card for four plans). Wording moved to `PRICE_COPY`; `lib/pricing.ts` has `formatInr`, `extrasVisible`, `gstNote`; label, inclusions and exclusions show only for a confirmed plan.
+- New tests: `pricing-format.test.ts`, `pricing-section.test.ts` (renders confirmed plans with made-up figures), `pricing-final.spec.ts`. Nothing confirmed was added; prices still read "Quote after a call".
+- Sandbox note: with no access to Google Fonts the build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (a file outside the repo). Three e2e tests fail that way and also on `38bdbe7` (footer pointer test, hero console check, services phone). Run the full `npm run e2e` and `npm run compare` on a normal machine or the Netlify preview.
+- Open: Teja's preview check; when prices are confirmed, fill `price`, `gst`, `confirmed`, `includes`, `excludes`, `popular` per plan and `PRICES_UPDATED` in `content/pricing.ts`.
+
 ### 4 December 2026: T17 final hero
 
 - Branch `Final-hero`, pull request #34. `hero.css` now carries four styles the design has and the build lacked (button and brand transitions, `touch-action: pan-y`, pill focus ring); `.btn svg` rule copied; `call-box.tsx` (unused) removed.
