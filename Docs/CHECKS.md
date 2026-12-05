@@ -1,702 +1,220 @@
-# CHECKS.md: ready-made setup and test code
+# CHECKS.md: the automatic checks and how to add one
 
-**Version 3.0, 29 November 2026.** Used by the sub-tasks in `PLAN.md` section 24.
+**Version 4.0 (final), 5 December 2026.** Nothing is frozen at the start. Test audit: section 9. Describes the checks that exist in the repo now, which files are protected, and the pattern for a new section check. The setup code of v3 (Tailwind, fonts, base styles, shots, the first design guard) is merged and is in git history at `08ce526`; copy from the repo, not from this file.
 
-## How to use this file
+---
 
-- Copy each file **exactly**: same path, same content. Do not "improve" it.
-- **Never change a check to make it pass.** Never skip, delete or loosen one. If a check looks wrong, stop and tell Teja.
-- The only changes allowed are the ones this file tells you to add later.
-- Tried on 28 and 29 November 2026 on a copy of this repo (commit `67853be`) on a Linux test machine, with stand-in fonts and a webpack build. Not tried: Windows, Netlify, GitHub Actions. If a step fails for you, report the exact error. Do not work around it silently.
+## 1. Which checks exist
 
-| Section | Used in |
+| Check | Command | What it proves | File |
+| --- | --- | --- | --- |
+| Design guard | `npm run test` | The six files in `design/` are unchanged | `tests/unit/design.test.ts` |
+| Style check, hero | `npm run test` | Every CSS declaration of `design/hero.html` exists in the built hero styles with the same value | `tests/unit/hero-style.test.ts` |
+| Style check, services | `npm run test` | Same, for `design/services.html` and `components/v4/te4.css` | `tests/unit/services-style.test.ts` |
+| Style check, contact | `npm run test` | Same, for `design/contact.html` | `tests/unit/contact-style.test.ts` |
+| Style check, about | `npm run test` | Same, for `design/about.html` (only if merged; see PROGRESS F9) | `tests/unit/about-style.test.ts` |
+| Behaviour check, hero | `npm run e2e` | The design file and the built hero get the same actions, and the result is the same. Every part sits within 1 px of the design at four widths | `tests/e2e/hero-design-parity.spec.ts` |
+| Behaviour check, services | `npm run e2e` | Same, for services | `tests/e2e/services-design-parity.spec.ts` |
+| Behaviour check, contact | `npm run e2e` | Same, for contact (form states, focus, thank-you) | `tests/e2e/contact-design-parity.spec.ts` |
+| Pixel check | `npm run compare` | The design and the built section, screenshotted at 1440, 1024, 390 and 320 px, differ by no more than **0.3 %** of pixels | `tests/visual/hero.spec.ts`, `footer.spec.ts`, `services.spec.ts`, `contact.spec.ts` |
+| Pictures | `npm run shots` | Writes pictures to `proof/` for a human to look at | `tests/shots/shots.spec.ts` |
+| Other behaviour | `npm run e2e` | Links, ids, controls, menu, forms, calculator, pricing, floating buttons, sideways scrolling | `tests/e2e/*.spec.ts` |
+
+Counts are printed by each command. Quote the printed line in the proof (for example `172 passed`).
+
+---
+
+## 2. Protected files
+
+These may not be changed, skipped, deleted or loosened, except for the edits `AGENTS.md` allows:
+
+- Everything in `design/`.
+- `tests/unit/design.test.ts`, `tests/e2e/smoke.spec.ts`, `tests/e2e/controls.spec.ts`, `tests/e2e/links.spec.ts`, `tests/e2e/ids.spec.ts`.
+- Everything in `tests/shots/` and `tests/visual/` (including `compare.ts`).
+- `playwright.config.ts`, `vitest.config.mjs`, `postcss.config.mjs`, `.github/workflows/check.yml`.
+
+Any failure in a protected file means the **site** is wrong, not the test. Fix the site. If you believe the test is wrong, do not change it silently: say why in the report and, if the change is needed, make it in its own commit with the reason in the commit message.
+
+---
+
+## 3. The comparison helpers (`tests/visual/compare.ts`)
+
+| Helper | What it does |
 | --- | --- |
-| 1 Connect Tailwind | T1.1.1 |
-| 2 Fonts and base styles | T1.1.2 |
-| 3 Update packages | T1.1.4 |
-| 4 Guard the design files | T1.2.1 |
-| 5 Browser checks | T1.2.2 |
-| 6 Pictures | T1.2.3 |
-| 7 Design comparison | T1.2.4 |
-| 8 Link, button and id tests | T2.1.1, T4.2.4, T5.1.2 |
-| 9 Robot check on GitHub | T1.2.5, T3.3.1, T4.1.3 |
+| `WIDTHS` | `[1440, 1024, 390, 320]`. Every look check runs at these four widths |
+| `openBoth(design, built, file, width)` | Opens the design file and the built page at the same width, with reduced motion on, and gives the design page the **site's own font files**. Without it the design falls back to another font and the check fails |
+| `settle(...pages)` | Makes both pages lay out again after a style is added |
+| `visibleControls(page, within)` | The names of the links and buttons a visitor can see in the top part of the page. Used for a soft check of links |
+| `expectSameLook(designPng, builtPng, name, scratch, info)` | Compares two pictures pixel by pixel. A pixel counts as different when a colour channel differs by more than 10. Prints the percentage. Fails above **0.3 %**. Saves three pictures to `proof/compare/`: design, built, difference |
+
+Rules:
+
+- The limit (0.3 %) is never raised.
+- A check may hide a part that is **not** the section (for example the site's sticky header or a picture that is not yet in the repo). It may not hide a part of the section.
+- When a check fails, open the `3-difference` picture and say what you see before changing anything.
 
 ---
 
-## 1. Connect Tailwind (T1.1.1)
+## 4. How to write a style check (the pattern)
 
-Without this step Tailwind builds nothing and the page has no styles.
+Each style check does the same thing: read the design's `<style>` block, read the built stylesheet, compare every declaration.
 
-```bash
-npm install --save-exact -D @tailwindcss/postcss@4.3.5
-```
+1. Read the design file with `fs.readFileSync`. Pull out the text between `<style>` and `</style>`.
+2. Read the built file (for example `components/v4/te4.css`).
+3. Parse both with `postcss`. For each rule, store its selector and its declarations.
+4. Normalise both sides the same way: remove the scope prefix (`.te4`, `:where(.hero, .navbar)`), collapse spaces, lower-case values, write `0.5` as `.5`.
+5. For every declaration in the design, the built side must have the same rule (same selector) with the same declaration and value.
+6. Keep an explicit list of differences that are **allowed**, each with its reason in a comment (for example "the design relies on the browser's bold"). Keep the list short. When a difference is fixed, remove its entry in the same commit.
+7. Add a test that proves the check works: take a value that is in the design, change it in a copy of the built styles in memory, and check that the comparison reports it.
 
-Use the same version as `tailwindcss` in `package.json`.
-
-New file in the top folder:
-
-**`postcss.config.mjs`**
-
-```js
-const config = { plugins: { '@tailwindcss/postcss': {} } }
-export default config
-```
-
-In `app/globals.css`:
-
-1. Directly below `@import "tailwindcss";` add:
-
-```css
-/* the browser test uses this class to prove Tailwind is connected */
-@source inline("sr-only");
-```
-
-2. Delete the whole `@layer utilities { ... }` block (the hand-written `.bg-bg`, `.text-soft` and similar classes).
-3. In `app/privacy/page.tsx` change `text-soft` to `text-[var(--soft)]`.
-4. Search `app/` and `components/` for any other use of the removed classes (`bg-bg`, `bg-paper`, `bg-white-custom`, `text-ink`, `text-green`, `text-deep`, `text-error`, `border-line`, `border-field`, `border-edge`) and write them the same way, for example `bg-[var(--paper)]`.
+The existing files (`hero-style.test.ts`, `services-style.test.ts`, `contact-style.test.ts`, `about-style.test.ts`) are the working examples. Copy one, do not write a new one from nothing.
 
 ---
 
-## 2. Fonts and base styles (T1.1.2)
+## 5. How to write a behaviour check (the pattern)
 
-### `app/layout.tsx`
+1. Open the design file and the built page in two pages of the same browser context. Block the outside font requests in both; the design gets the site's fonts through `openBoth`.
+2. Do the same actions on both: click, hover, key press, resize.
+3. Compare **what a visitor sees**: which element is open or pressed, the text shown, the layout boxes (within 1 px), the focus.
+4. Do not compare timing. Where the design and the site use timers that run at different moments, wait for the state to settle, then compare the state.
+5. A check for a behaviour the design does **not** have is not allowed. A check for a difference that is in PLAN 7.3 must say so.
 
-Change the three font definitions to these, and put the three `.variable` classes on `<html>`, not on `<body>`:
-
-```tsx
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--ff-bricolage",
-  display: "swap",
-});
-
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--ff-instrument",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--ff-plex",
-  display: "swap",
-});
-```
-
-```tsx
-    <html
-      lang="en"
-      className={`scroll-smooth ${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable}`}
-      data-scroll-behavior="smooth"
-    >
-      <body className="antialiased">{children}</body>
-    </html>
-```
-
-No `weight` line for the first two: they are variable fonts, and the design uses the optical size of Bricolage.
-
-### `app/globals.css`
-
-1. Below the `@source` line add:
-
-```css
-@theme inline {
-  --font-sans: var(--ff-instrument), system-ui, sans-serif;
-  --font-instrument: var(--ff-instrument), system-ui, sans-serif;
-  --font-bricolage: var(--ff-bricolage), 'Arial Narrow', sans-serif;
-  --font-mono: var(--ff-plex), ui-monospace, Menlo, monospace;
-}
-```
-
-2. At the top of the existing `:root` block add:
-
-```css
-    --display: var(--ff-bricolage), 'Arial Narrow', system-ui, sans-serif;
-    --body: var(--ff-instrument), system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --mono: var(--ff-plex), ui-monospace, Menlo, monospace;
-    --ease: cubic-bezier(.2, .8, .2, 1);
-    color-scheme: light;
-```
-
-These are the same names the design files use, so their styles can be copied unchanged.
-
-3. Replace the `body` rule with these two rules:
-
-```css
-body {
-  margin: 0;
-  background-color: var(--bg);
-  color: var(--ink);
-  font: 400 1.0625rem/1.55 var(--body);
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: #BFEBCF;
-  color: var(--ink);
-}
-```
-
-### `app/styleguide/page.tsx`
-
-Replace every `font-[family-name:var(--font-bricolage)]` with `font-bricolage`.
+Examples: `hero-design-parity.spec.ts`, `contact-design-parity.spec.ts`.
 
 ---
 
-## 3. Update packages (T1.1.4)
+## 6. How to prove a check works
 
-Run these three commands in this order. The first removes old tools that block the update.
+For each new check, before the sub-task is ticked:
 
-```bash
-npm uninstall vitest @vitejs/plugin-react @typescript-eslint/eslint-plugin @typescript-eslint/parser
-npm install --save-exact react@19.3.1 react-dom@19.3.1
-npm install --save-exact -D vitest@5.1.2 @playwright/test@1.63.0 tailwindcss@4.3.5 @tailwindcss/postcss@4.3.5 postcss@8.5.34 eslint@9.39.5 @types/node@24.19.4 @types/react@19.3.3 @types/react-dom@19.3.0
-```
+1. Break the feature on purpose (for example change one value in the built styles, or change a width in the component).
+2. Run the check and show that it fails, with the line that names the difference.
+3. Restore the feature and show that it passes.
+4. Write the three results in the proof line.
 
-Then run `npm run lint`, `typecheck`, `test`, `build` and `npm audit`.
-
-- These are the exact versions that were tested. Newer releases may exist (for example Playwright); update them later in a separate task, with Teja's approval.
-- ESLint 9 prints a "no longer supported" notice. Keep it: moving to a newer major needs Teja's approval.
-- TypeScript stays at its current version. Do not run `npm audit fix --force`.
+For the files in section 2, the AI proves the guard works (break, run, see it fail, restore) and reports the result.
 
 ---
 
-## 4. Guard the design files (T1.2.1)
+## 7. The sandbox and fonts
 
-**`vitest.config.mjs`**
+A sandbox that cannot reach Google Fonts cannot match the real page. To run the look checks the way GitHub does:
 
-```js
-import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+- Copy the site's font files (the same files `next/font` loads) into `public/` for the sandbox run only, and map them to the same family names in a stylesheet.
+- Do **not** commit those files or that stylesheet. Remove them before the commit and check `git status`.
+- Report in the proof that the run used sandbox fonts.
 
-export default defineConfig({
-  resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
-  test: { include: ['tests/unit/**/*.test.ts'] },
-})
-```
-
-**`tests/unit/design.test.ts`**
-
-```ts
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-
-// Fingerprints of the files Teja approved. Change one only when Teja approves a new design.
-const APPROVED = {
-  'design/hero.html': 'd5b589255e4717b2b08455293bb6c0890eb1c67f0fc3d49a7181a7c28e3f7bf7',
-  'design/footer.html': '1702b67e6f46e214f3fc3df96f527b16961964d9eb062b04cac06e37d0559a00',
-  'design/services.html': '5e1bd091f6ecd6d828bafaa7885743cef0eeda7ed7b787f2f4407de1ec3206da',
-  'design/pricing.html': 'ba8d487dec3438ba79b417ea3e97b8d039c669829c58fc12e24969b3f2fb84f6',
-  'design/about.html': '9b5b0a78831621910ff8f6b17b393fdf3e880c753d81b43a8cd8426c1d08aa06',
-  'design/contact.html': '3ded3024a3150b1474de892abca8f35ec73fb196a2afe24eba69a5f3f49a6e83',
-}
-
-describe('approved design files', () => {
-  for (const [file, fingerprint] of Object.entries(APPROVED)) {
-    it(file + ' is unchanged', () => {
-      const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
-      expect(createHash('sha256').update(text).digest('hex')).toBe(fingerprint)
-    })
-  }
-})
-```
-
-In `package.json` change the `test` script to `"test": "vitest run"`.
-
-*Updated 4 December 2026 (T16): Teja approved new hero and footer files and four more finals (services, pricing, about, contact), so the six fingerprints above are the current ones.*
-
-If this test fails, someone changed an approved design. Put it back with `git restore design/`. If it is already committed, tell Teja. Never edit the fingerprints.
+On GitHub and on Netlify the real fonts load and no stand-in is needed.
 
 ---
 
-## 5. Browser checks (T1.2.2)
+## 8. What GitHub runs (parts F2 and F20)
 
-Replace the old `playwright.config.ts`:
+The workflow `.github/workflows/check.yml` runs on every pull request into `Final-production` or `main`, in this order:
 
-**`playwright.config.ts`**
+1. `npm run lint`
+2. `npm run typecheck`
+3. `npm run test`
+4. `npx playwright install --with-deps chromium`
+5. `npm run e2e`
+6. `npx playwright test tests/visual/hero.spec.ts` (the **hero** look check only)
+7. Uploads `proof/` as an artifact.
 
-```ts
-import { defineConfig, devices } from '@playwright/test'
+The footer, services, contact and about look checks are **not** in the workflow yet. They run only where `npm run compare` is run. Adding them changes a protected file, so the AI proposes the exact new text in its report and Teja applies it.
 
-export default defineConfig({
-  testDir: './tests',
-  testMatch: '**/*.spec.ts',
-  forbidOnly: !!process.env.CI,
-  workers: 1,
-  reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://localhost:3100' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'npm run build && npx next start -p 3100',
-    url: 'http://localhost:3100',
-    reuseExistingServer: false,
-    timeout: 240_000,
-  },
-})
-```
-
-**`tests/e2e/smoke.spec.ts`**
-
-```ts
-import { expect, test } from '@playwright/test'
-
-for (const width of [1440, 1024, 390, 320]) {
-  test(`home page is styled and fits at ${width}px`, async ({ page }) => {
-    const errors: string[] = []
-    page.on('pageerror', (error) => errors.push(error.message))
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text())
-    })
-    await page.setViewportSize({ width, height: 844 })
-    await page.goto('/', { waitUntil: 'networkidle' })
-    await page.evaluate(() => document.fonts.ready)
-
-    const look = await page.evaluate(() => {
-      // "sr-only" works only when Tailwind really builds its classes (see globals.css)
-      const probe = document.body.appendChild(document.createElement('div'))
-      probe.className = 'sr-only'
-      const utility = getComputedStyle(probe).position
-      probe.remove()
-      return {
-        utility,
-        background: getComputedStyle(document.body).backgroundColor,
-        bodyFont: getComputedStyle(document.body).fontFamily,
-        headingFont: getComputedStyle(document.querySelector('h1')!).fontFamily,
-        overflow: document.documentElement.scrollWidth - window.innerWidth,
-      }
-    })
-
-    expect(look.utility).toBe('absolute')
-    expect(look.background).toBe('rgb(235, 238, 232)')
-    expect(look.bodyFont).toContain('Instrument Sans')
-    expect(look.headingFont).toContain('Bricolage Grotesque')
-    expect(look.overflow).toBeLessThanOrEqual(0)
-    await expect(page.locator('h1')).toBeInViewport()
-    expect(errors).toEqual([])
-  })
-}
-```
-
-In `package.json` change the `e2e` script to `"e2e": "playwright test tests/e2e"`. Install the test browser once:
-
-```bash
-npx playwright install chromium
-```
-
-The tests build the site and start it on port 3100 by themselves. If they say the port is in use, stop the other program first.
+A failing check is a blocker: fix it on the same branch with a new sub-task ID; do not merge.
 
 ---
 
-## 6. Pictures (T1.2.3)
-
-**`tests/shots/shots.spec.ts`**
-
-```ts
-import { test } from '@playwright/test'
-
-// Saves pictures into proof/ so a person can look at them. It checks nothing by itself.
-for (const path of ['/', '/styleguide']) {
-  for (const width of [1440, 1024, 390, 320]) {
-    test(`picture of ${path} at ${width}px`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
-      const response = await page.goto(path, { waitUntil: 'networkidle' })
-      test.skip(response?.status() === 404, 'page not built')
-      await page.evaluate(() => document.fonts.ready)
-      await page.waitForTimeout(800)
-      const name = path === '/' ? 'home' : path.slice(1)
-      await page.screenshot({ path: `proof/${name}-${width}-first-screen.png` })
-      await page.screenshot({ path: `proof/${name}-${width}-full.png`, fullPage: true })
-    })
-  }
-}
-```
-
-Add the script `"shots": "playwright test tests/shots"`. Pictures appear in `proof/`, which Git ignores.
-
----
-
-## 7. Design comparison (T1.2.4)
-
-These checks open the approved design file and your built page side by side, then compare shapes, links, buttons and pixels. Pictures go to `proof/compare/`: `1-design`, `2-built` and `3-difference` (red marks what differs). The limit is 0.3% differing pixels.
-
-**`tests/visual/compare.ts`**
-
-```ts
-import { expect, type Page, type TestInfo } from '@playwright/test'
-import { mkdirSync, writeFileSync } from 'node:fs'
-import path from 'node:path'
-import { pathToFileURL } from 'node:url'
-
-export const WIDTHS = [1440, 1024, 390, 320]
-const LIMIT = 0.3 // highest share of differing pixels, in percent
-
-/** The site's own font files, so both pages are drawn with exactly the same letters. */
-async function siteFonts(built: Page) {
-  const rules = await built.evaluate(() =>
-    [...document.styleSheets].flatMap((sheet) =>
-      [...sheet.cssRules]
-        .filter((rule) => rule instanceof CSSFontFaceRule)
-        .map((rule) => ({ css: rule.cssText, base: sheet.href ?? location.href })),
-    ),
-  )
-  const faces: string[] = []
-  for (const { css, base } of rules) {
-    let face = css
-    for (const [whole, link] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
-      const file = await built.request.get(new URL(link, base).href)
-      expect(file.ok(), `font file ${link}`).toBeTruthy()
-      face = face.replace(whole, `url(data:font/woff2;base64,${(await file.body()).toString('base64')})`)
-    }
-    faces.push(face)
-  }
-  return faces.join('\n')
-}
-
-export async function openBoth(design: Page, built: Page, file: string, width: number) {
-  for (const page of [design, built]) {
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
-  }
-  await built.goto('/', { waitUntil: 'networkidle' })
-  const fonts = await siteFonts(built)
-  await design.route('**/fonts.googleapis.com/**', (route) =>
-    route.fulfill({ contentType: 'text/css', body: fonts, headers: { 'access-control-allow-origin': '*' } }),
-  )
-  await design.goto(pathToFileURL(path.resolve(file)).href, { waitUntil: 'networkidle' })
-  for (const page of [design, built]) {
-    await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1000)
-  }
-}
-
-/** Names of the links and buttons a visitor can see in the top part of the page. */
-export const visibleControls = (page: Page, within: string, height = Number.MAX_SAFE_INTEGER) =>
-  page.evaluate(
-    ([selector, limit]) =>
-      [...document.querySelectorAll<HTMLElement>(selector as string)]
-        .filter((el) => {
-          const box = el.getBoundingClientRect()
-          return (
-            box.width > 0 &&
-            box.top + window.scrollY < (limit as number) &&
-            el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
-            !el.closest('[data-added], [data-fix]')
-          )
-        })
-        .map((el) => (el.textContent?.trim() || el.getAttribute('aria-label') || '').replace(/\s+/g, ' '))
-        .sort(),
-    [within, height] as const,
-  )
-
-/** Both pages must lay out again after a style is added. */
-export async function settle(...pages: Page[]) {
-  for (const page of pages) {
-    await page.evaluate(() => window.dispatchEvent(new Event('resize')))
-    await page.waitForTimeout(600)
-  }
-}
-
-export async function expectSameLook(design: Buffer, built: Buffer, name: string, scratch: Page, info: TestInfo) {
-  const result = await scratch.evaluate(
-    async ([first, second]) => {
-      const load = (data: string) =>
-        new Promise<HTMLImageElement>((resolve, reject) => {
-          const image = new Image()
-          image.onload = () => resolve(image)
-          image.onerror = reject
-          image.src = 'data:image/png;base64,' + data
-        })
-      const [a, b] = await Promise.all([load(first), load(second)])
-      const width = Math.max(a.width, b.width)
-      const height = Math.max(a.height, b.height)
-      const canvas = document.createElement('canvas')
-      canvas.width = width
-      canvas.height = height
-      const context = canvas.getContext('2d', { willReadFrequently: true })!
-      const read = (image: HTMLImageElement) => {
-        context.clearRect(0, 0, width, height)
-        context.drawImage(image, 0, 0)
-        return context.getImageData(0, 0, width, height).data
-      }
-      const left = read(a)
-      const right = read(b)
-      const output = context.createImageData(width, height)
-      let different = 0
-      for (let i = 0; i < left.length; i += 4) {
-        let gap = 0
-        for (let c = 0; c < 4; c++) gap = Math.max(gap, Math.abs(left[i + c] - right[i + c]))
-        const bad = gap > 10
-        if (bad) different++
-        output.data[i] = bad ? 220 : 160 + left[i] * 0.37
-        output.data[i + 1] = bad ? 30 : 160 + left[i + 1] * 0.37
-        output.data[i + 2] = bad ? 30 : 160 + left[i + 2] * 0.37
-        output.data[i + 3] = 255
-      }
-      context.putImageData(output, 0, 0)
-      return { percent: (different * 100) / (width * height), diff: canvas.toDataURL('image/png').split(',')[1] }
-    },
-    [design.toString('base64'), built.toString('base64')],
-  )
-
-  mkdirSync('proof/compare', { recursive: true })
-  writeFileSync(`proof/compare/${name}-1-design.png`, design)
-  writeFileSync(`proof/compare/${name}-2-built.png`, built)
-  writeFileSync(`proof/compare/${name}-3-difference.png`, Buffer.from(result.diff, 'base64'))
-  info.annotations.push({ type: 'difference', description: `${result.percent.toFixed(2)}%` })
-  console.log(`${name}: ${result.percent.toFixed(2)}% different (limit ${LIMIT}%)`)
-  expect(result.percent, `${name}: see proof/compare`).toBeLessThanOrEqual(LIMIT)
-}
-```
-
-**`tests/visual/hero.spec.ts`**
-
-```ts
-import { expect, test, type Page } from '@playwright/test'
-import { WIDTHS, expectSameLook, openBoth, settle, visibleControls } from './compare'
-
-// The approved fixes of PLAN section 7 that change how the hero looks.
-const FIXES = `
-#house .lb{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-@media (max-width:360px){h1{font-size:3rem}.cmd code{font-size:.8rem;padding-left:12px;padding-right:8px}.cmd button{padding:0 12px}}
-`
-
-const shapes = (page: Page) =>
-  page.evaluate(() => {
-    const count = (selector: string) => document.querySelectorAll(selector).length
-    const parts = 'polygon, polyline, line, circle, text'
-    return {
-      house: count(`#house :is(${parts})`),
-      eraser: count(`#eraser :is(${parts})`),
-      mapLabels: count('#map text'),
-      mapLines: [...document.querySelectorAll('#map path')].map((p) => p.getAttribute('d')).join('|'),
-      tabs: count('#home .tab'),
-      steps: count('#home .steps li'),
-    }
-  })
-
-for (const width of WIDTHS) {
-  test(`hero matches the design at ${width}px`, async ({ context }, info) => {
-    const design = await context.newPage()
-    const built = await context.newPage()
-    await openBoth(design, built, 'design/hero.html', width)
-
-    await design.addStyleTag({ content: FIXES })
-    if ((await built.locator('a[href$="#work"]').count()) === 0) {
-      await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
-    }
-    await built.addStyleTag({ content: '[data-added]{display:none!important}' })
-    await settle(design, built)
-
-    // soft: report every difference, and still take the pictures
-    expect.soft(await shapes(built), 'shapes in the drawing and map').toEqual(await shapes(design))
-
-    const height = Math.ceil((await design.locator('#home').boundingBox())!.height)
-    const clip = { x: 0, y: 0, width, height }
-    expect
-      .soft(await visibleControls(built, 'a, button', height), 'visible links and buttons')
-      .toEqual(await visibleControls(design, 'a, button', height))
-    const a = await design.screenshot({ fullPage: true, clip })
-    const b = await built.screenshot({ fullPage: true, clip })
-    await expectSameLook(a, b, `hero-${width}`, await context.newPage(), info)
-  })
-}
-```
-
-**`tests/visual/footer.spec.ts`**
-
-```ts
-import { expect, test } from '@playwright/test'
-import { WIDTHS, expectSameLook, openBoth, settle, visibleControls } from './compare'
-
-for (const width of WIDTHS) {
-  test(`footer matches the design at ${width}px`, async ({ context }, info) => {
-    const design = await context.newPage()
-    const built = await context.newPage()
-    await openBoth(design, built, 'design/footer.html', width)
-
-    // F4: no full-screen minimum height
-    await design.addStyleTag({ content: '.foot{min-height:0!important}' })
-    if ((await built.locator('#site-footer a[href$="#work"]').count()) === 0) {
-      await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
-    }
-    // hide what later tasks add on purpose
-    await built.addStyleTag({
-      content: '[data-added],[data-sticky]{display:none!important}#site-footer{--float-space:0px!important}',
-    })
-    await settle(design, built)
-
-    await expect(built.locator('#site-footer'), 'the page needs an element with id site-footer').toHaveCount(1)
-    // soft: report a link difference, and still take the pictures
-    expect
-      .soft(await visibleControls(built, '#site-footer a'), 'visible footer links')
-      .toEqual(await visibleControls(design, '.foot a'))
-    const a = await design.locator('.foot').screenshot()
-    const b = await built.locator('#site-footer').screenshot()
-    await expectSameLook(a, b, `footer-${width}`, await context.newPage(), info)
-  })
-}
-```
-
-Add the script `"compare": "playwright test tests/visual"`.
-
-**On the day you add them, all 8 checks fail.** That is correct: the hero is rebuilt in T3 and the footer in T4. They find your page through the same ids and class names as the design. The rules for passing them are in `PLAN.md` section 7.2.
-
-The hero check always saves the pictures, even when shapes or links differ, so you can look side by side from the first day. The footer check saves pictures only once `#site-footer` exists (T4.1.1). Report a percentage only when the output prints one.
-
----
-
-## 8. Link, button and id tests
-
-Each file goes in only at the sub-task shown, because it fails before that.
-
-**T2.1.1**
-
-**`tests/e2e/controls.spec.ts`**
-
-```ts
-import { expect, test } from '@playwright/test'
-
-// A link that looks like a button is one <a>. Nothing clickable sits inside something else clickable.
-for (const path of ['/', '/styleguide']) {
-  test(`no link or button inside another on ${path}`, async ({ page }) => {
-    const response = await page.goto(path, { waitUntil: 'networkidle' })
-    test.skip(response?.status() === 404, 'page not built')
-    const nested = await page.evaluate(() =>
-      [...document.querySelectorAll('a button, button a, a a, button button')].map((el) => el.textContent?.trim()),
-    )
-    expect(nested).toEqual([])
-  })
-}
-```
-
-**T4.2.4**
-
-**`tests/e2e/links.spec.ts`**
-
-```ts
-import { expect, test } from '@playwright/test'
-
-test('every link to a part of the page has somewhere to go', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' })
-  const links = await page.evaluate(() =>
-    [...document.querySelectorAll('a[href]')]
-      .map((a) => a.getAttribute('href')!)
-      .filter((href) => href.startsWith('#') || href.startsWith('/#'))
-      .map((href) => ({ href, found: !!document.getElementById(href.slice(href.indexOf('#') + 1)) })),
-  )
-  expect(links.length).toBeGreaterThan(0)
-  expect(links.filter((link) => !link.found).map((link) => link.href)).toEqual([])
-})
-```
-
-**T5.1.2**
-
-**`tests/e2e/ids.spec.ts`**
-
-```ts
-import { expect, test } from '@playwright/test'
-
-for (const width of [1440, 390]) {
-  test(`no id is used twice at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 })
-    await page.goto('/', { waitUntil: 'networkidle' })
-    const repeated = await page.evaluate(() => {
-      const ids = [...document.querySelectorAll('[id]')].map((el) => el.id)
-      return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
-    })
-    expect(repeated).toEqual([])
-  })
-}
-```
-
-### Tests you write yourself
-
-- Browser tests go in `tests/e2e/`, unit tests in `tests/unit/`.
-- Find things the way a visitor does: by role and name (`getByRole('button', { name: 'Solar' })`).
-- Prove each new test works: break the feature for a moment, see the test fail, restore it. Say that you did.
-- A test never contains `skip` or `only`, and never just waits and passes.
-
----
-
-## 8b. Tests added for the final designs (T16)
-
-These tests already exist in the repo. Do not loosen them.
-
-| File | What it proves |
-| --- | --- |
-| `tests/unit/design.test.ts` | The six files in `design/` are unchanged |
-| `tests/unit/final-content.test.ts` | Services, prices, about and calculator wording: every service has four notes, pairs only with real services, no price or number typed into unconfirmed text, the subsidy footnote names the registered-vendor and DCR condition |
-| `tests/unit/hero-style.test.ts` | Every CSS rule and declaration of `design/hero.html` exists in the built hero styles with the same values (button and brand timings, `touch-action`, media rules). Intended differences are listed inside the test |
-| `tests/e2e/hero-design-parity.spec.ts` | The design file and the built hero get the same actions (tabs, layer hover, sun, Pause/Play, step hover, phone menu) and end in the same state; every part of the hero sits within 1 px of the design at 1440, 1024, 390 and 320 px |
-| `tests/e2e/final-designs.spec.ts` | No sideways scroll at 1440, 1024, 390 and 320 px. Floating Contact and WhatsApp stay on screen, Contact saves source `floating`. Footer "Contact us" and Privacy Policy links. Phone service dropdown and price topic dropdown (keyboard). About band links |
-| `tests/e2e/services.spec.ts`, `calculator.spec.ts`, `pricing.spec.ts`, `about.spec.ts`, `faq.spec.ts`, `lead-form.spec.ts`, `work.spec.ts` | Rewritten for the new markup. The gating rules did not change |
-| `tests/visual/hero.spec.ts`, `footer.spec.ts` | Built hero and footer against the new design files, limit 0.3% |
-
-Services (T18), same method as the hero:
-
-| File | What it proves |
-| --- | --- |
-| `tests/unit/services-style.test.ts` | Every CSS declaration of `design/services.html` is in `components/v4/te4.css` with the same value; `h3` is bold |
-| `tests/e2e/services-design-parity.spec.ts` | Design and built page get the same clicks and keys; the open service, roles, words, buttons and the place of 20 kinds of part match within 1 px at 1440, 1024, 390, 320 |
-| `tests/visual/services.spec.ts` | "Start from what you want" and "What we do" against the design, Solar open and Websites open, limit 0.3%. The built section is moved to the same fraction of a pixel as the design's, because it sits under the hero |
-| `tests/e2e/services.spec.ts` | Start lines, tabs, phone list, See prices, calculator link, About cards open their service, "Pairs well with" |
-
-Contact (T20), same method:
-
-| File | What it proves |
-| --- | --- |
-| `tests/unit/contact-style.test.ts` | Every CSS declaration of `design/contact.html` is in `components/v4/te4.css` with the same value (the `.fine` centring is checked under `#contact`) |
-| `tests/e2e/contact-design-parity.spec.ts` | Design and built page get the same actions (validation order, focus, thank-you and failure screens, `data-quote` link, dropdown, pills, many phone, name and email inputs); the place of 17 kinds of part matches within 1 px at 1440, 1024, 390, 320, empty and with errors |
-| `tests/visual/contact.spec.ts` | The contact section against the design, empty and with all errors, limit 0.3% |
-| `tests/helpers/contact.ts` | Fake Turnstile and fake `/api/lead` for the tests above; reads the same facts from both pages |
-
-Hero compare note (T16): the final hero design has its own Contact and WhatsApp pill. `tests/visual/hero.spec.ts` hides the built pill (`data-added`) and now also hides the design's `.fc`, one line, approved with the new hero. With the pill visible on both sides the hero matched the design at 0.00%, 0.00%, 0.00% and 0.11%; the pill itself is checked by `tests/e2e/final-designs.spec.ts`.
-
-Footer compare note: `.foot` has `will-change: transform` and the floating pill has `data-added`, so the compare ignores it.
-
----
-
-## 9. Robot check on GitHub (T1.2.5)
-
-**`.github/workflows/check.yml`**
-
-```yaml
-name: check
-on:
-  pull_request:
-    branches: [Final-production, main]
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: proof
-          path: proof/
-          if-no-files-found: ignore
-```
-
-Later, add one line directly below `- run: npm run e2e`, with the same indentation:
-
-- in T3.3.1: `- run: npx playwright test tests/visual/hero.spec.ts`
-- in T4.1.3, below that: `- run: npx playwright test tests/visual/footer.spec.ts`
-
-From T3.3.1 the comparison pictures can be downloaded from the finished check on GitHub (artifact `proof`). Before that there is no artifact; that is normal.
+## 9. How much to trust the tests (audit of 5 December 2026)
+
+This section is the audit. It says what was run, what it proved, and what it did not. Re-run section 9.3 when a test changes.
+
+### 9.1 What was run, and the numbers
+
+| Run | Commit | Result | Notes |
+| --- | --- | --- | --- |
+| Unit tests (`npm run test`) | `08ce526` | **172 passed, 0 failed** (22 files) | Run again in this audit |
+| Typecheck | `08ce526` | Clean | Run again in this audit |
+| Lint | `08ce526` | 0 errors, 1 warning (`lead-form.tsx`) | Run again in this audit |
+| Browser suite, stub fonts (`npm run e2e`, in 3 shards) | `08ce526` | **191 passed, 2 failed, of 193** | The 2 failures are sandbox artefacts (see 9.4, item 9) |
+| The 2 failing browser tests, real font files | `08ce526` | **5 passed, 0 failed** (in those 2 files) | Checked by hand in this audit |
+| Look checks (`npm run compare`) | `08ce526` | **Not re-run in this audit** | Last recorded numbers are in PROGRESS; treat them as old |
+| Real phones, Safari, screen reader | — | **Not done** | Manual, listed for Teja in the report of F20 |
+
+**Count note.** The old docs said "192 passed, 1 failed". That was an earlier run. This audit reports the current numbers above.
+
+**Why the static scan is not used.** A quick text scan flagged 39 tests as having no assertion. Reading them showed the assertions are inside loops or helper functions (for example `same()` and `expectSameLook()`), so the scan is wrong. Do not use a text scan as evidence. Use the mutation checks in 9.3, which test the tests.
+
+### 9.2 Mutation checks run in this audit
+
+A mutation check breaks the product on purpose, runs the tests, and records whether a test failed. A test that still passes after a real break is a gap.
+
+| # | Break made on purpose | Where | Caught by | Verdict |
+| --- | --- | --- | --- | --- |
+| M1 | Price shown on an unconfirmed plan (`canShowPrice` always true) | `lib/pricing.ts` | 7 unit tests | **Caught** |
+| M2 | About shows unverified facts | `lib/about.ts` | 2 unit tests | **Caught** |
+| M3 | About allows 5 facts instead of 3 | `lib/about.ts` | 1 unit test | **Caught** |
+| M4 | FAQ shows unconfirmed answers | `lib/faq.ts` | 2 unit tests | **Caught** |
+| M5 | Rounding goes to the nearest ₹10 instead of down | `lib/estimate.ts` | 1 unit test | **Caught** |
+| M6 | Suggested kW off by half | `lib/estimate.ts` | 1 unit test | **Caught** |
+| M7 | Phone number accepts any 10 digits | `lib/lead-schema.ts` | 1 unit test | **Caught** |
+| M8 | Each retry gets a new id, so duplicates would not be detected | `lib/lead-api.ts` | 2 unit tests | **Caught** |
+| M9 | Services arrow keys stop at the ends instead of wrapping | `components/sections/services.tsx` | 1 browser test | **Caught** |
+| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | none | **MISSED** |
+| M11 | First electricity slab rate 1.95 changed to 1.96 | `lib/estimate.ts` | none | **MISSED** |
+| M12 | Apps Script duplicate guard removed | `apps-script/Code.gs` | no test reads this file | **Not testable today** |
+
+Result: 9 of 12 caught. The three misses are real gaps, each with a part (F14, F7, F13).
+
+### 9.3 How to re-run the mutation checks
+
+For each row in 9.2:
+
+1. Make the single change in the file. Save a copy first.
+2. Run the test command for that area (`npx vitest run tests/unit` for M1 to M8; `npx playwright test <file> -g "<name>"` for M9).
+3. Record the result line: `CAUGHT` if a test fails, `MISSED` if all pass.
+4. Restore the copy. Check `git status` shows no change.
+
+Never leave a mutation in a commit.
+
+### 9.4 Weak points found
+
+| # | Weak point | Why it matters | Task |
+| --- | --- | --- | --- |
+| 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 |
+| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 |
+| 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 |
+| 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 |
+| 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F20 |
+| 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
+| 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 |
+| 8 | No accessibility scanner (for example axe) | Contrast and labels are checked only by hand | F20 (proposal first; a package needs approval) |
+| 9 | The sandbox's stub fonts cause 2 browser failures (console "font decode" warnings and one letter-hover check). With real fonts both pass | False red runs in a sandbox. Proof of the real-font run on GitHub is still needed | F20 |
+| 10 | Helper-based tests (`same()`, `expectSameLook()`) are real but harder to read; a future editor might weaken them | Reduced trust over time | Keep `CHECKS.md` section 5 as the rule |
+
+Strong parts, for balance: the design fingerprint guard, the style checks (each caught a real break in the audit), the lead API's secret and duplicate tests, the pricing and About rules, and the mutation checks themselves.
+
+### 9.5 Confidence by area
+
+| Area | Confidence | Basis |
+| --- | --- | --- |
+| Design files unchanged (fingerprints) | High | Hash check; protected |
+| Style match: hero, services, contact, about | High for hero and About; medium for services and contact | Hero and About style checks were broken on purpose in earlier sessions and caught. Services and contact were **not** broken on purpose in this audit |
+| Lead API: secrets, duplicates, retries | High | M8 caught; secret-leak test present |
+| Phone and name validation | High | M7 caught |
+| Pricing and About rules | High | M1, M2, M3 caught |
+| FAQ rules | High | M4 caught |
+| Calculator: rounding and kW | Medium | M5, M6 caught; **M11 missed** |
+| Quote links | Medium | Values tested; **M10 missed** |
+| Apps Script (save once, retries) | **Low** | No automated test |
+| Browser: hero, services, contact behaviour | Medium-high | M9 caught; parity tests cover many actions |
+| Look (pixels) | Medium | Passing in the last recorded runs; not re-run in this audit; only hero in CI |
+| Keyboard and accessibility | Low-medium | Weak keyboard test; no automatic scanner |
+| Console errors and hydration | Medium | Real-font run clean for the 2 files checked; full run with real fonts not done |
+| Real phones, Safari, screen reader | **None yet** | Manual, not done |
+| SEO, sitemap, privacy, analytics | **None** | Not built |
+
+### 9.6 What "perfect" means here
+
+No test suite proves a website is perfect. These tests prove the rules the docs state, and they catch the breaks in 9.2. The trust level above is what you can rely on today. Before a launch, the items marked Low or None must be closed or accepted by Teja in writing.

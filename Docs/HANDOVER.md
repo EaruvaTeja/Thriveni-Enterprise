@@ -1,8 +1,8 @@
 # HANDOVER.md: where work stands
 
-**Version 3.0, 29 November 2026.** Read this first. Rewrite **Now** at the end of every sub-task; add a log entry above the older ones. Keep it short: facts the next session needs. Status of sub-tasks lives in `PROGRESS.md`.
+**Version 4.0 (final), 5 December 2026.** Read this first. The AI rewrites "Now" at the end of every part and adds a log entry at the top of the log. Status of each part lives in `PROGRESS.md`.
 
-No keys, URLs of scripts, sheet IDs or customer data in this file.
+No keys, script or sheet addresses, or customer data in this file.
 
 ---
 
@@ -10,541 +10,59 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 5 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T20 contact (`task/T19-contact-final`), waiting for Teja's preview check and merge. Merged already: T16 final designs (PR #33), T17 hero (PR #34, frozen), T18 services (PR #35). About and pricing are Teja's own work in progress: not touched |
-| Next action | Teja opens the pull request for `task/T19-contact-final` into `Final-production`, checks the preview (the contact form at phone and laptop width: send a test enquiry, see the thank-you screen), merges. About and pricing wait for Teja's update. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers; OK on the intended differences listed in `PROGRESS.md` T20.1 |
-| Task branch | `task/T19-contact-final` |
-| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
+| Last updated | 5 December 2026, by the docs update (version 4.0 final) |
+| Repo state at start | `Final-production` at `08ce526` (pull request #40 merged). Unit tests 172 passed; typecheck clean; lint 0 errors |
+| Frozen | Nothing. Every part starts not frozen |
+| Next part | **F1 Baseline** |
+| How Teja starts a part | He sends a short message such as "F1". The AI does the whole part in one reply and reports |
+| What the AI needs from Teja | Only the items listed under "Manual work for Teja" in each part's report, and the items in "Waiting for Teja" in `PROGRESS.md` |
+| Waiting for Teja now | About pictures (F9); sheet test address and Cloudflare keys, set in Netlify (F17); real-phone checks (F20); client confirmations (`PLAN.md` section 27); branch protection and Netlify check (F1) |
+| Task branch | None open. Each part starts from `Final-production` |
 
 ---
 
-**Start the first AI session with this message** (after T0.1)
+## Things every session must know
 
-```
-Follow AGENTS.md. Do sub-task T1.1.1 only.
-First tell me your plan, then wait for my OK.
-```
-
----
-
-## Things the next session must know
-
-- **T1 to T7 are being redone or repaired.** At commit `67853be` the page had almost no styles, the hero and footer did not match the approved designs, and several records were wrong. Details: `REVIEW-2026-11-28.md` and plan 4.2.
-- `design/footer.html` was overwritten by mistake in an earlier task. T0.1.1 restores the approved file. **Nobody edits `design/`.**
-- Passing `lint`, `typecheck`, unit tests and `build` does **not** show that the page works. Look at pictures (plan 25).
-- Port the hero and footer by copying (plan 7.1). `npm run compare` fails until they are rebuilt.
-- The footer word is **Thriveni**, eight letters.
-- The popup opens **once** per browser. The floating form button **scrolls** to the form; it opens no dialog.
-- Calculator savings and subsidy stay hidden until verified. Prices stay "Get a quote" until confirmed. No made-up inclusions.
-- The old website and old script keep running until launch. Nobody changes them.
-- `Final-production` is staging. `main` is the live site.
+- **The six files in `design/` are the final designs.** The site must match them exactly, except for the list in `PLAN.md` section 7.3. Nobody edits `design/`.
+- **Nothing is frozen.** The AI freezes a part after its own review passes, and records it in `PROGRESS.md`.
+- **No SVG pictures.** The four About pictures come from Teja.
+- **Tests are not yet fully trusted.** The unit suite is strong for the rules it covers; the gaps are listed in `CHECKS.md` section 9.4. Each part's review includes a mutation check on the rules it touches.
+- **Sandbox fonts.** A sandbox cannot reach Google Fonts. Two browser tests fail there and pass with real fonts. A pixel check needs the site's real fonts on both pages.
+- **Push order.** (1) The AI pushes its task branch to the remote, the first priority. (2) If that fails, it retries after fixing the error. (3) Only if it still fails, it makes a bundle and gives Teja the fetch, push, pull request and merge commands (`PLAN.md` section 23).
+- **Pull requests and merges** are Teja's. The AI never merges.
+- **Secrets.** Keys and sheet addresses are set only in Netlify. The repo holds names only.
+- The popup opens once per browser, 15 seconds after arrival, and never again by itself.
+- Prices stay "Quote after a call" until the client confirms them. No made-up inclusions, claims, numbers or photos.
+- The old website and old script keep running until launch.
+- `Final-production` is staging. `main` is the live site. Nothing reaches `main` before the client's written approval.
 
 ---
 
 ## Open questions
 
-| Question | Who | Since |
-| --- | --- | --- |
-| Which model and OpenCode version are used (T0.1.4, T0.1.5)? | Teja | 28 Nov |
-| Is Thriveni a registered PM Surya Ghar vendor? | Client | 27 Nov |
-| Is +91 97046 18853 on WhatsApp? | Client | 27 Nov |
-| Netlify plan type | Teja | 27 Nov |
-| Contact section: the right column is short (call, WhatsApp, email, location). Fill it with more when the client confirms hours and address, or leave it as it is? | Teja and client | 1 Dec |
-| Pricing: the right side stays empty until the client confirms prices (plan 12). Nothing to do until then | Client | 1 Dec |
-
-Full list: "Client inputs" in `PROGRESS.md`.
+| Question | Who |
+| --- | --- |
+| The four About pictures (names, sizes, positions, alt texts) | Teja (F9 lists them) |
+| Sheet test address and Cloudflare Turnstile keys (Netlify only) | Teja (F17) |
+| Contact right column: add more when hours and address are confirmed, or leave it short? | Teja and client |
+| Is Thriveni a registered PM Surya Ghar vendor? | Client |
+| Is +91 97046 18853 on WhatsApp? | Client |
+| Tariff, subsidy and prices confirmations (`PLAN.md` 11.3, 11.5, 12) | Client |
+| The FAQ answers (at least four confirmed) | Client |
+| Netlify plan type | Teja |
+| Which AI model and OpenCode version | Teja |
 
 ---
 
 ## Log
 
-### 5 December 2026: T20 contact
+### 5 December 2026: version 4.0 (final) docs
 
-- Branch `task/T19-contact-final` from `Final-production` at `aa32c59`. Same method as hero and services (CSS values, same actions on both pages, pixel compare).
-- Fixed: focus returns to the button after a failed send; no empty error lines under Location and Message (5 px too tall); "(optional)" size and placeholder colour as the design; `91` + 10 digits accepted as a mobile number (`lib/lead-schema.ts`, shared with the server).
-- New tests: `tests/unit/contact-style.test.ts`, `tests/e2e/contact-design-parity.spec.ts`, `tests/visual/contact.spec.ts`, helpers in `tests/helpers/contact.ts`, one test in `tests/unit/lead-schema.test.ts`.
-- Lesson: the site's base styles also reset `small` (80%) and the placeholder colour; the design uses the browser's. Contact pictures from `npm run compare` are in `proof/compare/contact-*`; `npm run shots` has no contact picture.
-- Merged `Final-production` (`4c654a4`) into the branch so the pull request has no conflicts; the docs conflicts were resolved by keeping every entry. The ID T19 was already used by the pricing work, so this task is numbered T20 (the branch name is unchanged).
-- Fixed a flaky older test, `tests/e2e/services.spec.ts` phone list (two separate reads during a scroll); now one read.
-- Open: real-phone check; the FAQ part of the design is hidden until answers are confirmed.
+- All eight markdown files rewritten as version 4.0 (final). T numbers replaced by F numbers; the work regrouped into 21 parts (F1 to F21).
+- Status at the start is taken from git at `08ce526`. Nothing is frozen.
+- Process: one part per reply, end to end, with a report of what Teja must do by hand.
+- Test audit (`CHECKS.md` section 9): unit 172 passed on re-run; browser 191 passed, 2 failed with stub fonts (both pass with real fonts); 9 of 12 deliberate breaks caught; three gaps assigned to parts F7, F13 and F14.
 
-### 5 December 2026: Teja correction — vertical floating icon stack
+### Before 5 December 2026
 
-- Teja corrected the desired orientation on the same open PR #37: chat/contact above, WhatsApp below. Both existing circle styles and actions remain intact.
-- Shifted the stack 4 px closer to the right edge on all viewport widths while respecting right/bottom safe areas.
-- Moved each hover/focus label to the left of its own button, 14 px away and vertically centred; keyboard focus reveals labels too.
-- Expanded the responsive Playwright coverage to 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px. The prior horizontal-only revision passed the full required GitHub Actions workflow; the new vertical revision is pending its own checks.
-- No approved design files, form behaviour, WhatsApp URL/number, popup, footer or unrelated page sections changed.
-- First vertical-revision CI run: lint passed; typecheck failed because Playwright bounding boxes expose `x/y` rather than `left/top`. The test was corrected.
-- Latest vertical run (`9fa5b7d`): lint, typecheck and unit tests passed; Netlify Deploy Preview succeeded; E2E had 160 passed and 9 failed. Root cause was the existing hover treatment: scaling the 46 px circle to 105% extends the visible left edge 1.15 px while the label remained anchored to the 46 px parent, so the visual gap measured 12.85 px; the 3 px hover lift also moves the circle centre. The hover label now compensates with a 15.15 px parent offset and 3 px upward alignment, yielding the intended 14 px gap to the transformed circle. Focus-only remains 14 px with no scale. The test waits for the hover transform to settle and checks both hover and focus at nine widths.
-- The intermediate `c8b6fc7` run is being superseded by this CSS correction. Rerun GitHub Actions and Netlify preview are required for the newest commit. Do not merge until they are green and Teja has reviewed the preview.
-
-### 5 December 2026: floating icons — containerless horizontal layout
-
-- Teja approved a focused refinement of the existing floating Contact and WhatsApp controls. Branch `floatingIcons-final` starts from `Final-production` at `bed10ae`.
-- `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained (former 6 px capsule padding plus its 1 px border are included in the new offsets).
-- `components/floating/floating-buttons.tsx`: corrected the component comment to describe independent circles rather than a pill. New `tests/e2e/floating-icons-layout.spec.ts` checks the wrapper and geometry at 320, 390, 768, 1024 and 1440 px.
-- Related plan/progress records updated. No popup, form, design file, business content or unrelated component changed.
-- GitHub Actions run for the first revision: lint and typecheck passed; unit tests failed only in `tests/unit/hero-style.test.ts` because its CSS parity assertion still required the old `.fc` capsule from the frozen design reference. A documented, selector-specific `.fc` exception was added, and the new E2E test remains the targeted guard for the approved layout.
-- Not checked yet: rerun unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
-
-### 5 December 2026: T19 final Prices section
-
-- Branch `pricing-final` from `Final-production` at `38bdbe7`, merged with the T18 Services work. The Solar tab left "Something else?" alone on a row; `components/sections/pricing.css` now sets the columns so cards fill every row (4 columns from 1130 px, 2 from 600 px, full-width last card for four plans). Wording moved to `PRICE_COPY`; `lib/pricing.ts` has `formatInr`, `extrasVisible`, `gstNote`; label, inclusions and exclusions show only for a confirmed plan.
-- New tests: `pricing-format.test.ts`, `pricing-section.test.ts` (renders confirmed plans with made-up figures), `pricing-final.spec.ts`. Nothing confirmed was added; prices still read "Quote after a call".
-- Sandbox note: with no access to Google Fonts the build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (a file outside the repo). Three e2e tests failed that way and also on `38bdbe7` (footer pointer test, hero console check, services phone, which was Services work in progress at the time). Run the full `npm run e2e` and `npm run compare` on a normal machine or the Netlify preview.
-- Open: Teja's preview check; when prices are confirmed, fill `price`, `gst`, `confirmed`, `includes`, `excludes`, `popular` per plan and `PRICES_UPDATED` in `content/pricing.ts`.
-
-### 4 December 2026: T18 services
-
-- Hero frozen by Teja. Branch `task/T18-services` from `Final-production` at `38bdbe7`.
-- Fixed: About cards now open their own service; detail title is bold again (`.te4 h3`); "Pairs well with" buttons carry `data-go`.
-- New tests: `tests/unit/services-style.test.ts`, `tests/e2e/services-design-parity.spec.ts`, `tests/visual/services.spec.ts`, three tests in `tests/e2e/services.spec.ts`. Same method as the hero in T17: the design and the built page get the same actions and are compared.
-- Lesson for the next sections: the site's base styles remove the browser's default look (bold `h3`, list bullets, inline `svg`). A design that relies on a default needs it written out in `te4.css`; the pixel compare finds these.
-- Open: pixel compare of the other three services (only Solar and Websites are compared); a real-phone check.
-
-### 4 December 2026: T17 final hero
-
-- Branch `Final-hero`, pull request #34. `hero.css` now carries four styles the design has and the build lacked (button and brand transitions, `touch-action: pan-y`, pill focus ring); `.btn svg` rule copied; `call-box.tsx` (unused) removed.
-- New tests: `tests/unit/hero-style.test.ts` compares every CSS declaration of `design/hero.html` with the built styles; `tests/e2e/hero-design-parity.spec.ts` runs the design and the built page side by side. The position check uses `openBoth` from `tests/visual/compare.ts` so both pages have the same fonts; without it the design page fell back to another font and the check failed on GitHub.
-- Open: pixel compare of the other four service states; look at the floating pill over hero step 4 on a real phone; Teja's Netlify preview check.
-
-### 4 December 2026: T16 audit, tests and docs
-
-- Calculator wording moved to `content/solar.ts`; the registered-vendor, DCR and "Checked" footnote is back. New tests: `tests/unit/final-content.test.ts`, `tests/e2e/final-designs.spec.ts`; `tests/unit/design.test.ts` now guards all six design files.
-- One line added to `tests/visual/hero.spec.ts`: the final hero design has its own Contact and WhatsApp pill, so the compare hides it on the design side too (the built pill is already hidden by `data-added`). With the pill visible on both sides the hero matched at 0.00 / 0.00 / 0.00 / 0.11%.
-- Docs updated: `AGENTS.md`, `README.md`, `Docs/PLAN.md` (T16 update block), `Docs/CHECKS.md`, `Docs/DEVELOPER.md`, `Docs/PROGRESS.md`. There are no HTML files in `Docs/`; the HTML files are the six in `design/`.
-- Final-production moved on (PRs #31 and #32: T10.1.5 record, T6.2.3 calculator balance). Merged into this branch on 4 December; the T6.2.3 layout change was for the old calculator, which T16 replaces, so the new calculator was kept.
-
-### 3 December 2026: T16 final designs
-
-- Teja's six finals are ported in one branch, `task/T16-final-designs`, from `Final-production` 6c35aaf. All styles of the four section finals live in `components/v4/te4.css`, scoped under `.te4` (wrapper in `components/sections/sections.tsx`); edit that file directly. Hero and footer keep their own CSS (`components/hero/hero.css`, `components/footer/footer.css`).
-- Hero and footer designs were replaced with Teja's approval: `design/hero.html`, `design/footer.html` and the two fingerprints in `tests/unit/design.test.ts` changed together. Floating WhatsApp and Contact pill: `components/floating/` (marked `data-added` so the footer compare ignores it).
-- Page titles inside the single page are `h2`; the hero keeps the only `h1`.
-- Hidden until the client confirms: prices, calculator savings and subsidy, FAQ (all in `content/`). Flip `confirmed: true` per FAQ answer; set `tariffVerified` / `subsidyVerified` in `content/solar.ts`; fill price, `gst` and `confirmed` per plan in `content/pricing.ts`.
-- About pictures are SVG drawings in `public/images/about-*.svg`; replace by photos with the same file names or change `content/about.ts`.
-
-### 1 December 2026: T6.2.3 calculator balance
-
-- The calculator input card now stretches to the height of the results column on desktop, and the inputs sit centred in it (the old gap below the card is gone). Phones are unchanged. Tests: calculator e2e 9 passed, unit 125 passed.
-
-### 1 December 2026: T10.1.5 test enquiry recorded
-
-- Teja's test enquiry worked: one row in the test sheet (Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt) and one email. T10.1.5 ticked. The row says Construction, not Solar as the steps asked; the delivery itself works.
-- Known problems table corrected: T5.1 and T10.1.3 items are fixed.
-- Layout notes from Teja's review: the services drawing is sticky by design (it stays on screen while the rows scroll and changes with the active row); the calculator balance is fixed in T6.2.3; the pricing and contact right-hand space waits for client content (open questions above); the "For testing only" Cloudflare box is the test key and must be replaced at launch (T15.1.2).
-
-### 1 December 2026: T10.1.7 Netlify runtime fix
-
-- T10.1.6 removed the publish folder, but the deploy then used the repository root as a static site (no index.html) and no Next.js runtime ran. `netlify.toml` now sets publish `.next` and the `@netlify/plugin-nextjs` plugin. Teja merges `task/T10.1.7-netlify-plugin`, checks the preview, and pastes the deploy log if it still fails.
-
-### 1 December 2026: T10.1.6 Netlify preview fix
-
-- Preview links showed Page not found because `netlify.toml` set `publish = ".next"`. Removed it and set Node to 22 (the only version Netlify's screen offers). Teja merges `task/T10.1.6-netlify-preview`, checks the preview, and pastes the deploy log if it still fails.
-- Apps Script test: the `source` value `website-contact-form` is not allowed; use `direct` (or popup, hero, header, floating, services, calculator, pricing).
-
-### 1 December 2026: T10.1.5 branch
-
-- Records only in this commit: the T10.1.5 steps are written in PROGRESS for Teja. The box stays unticked until he sends one test enquiry and reports it.
-- Branch order: `task/T10.1.4-spam` (CI fix merged with Final-production) → `task/T9.1-email-ui` (email layout and records of T9.1.4 and T9.1.5) → `task/T10.1.5-test-enquiry`.
-
-### 1 December 2026: T9 email layout
-
-- `apps-script/Email.gs`: new lead email layout using the site's colours. Buttons are table rows (Outlook shows them). Phone and desktop renders checked.
-- Test copy still sends to Teja's personal temporary email, as agreed. The client's business email, the live sheet and live script come at the very end (launch).
-- Not checked: the new email in Gmail and Outlook on a real phone (Teja to look after this branch is deployed).
-
-### 1 December 2026: T10.1.4 CI fix
-
-- PR #26 check failed: CI has no Turnstile site key, so the form tests waited forever for the widget. Fixed in `components/lead/turnstile.tsx`: the widget loads and fails closed without a key.
-- Checked with a no-key build, the same as CI: full e2e 95 passed.
-- Branch brought up to date with Final-production so PR #26 is no longer out of date.
-
-### 1 December 2026: T10.1.4 spam protection
-
-- Turnstile widget (client), server verification with Cloudflare, trap field in both browser and API.
-- Flags for Teja: the Turnstile script address and the Cloudflare verification address are public Cloudflare URLs written in two files (`components/lead/turnstile.tsx`, `lib/turnstile.ts`). They are not secrets; AGENTS asks that script URLs stay out of files, so please confirm you accept this.
-- No secret is in the repo (scan test passes). The site key and secret come from Netlify variables only.
-- Tests use the public Cloudflare test site key set on the build command line only.
-
-### 1 December 2026: T10.1.3 API route
-
-- `lib/lead-api.ts`: the 18.2 rules and reply codes. `app/api/lead/route.ts`: POST wrapper only.
-- Settings are read as `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` from the Netlify variables. Nothing is read from `.env`.
-- Cross-origin or no-origin requests get 403 BOT (18.2 names no code for this, so BOT was chosen; flag for Teja).
-- Turnstile is not checked yet (T10.1.4).
-
-### 1 December 2026: T10.1.2 form
-
-- Contact section: heading "Tell us what you need", form on a white sheet, leader lines for phone, WhatsApp, email and area. Hours and address hidden (plan 27).
-- Form states per 15.3. The browser uses the same rules as the server (`formSchema` in `lib/lead-form.ts`).
-- Flags: consent line shows without the privacy link until T13.1.3. The email field stays optional (`[CONFIRM]`). Email contact line uses the address from plan 15.1.
-- Not checked: Turnstile (T10.1.4), real API (T10.1.3), real phones.
-
-### 1 December 2026: T10.1.1 shared rules
-
-- `lib/lead-schema.ts`: `leadFormSchema` (browser fields), `leadSchema` (adds submissionId, source, trap). Phone rule normalises spaces, +91 and leading 0.
-- `tests/unit/lead-schema.test.ts`: 21 tests, one per rule of 15.2.
-- Not checked: the form itself (T10.1.2).
-
-### 1 December 2026: T9.1.3 setup
-
-- `apps-script/Setup.gs`: setupSheet (Leads tab, headers, frozen row, Follow-up list), installTrigger (every 5 minutes), sendTestEmail.
-- `apps-script/appsscript.json`: time zone, scopes, web app settings. No IDs or addresses in any file (scanned).
-- Teja must set the sheet's own time zone to Asia/Kolkata (rule 5).
-- Not checked in Google yet.
-
-### 1 December 2026: T9.1.2 email and retries
-
-- `apps-script/Email.gs`: sendLeadEmail_ (quota first, then claim, send, mark), retryPendingEmails (PENDING, blank hand-typed rows, stale SENDING; 4.5-minute budget), buildLeadEmail_, escapeHtml_, alertDeveloper_.
-- Attempt limit is 5; the sixth try never happens. One alert goes to the developer.
-- Checked with a mock only.
-
-### 1 December 2026: T9.1.1 saving leads
-
-- `apps-script/Code.gs`: doGet (health text), doPost, validate_, sanitise (leading apostrophe), saveLead_ (tryLock, duplicate skip, random Lead ID, IST date, flush).
-- Nothing secret in the file: the key, sheet ID and addresses come from script properties.
-- Checked with a local mock only. Google itself is not checked yet.
-
-### 1 December 2026: T8.1.4 FAQ (end of T8)
-
-- `content/faq.ts`: eight draft answers, all unconfirmed, grouped Solar and General. `lib/faq.ts`: shows only confirmed answers, needs four, and the subsidy answer also needs `subsidyVerified` and the expiry date.
-- `components/sections/faq.tsx`: native details and summary (no client JS), plus and minus as text, max 760 px.
-- Flag: the subsidy date check runs at build time on the server. The plan wants the visitor's browser date, which needs a small client gate. FAQ is not a listed client component in plan section 5, so this is for Teja to decide. It has no effect until the subsidy is verified.
-- Proof: see PROGRESS T8.1.4. Full e2e 80 passed. Not checked: real phone; keyboard focus look.
-
-### 1 December 2026: T8.1.3 reviews
-
-- `content/reviews.ts`: empty list; each review needs `permissionOnFile: true`. `lib/reviews.ts`: up to three, hidden when none.
-- `components/sections/reviews.tsx`: ruled layout, heading "Reviews" (plan gives no heading; flag for Teja). No nav or footer link to Reviews exists, so none needed hiding.
-- `/styleguide` shows sample text (labelled, not reviews).
-- Not checked: real phone; real reviews (none yet).
-
-### 1 December 2026: T8.1.2 about
-
-- `content/about.ts`: heading, draft text (no numbers), `ABOUT_FACTS` empty. `lib/about.ts`: only verified facts, at most three.
-- `components/sections/about.tsx`: two columns on desktop, one on phone, text only (no team photo yet).
-- Flag for Teja: the About draft text is shown as the plan 27 default. Approve or replace it (`[CONFIRM]`).
-- Proof: see PROGRESS T8.1.2. Not checked: real phone; team photo (none).
-
-### 1 December 2026: T8.1.1 work
-
-- `content/work.ts`: photo list, empty (no real photos yet). `lib/work.ts`: needs three confirmed photos with files; filter pills need two services.
-- `components/sections/work.tsx` hides itself (renders nothing) until then. Grid and lightbox in `work-grid.tsx` (the lightbox is a native dialog: focus trap, Escape, focus return).
-- `/styleguide` shows the placeholder grid (plain boxes, labelled placeholder, not photos).
-- Proof: see PROGRESS T8.1.1. Not checked: real phone; real photos (none yet); keyboard focus look.
-- Decision: caption dashed line hides on phones so the meta text wraps under the service name.
-
-### 30 November 2026: T7.1.3 tabs and links
-
-- No new component. Added one e2e test: "Get a quote" on the Accounts tab saves the right service, message and source for the form (break-checked).
-- Existing tests cover "See prices" (mouse and keyboard) and the tabs (keyboard).
-- Proof: full e2e 69 passed; unit 51 passed; typecheck and lint clean. No pictures: no visible change.
-- Branch chain: `task/T7.1.1-pricing-data` → `task/T7.1.2-quote-sheet` → `task/T7.1-pricing` (latest, all of T7).
-
-### 30 November 2026: T7.1.2 quote sheet
-
-- `components/sections/quote-sheet.tsx`: ruled table (desktop, up to four plans) and stacked blocks (phones). "Get this quote" per plan (`data-quote`, source pricing, message "Plan: <name>").
-- Pricing shows the sheet for confirmed plans only; unconfirmed plans in the same tab stay as names with units. "Prices updated" comes from `PRICES_UPDATED` (null until Teja confirms prices), so it never shows untrue.
-- `/styleguide`: sample sheet with plainly fake figures, labelled "not prices".
-- Proof: e2e quote-sheet 3 passed; full e2e 68 passed; typecheck and lint clean; pictures at 1440, 1024, 390, 320 (sample) opened.
-- Decision for Teja: a tab with only some plans confirmed shows the confirmed ones in the sheet and the rest by name. Tell me if you want it different.
-
-### 30 November 2026: T7.1.1 honest pricing data
-
-- `content/pricing.ts`: plans are the names and units of plan 12. Nothing confirmed; no price, inclusion, exclusion or "Popular" anywhere. Old made-up data removed.
-- `lib/pricing.ts`: `canShowPrice` = confirmed, price set and GST set (plan 12 rule).
-- `components/sections/pricing.tsx`: each tab lists plan names and units, one "Get a quote" button (`data-quote`, source pricing). The "Prices updated" line is not shown while nothing is confirmed (it would be untrue). Decision for Teja: show it only when a confirmed price exists, which T7.1.2 does.
-- Proof: unit 8 passed (break check fails); e2e pricing 6 passed; full e2e 65 passed; pictures 1440, 1024, 390, 320 opened.
-- Verification of the merged state (bd6e612): typecheck and lint clean; unit 45 passed; build; e2e 59 passed; hero compare 0.00%, 0.00%, 0.10%, 0.11%; footer compare 0.16%, 0.18%, 0.23%, 6.14% (320 px fails the 0.3% limit, known open item).
-- **Teja's standing note on images (30 Nov):** he gives permission to generate premium, realistic images where needed (logo, service and project images), matching the website. Conflicts to settle before any are made: plan 13.1 (work photos real only, never AI), 21.2 (real photos never AI), 21.3 (AI pictures only optional, never presented as completed work), and decision D13. The logo is built in code from the wordmark (plan 21.1). Nothing has been generated.
-- Not checked: real phone; keyboard focus look by hand.
-
-### 30 November 2026: T6.2.2 roof drawing
-
-- `lib/iso.ts`: `roofPanelCount(kw)` = round(kW × 2), max 20; `buildSolarRoof(count)` draws a flat roof slab and panels in a 5 × 5 grid, row by row, in the plan 6.2 resting colours.
-- `components/sections/calculator-roof.tsx`: draws it; the picture frame stays fixed as panels are added. Caption "Drawing is illustrative. N panels." Above the results on desktop, below them on phones.
-- Proof: unit `roof.test.ts` 6 passed (break check fails); e2e roof test follows 6 → 7 panels; full e2e 59 passed; unit 45 passed; typecheck and lint clean. Pictures at 1440, 1024, 390, 320 and 10 kW opened.
-- Not checked: real phone; roof is a flat slab, not a pitched roof (the hero uses the same flat solar layer).
-
-### 30 November 2026: T6.2.1 layout and messages
-
-- Calculator follows plan 11.1: inputs left; results right as dashed leader rows (`LeaderRow`); quote button below; phones show inputs, then results. Eyebrow label above the heading removed; subtitle and quote message now match the plan text.
-- Size buttons and slider have accessible names. Number boxes unchanged from T6.1.2.
-- Proof: pictures at 1440, 1024, 390, 320 (`proof/calculator-*.png`, not committed); e2e calculator 8 passed; Tab order by script; lint and typecheck clean.
-- Not checked: focus ring look by hand; real phone.
-
-### 30 November 2026: T6.1.1 settings and sums
-
-- `content/solar.ts`: `tariffVerified` and `subsidyVerified` are `false`; `registeredVendor` removed; `subsidyCheckedOn` added (null until checked). Savings show only when the tariff flag is true; the subsidy only when the subsidy flag is true and the date is still in range.
-- `lib/estimate.ts`: sums unchanged (they match plan 11.6). Added `roundDownTo10` (money shown rounded down to ₹10) and `subsidyStillShown` (through the expiry day, local midnight after).
-- Calculator reads the date in the browser with `useSyncExternalStore` (server render hidden, so no hydration error).
-- Proof: unit 39 passed; typecheck and lint clean; e2e `calculator.spec.ts` passes with the flags false and fails when `tariffVerified` is forced true.
-- Open: the `[CONFIRM]` items of plan 11.3 and 11.5 (tariff order, subsidy figures, vendor registration) are still open for Teja. Until they are confirmed, the flags stay false and the calculator shows only size and roof space.
-
-### 30 November 2026: T6.1.2 inputs
-
-- Number boxes keep typed text as a draft; the value is applied on leaving the box or pressing Enter. Text that is not a number is dropped.
-- The bill input is hidden while `tariffVerified` is false.
-- `tests/e2e/calculator.spec.ts`: 4 tests (no savings, subsidy or bill input while unverified; typing 300 gives 300; 5 limited to 50; no hydration error).
-- Proof: e2e calculator 4 passed; full e2e 54 passed; unit 39 passed; break check fails as expected (tariff flag forced on plus per-key clamp put back; restored afterwards).
-- Not checked: the subsidy date path in the browser end to end (flag off, so the subsidy never shows). Covered by the unit tests on both sides of midnight. Hero and footer compare not run (calculator is not in them). Real phone and Tab-key keyboard not checked by hand.
-- Full lint: only warnings are in `.sandbox-fonts/` (local sandbox files, not in the repo).
-
-### 30 November 2026: T5.1.3 rows and links
-
-- See prices opens the matching pricing tab (`te:prices`). Ask about this saves the service. Solar has Estimate your savings to #calculator. Button labels in `content/services.ts`.
-- Proof: e2e 50 passed; unit 29 passed; hero compare passes. Keyboard checked by code (focus), not by hand with Tab.
-- Open: 1024 and 320 service pictures not opened; header on /privacy and 404; Pricing and About tones; hero fractional heights (footer compare 390 and 320).
-
-### 30 November 2026: T5.1.2 service drawings
-
-- One layer per service from `lib/iso.ts`, leader labels from the service list. Desktop: sticky panel, one layer at a time. Phones: a drawing on every row.
-- Proof: e2e 46 passed (ids, services); unit 29 passed; hero compare passes. Pictures at 1440 and 390 checked; 1024 and 320 not yet opened.
-
-### 30 November 2026: T4.2.4 quote links
-
-- Quote links now use `href="#contact"` plus data attributes (plan 15.4). `lib/quote.ts` saves the values and sends `te:prefill`.
-- Proof: `tests/e2e/links.spec.ts` and `tests/e2e/quote.spec.ts`; full e2e 42 passed; hero compare passes.
-- Open: header on /privacy and 404 (plan 19.4); Pricing and About tones; hero fractional heights (footer compare 390 and 320).
-
-### 30 November 2026: T4.2.3 mobile menu
-
-- Branch `task/T4.2.3-mobile-menu`: focus returns to the burger after a link or Escape (preventScroll), via a short timer so the link's own navigation finishes first.
-- Proof: `tests/e2e/mobile-menu.spec.ts` 3 tests; full e2e 39 passed.
-
-### 30 November 2026: T4.2.2 sticky header
-
-- Branch `task/T4.2.2-sticky-header`: navholder and navbar wrapper, sticky script, current-section marker, skip link, scroll offset.
-- Proof: `tests/e2e/sticky-header.spec.ts` 4 tests; full e2e 36 passed; hero compare passes at all four widths.
-- Not done: header on /privacy and the 404 page (plan 19.4). Decision needed.
-
-### 29 November 2026: T4.1.4 footer approved; T4.2.1 section list and 404
-
-- Teja approved the footer in chat. Recorded in `T4.1.4: record footer approval` (commit `8665843`).
-- T4.2.1: `SECTIONS` in `content/site.ts`; About (heading only) and Contact (heading, Call, WhatsApp) added; 404 page now says "This page has moved." with Home, Services and Contact.
-- Proof: `tests/e2e/sections.spec.ts` 3 tests; full e2e 32 passed after a rebuild; typecheck and lint 0 errors.
-- Footer compare after the new sections: 1440 0.00%, 1024 0.01%, 390 6.95%, 320 8.53%. The fractional offset changes with the sections above; it is not a fix.
-- Open: Pricing and About are both paper tone (plan 8.1 table). Teja to confirm or ask for a change.
-
-### 29 November 2026: T4.1 footer code pushed; compare still failing
-
-- Commits on `task/T4.1-footer`: `3bc68cd` T4.1.1 layout; `50245f7` T4.1.2 wordmark; `9e75757` T4.1.3 ring and footer e2e test.
-- Proof: typecheck and lint 0 errors; full e2e 29 passed; `tests/e2e/footer.spec.ts` 2 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%.
-- Footer compare fails: 1440 5.16%, 1024 0.53%, 390 6.95%, 320 7.90% (limit 0.3%). Root cause: fractional page position of the footer, from the hero's content heights. At 1024 the wordmark, brand and tagline match exactly; links and copyright are 1 px off.
-- Tried: a hero-only CSS rounding trial was dropped. The heights come from many line heights and `clamp()` sizes; a fix changes the approved hero's typography.
-- Footer compare line not added to `check.yml` (it would turn CI red). Add it once the compare passes.
-- Sandbox note: the sandbox configs run `next start` without a build. Rebuild with `npm run build` before comparing.
-
-### 29 November 2026: CI hero check green
-
-- CI run 46274478265 on f3f93ae passed. Hero compare: 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11%.
-- Cause: text over the background map anti-aliased differently between the built page and the design file in CI. Fix: test-browser flags in `playwright.config.ts` (protected file; Teja's instruction). The webpack build change stays (Teja's choice).
-- Temporary diagnostic files removed in their own commit. The earlier Turbopack theory was wrong for CI.
-
-### 29 November 2026: CI fix for the hero check
-
-- First CI run on the PR failed the hero compare (1.56% to 6.05%). Cause: Turbopack build names the fonts differently from the design. Checked locally with a Turbopack build (5.6% to 9.0% fail) and with the webpack build (0.00% to 0.11% pass).
-- Fix: `package.json` build is `next build --webpack` (Teja chose it). Lint, typecheck, unit (23) and e2e (27) pass locally.
-- Not checked yet: the GitHub run for this commit.
-
-### 29 November 2026: T3.3.2 Hero approved by Teja
-
-- Teja approved the hero in chat: "approve T3.3.2" (after comparing the preview). Recorded in PROGRESS (Approvals table) with his words.
-- T3.3.1 box ticked: its by-eye motion check is covered by his approval.
-- Next: T4.1 needs T3.3 in Final-production (merge by Teja). Not started yet.
-
-### 29 November 2026: T3.3.1 Fixes and full match (not ticked)
-
-- F1, F2, F5, F6, F13 checked in code. Workflow line for the hero compare added (CHECKS 9).
-- New acceptance tests (JavaScript off, keyboard sweep, no console errors): 3 passed. e2e 27 passed; compare hero 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11% (limit 0.3%).
-- Open for Teja: two small red marks at 320 px (call box number, step 4 circle); the motion and hover check by eye (T3.3.2); F11 sticky header not built.
-
-### 29 November 2026: T3.2.2 and T3.2.3 Pause and steps; header, ring and call box
-
-- Pause/Play under the drawing, the step line, the ring, the menu and Copy are ported in `hero-motion.tsx`, `hero-header.tsx` and `click-ring.tsx`. Result: hero compare 1440 0.00%, 1024 0.00%, 390 0.10%, 320 0.11% (limit 0.3%). e2e 24 passed (new `hero.spec.ts` and `header.spec.ts`).
-- The menu no longer moves focus to the burger after a link is followed. This was a test failure first (focus on the body), then a code change. Escape still returns focus to the burger.
-- Not done, still open: sticky header and current-section marker (plan 8.2, F11) were not in T3.2.3's list. Decide with Teja before T4.2 or in T3.3.1.
-- Footer comparisons fail as expected (`#site-footer` not built yet; task T4.1).
-- Not checked by hand: real phone keyboard and touch; JavaScript off for Pause, menu and Copy.
-- Branch note: the T3.2.1 commit `2415e69` was first made on `task/T3.1-hero-drawing` by mistake; the same commit is on `task/T3.2-hero-motion`. History was not rewritten.
-
-### 29 November 2026: T3.2.1 Choosing a layer
-
-- `components/hero/hero-motion.tsx` ports pick(): layer movement and highlight, tabs (mouse hover, focus, click, aria-pressed), layers and sun (mouse hover and click), description line, 450 ms start, 5200 ms auto-cycle until the visitor chooses. Sync to the eraser and a `hero:layout` event for the cut-outs are included.
-- Intentional change: the 450 ms start is skipped when the visitor chose first.
-- Pause/Play is not wired yet (T3.2.2): the auto-cycle has no pause control yet, and the reduced-motion state is not handled.
-- Tests: `tests/e2e/hero.spec.ts`, 7 tests. The sun test uses `force` on hover because the sun bobs continuously.
-
-### 29 November 2026: T3.1.3 Contour map
-
-- Contour lines and labels server-rendered; eraser and Pause placement and the cut-outs run in `map-cuts.tsx` (client), as the design's place(), placeMotion() and cuts().
-- The eraser is hidden until that component places it; without JavaScript the map shows whole.
-- For T3.2: the eraser copies only transforms, so when a layer moves, the eraser's transforms must be copied too (design sync()). The cut-outs must be recalculated when a tab changes text size (design cuts() runs on every pick). Neither is wired yet.
-- Compare: the only control difference left is "Play" vs "Pause" (T3.2.2).
-
-### 29 November 2026: T3.1.2 House drawing
-
-- `lib/iso.ts` `buildHouse()` ports the design's script: six layers in the design's order, 104 shapes, state after the first selection (Construction). Rendered on the server by `components/hero/house-drawing.tsx`.
-- Removed `components/hero/house-stage.tsx` (the old client drawing was a simpler stand-in). T3.2 adds the behaviour in its own component.
-- Compare after the rebuild: `#house` matches (104 and 104). Remaining differences are the eraser and the map (T3.1.3) and Pause/Play (T3.2.2).
-- Note: the build for compare must be re-run after each change; the compare server serves the last build.
-
-### 29 November 2026: T3.1.1 Hero markup and styles
-
-- Hero is now a server component with the design's markup and class names; CSS copied to `components/hero/hero.css` and scoped with `:where(.hero)`. Fixes F1, F5, F6, F9, F13 applied.
-- Removed `components/layout/header.tsx` (nav now in the hero, plan 8.2). Removed the drawing from services until T5.1.2.
-- Left in place for later sub-tasks, now unused: `house-stage.tsx` (T3.1.2), `contour-map.tsx` (T3.1.3), `call-box.tsx` and `effects/click-ring.tsx` (T3.2.3).
-- New `content/site.ts`: phone and WhatsApp hero link. The WhatsApp number is `[CONFIRM]` (plan 16.3).
-- Compare percentages are high only because the drawing and map are empty; the text and controls match.
-
-### 29 November 2026: T2.1.3 Controls
-
-- Input focus: keyboard focus shows an ink border and 2 px ring (verified after Tab to the input; an earlier false reading came from Tab presses that never reached the input).
-- Tab touch area: the 44 px extension was clipped by `overflow-hidden` on the button. Removed it; the ripple now sits in its own clipped layer (`data-ripple-clip`). Measured: 4 px outside the pill hits, 6 px misses.
-- Tab row wraps inside its card at narrow widths (it was 593 px wide at 390 px and caused sideways scroll on /styleguide).
-- Ripple on press (`'use client'` in tabs.tsx). Note for Teja: plan section 5 lists the client components, and Button is not on it, so Button has no ripple yet.
-- Proof is in PROGRESS.md. Not checked: real phone, hover by hand.
-
-### 29 November 2026: T2.1.2 Type and section layout
-
-- Styleguide type samples set to section 6.3 values. Section component already matched 6.4; unchanged.
-- Pictures at 1440, 1024, 390, 320 px checked.
-
-
-### 29 November 2026: T2.1.1 Buttons and links
-
-- Removed `asChild`. `buttonVariants` exported. Links that look like buttons are now one `<a>` or `<Link>` with the class.
-- Also changed hero.tsx and header.tsx (nested link-and-button pairs) since the test found them on `/`. The hero is rebuilt in T3 anyway.
-- Header "Call us" now uses `max-sm:hidden` (the old `hidden sm:inline-flex` was overridden by the button classes).
-
-
-### 29 November 2026: T1.2.5 Robot check on GitHub
-
-- Added `.github/workflows/check.yml` exactly as CHECKS 9. YAML parses.
-- Not run yet: the job runs only on a pull request into Final-production or main. Teja does the GitHub steps (DEVELOPER 4.2 and 8).
-
-
-### 29 November 2026: T1.2.4 Design comparison
-
-- Added `tests/visual/compare.ts`, `hero.spec.ts`, `footer.spec.ts`, and the `compare` script. Files copied from CHECKS 7.
-- Ran through the sandbox config: 8 failed, as the plan expects. Hero differs by 19.9% to 35.9%; the footer has no `#site-footer` yet.
-- Pictures in `proof/compare/` (ignored by Git).
-
-
-### 29 November 2026: T1.2.3 Pictures command
-
-- Added `tests/shots/shots.spec.ts` and the `shots` script. `proof/` is ignored by Git.
-- Sandbox: `npm run shots` cannot build here (same as `e2e`). Same specs ran against a webpack build: 8 passed, 16 pictures.
-- Pictures opened and recorded in PROGRESS. Visible old-code issues (320 header wrap, 390 section label edge, tabs cut off) belong to later parts.
-
-
-### 29 November 2026: T1.2.2 Browser checks
-
-- Teja confirmed the T1.2.1 break test in chat, so T1.2.1 is ticked (proof: three positions tested in a copy).
-- Added `playwright.config.ts`, `tests/e2e/smoke.spec.ts` (4 widths), and the `e2e` script.
-- Teja confirmed the PostCSS break test in chat, so T1.2.2 is ticked.
-- Sandbox: `npm run e2e` cannot build here (Turbopack and the font stand-in). The same specs ran against a webpack build: 4 passed. Needs a real run on Teja's machine and on the Netlify preview.
-
-
-### 29 November 2026: T1.2.1 Guard the design files
-
-- Merged T1.1 into Final-production (`292fbc2`), checked: contains all five T1.1 commits, code identical to T1.1.4.
-- Added `vitest.config.mjs`, `tests/unit/design.test.ts`, and set the test script to `vitest run` (no more `--passWithNoTests`, so an empty run fails).
-- Teja confirmed the break test in chat. Claude also checked a space at the start, middle and end of `design/hero.html` in a throwaway copy: all fail.
-
-
-### 29 November 2026: T1.1.4 Update packages
-
-- Ran CHECKS 3 in order. React 19.3.1, Vitest 5.1.2, Playwright 1.63.0, Tailwind and its PostCSS plugin 4.3.5, PostCSS 8.5.34, ESLint 9.39.5, and the type packages as listed in CHECKS 3.
-- Left alone: TypeScript 5.7.2, Next 16.4.6, the newer Playwright and ESLint majors (need approval).
-- Results: lint, typecheck, test (13 passed), build all pass. `npm audit`: 0 vulnerabilities.
-
-
-### 29 November 2026: T1.1.3 Clean the repo
-
-- `.env.example` had real-looking values (including a test secret). Now only the six names, nothing after `=`.
-- `tsconfig.tsbuildinfo` no longer tracked. The file stays on disk and is now ignored. `.gitignore` adds `*.tsbuildinfo` and `proof/`.
-
-
-### 29 November 2026: T1.1.2 Fonts and base styles
-
-- Fonts now use the variable names from CHECKS 2 (`--ff-*`). Font classes sit on `<html>`. `@theme inline` added. Body rule and `::selection` replaced.
-- Renamed uses: `components/hero/house-stage.tsx` (`var(--font-mono)` to `var(--mono)`, same as the approved design file) and `components/layout/section.tsx` (`font-bricolage`). The styleguide uses `font-bricolage` too.
-- Build used the same local font stand-in as T1.1.1.
-
-
-### 29 November 2026: T1.1.1 Connect Tailwind
-
-- Installed `@tailwindcss/postcss@4.3.5`, added `postcss.config.mjs`, `@source inline("sr-only")`, removed the `@layer utilities` block, changed the privacy page class.
-- Build needs Google Fonts. Sandbox has no access, so the build used a local font stand-in (`NEXT_FONT_GOOGLE_MOCKED_RESPONSES`, outside the repo). Teja builds on Netlify and his PC, so this does not change the repo.
-- `npm run test`, `e2e`, `shots` do not exist yet (T1.2). Their proof comes later.
-
-
-Newest first. Copy this shape:
-
-```
-### YYYY-MM-DD, T1.1.1, who (model)
-Branch:
-Done:
-Proof (command, result, pictures looked at):
-Not checked:
-Problems or decisions:
-Next:
-```
-
-### 2026-11-29, planning, Claude
-Branch: none (files given to Teja to commit).
-Done: plan version 3.0 with sub-tasks, `AGENTS.md`, `CHECKS.md`, reset `PROGRESS.md`, `DEVELOPER.md`; approved footer design file included.
-Proof: the setup steps and check files were run on a copy of commit `67853be` (Linux, stand-in fonts, webpack build); lint and 15 unit tests passed; the style checks passed; the comparison gave 0.00% for identical pages and fails on the current hero, as expected.
-Not checked: Windows, Netlify, GitHub Actions; the new documents have not been used by the AI agent yet.
-Problems or decisions: comparison and design checks added so that "done" can be tested.
-Next: T0.1.1.
-
-### 2026-11-28, review, Claude
-Branch: none. Nothing in the repo was changed.
-Done: reviewed `Final-production` at `67853be`. Full report: `REVIEW-2026-11-28.md`.
-Correction to the entries below: their "all pass" lines are misleading. `e2e` ran **no tests**, nothing checked the screen, Tailwind was not connected, and `design/footer.html` was overwritten in the T04 commit. T04 to T07 have no log entries. The entries are kept as written, as history.
-Next: plan version 3.0.
-
-**Older entries (task numbers of version 2.1)**
-
-### 2026-11-28, T03, Claude (OmniRoute Auto)
-Branch: `task/T03-hero`
-Done: Implemented isometric mathematics in `lib/iso.ts`, topography contour field calculation in `lib/contour.ts`, server-rendered contour map backdrop (`contour-map.tsx`), interactive exploded isometric house (`house-stage.tsx`) with Pause/Play toggling, active service indicators, steps strip with automatic 2600ms walking, clip-path based play icon, and copy-to-clipboard call block.
-Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass successfully with zero errors.
-Not checked: Visual verification across mobile and desktop browsers by Teja.
-Problems or decisions: Unified step animation progress bar using timestamp transitions and unified tabs interface structure.
-Next: T04 (Header, footer, sections, 404).
-
-### 2026-11-28, T02, Claude (OmniRoute Auto)
-Branch: `task/T02-design-system`
-Done: Implemented complete design system tokens in `app/globals.css`, configured font families (`Bricolage Grotesque`, `Instrument Sans`, `IBM Plex Mono`), built all UI components (`Button`, `Tabs`, `Input`, `Textarea`, `LeaderLine`, `TextControl`, `Section`), and created a temporary interactive `/styleguide` page.
-Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass successfully with zero errors.
-Not checked: Visual verification across mobile and desktop browser by Teja.
-Problems or decisions: Added `"use client"` directive to `/styleguide` page for interactive tab and ripple states.
-Next: T03 (Hero).
-
-### 2026-11-28, T01, Claude (OmniRoute Auto)
-Branch: `task/T01-setup`
-Done: Deleted legacy site files, initialized Next.js 16.4.x / React 19 / TypeScript 5 app with strict typing, Tailwind CSS v4, linting (ESLint 9 + Flat Config), unit testing (Vitest), end-to-end testing (Playwright), configured Netlify environment with secure headers and `noindex` rules for staging.
-Checked (how): Run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and `npm run e2e` - all compile and pass without errors.
-Not checked: Netlify deployment previews (waiting on Teja to configure branch preview on Netlify).
-Problems or decisions: Replaced legacy FlatCompat structure with native Next 16 eslint-config-next flat array, which avoids circular dependency errors under ESLint 9/10.
-Next: T02.
-
-### 2026-11-28, T00, Claude
-Branch: none.
-Done: Audited the documentation files (`docs/`, `AGENTS.md`) and design prototypes (`design/`); completed task T00 checks.
-Checked (how): Run git command and fetch checks, parsed files for structural correctness, audited entire codebase for hardcoded secrets, verified correct "Thriveni" spelling in footer.html.
-Not checked: Netlify branch deploy settings, client-side question delivery, branch protection rules (all owned by Teja).
-Problems or decisions: Old static site holds local dummy key variables for its form validation; new structure operates purely on secured process.
-Next: T01.
-
-### 2026-11-28, planning, Claude
-Branch: none.
-Done: plan version 2.1, `AGENTS.md`, `PROGRESS.md`, `HANDOVER.md`, `DEVELOPER.md`. Hero and footer designs approved on 27 November.
-Checked (how): scripted cross-checks and a secrets scan; a separate review, with its 15 findings fixed; repo setup git steps rehearsed on a throwaway copy; PowerShell commands tested on PowerShell 7 against a mock server.
-Not checked: nothing has been built or deployed; setup steps not run on Teja's computer or accounts.
-Problems or decisions: use the existing `Final-production` branch as staging.
-Next: T00.
+The log before this entry is kept in git history (`Docs/HANDOVER.md` at `08ce526`). It uses the earlier T numbers; the mapping is in `PLAN.md` section 0.
