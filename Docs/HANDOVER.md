@@ -11,9 +11,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T17 final hero (`Final-hero`, pull request #34, waiting for Teja's preview check and merge). T16 is merged (pull request #33). T10.1.5 is done (Teja's test: one row, one email). T6.2.3 and T10.1.5-record are merged (PRs #32 and #31). T10.1.6 and T10.1.7 fixed the Netlify preview (merged) |
-| Next action | Teja opens the pull request `task/T16-final-designs` into `Final-production`, checks the Netlify preview (checklist in `Docs/DEVELOPER.md`, last section), then merges. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
-| Task branch | `task/T16-final-designs` |
+| Current sub-task | T18 services (`task/T18-services`), waiting for Teja's preview check and merge. Merged already: T16 final designs (PR #33), T17 final hero (PR #34, hero frozen by Teja on 4 December). T10.1.5 is done (one row, one email) |
+| Next action | Teja opens the pull request for `task/T18-services` into `Final-production`, checks the preview (Services at phone and laptop width; the About cards open their service), merges. Then the next section for the same treatment: pricing, then calculator, about, contact. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
+| Task branch | `task/T18-services` |
 | Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
@@ -58,12 +58,20 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
-### 5 December 2026: T18 final Prices section
+### 5 December 2026: T19 final Prices section
 
-- Branch `pricing-final` from `Final-production` at `38bdbe7`. The Solar tab left "Something else?" alone on a row; `components/sections/pricing.css` now sets the columns so cards fill every row (4 columns from 1130 px, 2 from 600 px, full-width last card for four plans). Wording moved to `PRICE_COPY`; `lib/pricing.ts` has `formatInr`, `extrasVisible`, `gstNote`; label, inclusions and exclusions show only for a confirmed plan.
+- Branch `pricing-final` from `Final-production` at `38bdbe7`, merged with the T18 Services work. The Solar tab left "Something else?" alone on a row; `components/sections/pricing.css` now sets the columns so cards fill every row (4 columns from 1130 px, 2 from 600 px, full-width last card for four plans). Wording moved to `PRICE_COPY`; `lib/pricing.ts` has `formatInr`, `extrasVisible`, `gstNote`; label, inclusions and exclusions show only for a confirmed plan.
 - New tests: `pricing-format.test.ts`, `pricing-section.test.ts` (renders confirmed plans with made-up figures), `pricing-final.spec.ts`. Nothing confirmed was added; prices still read "Quote after a call".
-- Sandbox note: with no access to Google Fonts the build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (a file outside the repo). Three e2e tests fail that way and also on `38bdbe7` (footer pointer test, hero console check, services phone). Run the full `npm run e2e` and `npm run compare` on a normal machine or the Netlify preview.
+- Sandbox note: with no access to Google Fonts the build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (a file outside the repo). Three e2e tests failed that way and also on `38bdbe7` (footer pointer test, hero console check, services phone, which was Services work in progress at the time). Run the full `npm run e2e` and `npm run compare` on a normal machine or the Netlify preview.
 - Open: Teja's preview check; when prices are confirmed, fill `price`, `gst`, `confirmed`, `includes`, `excludes`, `popular` per plan and `PRICES_UPDATED` in `content/pricing.ts`.
+
+### 4 December 2026: T18 services
+
+- Hero frozen by Teja. Branch `task/T18-services` from `Final-production` at `38bdbe7`.
+- Fixed: About cards now open their own service; detail title is bold again (`.te4 h3`); "Pairs well with" buttons carry `data-go`.
+- New tests: `tests/unit/services-style.test.ts`, `tests/e2e/services-design-parity.spec.ts`, `tests/visual/services.spec.ts`, three tests in `tests/e2e/services.spec.ts`. Same method as the hero in T17: the design and the built page get the same actions and are compared.
+- Lesson for the next sections: the site's base styles remove the browser's default look (bold `h3`, list bullets, inline `svg`). A design that relies on a default needs it written out in `te4.css`; the pixel compare finds these.
+- Open: pixel compare of the other three services (only Solar and Websites are compared); a real-phone check.
 
 ### 4 December 2026: T17 final hero
 
