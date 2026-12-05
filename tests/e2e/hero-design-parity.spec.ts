@@ -355,11 +355,16 @@ test(`the click ring and press ripple match the final design at ${width}px`, asy
       }
       const state = (window as RingTestWindow).__ringTestRaf
       if (!state) throw new Error('frame-stepper is not installed')
-      const next = state.callbacks.entries().next()
-      if (next.done) throw new Error('the click ring did not schedule its next animation frame')
-      const [id, callback] = next.value
-      state.callbacks.delete(id)
-      callback(performance.now())
+      // A real animation frame runs every callback that was waiting when the frame started. Callbacks added
+      // while it runs wait for the next frame, so take the list first.
+      const waiting = [...state.callbacks.entries()]
+      if (waiting.length === 0) throw new Error('the click ring did not schedule its next animation frame')
+      const now = performance.now()
+      for (const [id, callback] of waiting) {
+        if (!state.callbacks.has(id)) continue // cancelled by an earlier callback in the same frame
+        state.callbacks.delete(id)
+        callback(now)
+      }
       return state.callbacks.size
     })
 
