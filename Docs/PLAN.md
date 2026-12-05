@@ -1,7 +1,7 @@
 # PLAN.md: Thriveni Enterprise website
 
 **Version 3.0 (master plan), 29 November 2026.** Replaces version 2.1. Tasks are now split into small sub-tasks, and T1 to T7 are redone or repaired.
-Updated 4 December 2026 for the six final designs (T16). Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
+Updated 4 December 2026 for the six final designs (T16), and 5 December 2026 for the floating icon layout approved by Teja. Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
 
 ## Contents
 
@@ -22,7 +22,7 @@ Teja replaced the look of the hero, footer, services, pricing, about and contact
 | 13 About | New About section with a "Who we are" quote, "What we help with", "From plan to finished work" (three pictures), "How we work" and a "Start here" band. Pictures are placeholders in `public/images/about-*.svg`. The wording is `[CONFIRM]` until Teja approves it |
 | 14 FAQ | Four topic groups (solar, building, pricing, working). Still hidden until at least four answers are `confirmed: true` |
 | 15 Contact | New contact section and form markup. Same lead stack: React Hook Form, zod, Turnstile, `/api/lead`, draft and quote prefill. Service pills on wide screens, a dropdown on phones. New optional "location" field |
-| 16 Floating buttons | A fixed Contact and WhatsApp pill on every screen (`components/floating`). Contact saves source `floating` |
+| 16 Floating buttons | Two independent Contact and WhatsApp circles in one horizontal row at the bottom right (`components/floating`); the wrapper is layout-only, with no visible capsule. Contact saves source `floating` |
 
 New code lives in `components/v4` (shared parts and `te4.css`, the stylesheet for the services, pricing, about and contact finals, scoped under `.te4`) and `components/floating`. Business text for these sections lives in `content/` (`services.ts`, `pricing.ts`, `about.ts`, `faq.ts`, `solar.ts`).
 
@@ -737,18 +737,19 @@ Why it is gentle: Google [advises against dialogs that block the page](https://d
 
 ### 16.2 Floating buttons (bottom right)
 
-| | Form button (top) | WhatsApp button (bottom) |
+| | Chat / Contact button (top) | WhatsApp button (bottom) |
 | --- | --- | --- |
-| Look | Ink `#0F1D18` circle, white form icon | Deep green `#1D6B45` circle, white official WhatsApp glyph |
-| Label on hover and focus | "Get a quote" | "WhatsApp us" |
+| Look | Ink `#0F1D18` circle, existing chat/contact icon | Deep green `#1D6B45` circle, existing WhatsApp glyph |
+| Label on hover and focus | "Contact us" | "WhatsApp us" |
 | Action | **Scrolls to `#contact`** and selects the service of the section in view | Opens WhatsApp in a new tab |
 
-- Size 56 px (52 px phone), 12 px gap, right 16 px, bottom 16 px plus safe area. A 2 px white edge and one soft shadow separate them from any background. Labels slide out to the left as small ink pills.
+- Size 46 px each, with an 8 px vertical gap: chat/contact above, WhatsApp below. Preserve the existing circle appearance, glyphs, individual shadow, hover/focus, ripple and actions. Move the pair 4 px closer to the right edge than the previous capsule's visible circle position: responsive right inset plus 3 px; bottom 20 px plus safe area. The shared `.fc` wrapper remains layout-only: transparent, with no padding, border, background, shared shadow or backdrop blur.
+- Each hover/focus name sits 14 px to the left of its own visible circle, vertically centred on that circle; it slides horizontally into place and never sits above/below or between the stacked buttons. On hover, offset the label to account for the existing 105% button scale and 3 px lift so the visible gap stays 14 px; keyboard-focus-only placement remains 14 px without scaling.
 - After scrolling to the form: with a mouse, focus the first empty field; on touch, do not open the keyboard, give the form a 1 s green outline instead.
 - **When visible:** at 1024 px and wider, 2 s after load, sitting above the hero's step strip. Narrower: after half the hero has scrolled past, or as soon as the popup is closed.
 - **Hidden** while the popup, menu or lightbox is open, and while the contact form is on screen.
 - Must not cover any button, tab, field, link or the footer's copyright line (footer gets bottom padding).
-- No pulsing, bouncing or fake notification dots.
+- No new pulsing, bouncing or fake notification dots. The currently implemented WhatsApp pulse is retained unchanged as part of the existing icon treatment; do not add further effects.
 - The logo file lives at `public/images/brand/whatsapp.svg` (or `.png`), supplied by Teja. Never draw a substitute.
 - WhatsApp [brand rules](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/): use a logo file from Meta's pack unchanged; match the theme with the circle behind it. If the pack's rules do not allow this pairing, use the official green logo on a white circle.
 

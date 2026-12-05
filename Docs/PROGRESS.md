@@ -34,7 +34,7 @@
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
 | T10.1 | Form and API | done (T10.1.5 reported by Teja on 1 December 2026) | | | |
-| T11.1 | Popup and buttons | todo | | | |
+| T11.1 | Popup and buttons | in progress (vertical floating icon refinement; popup tasks remain open) | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
 | T14.1 | Testing and fixes | todo | | | |
@@ -262,7 +262,11 @@
 - [ ] **T11.1.2** Popup look
   - Proof:
 - [ ] **T11.1.3** Floating buttons
-  - Proof:
+  - Implementation (5 December 2026): Teja's latest direction supersedes the initial horizontal refinement on branch `floatingIcons-final`. The existing chat/contact circle is above WhatsApp; both remain independent 46 px circles with the original glyphs, colors, individual shadows, pulse, hover/focus, ripple, labels and actions. The transparent wrapper has no capsule styling. The pair is 4 px closer to the right edge than the previous capsule's visible icon position, while retaining the 20 px bottom/safe-area inset.
+  - Tooltip treatment: each label appears immediately to the left of its own icon with a 14 px gap and vertical centre alignment; hover and keyboard focus both reveal it.
+  - Test: `tests/e2e/floating-icons-layout.spec.ts` checks vertical order, geometry, right/bottom insets, capsule removal, icon surfaces and both tooltip positions/reveal states at 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px.
+  - Proof: commit `9fa5b7d` passed lint, typecheck, unit tests and Netlify preview; its E2E run had 160 passed and 9 failures. Root cause: the existing hover effect scales a 46 px circle to 105%, extending its visible left edge by 1.15 px, and lifts it 3 px; the tooltip was anchored to the untransformed wrapper, so its measured gap became 12.85 px and its vertical centre no longer matched during hover. The CSS now compensates only in the hover state (15.15 px wrapper offset and 3 px upward label alignment), preserving a 14 px visual gap to the transformed circle; focus-only positioning stays at 14 px with no scale. The E2E waits for the motion to settle and checks hover and keyboard-focus states at all nine widths. Commits `c8b6fc7` and later are being superseded by this exact hover-anchor correction; the full rerun is required. No local commands/screenshots were run because this sandbox cannot resolve `github.com`; Teja's physical Android/iPhone check remains. T11.1.1, T11.1.2, T11.1.4 and T11.1.5 remain open.
+
 - [ ] **T11.1.4** Nothing covered
   - Proof:
 - [ ] **T11.1.5** (Teja) Real phones
