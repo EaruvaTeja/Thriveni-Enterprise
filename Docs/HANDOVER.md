@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 4 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T18 services (`task/T18-services`), waiting for Teja's preview check and merge. Merged already: T16 final designs (PR #33), T17 final hero (PR #34, hero frozen by Teja on 4 December). T10.1.5 is done (one row, one email) |
-| Next action | Teja opens the pull request for `task/T18-services` into `Final-production`, checks the preview (Services at phone and laptop width; the About cards open their service), merges. Then the next section for the same treatment: pricing, then calculator, about, contact. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers |
-| Task branch | `task/T18-services` |
-| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
+| Last updated | 5 December 2026, by ChatGPT through the authenticated GitHub API |
+| Current sub-task | Teja-directed floating icon refinement on `floatingIcons-final`, based on `Final-production` at `bed10ae`. Contact and WhatsApp remain independent circles in one horizontal row; only the shared capsule styling is removed. |
+| Next action | Check the `floatingIcons-final` pull request's required `check` workflow and Netlify preview. Teja reviews the horizontal controls at desktop and mobile widths, then merges if satisfied. Popup tasks T11.1.1 and T11.1.2 remain separate and open; the real-phone check is T11.1.5. |
+| Task branch | `floatingIcons-final` |
+| Blocked by | The sandbox cannot resolve `github.com`, so no conventional local clone or local npm test run was possible. The branch is being changed through the authenticated GitHub API; CI and the Netlify preview are the available remote checks. Android/iPhone keyboard checks remain for Teja. |
 
 ---
 
@@ -57,6 +57,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 5 December 2026: floating icons — containerless horizontal layout
+
+- Teja approved a focused refinement of the existing floating Contact and WhatsApp controls. Branch `floatingIcons-final` starts from `Final-production` at `bed10ae`.
+- `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained.
+- `components/floating/floating-buttons.tsx`: corrected the component comment to describe independent circles rather than a pill. New `tests/e2e/floating-icons-layout.spec.ts` checks the wrapper and geometry at 320, 390, 768, 1024 and 1440 px.
+- Related plan/progress records updated. No popup, form, design file, business content or unrelated component changed.
+- Not checked yet: local lint/typecheck/unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
 
 ### 5 December 2026: T19 final Prices section
 

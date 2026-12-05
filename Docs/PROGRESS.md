@@ -34,7 +34,7 @@
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
 | T10.1 | Form and API | done (T10.1.5 reported by Teja on 1 December 2026) | | | |
-| T11.1 | Popup and buttons | todo | | | |
+| T11.1 | Popup and buttons | in progress (floating icon refinement; popup tasks remain open) | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
 | T14.1 | Testing and fixes | todo | | | |
@@ -262,7 +262,9 @@
 - [ ] **T11.1.2** Popup look
   - Proof:
 - [ ] **T11.1.3** Floating buttons
-  - Proof:
+  - Implementation (5 December 2026): Teja explicitly requested a narrow layout refinement on branch `floatingIcons-final`, based on `Final-production` at `bed10ae`. The two existing links remain in DOM order (Contact left, WhatsApp right). The shared wrapper is now transparent and has no padding, border, background, shared shadow or blur; the existing 46 px circles, glyphs, individual shadow, pulse, hover/focus, ripple, labels and actions are preserved. The old icon-edge insets are preserved by accounting for the former 6 px capsule padding in the fixed right/bottom offsets.
+  - Test added: `tests/e2e/floating-icons-layout.spec.ts` checks horizontal alignment, independent circles, transparent wrapper, insets and no horizontal overflow at 320, 390, 768, 1024 and 1440 px.
+  - Proof: pending GitHub Actions and preview review. No local test commands were run because this sandbox cannot resolve `github.com` and a local checkout could not be created. Real Android/iPhone checks remain for Teja. This owner-directed icon-only change does not complete T11.1.1 (popup rules), T11.1.2 (popup look), T11.1.4 (nothing covered) or T11.1.5 (real phones); those remain open.
 - [ ] **T11.1.4** Nothing covered
   - Proof:
 - [ ] **T11.1.5** (Teja) Real phones

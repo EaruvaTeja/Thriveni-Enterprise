@@ -1,8 +1,12 @@
 /* ===== FLOATING BUTTONS (WhatsApp + Contact us): one block, used in the hero and in the footer ===== */
-.fc{position:fixed;z-index:60;right:max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px));bottom:calc(13px + env(safe-area-inset-bottom,0px));
-  display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(253,254,251,.86);border:1px solid var(--line);
-  box-shadow:0 18px 40px -22px rgba(15,29,24,.5),0 2px 8px -4px rgba(15,29,24,.15);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+.fc{position:fixed;z-index:60;
+  /* Keep the circles at the same screen inset as before, including the former 6px capsule padding. */
+  right:calc(max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px)) + 6px);
+  bottom:calc(19px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:row;align-items:center;gap:8px;
+  /* Layout-only group: the two circles carry their own visual treatment. */
+  padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
   animation:fc-in .8s var(--ease) .4s backwards}
 @keyframes fc-in{from{opacity:0;transform:translateY(16px)}}
 .fc-item{position:relative;width:46px;height:46px}
