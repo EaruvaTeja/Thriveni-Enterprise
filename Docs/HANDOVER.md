@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 5 December 2026, by ChatGPT through the authenticated GitHub API |
-| Current sub-task | Teja's latest direction on `floatingIcons-final`: chat/contact on top, WhatsApp below, both as independent circles; pair shifted 4 px closer to the right edge; each hover/focus label sits left of its own icon. |
-| Next action | Check the latest commit's required `check` workflow and Netlify preview on PR #37. Teja reviews the vertical stack and label positions at desktop/mobile widths, then confirms and merges when satisfied. Popup tasks T11.1.1 and T11.1.2 remain separate and open; the real-phone check is T11.1.5. |
-| Task branch | `floatingIcons-final` |
-| Blocked by | The sandbox cannot resolve `github.com`, so no conventional local clone or local npm test run was possible. The branch is being changed through the authenticated GitHub API; GitHub Actions and the Netlify preview provide remote checks. Physical Android/iPhone checks remain for Teja. |
+| Last updated | 5 December 2026, by Claude (plan version 3.0 plus the T16 update) |
+| Current sub-task | T20 contact (`task/T19-contact-final`), waiting for Teja's preview check and merge. Merged already: T16 final designs (PR #33), T17 hero (PR #34, frozen), T18 services (PR #35). About and pricing are Teja's own work in progress: not touched |
+| Next action | Teja opens the pull request for `task/T19-contact-final` into `Final-production`, checks the preview (the contact form at phone and laptop width: send a test enquiry, see the thank-you screen), merges. About and pricing wait for Teja's update. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers; OK on the intended differences listed in `PROGRESS.md` T20.1 |
+| Task branch | `task/T19-contact-final` |
+| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
 
 ---
 
@@ -57,6 +57,16 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 5 December 2026: T20 contact
+
+- Branch `task/T19-contact-final` from `Final-production` at `aa32c59`. Same method as hero and services (CSS values, same actions on both pages, pixel compare).
+- Fixed: focus returns to the button after a failed send; no empty error lines under Location and Message (5 px too tall); "(optional)" size and placeholder colour as the design; `91` + 10 digits accepted as a mobile number (`lib/lead-schema.ts`, shared with the server).
+- New tests: `tests/unit/contact-style.test.ts`, `tests/e2e/contact-design-parity.spec.ts`, `tests/visual/contact.spec.ts`, helpers in `tests/helpers/contact.ts`, one test in `tests/unit/lead-schema.test.ts`.
+- Lesson: the site's base styles also reset `small` (80%) and the placeholder colour; the design uses the browser's. Contact pictures from `npm run compare` are in `proof/compare/contact-*`; `npm run shots` has no contact picture.
+- Merged `Final-production` (`4c654a4`) into the branch so the pull request has no conflicts; the docs conflicts were resolved by keeping every entry. The ID T19 was already used by the pricing work, so this task is numbered T20 (the branch name is unchanged).
+- Fixed a flaky older test, `tests/e2e/services.spec.ts` phone list (two separate reads during a scroll); now one read.
+- Open: real-phone check; the FAQ part of the design is hidden until answers are confirmed.
 
 ### 5 December 2026: Teja correction — vertical floating icon stack
 

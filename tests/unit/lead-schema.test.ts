@@ -66,6 +66,13 @@ describe('phone', () => {
   it('normalisePhone removes spaces and the country code', () => {
     expect(normalisePhone(' +91 98765 43210 ')).toBe('9876543210')
   })
+
+  it('also takes 91 without the plus, but only in front of exactly 10 digits', () => {
+    expect(leadFormSchema.safeParse({ ...valid, phone: '919000000000' }).success).toBe(true)
+    expect(normalisePhone('91 90000 00000')).toBe('9000000000')
+    expect(leadFormSchema.safeParse({ ...valid, phone: '91900000000' }).success).toBe(false)
+    expect(leadFormSchema.safeParse({ ...valid, phone: '9190000000000' }).success).toBe(false)
+  })
 })
 
 describe('service', () => {
