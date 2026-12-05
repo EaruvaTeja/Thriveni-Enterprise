@@ -66,7 +66,8 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Expanded the responsive Playwright coverage to 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px. The prior horizontal-only revision passed the full required GitHub Actions workflow; the new vertical revision is pending its own checks.
 - No approved design files, form behaviour, WhatsApp URL/number, popup, footer or unrelated page sections changed.
 - First vertical-revision CI run: lint passed; typecheck failed because Playwright bounding boxes expose `x/y` rather than `left/top`. The test was corrected.
-- Second vertical-revision CI run: lint and typecheck passed; unit tests found four intentional tooltip declaration differences from the old design (left of icon and vertically centred). Those exact properties are now documented in `tests/unit/hero-style.test.ts` `INTENDED`; the E2E test checks measured placement. The first vertical Netlify preview failed; detailed deploy logs are not accessible through the connected tools. Rerun both checks on the current commit.
+- Latest vertical run (`9fa5b7d`): lint, typecheck and unit tests passed; Netlify Deploy Preview succeeded. E2E finished with 160 passed and 9 failed. All nine failures were the tooltip-gap assertion reading before the 350 ms slide-in completed (12.85 px observed while transitioning versus the final 14 px position). Stack geometry and other assertions passed. The E2E now polls rendered geometry until the gap settles and moves the pointer away before keyboard-focus checks.
+- Rerun GitHub Actions after this test correction is required. The previous preview was ready at `https://deploy-preview-37--thrivenienterprise.netlify.app`; a fresh preview will be generated for the new commit.
 
 ### 5 December 2026: floating icons — containerless horizontal layout
 

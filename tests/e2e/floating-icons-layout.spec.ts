@@ -106,14 +106,31 @@ for (const width of WIDTHS) {
     await expect(contactTip).toHaveText('Contact us')
     await contactLink.hover()
     await expect(contactTip).toHaveCSS('opacity', '1')
-    const contactTipBox = await contactTip.boundingBox()
-    const contactBox = await contactLink.boundingBox()
-    expect(contactTipBox).not.toBeNull()
-    expect(contactBox).not.toBeNull()
-    expect(Math.abs(contactBox!.x - (contactTipBox!.x + contactTipBox!.width) - 14)).toBeLessThanOrEqual(1)
-    expect(Math.abs((contactBox!.y + contactBox!.height / 2) - (contactTipBox!.y + contactTipBox!.height / 2))).toBeLessThanOrEqual(1)
+    const waitForTooltipGap = async (button: typeof contactLink, tip: typeof contactTip) => {
+      await expect
+        .poll(async () => {
+          const buttonBox = await button.boundingBox()
+          const tipBox = await tip.boundingBox()
+          if (!buttonBox || !tipBox) return Number.POSITIVE_INFINITY
+          return Math.abs(buttonBox.x - (tipBox.x + tipBox.width) - 14)
+        }, { timeout: 2500 })
+        .toBeLessThanOrEqual(1)
+    }
+
+    // The label slides in for 350 ms. Measure its final 14 px gap, not an in-flight frame.
+    await waitForTooltipGap(contactLink, contactTip)
+    const settledContactTipBox = await contactTip.boundingBox()
+    const settledContactBox = await contactLink.boundingBox()
+    expect(settledContactTipBox).not.toBeNull()
+    expect(settledContactBox).not.toBeNull()
+    expect(Math.abs(settledContactBox!.x - (settledContactTipBox!.x + settledContactTipBox!.width) - 14)).toBeLessThanOrEqual(1)
+    expect(Math.abs((settledContactBox!.y + settledContactBox!.height / 2) - (settledContactTipBox!.y + settledContactTipBox!.height / 2))).toBeLessThanOrEqual(1)
+
+    // Move the pointer away so keyboard focus alone is responsible for showing the tooltip.
+    await page.mouse.move(0, 0)
     await contactLink.focus()
     await expect(contactTip).toHaveCSS('opacity', '1')
+    await waitForTooltipGap(contactLink, contactTip)
 
     const whatsappItem = page.locator('.fc-item').nth(1)
     const whatsappLink = whatsappItem.locator('.fc-wa')
@@ -121,13 +138,17 @@ for (const width of WIDTHS) {
     await expect(whatsappTip).toHaveText('WhatsApp us')
     await whatsappLink.hover()
     await expect(whatsappTip).toHaveCSS('opacity', '1')
-    const whatsappTipBox = await whatsappTip.boundingBox()
-    const whatsappBox = await whatsappLink.boundingBox()
-    expect(whatsappTipBox).not.toBeNull()
-    expect(whatsappBox).not.toBeNull()
-    expect(Math.abs(whatsappBox!.x - (whatsappTipBox!.x + whatsappTipBox!.width) - 14)).toBeLessThanOrEqual(1)
-    expect(Math.abs((whatsappBox!.y + whatsappBox!.height / 2) - (whatsappTipBox!.y + whatsappTipBox!.height / 2))).toBeLessThanOrEqual(1)
+    await waitForTooltipGap(whatsappLink, whatsappTip)
+    const settledWhatsAppTipBox = await whatsappTip.boundingBox()
+    const settledWhatsAppBox = await whatsappLink.boundingBox()
+    expect(settledWhatsAppTipBox).not.toBeNull()
+    expect(settledWhatsAppBox).not.toBeNull()
+    expect(Math.abs(settledWhatsAppBox!.x - (settledWhatsAppTipBox!.x + settledWhatsAppTipBox!.width) - 14)).toBeLessThanOrEqual(1)
+    expect(Math.abs((settledWhatsAppBox!.y + settledWhatsAppBox!.height / 2) - (settledWhatsAppTipBox!.y + settledWhatsAppTipBox!.height / 2))).toBeLessThanOrEqual(1)
+
+    await page.mouse.move(0, 0)
     await whatsappLink.focus()
     await expect(whatsappTip).toHaveCSS('opacity', '1')
+    await waitForTooltipGap(whatsappLink, whatsappTip)
   })
 }
