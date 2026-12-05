@@ -117,7 +117,7 @@ for (const width of WIDTHS) {
         .toBeLessThanOrEqual(1)
     }
 
-    // The label slides in for 350 ms. Measure its final 14 px gap, not an in-flight frame.
+    // Wait for hover motion to settle, then measure the visual gap from the scaled/lifted circle.
     await waitForTooltipGap(contactLink, contactTip)
     const settledContactTipBox = await contactTip.boundingBox()
     const settledContactBox = await contactLink.boundingBox()

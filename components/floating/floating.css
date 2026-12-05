@@ -36,7 +36,8 @@
   .fc-chat:hover{--fc-bg:var(--hot);--fc-bd:var(--hot)}
   .fc-item:hover .fc-btn svg{transform:scale(1.08)}
   .fc-wa:hover svg{transform:rotate(-8deg) scale(1.08)}
-  .fc-item:hover .fc-tip{opacity:1;transform:translate(0,-50%)}
+  /* Match the label to the visible 105%-scaled, 3px-lifted circle, not its untransformed wrapper. */
+  .fc-item:hover .fc-tip{right:calc(100% + 15.15px);top:calc(50% - 3px);opacity:1;transform:translate(0,-50%)}
 }
 .fc-item:focus-within .fc-tip{opacity:1;transform:translate(0,-50%)}
 @media (prefers-reduced-motion:reduce){.fc,.fc *{animation:none!important;transition-duration:.01s!important}}
