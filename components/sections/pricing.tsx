@@ -3,15 +3,15 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { PRICES_UPDATED, PRICE_COPY as COPY, type ServiceId } from '@/content/pricing'
 import { SERVICES } from '@/content/services'
-import { canShowPrice, plansFor } from '@/lib/pricing'
+import { canShowPrice, extrasVisible, formatInr, gstNote, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
 import { TopicSelect } from '@/components/v4/topic-select'
+import './pricing.css'
 
 // T11 (design/pricing.html, lower half). Plan 12 still rules: a figure shows only for a confirmed plan with GST
 // stated; every other plan reads "Quote after a call". The finals' sample prices are not in the site.
 
 const TABS = SERVICES.map((s) => ({ key: s.id as ServiceId, label: s.name }))
-const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
 
 export const PricingSection: React.FC = () => {
   const [tab, setTab] = useState<ServiceId>('solar')
@@ -46,33 +46,36 @@ export const PricingSection: React.FC = () => {
           </button>
         ))}
       </div>
-      <div className="pg" id="pg" aria-live="polite">
+      <div className="pg" id="pg" aria-live="polite" data-n={plans.length}>
         {plans.map((p) => {
           const show = canShowPrice(p)
+          const extras = extrasVisible(p)
+          const popular = extras && p.popular
+          const gst = gstNote(p)
           return (
-            <article key={p.id} className={`pc${p.popular ? ' pop' : ''}`}>
-              {p.popular && <span className="tag">{COPY.popularTag}</span>}
+            <article key={p.id} className={`pc${popular ? ' pop' : ''}`}>
+              {popular && <span className="tag">{COPY.popularTag}</span>}
               <h3>{p.name}</h3>
               {show ? (
                 <div className="pr">
-                  {p.prefix === 'from' && <small>From</small>}
-                  {inr(p.price as number)}
+                  {p.prefix === 'from' && <small>{COPY.from}</small>}
+                  {formatInr(p.price as number)}
                 </div>
               ) : (
                 <div className="pr q">{COPY.quoteAfterCall}</div>
               )}
               <div className="un">
                 {p.unit}
-                {show && p.gst ? (p.gst === 'included' ? ', GST included' : ', plus GST') : ''}
+                {gst ? `, ${gst === 'included' ? COPY.gstIncluded : COPY.gstExtra}` : ''}
               </div>
-              {(p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
+              {extras && (p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
                 <ul>
-                  {p.includes.map((i) => (
-                    <li key={i}>{i}</li>
+                  {p.includes.map((i, n) => (
+                    <li key={`in-${n}`}>{i}</li>
                   ))}
-                  {p.excludes?.map((i) => (
-                    <li key={i} className="x">
-                      {i}, not included
+                  {p.excludes?.map((i, n) => (
+                    <li key={`ex-${n}`} className="x">
+                      {i}, {COPY.notIncluded}
                     </li>
                   ))}
                 </ul>
@@ -90,7 +93,7 @@ export const PricingSection: React.FC = () => {
             </article>
           )
         })}
-        <article className="pc cu">
+        <article className={`pc cu${plans.length >= 4 ? ' wide' : ''}`}>
           <h3>{COPY.customTitle}</h3>
           <p>{COPY.customLead}</p>
           <ul>
@@ -103,7 +106,7 @@ export const PricingSection: React.FC = () => {
           </a>
         </article>
       </div>
-      {anyConfirmed && PRICES_UPDATED && <p className="snote">Prices updated {PRICES_UPDATED}</p>}
+      {anyConfirmed && PRICES_UPDATED && <p className="snote">{COPY.updated} {PRICES_UPDATED}</p>}
       <div className="how card">
         <h3>{COPY.howTitle}</h3>
         <ol className="stp">
