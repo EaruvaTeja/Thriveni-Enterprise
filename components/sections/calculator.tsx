@@ -5,8 +5,8 @@ import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidySti
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
-// Plan 11.3: savings, the bill input and the government panel stay hidden until the client confirms the tariff
-// and the subsidy (content/solar.ts). Size, roof space and panels never depend on them.
+// Plan 11.3: savings and residential scheme details appear only while the checked tariff/subsidy flags
+// and scheme date allow them. Business properties never use domestic tariff estimates or residential CFA.
 
 const noSubscribe = () => () => {}
 const IN = (n: number) => Math.round(n).toLocaleString('en-IN')
@@ -45,7 +45,8 @@ export const CalculatorSection: React.FC = () => {
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
-  const effectiveBy = showSavings ? by : 'units'
+  const allowBillInput = showSavings && home
+  const effectiveBy = allowBillInput ? by : 'units'
   const u = effectiveBy === 'units' ? units : unitsFromBill(bill)
   const sKw = suggestedKw(u)
   const kw = customKw ?? sKw
@@ -88,7 +89,7 @@ export const CalculatorSection: React.FC = () => {
   if (home && u <= 200) notes.push(NOTES.freePower)
   if (u > 1000) notes.push(NOTES.larger)
   if (home && showSubsidy) {
-    notes.push(`${NOTES.subsidyFootnote}${solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''}`)
+    notes.push(NOTES.subsidyFootnote)
   }
 
   const goGov = () => {
@@ -97,12 +98,12 @@ export const CalculatorSection: React.FC = () => {
   }
 
   return (
-    <section id="calculator">
+    <div id="calculator" className="pricing-subsection calculator-subsection">
       <div className="hd">
         <div>
           <h2>How much solar does your roof need?</h2>
           <p className="lead">
-            {showSavings
+            {showSavings && home
               ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
               : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
@@ -124,7 +125,7 @@ export const CalculatorSection: React.FC = () => {
                   ))}
                 </div>
               </div>
-              {showSavings && (
+              {allowBillInput && (
                 <div className="sgw">
                   <span className="sgc" aria-hidden="true">
                     Enter as
@@ -197,15 +198,14 @@ export const CalculatorSection: React.FC = () => {
                 <button type="button" aria-label="Smaller system" disabled={kw <= 1} onClick={() => step(-0.5)}>
                   &minus;
                 </button>
-                <span className="kwv" aria-live="polite">
+                <output className="kwv" aria-live="polite">
                   {kw.toFixed(1)} kW
-                </span>
+                </output>
                 <button type="button" aria-label="Larger system" disabled={kw >= 10} onClick={() => step(0.5)}>
                   +
                 </button>
               </div>
             </div>
-            <p className="sugg">Suggested size: {sKw} kW</p>
             {customKw !== null && (
               <button className="rst" type="button" onClick={() => setCustomKw(null)}>
                 Back to our suggestion
@@ -247,7 +247,7 @@ export const CalculatorSection: React.FC = () => {
               </p>
             </div>
           )}
-          {showSubsidy && !home && (
+          {!home && (
             <div className="gv" id="gvb">
               <span className="bd">{GOV.businessBadge}</span>
               <h3>{GOV.businessTitle}</h3>
@@ -341,6 +341,6 @@ export const CalculatorSection: React.FC = () => {
           <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

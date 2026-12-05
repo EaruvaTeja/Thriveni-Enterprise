@@ -21,10 +21,9 @@ export const PRICES_UPDATED: string | null = null
 // inclusion, exclusion or "popular" label is written here. The client supplies those (plan 12 table).
 export const PRICING_PLANS: Plan[] = [
   // Solar
-  { id: 'solar-1kw', service: 'solar', name: '1 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-2kw', service: 'solar', name: '2 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-3kw', service: 'solar', name: '3 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-5kw', service: 'solar', name: '5 kW or more', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
+  { id: 'solar-1kw', service: 'solar', name: '1 kW system', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
+  { id: 'solar-3kw', service: 'solar', name: '3 kW system', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
+  { id: 'solar-5kw', service: 'solar', name: '5 kW and above', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
 
   // Construction
   { id: 'cons-basic', service: 'construction', name: 'Basic', price: null, prefix: 'from', unit: 'Per sq ft', includes: [], gst: null, confirmed: false },

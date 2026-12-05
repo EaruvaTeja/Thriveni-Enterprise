@@ -75,7 +75,7 @@ export function HeroHeader(): null {
       },
       { rootMargin: '-40% 0px -55% 0px' },
     )
-    document.querySelectorAll('#services, #calculator, #pricing, #about, #contact').forEach((el) => sectionObserver.observe(el))
+    document.querySelectorAll('#services, #pricing, #about, #contact').forEach((el) => sectionObserver.observe(el))
 
     // Sticky bar (8.2): fixed after the hero's top 160 px leave the screen; hides going down,
     // shows going up. It never hides while a link has focus or the menu is open.

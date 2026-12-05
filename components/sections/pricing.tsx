@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { PRICES_UPDATED, PRICE_COPY as COPY, type ServiceId } from '@/content/pricing'
 import { SERVICES } from '@/content/services'
+import { SECTIONS } from '@/content/site'
+import { CalculatorSection } from './calculator'
 import { canShowPrice, extrasVisible, formatInr, gstNote, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
 import { TopicSelect } from '@/components/v4/topic-select'
@@ -31,7 +33,10 @@ export const PricingSection: React.FC = () => {
   const anyConfirmed = plans.some(canShowPrice)
 
   return (
-    <section id="pricing">
+    <section id="pricing" className="pricing-experience">
+      {SECTIONS.calculator && <CalculatorSection />}
+      <div className="dash" role="separator" />
+      <div className="pricing-subsection pricing-list">
       <div className="hd">
         <div>
           <h2>{COPY.title}</h2>
@@ -68,6 +73,7 @@ export const PricingSection: React.FC = () => {
                 {p.unit}
                 {gst ? `, ${gst === 'included' ? COPY.gstIncluded : COPY.gstExtra}` : ''}
               </div>
+              {!extras && <p className="pc-scope-note">Scope is confirmed before we prepare your written quote.</p>}
               {extras && (p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
                 <ul>
                   {p.includes.map((i, n) => (
@@ -81,12 +87,12 @@ export const PricingSection: React.FC = () => {
                 </ul>
               )}
               <a
-                className={`btn ${p.popular ? 'btn-p' : 'btn-s'}`}
+                className={`btn ${popular ? 'btn-p' : 'btn-s'}`}
                 href="#contact"
                 data-quote
                 data-service={tab}
                 data-source="pricing"
-                data-message={`Pricing: ${TABS.find((t) => t.key === tab)?.label}, ${p.name}`}
+                data-message={`Plan: ${p.name}`}
               >
                 {COPY.get}
               </a>
@@ -117,6 +123,7 @@ export const PricingSection: React.FC = () => {
             </li>
           ))}
         </ol>
+      </div>
       </div>
     </section>
   )

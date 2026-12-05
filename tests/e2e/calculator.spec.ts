@@ -1,22 +1,33 @@
 import { expect, test } from '@playwright/test'
 
-// Plan 11.3: with the tariff and the subsidy not yet verified, the calculator shows no savings,
-// no subsidy and no bill input. These tests run against the settings as they are in content/solar.ts.
-// The subsidy date rule is tested as pure functions in tests/unit/estimate.test.ts (both sides of midnight).
+// Plan 11.3: current official tariff and PM Surya Ghar values are verified. Home savings and residential
+// subsidy appear with eligibility caveats; business roofs never use domestic tariffs or residential CFA.
+// The scheme date rule is tested as a pure function in tests/unit/estimate.test.ts.
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-test('unverified tariff and subsidy: no savings, no subsidy, no bill input', async ({ page }) => {
+test('home estimate shows official tariff context and government support', async ({ page }) => {
   await page.goto('/')
+  const section = page.locator('#calculator')
   await expect(page.locator('#units-input')).toBeVisible()
+  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toBeVisible()
+  await expect(section.getByText('That saves about ₹1,790 a month, or ₹21,480 a year.')).toBeVisible()
+  await expect(section.locator('#gvh')).toBeVisible()
+  await expect(section.locator('.sb')).toContainText('up to ₹78,000')
+  await expect(section.getByText('Estimate only, based on energy charges.')).toBeVisible()
+  await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
+  await expect(section.getByText(/sq ft of roof/)).toBeVisible()
+})
 
-  await expect(page.locator('#bill-input')).toHaveCount(0)
-  await expect(page.locator('#calculator').getByText(/saves about|Energy charges now/)).toHaveCount(0)
-  await expect(page.locator('#calculator').getByText(/subsidy|Government support/i)).toHaveCount(0)
-
-  // The size and roof figures still show, because they do not depend on the tariff.
-  await expect(page.getByText('Suggested system', { exact: true })).toBeVisible()
-  await expect(page.getByText(/sq ft of roof/)).toBeVisible()
+test('business mode does not use domestic savings or residential subsidy', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  await section.getByRole('button', { name: 'Business', exact: true }).click()
+  await expect(section.locator('#gvh')).toBeHidden()
+  await expect(section.locator('#gvb')).toBeVisible()
+  await expect(section.locator('#sbr')).toBeHidden()
+  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toHaveCount(0)
+  await expect(section.locator('.sv')).toContainText('Business tariffs differ')
 })
 
 test('typing 300 in the units box gives 300', async ({ page }) => {
@@ -32,7 +43,7 @@ test('typing 300 in the units box gives 300', async ({ page }) => {
   await units.press('Enter')
   await expect(units).toHaveValue('300')
   await expect(page.locator('#rg')).toHaveValue('300')
-  await expect(page.getByText('Suggested size: 3 kW')).toBeVisible()
+  await expect(page.locator('#calculator').getByText(/Suggested size:/)).toHaveCount(0)
 })
 
 test('a units value below the minimum is limited when the box is left', async ({ page }) => {
@@ -54,6 +65,24 @@ test('the calculator renders without a hydration error', async ({ page }) => {
   await expect(page.locator('#units-input')).toBeVisible()
   const hydration = problems.filter((text) => /hydrat|did not match|#418|#423|#425/i.test(text))
   expect(hydration).toEqual([])
+})
+
+test('the solar estimate sits inside the single Pricing section, with the same service separator', async ({ page }) => {
+  await page.goto('/')
+  const structure = await page.locator('#pricing').evaluate((section) => ({
+    calculator: section.querySelector('#calculator')?.tagName ?? null,
+    calculatorIsSection: section.querySelector('section#calculator') !== null,
+    pricingList: section.querySelector('.pricing-list') !== null,
+    divider: section.querySelector(':scope > .dash') !== null,
+  }))
+  expect(structure).toEqual({
+    calculator: 'DIV',
+    calculatorIsSection: false,
+    pricingList: true,
+    divider: true,
+  })
+  await expect(page.locator('section#calculator')).toHaveCount(0)
+  await expect(page.locator('#pricing #calculator')).toBeVisible()
 })
 
 test('the heading, the size and the roof space show', async ({ page }) => {
