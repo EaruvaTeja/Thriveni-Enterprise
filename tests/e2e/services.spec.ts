@@ -40,9 +40,11 @@ test('phone: a list; the open service shows its detail under its own row', async
   await rows.nth(2).click()
   await expect(rows.nth(2)).toHaveAttribute('aria-expanded', 'true')
   await expect(page.locator('#dp h3')).toHaveText('Drawings')
-  const row = await rows.nth(2).boundingBox()
-  const panel = await page.locator('#dp').boundingBox()
-  expect(row && panel && panel.y > row.y).toBe(true)
+  // Read both in one step: the page is still scrolling to the row, and two separate reads would see two scroll positions.
+  const below = await page.evaluate(
+    () => document.querySelector('#dp')!.getBoundingClientRect().y > document.querySelectorAll('#rail .rb')[2].getBoundingClientRect().y,
+  )
+  expect(below).toBe(true)
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false)
 })
 

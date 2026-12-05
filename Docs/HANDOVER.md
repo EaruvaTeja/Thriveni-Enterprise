@@ -64,6 +64,8 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Fixed: focus returns to the button after a failed send; no empty error lines under Location and Message (5 px too tall); "(optional)" size and placeholder colour as the design; `91` + 10 digits accepted as a mobile number (`lib/lead-schema.ts`, shared with the server).
 - New tests: `tests/unit/contact-style.test.ts`, `tests/e2e/contact-design-parity.spec.ts`, `tests/visual/contact.spec.ts`, helpers in `tests/helpers/contact.ts`, one test in `tests/unit/lead-schema.test.ts`.
 - Lesson: the site's base styles also reset `small` (80%) and the placeholder colour; the design uses the browser's. Contact pictures from `npm run compare` are in `proof/compare/contact-*`; `npm run shots` has no contact picture.
+- Merged `Final-production` (`4c654a4`) into the branch so the pull request has no conflicts; the docs conflicts were resolved by keeping every entry. The ID T19 was already used by the pricing work, so this task is numbered T20 (the branch name is unchanged).
+- Fixed a flaky older test, `tests/e2e/services.spec.ts` phone list (two separate reads during a scroll); now one read.
 - Open: real-phone check; the FAQ part of the design is hidden until answers are confirmed.
 
 ### 5 December 2026: Teja correction — vertical floating icon stack
