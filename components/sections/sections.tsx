@@ -20,12 +20,6 @@ export const Sections: React.FC = () => {
     <div className="te4">
       <div className="frame">
         {SECTIONS.services && <ServicesSection />}
-        {SECTIONS.calculator && (
-          <>
-            <Dash />
-            <CalculatorSection />
-          </>
-        )}
         {SECTIONS.pricing && (
           <>
             <Dash />

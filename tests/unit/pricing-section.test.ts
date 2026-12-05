@@ -74,7 +74,7 @@ describe('Prices section with confirmed plans', () => {
 
   it('sends each plan to the form with its service and a message', async () => {
     const html = await render(four, null)
-    expect(html).toContain('data-message="Pricing: Solar, Alpha"')
+    expect(html).toContain('data-message="Plan: Alpha"')
     expect(html).toContain('data-source="pricing"')
     expect(html).toContain('data-service="other"')
   })

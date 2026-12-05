@@ -1,10 +1,19 @@
-/* Prices: grid layout only. The look of the cards stays in te4.css (design/pricing.html).
-   Why this file exists: te4.css lets the grid choose its own column count, which leaves one card
-   alone on the last row (Solar has four plans and "Something else?" makes five). Here the columns are
-   chosen so the cards always fill their rows:
-   - 1130px and wider: four columns; the "Something else?" card sits in the fourth column for three plans,
-     or takes a full row under four plans.
-   - 600px to 1129px: two columns; three plans plus "Something else?" make a perfect 2 x 2.
+.te4 #pricing.pricing-experience {
+  padding: 0;
+}
+
+.te4 #pricing .pricing-subsection {
+  padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 56px);
+}
+
+.te4 #pricing #calculator {
+  scroll-margin-top: 72px;
+}
+
+/* Prices: keep the approved card styling from te4.css and choose full rows for the live plan counts.
+   Solar has three proposed system cards plus "Something else?", so the desktop row has four equal cards.
+   - 1130px and wider: four columns.
+   - 600px to 1129px: two columns.
    - under 600px: one column (te4.css). */
 
 @media (min-width: 1130px) {

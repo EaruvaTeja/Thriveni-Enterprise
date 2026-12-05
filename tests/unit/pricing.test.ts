@@ -3,10 +3,10 @@ import { PRICING_PLANS, type Plan } from '../../content/pricing'
 import { plansFor, canShowPrice, confirmedPlansFor } from '../../lib/pricing'
 
 // Plan 12 and T7.1.1. The old pricing data (made-up inclusions and "Popular" labels) was replaced
-// with the proposed names and units from the plan table; nothing is confirmed yet.
+// with the proposed names and units from the approved design; nothing is confirmed yet.
 
 const proposed: Record<string, string[]> = {
-  solar: ['1 kW', '2 kW', '3 kW', '5 kW or more'],
+  solar: ['1 kW system', '3 kW system', '5 kW and above'],
   construction: ['Basic', 'Standard', 'Premium'],
   drawings: ['Floor plan', 'Plan and elevation', 'Full set'],
   accounts: ['Setup', 'Monthly bookkeeping', 'Training'],

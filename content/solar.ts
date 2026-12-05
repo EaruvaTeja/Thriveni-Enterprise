@@ -4,12 +4,12 @@ export const solarConfig = {
   roofAreaPerKwSqFt: 108,
   subsidyHomeMax: 78000,
   subsidyExpiryDate: '2027-03-31',
-  // Plan 11.3: stay false until the client confirms the figures on the official sources.
-  // Savings show only when tariffVerified is true; the subsidy only when subsidyVerified is true.
-  tariffVerified: false,
-  subsidyVerified: false,
-  // Date the subsidy figures were last checked (shown with the subsidy line, plan 11.5).
-  subsidyCheckedOn: null as string | null,
+  // Checked 5 December 2026 against the current FY 2026-27 TGSPDCL tariff schedule
+  // and MNRE PM-Surya Ghar scheme guidance. Figures are still estimates, not a bill or subsidy promise.
+  tariffVerified: true,
+  subsidyVerified: true,
+  // Date the official tariff and scheme values were checked (shown with the subsidy line).
+  subsidyCheckedOn: '2026-12-05' as string | null,
 }
 
 // ---- T16: wording of the calculator that makes a claim (final design, design/pricing.html). ----
@@ -33,19 +33,19 @@ export const SOLAR_GOV = {
   ],
   points: [
     'Up to 300 units of free electricity a month from your own roof',
-    'Low-interest loans, around 7%, with no collateral, for systems up to 3 kW',
-    'We help with the application, approval and net metering',
+    'Collateral-free, repo-linked loans may be available for systems up to 3 kW',
+    'Apply through the official portal with an eligible, registered vendor',
   ],
   eligible: ['You own the house', 'Valid electricity connection', 'No other solar subsidy'],
-  source: 'This is the central PM Surya Ghar: Muft Bijli Yojana. Amounts can change, so check',
+  source: 'This is the central PM Surya Ghar: Muft Bijli Yojana. Eligibility and payment depend on scheme rules; check',
   sourceUrl: 'https://pmsuryaghar.gov.in',
   sourceLabel: 'pmsuryaghar.gov.in',
   farmers: 'Farmers can look at PM-KUSUM for solar pumps.',
   businessBadge: 'For businesses',
   businessTitle: 'The home subsidy does not cover business roofs',
   businessPoints: [
-    'Net metering can still bring your bill down',
-    'We size the system to your sanctioned load and your roof',
-    'We work out the best option for your site and put it in writing',
+    'Commercial tariffs and metering rules differ from home electricity rates',
+    'We review your bill, sanctioned load and usable roof area',
+    'Your written quote sets out the recommended system and its terms',
   ],
 } as const

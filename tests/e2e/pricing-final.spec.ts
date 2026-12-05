@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test'
 // JavaScript off and console errors.
 
 const TABS: Record<string, { key: string; names: string[] }> = {
-  Solar: { key: 'solar', names: ['1 kW', '2 kW', '3 kW', '5 kW or more'] },
+  Solar: { key: 'solar', names: ['1 kW system', '3 kW system', '5 kW and above'] },
   Construction: { key: 'construction', names: ['Basic', 'Standard', 'Premium'] },
   Drawings: { key: 'drawings', names: ['Floor plan', 'Plan and elevation', 'Full set'] },
   Accounts: { key: 'accounts', names: ['Setup', 'Monthly bookkeeping', 'Training'] },
@@ -20,7 +20,7 @@ async function open(page: Page, width: number) {
 
 // The site shows the dropdown on phones and the bar of buttons on wider screens; use whichever is visible.
 async function pick(page: Page, label: string, key: string) {
-  const section = page.locator('#pricing')
+  const section = page.locator('.pricing-list')
   if (await section.locator('.tsel-btn').isVisible()) {
     await section.locator('.tsel-btn').click()
     await section.locator(`.tsel-o[data-k="${key}"]`).click()
@@ -63,20 +63,24 @@ for (const width of WIDTHS) {
   })
 }
 
-test('desktop: Solar shows four plans in one row, then "Something else?" across the full width', async ({ page }) => {
+test('desktop: three Solar plans and "Something else?" share the approved four-card row', async ({ page }) => {
   await open(page, 1440)
-  await page.locator('#pricing').getByRole('button', { name: 'Solar', exact: true }).click()
-  const boxes = await page.locator('#pg > article').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))
-  expect(boxes).toHaveLength(5)
-  expect(new Set(boxes.slice(0, 4).map((b) => Math.round(b.top))).size).toBe(1)
-  expect(boxes[4].top).toBeGreaterThan(boxes[0].bottom)
-  expect(boxes[4].width).toBeGreaterThan(boxes[0].width * 3.5)
+  const section = page.locator('.pricing-list')
+  await section.getByRole('button', { name: 'Solar', exact: true }).click()
+  const boxes = await section.locator('#pg > article').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))
+  expect(boxes).toHaveLength(4)
+  expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1)
+  for (const box of boxes.slice(1)) expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(2)
+  const grid = await section.locator('#pg').boundingBox()
+  expect(grid).not.toBeNull()
+  expect(Math.abs(boxes[0].x - grid!.x)).toBeLessThanOrEqual(2)
+  expect(Math.abs(boxes[3].x + boxes[3].width - (grid!.x + grid!.width))).toBeLessThanOrEqual(2)
 })
 
 test('phone: the dropdown picks a tab, shows its plans and the bar of buttons stays hidden', async ({ page }) => {
   await open(page, 390)
-  const section = page.locator('#pricing')
-  await expect(section.locator('.seg')).toBeHidden()
+  const section = page.locator('.pricing-list')
+  await expect(section.locator('#pt')).toBeHidden()
   await section.locator('.tsel-btn').click()
   await expect(section.locator('.tsel-list')).toBeVisible()
   await section.locator('.tsel-o[data-k="websites"]').click()
@@ -88,23 +92,23 @@ test('phone: the dropdown picks a tab, shows its plans and the bar of buttons st
 for (const [label, { key, names }] of Object.entries(TABS)) {
   test(`${label}: every quote link carries its service, source and plan message`, async ({ page }) => {
     await open(page, 1440)
-    await page.locator('#pricing').getByRole('button', { name: label, exact: true }).click()
-    const links = page.locator('#pg a', { hasText: 'Get a quote' })
+    await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()
+    const links = page.locator('.pricing-list #pg a', { hasText: 'Get a quote' })
     await expect(links).toHaveCount(names.length)
     for (let i = 0; i < names.length; i++) {
       await expect(links.nth(i)).toHaveAttribute('data-service', key)
       await expect(links.nth(i)).toHaveAttribute('data-source', 'pricing')
-      await expect(links.nth(i)).toHaveAttribute('data-message', `Pricing: ${label}, ${names[i]}`)
+      await expect(links.nth(i)).toHaveAttribute('data-message', `Plan: ${names[i]}`)
       await expect(links.nth(i)).toHaveAttribute('href', '#contact')
     }
   })
 }
 
-test('"Tell us about it" saves service "other" for the form, on a tab with three plans and one with four', async ({ page }) => {
+test('"Tell us about it" saves service "other" for both three-plan tabs', async ({ page }) => {
   await open(page, 1440)
   for (const label of ['Solar', 'Accounts']) {
-    await page.locator('#pricing').getByRole('button', { name: label, exact: true }).click()
-    await page.locator('#pg a', { hasText: 'Tell us about it' }).click()
+    await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()
+    await page.locator('.pricing-list #pg a', { hasText: 'Tell us about it' }).click()
     const saved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('te.quote.v1') ?? 'null'))
     expect(saved, label).toMatchObject({ service: 'other', source: 'pricing' })
   }
@@ -112,18 +116,18 @@ test('"Tell us about it" saves service "other" for the form, on a tab with three
 
 test('clicking a tab keeps the keyboard focus on that tab', async ({ page }) => {
   await open(page, 1440)
-  const tab = page.locator('#pricing').getByRole('button', { name: 'Drawings', exact: true })
+  const tab = page.locator('.pricing-list').getByRole('button', { name: 'Drawings', exact: true })
   await tab.click()
   await expect(tab).toBeFocused()
   await page.keyboard.press('Tab')
-  await expect(page.locator('#pricing').getByRole('button', { name: 'Accounts', exact: true })).toBeFocused()
+  await expect(page.locator('.pricing-list').getByRole('button', { name: 'Accounts', exact: true })).toBeFocused()
 })
 
 test('with JavaScript off the plans and the quote buttons are still on the page', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } })
   const page = await context.newPage()
   await page.goto('/')
-  const section = page.locator('#pricing')
+  const section = page.locator('.pricing-list')
   for (const name of TABS.Solar.names) await expect(section.getByText(name, { exact: true })).toBeVisible()
   await expect(section.getByRole('link', { name: 'Get a quote' }).first()).toHaveAttribute('href', '#contact')
   await context.close()
@@ -136,15 +140,15 @@ test('switching through every tab raises no console error or page error', async 
   })
   page.on('pageerror', (e) => problems.push(e.message))
   await open(page, 1440)
-  for (const label of Object.keys(TABS)) await page.locator('#pricing').getByRole('button', { name: label, exact: true }).click()
+  for (const label of Object.keys(TABS)) await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()
   expect(problems).toEqual([])
 })
 
 test('the section never prints a rupee sign while no price is confirmed', async ({ page }) => {
   await open(page, 1440)
   for (const label of Object.keys(TABS)) {
-    await page.locator('#pricing').getByRole('button', { name: label, exact: true }).click()
-    expect(await page.locator('#pricing').innerText(), label).not.toMatch(/₹/)
-    await expect(page.locator('#pricing .snote')).toHaveCount(0)
+    await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()
+    expect(await page.locator('.pricing-list').innerText(), label).not.toMatch(/₹/)
+    await expect(page.locator('.pricing-list .snote')).toHaveCount(0)
   }
 })

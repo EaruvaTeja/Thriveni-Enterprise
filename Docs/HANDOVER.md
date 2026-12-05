@@ -11,10 +11,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | | |
 | --- | --- |
 | Last updated | 5 December 2026, by ChatGPT through the authenticated GitHub API |
-| Current sub-task | Teja's latest direction on `floatingIcons-final`: chat/contact on top, WhatsApp below, both as independent circles; pair shifted 4 px closer to the right edge; each hover/focus label sits left of its own icon. |
-| Next action | Check the latest commit's required `check` workflow and Netlify preview on PR #37. Teja reviews the vertical stack and label positions at desktop/mobile widths, then confirms and merges when satisfied. Popup tasks T11.1.1 and T11.1.2 remain separate and open; the real-phone check is T11.1.5. |
-| Task branch | `floatingIcons-final` |
-| Blocked by | The sandbox cannot resolve `github.com`, so no conventional local clone or local npm test run was possible. The branch is being changed through the authenticated GitHub API; GitHub Actions and the Netlify preview provide remote checks. Physical Android/iPhone checks remain for Teja. |
+| Current sub-task | T19.2: finish the exact `design/pricing.html` parity check for the combined Solar calculator and Prices section, with production-safe content intact. |
+| Next action | Verify the single-commit PR #38 head with GitHub Actions and its six-width screenshots; inspect the Netlify preview. Keep PR #38 open and unmerged until Teja decides. |
+| Task branch | `Pricing-Section-Final` |
+| Blocked by | Local npm/browser checks are unavailable in this sandbox; use the latest exact-head GitHub Actions results and proof screenshots. Physical Android/iPhone, Safari and screen-reader checks remain for Teja. |
 
 ---
 
@@ -35,7 +35,7 @@ First tell me your plan, then wait for my OK.
 - Port the hero and footer by copying (plan 7.1). `npm run compare` fails until they are rebuilt.
 - The footer word is **Thriveni**, eight letters.
 - The popup opens **once** per browser. The floating form button **scrolls** to the form; it opens no dialog.
-- Calculator savings and subsidy stay hidden until verified. Prices stay "Get a quote" until confirmed. No made-up inclusions.
+- The Solar calculator and Prices now live under one `#pricing` navigation section, with an internal dashed divider. The FY 2026–27 domestic tariff and PM Surya Ghar scheme values were checked against official sources on 5 December 2026. The subsidy is residential-only; client/vendor empanelment is still unconfirmed, so the UI must not say Thriveni can secure it. Business mode must not use domestic tariff savings. Prices remain "Quote after a call" until the client confirms price and GST; no sample inclusions, exclusions or "Most asked" labels.
 - The old website and old script keep running until launch. Nobody changes them.
 - `Final-production` is staging. `main` is the live site.
 
@@ -58,6 +58,60 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 5 December 2026: T19.2 — correct the computed-style regression assertion
+
+- Latest run `47520263876` on `8c61a43` passed install, lint, typecheck and unit tests; 175 E2E tests passed and the six viewport pricing parity tests failed before taking screenshots.
+- All six failures were the new computed-style assertion comparing `fontFamily` strings: the built page includes Next.js's generated `Instrument Sans Fallback` family entry, while the standalone HTML reference does not. The actual reported metrics matched: 17px font size, 400 weight, 26.35px line-height, 12px top margin and 0px bottom margin.
+- Removed only the raw font-family comparison. Computed font size, weight, line-height and spacing remain compared at all six widths; the pixel screenshot threshold remains 0.3% with no relaxation.
+- PR #38 now contains exactly one commit, directly parented to `Final-production`; its complete 19-file PR diff is preserved. The six pixel comparisons and full current-head CI still need to pass before completion; no merge is authorised.
+
+### 5 December 2026: T19.2 — pricing paragraph parity correction
+
+- Inspected the proof artifact for PR #38 Actions run `47518608377` on `2831ee3`. Dependency installation, lint, typecheck and unit tests passed; E2E had 175 passed and six failed, all six Prices screenshot comparisons (1440, 1024, 768, 640, 390 and 320 px). The measured differences were 0.77%, 13.42%, 12.98%, 13.41%, 20.17% and 20.87%, above the unchanged 0.3% limit.
+- Compared the 1024 px reference and built proof images. The live `.pc-scope-note` helper rule forced the safe scope paragraph to `0.9rem`; the approved reference uses the normal paragraph size inherited by `.pc p`. The narrower type made the note one line instead of two at tablet/mobile widths and shortened the cards and everything below them.
+- Removed the one-off scope-note font and spacing rule so the safe text uses the same paragraph rule as the reference. Added a Vitest guard against future typography overrides and a Playwright computed-style parity assertion inside the six-width screenshot checks.
+- `design/pricing.html` remains read-only. No demo prices, sample inclusions/exclusions or unconfirmed claims were added. The screenshot threshold was not changed. Verification of this correction is pending on the new branch head.
+
+### 5 December 2026: T19.2 — Tailwind reset correction and clean review
+
+- The 175-pass E2E run `47517213327` left six calculator screenshot diffs. The saved geometry diagnostics showed the live electricity input was 2 px shorter because Tailwind Preflight reset the browser's native input padding; the reference uses `1px 2px` for that input and `1px 6px` for the system-size stepper buttons.
+- Restored those exact native padding values in `components/v4/te4.css`. Changed the system-size text wrapper to the same semantic `output` element used in the approved reference. The earlier extra “Suggested size” line remains removed.
+- Removed the temporary geometry console logging from `tests/e2e/pricing-design-parity.spec.ts`; the strict 0.3% screenshot tolerance and calculator/Prices comparisons at six viewport widths remain.
+- The exact-current-head check must be the final verification. The immediately previous run `47518247274` started on parent `92b98ea`, before diagnostics cleanup. PR #38 remains open and unmerged; rerun GitHub Actions and inspect the Netlify preview for the new clean head before Teja reviews.
+
+### 5 December 2026: screenshot diagnosis and latest corrections
+
+- The Playwright `proof` artifact for run 47515336775 was inspected at all six widths. It showed the built calculator was exactly 26 px taller than the source because of an extra Suggested size row under the system-size stepper. That row is now removed; the subsidy E2E assertion now targets the live `.sb` row rather than a non-existent `#sbr` id.
+- The same run passed npm install, lint, typecheck and 169 unit tests; 174 E2E tests passed and 7 failed (the incorrect subsidy selector plus six calculator pixel comparisons). The Prices structure, heading, services, quote metadata and mobile picker tests passed. A new full workflow is running on the corrected head. Do not mark T19.2 complete until the current screenshot checks pass.
+
+### 5 December 2026: T19.2 — rework after Teja's reference screenshots
+
+- Teja supplied the approved design/pricing.html screenshot and showed two important mismatches: the residential government-support card was not displayed, and Solar had four proposed plans followed by a full-width custom card.
+- Integrated the calculator and Prices into one outer #pricing section. The calculator keeps #calculator only as an internal anchor; the dashed separator remains between calculator and Prices. Removed #calculator from the page-level navigation observer so Pricing stays active for both visual halves.
+- Replaced the four Solar entries with three plan names: 1 kW system, 3 kW system and 5 kW and above. The custom card now fills the fourth desktop column. Every plan remains unconfirmed: no demo amounts, sample inclusions/exclusions, GST claims or Most asked badge were copied.
+- Checked the TGSPDCL FY 2026–27 domestic tariff schedule and MNRE PM Surya Ghar scheme guidance on 5 December 2026. Enabled the checked flags, kept the 31 March 2027 scheme expiry, and limited domestic bill estimates to Home. Business mode has no domestic tariff savings and no residential CFA. The support card directs visitors to the official portal and a registered vendor; it does not claim Thriveni is empanelled.
+- Added responsive pixel comparisons for both calculator and Prices at 1440, 1024, 768, 640, 390 and 320 px, plus structure and Home/Business behaviour tests. The approved design/ files and floating-icon implementation remain untouched.
+- Earlier complete GitHub Actions run 47512468658 passed on the previous head a674d2f, before this rework. A fresh run and Netlify preview inspection on the current head are required; PR #38 remains open and unmerged.
+### 5 December 2026: T19.2 — preserve and recheck CI fixes
+
+- Rechecked the branch tree after the first correction. The record-only documentation commit had been based on an earlier tree and did not retain the lead-form and mobile-picker test edits. Re-applied those edits on the current branch head using its actual tree as the base.
+- Also restored the section fractional-pixel screenshot alignment and narrowed `pricing-style.test.ts` so `.btn-*` and `.tsel-*` selectors are included, without mistakenly treating `.how-*` or `.pr-*` calculator selectors as Prices styles.
+- The corrected files and this note are in the current follow-up commit. A new workflow on that exact head is required; do not use the earlier run as final proof.
+### 5 December 2026: T19.2 — CI feedback and correction
+
+- First run `47511521912` on `58c089c`: `npm ci`, lint, typecheck, unit tests and Chromium installation passed; E2E reported 174 passed and 4 failed.
+- Failure 1: `tests/e2e/lead-form.spec.ts` still expected the old prefill text `Pricing: Accounts, Setup`, while the approved design and current component correctly send `Plan: Setup`. Updated both the form value and mocked request-body assertions.
+- Failures 2–4: `tests/e2e/pricing-design-parity.spec.ts` clicked the desktop `#pt` tabs at 640, 390 and 320 px, where CSS correctly hides them and shows `.tsel`. Added `chooseService()` to use the visible mobile dropdown at those widths and the desktop button bar elsewhere. The 1440, 1024 and 768 px pixel comparisons had already passed (0.11%, 0.00%, 0.05%, respectively).
+- Fix commit `b467c207a01b0e5851656b5bac3190b38dcec54f` is on `Pricing-Section-Final` and PR #38. Corrected CI is pending; keep T19.2 open until it passes.
+### 5 December 2026: T19.2 — final Prices section parity
+
+- Started `Pricing-Section-Final` from the exact frozen production checkpoint `4c654a471ff2c4af941370ddefc26c1fc1a8366c`. The floating-icon changes are already in the parent and have not been edited.
+- Read the approved `design/pricing.html`, current React section, pricing data and Plan 12 / quote-link rules. The reference is read-only; no sample prices or sample plan details are copied into production.
+- Corrected the plan CTA message to match the reference and Plan 15.4: `Plan: <plan name>` (not `Pricing: <service>, <plan>`).
+- Added a CSS declaration parity test and an E2E reference test. The E2E test checks section copy, controls, phone-picker keyboard behaviour, every plan quote's data attributes, and responsive screenshots at 1440, 1024, 768, 640, 390 and 320 px. It copies the actual Plan 12-safe Construction markup into the reference page only in the test browser; demo content does not appear on the live page.
+- Retained T19.1's responsive no-orphan layout for plan counts that differ from the reference samples. The comparison mirrors that intentional grid extension; the existing responsive card-fit tests remain.
+- Updated the pricing plan section and progress record. The approved design file, floating icons, calculator, services, price values, quote listener and other page sections are unchanged.
+- Proof is pending the branch's GitHub Actions and Netlify preview. No local npm or screenshot inspection was possible because this sandbox cannot resolve GitHub; do not mark T19.2 complete until remote checks and the preview have been inspected.
 ### 5 December 2026: Teja correction — vertical floating icon stack
 
 - Teja corrected the desired orientation on the same open PR #37: chat/contact above, WhatsApp below. Both existing circle styles and actions remain intact.
