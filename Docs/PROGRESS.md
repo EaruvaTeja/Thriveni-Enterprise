@@ -34,7 +34,7 @@
 | T8.1 | Content sections | todo | | | |
 | T9.1 | New script on a test sheet | done on test copy; email layout to re-look | | | |
 | T10.1 | Form and API | done (T10.1.5 reported by Teja on 1 December 2026) | | | |
-| T11.1 | Popup and buttons | todo | | | |
+| T11.1 | Popup and buttons | in progress (vertical floating icon refinement; popup tasks remain open) | | | |
 | T12.1 | Brand and images | todo | | | |
 | T13.1 | SEO and privacy | todo | | | |
 | T14.1 | Testing and fixes | todo | | | |
@@ -262,7 +262,11 @@
 - [ ] **T11.1.2** Popup look
   - Proof:
 - [ ] **T11.1.3** Floating buttons
-  - Proof:
+  - Implementation (5 December 2026): Teja's latest direction supersedes the initial horizontal refinement on branch `floatingIcons-final`. The existing chat/contact circle is above WhatsApp; both remain independent 46 px circles with the original glyphs, colors, individual shadows, pulse, hover/focus, ripple, labels and actions. The transparent wrapper has no capsule styling. The pair is 4 px closer to the right edge than the previous capsule's visible icon position, while retaining the 20 px bottom/safe-area inset.
+  - Tooltip treatment: each label appears immediately to the left of its own icon with a 14 px gap and vertical centre alignment; hover and keyboard focus both reveal it.
+  - Test: `tests/e2e/floating-icons-layout.spec.ts` checks vertical order, geometry, right/bottom insets, capsule removal, icon surfaces and both tooltip positions/reveal states at 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px.
+  - Proof: commit `9fa5b7d` passed lint, typecheck, unit tests and Netlify preview; its E2E run had 160 passed and 9 failures. Root cause: the existing hover effect scales a 46 px circle to 105%, extending its visible left edge by 1.15 px, and lifts it 3 px; the tooltip was anchored to the untransformed wrapper, so its measured gap became 12.85 px and its vertical centre no longer matched during hover. The CSS now compensates only in the hover state (15.15 px wrapper offset and 3 px upward label alignment), preserving a 14 px visual gap to the transformed circle; focus-only positioning stays at 14 px with no scale. The E2E waits for the motion to settle and checks hover and keyboard-focus states at all nine widths. Commits `c8b6fc7` and later are being superseded by this exact hover-anchor correction; the full rerun is required. No local commands/screenshots were run because this sandbox cannot resolve `github.com`; Teja's physical Android/iPhone check remains. T11.1.1, T11.1.2, T11.1.4 and T11.1.5 remain open.
+
 - [ ] **T11.1.4** Nothing covered
   - Proof:
 - [ ] **T11.1.5** (Teja) Real phones
@@ -368,6 +372,17 @@ Teja merged the hero and services (PRs #34, #35) and said About and pricing are 
   - Proof: `npm run lint` 0 errors (6 warnings); `npm run typecheck` clean; `npm run test` 154 passed; `npm run e2e` 165 passed; `npm run compare` 24 passed: contact 0.08 / 0.15 % (1440), 0.01 / 0.01 % (1024), 0.07 / 0.01 % (390), 0.08 / 0.05 % (320) for empty / with errors; hero 0.00 / 0.00 / 0.00 / 0.11 %, footer 0.00 / 0.16 / 0.19 / 0.19 %, services 0.00 to 0.13 %; `npm run shots` 8 passed. Opened the built pictures `proof/compare/contact-errors-1440`, `contact-empty-1024`, `contact-errors-390`, `contact-errors-320` (`-2-built.png`): pills on wide screens, dropdown on phones, red error lines under service, name and mobile, small print centred. Showed the tests fail when broken: with the focus line removed the failure-screen tests fail ("failure screen: focus"); with the 91 rule removed the new phone unit test fails.
   - Intended differences from the design, kept: (a) the WhatsApp message on the thank-you and failure screens carries the name, number, service, location and message (plan 15.3); the design writes one sentence. (b) The failure screen's button says "Try again" (plan 15.3). (c) "WhatsApp us" opens in a new tab with `rel="noopener"`. (d) The email box has `inputmode="email"`. (e) Email check is zod's, a little stricter than the design's: `a@b.c` is refused. (f) Brackets in a mobile number are ignored (plan 15.2).
   - Not checked: a real phone, Safari, a screen reader; the Netlify preview (Teja does this after the pull request). A CSS change to the small "(optional)" size is not caught by `contact-style.test.ts` (the design has no rule for it), only by the pixel compare; I did not break it on purpose to prove that. The FAQ block inside `design/contact.html` is hidden on the built page until four answers are confirmed, so only its CSS is compared (in the unit test), not its look.
+
+### T19 Final Prices section (5 December 2026)
+
+Branch `pricing-final` (from `Final-production` at `38bdbe7`, then merged with the T18 Services work). Outside the numbered plan, after T18. The hero and Services were not touched by this work.
+
+- [x] **T19.1** Finish the Prices section end to end
+  - Changed: (1) the grid no longer leaves a card alone on its last row. Solar has four plans plus "Something else?", which wrapped to a lone card at 1440 and 1024 px. New `components/sections/pricing.css` (not `te4.css`, so it cannot clash with the Services work): four columns from 1130 px, two columns from 600 to 1129 px, and with four plans the "Something else?" card takes the full last row. (2) Wording moved out of the component into `PRICE_COPY` (`from`, `gstIncluded`, `gstExtra`, `notIncluded`, `updated`). (3) `lib/pricing.ts`: `formatInr` (Indian digit grouping written by hand, so server and browser always print the same text), `extrasVisible` and `gstNote`. (4) The "Most asked" label, inclusions and exclusions now show only for a confirmed plan, even if the data carries them. (5) List keys no longer collide on repeated text.
+  - New tests: `tests/unit/pricing-format.test.ts` (12), `tests/unit/pricing-section.test.ts` (6, renders the section with made-up confirmed plans, because the live page has none), `tests/e2e/pricing-final.spec.ts` (19: every tab at 1440, 1280, 1024, 768, 640, 390 and 320 px has no sideways scroll and no card alone on a row; Solar layout; phone dropdown; quote values for every plan; "Tell us about it"; focus; JavaScript off; no console errors; no rupee sign while nothing is confirmed). No existing test was changed.
+  - Proof (measured on `38bdbe7`, before the merge with T18): `npm run lint` exit 0 (1 existing warning, `lead-form.tsx`); `npm run typecheck` clean; `npm test` 163 passed (145 before); `npm run e2e` in three parts: 140 passed, 3 failed, and the same 3 fail on the untouched commit `38bdbe7` in the same sandbox (`footer.spec` pointer test and `hero-acceptance` console check, both caused by the sandbox's stand-in fonts; `services.spec` phone test, Services work in progress at that time). Pricing e2e: 7 old + 19 new, all passed. Compare equals the baseline except footer 1024 px, 0.00% to 0.15% (limit 0.3%); hero 0.20 / 0.21 / 0.00 / 0.11%, footer 0.14 / 0.15 / 8.64 / 0.16% (the 8.64% at 390 px is the stand-in fonts; identical on `38bdbe7`). Break checks, each shown to fail: extras forced on for unconfirmed plans (2 tests), Western digit grouping (4 tests), no wide class (1 test), `pricing.css` emptied (3 e2e tests). Pictures opened: Solar at 1440 and 1024, Construction at 768, the whole section at 1440, 1024, 390 and 320, and the confirmed state at 1440 and 390 with made-up figures (scratch only, reverted; `content/pricing.ts` still has nothing confirmed).
+  - Kept, on purpose: prices stay "Quote after a call" until Teja confirms them in `content/pricing.ts`; the design's sample prices and "Show sample prices" switch are not in the site; no inclusions, claims or numbers were invented.
+  - Not checked: real fonts (the two sandbox failures need a run on Teja's machine or Netlify); a real phone; a screen reader; the Netlify preview; `npm run shots` was not run. After the merge with T18, run `npm test`, `npm run e2e` and `npm run compare` again on a normal machine.
 
 ## Chosen AI model (T0.1.5)
 

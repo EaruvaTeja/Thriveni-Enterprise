@@ -66,6 +66,33 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Lesson: the site's base styles also reset `small` (80%) and the placeholder colour; the design uses the browser's. Contact pictures from `npm run compare` are in `proof/compare/contact-*`; `npm run shots` has no contact picture.
 - Open: real-phone check; the FAQ part of the design is hidden until answers are confirmed.
 
+### 5 December 2026: Teja correction — vertical floating icon stack
+
+- Teja corrected the desired orientation on the same open PR #37: chat/contact above, WhatsApp below. Both existing circle styles and actions remain intact.
+- Shifted the stack 4 px closer to the right edge on all viewport widths while respecting right/bottom safe areas.
+- Moved each hover/focus label to the left of its own button, 14 px away and vertically centred; keyboard focus reveals labels too.
+- Expanded the responsive Playwright coverage to 320, 360, 375, 390, 414, 768, 1024, 1280 and 1440 px. The prior horizontal-only revision passed the full required GitHub Actions workflow; the new vertical revision is pending its own checks.
+- No approved design files, form behaviour, WhatsApp URL/number, popup, footer or unrelated page sections changed.
+- First vertical-revision CI run: lint passed; typecheck failed because Playwright bounding boxes expose `x/y` rather than `left/top`. The test was corrected.
+- Latest vertical run (`9fa5b7d`): lint, typecheck and unit tests passed; Netlify Deploy Preview succeeded; E2E had 160 passed and 9 failed. Root cause was the existing hover treatment: scaling the 46 px circle to 105% extends the visible left edge 1.15 px while the label remained anchored to the 46 px parent, so the visual gap measured 12.85 px; the 3 px hover lift also moves the circle centre. The hover label now compensates with a 15.15 px parent offset and 3 px upward alignment, yielding the intended 14 px gap to the transformed circle. Focus-only remains 14 px with no scale. The test waits for the hover transform to settle and checks both hover and focus at nine widths.
+- The intermediate `c8b6fc7` run is being superseded by this CSS correction. Rerun GitHub Actions and Netlify preview are required for the newest commit. Do not merge until they are green and Teja has reviewed the preview.
+
+### 5 December 2026: floating icons — containerless horizontal layout
+
+- Teja approved a focused refinement of the existing floating Contact and WhatsApp controls. Branch `floatingIcons-final` starts from `Final-production` at `bed10ae`.
+- `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained (former 6 px capsule padding plus its 1 px border are included in the new offsets).
+- `components/floating/floating-buttons.tsx`: corrected the component comment to describe independent circles rather than a pill. New `tests/e2e/floating-icons-layout.spec.ts` checks the wrapper and geometry at 320, 390, 768, 1024 and 1440 px.
+- Related plan/progress records updated. No popup, form, design file, business content or unrelated component changed.
+- GitHub Actions run for the first revision: lint and typecheck passed; unit tests failed only in `tests/unit/hero-style.test.ts` because its CSS parity assertion still required the old `.fc` capsule from the frozen design reference. A documented, selector-specific `.fc` exception was added, and the new E2E test remains the targeted guard for the approved layout.
+- Not checked yet: rerun unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
+
+### 5 December 2026: T19 final Prices section
+
+- Branch `pricing-final` from `Final-production` at `38bdbe7`, merged with the T18 Services work. The Solar tab left "Something else?" alone on a row; `components/sections/pricing.css` now sets the columns so cards fill every row (4 columns from 1130 px, 2 from 600 px, full-width last card for four plans). Wording moved to `PRICE_COPY`; `lib/pricing.ts` has `formatInr`, `extrasVisible`, `gstNote`; label, inclusions and exclusions show only for a confirmed plan.
+- New tests: `pricing-format.test.ts`, `pricing-section.test.ts` (renders confirmed plans with made-up figures), `pricing-final.spec.ts`. Nothing confirmed was added; prices still read "Quote after a call".
+- Sandbox note: with no access to Google Fonts the build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` (a file outside the repo). Three e2e tests failed that way and also on `38bdbe7` (footer pointer test, hero console check, services phone, which was Services work in progress at the time). Run the full `npm run e2e` and `npm run compare` on a normal machine or the Netlify preview.
+- Open: Teja's preview check; when prices are confirmed, fill `price`, `gst`, `confirmed`, `includes`, `excludes`, `popular` per plan and `PRICES_UPDATED` in `content/pricing.ts`.
+
 ### 4 December 2026: T18 services
 
 - Hero frozen by Teja. Branch `task/T18-services` from `Final-production` at `38bdbe7`.
