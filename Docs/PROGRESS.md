@@ -415,6 +415,19 @@ Follow-up requested after Teja's preview review of PR #39.
 - Test correction: permit at most one device pixel of difference in the full canvas backing-store height; still require the same canvas width, same pixel-crop dimensions and exact SHA-256 equality of every ring-crop pixel on each of the 25 frames, including the repeated-press restart, at 1440, 390 and 320 px. No animation or visual styling was changed.
 - Verification: rerun the full required workflow on the new PR head. Freeze only after it passes.
 
+### T23 Hero and Services: ready for Teja's approval and freeze (5 December 2026)
+
+Work order from Teja on PR #39 (`final-hero_services`). The review of the PR said: keep the work, harden two small things, prove it again. Numbering note: the ID T20 is used twice in the project (Contact is T20.1 in the log, the Hero + Services audit above is T20 without sub-numbers); nothing was renamed.
+
+- [x] **T23.1** `flushFrame` in `tests/e2e/hero-design-parity.spec.ts` now runs every animation callback that is waiting when the simulated frame starts (a real frame does), not only the first. The check that nothing is left after frame 25 is unchanged.
+- [x] **T23.2** `components/effects/click-ring.tsx` now also asks for the resolved mono face by name (`document.fonts.load('500 12px <face>')`) and lays out again, as `design/hero.html` does with `"IBM Plex Mono"`. Before, it waited only for `document.fonts.ready`, which resolves at once if nothing on the page uses the face. The ring algorithm is not changed.
+- Kept and re-proved (no change): the click-ring algorithm (read again against `design/hero.html` and `design/footer.html`: 25 `requestAnimationFrame` steps of `MAXR/25`, first step painted inside `pointerdown`, a second press restarts without a second loop, `MAXR = round(min(130, max(84, width*0.13)))`, glyph count `max(10, round(radius*0.5))`, opacity `max(0, 1-(r/MAXR)^2.4)`, ink `15,29,24`, snap `7 x 12`, each `+` drawn at `x` and `x+0.5`, `dpr` capped at 2, font from `var(--mono)`); the 25-frame hash test and the restart case; the press-ripple test; the Services visual suite; the CI line for it; the one-device-pixel tolerance on the canvas backing-store **height** only (width, crop and every frame's pixels stay exact; documented in CHECKS 8b).
+- Services production code: no change. `services-style` and `services-design-parity` pass and the 20 Services picture tests are at or below 0.13%.
+- Proof (branch merged with `Final-production` at `08ce526`): `npm ci` ok; `npm run lint` 0 errors, 6 warnings; `npm run typecheck` clean; `npm run test` 172 passed; `npm run build` ok; `npm run e2e` 196 passed; `npm run compare` 36 passed; `npx playwright test tests/visual/services.spec.ts` 20 passed; `npx playwright test tests/e2e/hero-design-parity.spec.ts` 18 passed; `npm run shots` 8 passed. Compare percentages (1440 / 1024 / 390 / 320): hero 0.00 / 0.00 / 0.00 / 0.11; footer 0.00 / 0.16 / 0.19 / 0.19; Services at most 0.13 (start sections at 390) and 0.07 (services sections); contact 0.01 to 0.15.
+- Showed the ring test fails when the ring is broken: with 24 frames instead of 25, three ring tests fail with "every click-ring pixel must match design/hero.html".
+- Not checked: a real Android or iPhone, Safari, a screen reader, a slow network.
+- **Waiting for Teja** (not ticked): his look at the Netlify preview and his word that Hero and Services are frozen.
+
 ## Chosen AI model (T0.1.5)
 
 | | |
@@ -459,6 +472,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | Footer design file | Teja | 27 November 2026 |
 | Built hero (T3.3.2) | Teja | 29 November 2026 (chat: "approve T3.3.2") |
 | Built footer (T4.1.4) | Teja | 29 November 2026 (chat: "approved", with the known footer compare gap) |
+| Hero and Services frozen (T23) | Teja | **waiting**: not given yet |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
 | Launch | Teja and client | |

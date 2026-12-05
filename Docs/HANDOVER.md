@@ -10,7 +10,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 5 December 2026, by ChatGPT (T20 Hero + Services audit) |
+| Last updated | 5 December 2026, by Claude (T23: Hero + Services ready for freeze) |
 | Current sub-task | T20 final Hero + Services audit on `final-hero_services`, created from `bed10ae`. PR #39 is open into `Final-production`; PR #38 is a separate Pricing task. T16, T17, T18 and T19 are already in the `bed10ae` baseline. PR #37's floating-icon work is now merged into `Final-production`. |
 | Next action | Wait for PR #39's required `check` workflow and inspect Hero/Services proof artifacts when uploaded. Teja checks the Netlify preview at phone and laptop widths (all Hero controls and all five Services states), then merges only after CI and preview review. The branch now includes the latest `Final-production` merge; do not merge for Teja. |
 | Task branch | `final-hero_services` |
@@ -57,6 +57,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 5 December 2026: T23 Hero and Services ready for Teja's approval and freeze
+
+- Work on PR #39 (`final-hero_services`), on the same branch with normal commits. The review said keep the work: the click-ring was read again line by line against `design/hero.html` and `design/footer.html` and is the same algorithm.
+- T23.1: the ring test's simulated frame now runs all waiting animation callbacks. T23.2: the ring also loads the mono face by name, like the design. Nothing else in production code changed.
+- Merged `Final-production` (`08ce526`, with Contact) into the branch so the pull request has no docs conflicts. Both sides' log entries are kept.
+- Full proof is in `PROGRESS.md` T23. Hero + Services are waiting for **Teja**: his look at the Netlify preview, then his word that they are frozen. No approval box was ticked.
+- Merge order: this PR (#39) first, then PR #38 (pricing).
 
 ### 5 December 2026: T22 fix the 320 px Hero click-ring CI assertion
 
