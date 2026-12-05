@@ -64,7 +64,8 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - `components/floating/floating.css`: the shared `.fc` surface is now a transparent layout group with no capsule background, border, padding, shared shadow or backdrop blur. Contact remains left, WhatsApp right. The current 46 px circles and their individual styling/interactions are preserved, and their prior visible screen inset is retained (former 6 px capsule padding plus its 1 px border are included in the new offsets).
 - `components/floating/floating-buttons.tsx`: corrected the component comment to describe independent circles rather than a pill. New `tests/e2e/floating-icons-layout.spec.ts` checks the wrapper and geometry at 320, 390, 768, 1024 and 1440 px.
 - Related plan/progress records updated. No popup, form, design file, business content or unrelated component changed.
-- Not checked yet: local lint/typecheck/unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
+- GitHub Actions run for the first revision: lint and typecheck passed; unit tests failed only in `tests/unit/hero-style.test.ts` because its CSS parity assertion still required the old `.fc` capsule from the frozen design reference. A documented, selector-specific `.fc` exception was added, and the new E2E test remains the targeted guard for the approved layout.
+- Not checked yet: rerun unit/E2E/build, screenshots, physical phones, and the Netlify preview. Local checkout failed because this sandbox cannot resolve `github.com`; GitHub Actions and the preview are to provide remote verification.
 
 ### 5 December 2026: T19 final Prices section
 

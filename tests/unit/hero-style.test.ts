@@ -63,6 +63,10 @@ const SHARED_BASE = new Set([
   ' | a',
   ' | button',
 ])
+// Teja-approved T11.1.3 override: the live floating group no longer uses the old
+// capsule from design/hero.html. The dedicated floating-icons-layout E2E test verifies
+// the transparent wrapper and independent circles at all five supported viewport widths.
+const OWNER_APPROVED_OVERRIDES = new Set([' | .fc'])
 // Declarations that differ on purpose.
 const INTENDED: Record<string, string> = {
   ' | .track|width': 'starts at the first step in CSS so the line is right before the script runs (JavaScript off)',
@@ -81,7 +85,7 @@ describe('built hero styles against design/hero.html', () => {
   it('has every rule and every declaration of the design, with the same values', () => {
     const problems: string[] = []
     for (const [key, props] of design) {
-      if (SHARED_BASE.has(key)) continue
+      if (SHARED_BASE.has(key) || OWNER_APPROVED_OVERRIDES.has(key)) continue
       const have = built.get(key)
       for (const [prop, want] of props) {
         if (INTENDED[`${key}|${prop}`]) continue
