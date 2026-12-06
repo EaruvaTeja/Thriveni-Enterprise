@@ -11,10 +11,8 @@ import { expectSameLook, openBoth } from '../visual/compare'
 // Pixel-compared: only the regions that are the same on both pages. Everything else is compared by its words, numbers
 // and attributes, and the differences that are on purpose are written down here and in Docs/CHECKS.md ("approved
 // deviations"). They exist because the site never shows what the client has not confirmed (plan 12, 11.3):
-//   - plan cards: the design shows sample inclusions, "Most asked" tags and a primary button on one plan; the site shows
-//     "Quote after a call" and a scope note. The card HEAD (name, price line, unit) is compared as a picture; the rest is
-//     asserted on the built page (no list, no tag). A "Most asked" plan card of the design is skipped for the picture.
-//   - plan cards in a row: heights differ because of that list, so only columns, left edges and widths are compared.
+//   - plan cards: the card points and the "Most asked" card are the design's and are compared word for word. Prices stay
+//     "Quote after a call" (the design's default view too), so the price line is the only part not shown as sample text.
 //   - calculator: the design shows the "Enter as: Units / Bill in ₹" switch, the savings lines, the subsidy row and the
 //     Government support panel. They stay hidden until the client confirms the tariff and the subsidy (flags in
 //     content/solar.ts), so those parts, the lead sentence, the small print and the h1 (the hero owns the page's h1, so
@@ -66,9 +64,17 @@ const pricesFacts = (page: Page) =>
     return {
       heading: text(section.querySelector('.hd h2')),
       lead: text(section.querySelector('.hd .lead')),
-      tabs: [...section.querySelectorAll<HTMLElement>('#pt button')].map((b) => [b.dataset.k ?? '', text(b), b.getAttribute('aria-pressed')]),
+      tabs: [...section.querySelectorAll<HTMLElement>('#pt button')].map((b) => [
+        b.dataset.k ?? '',
+        text(b),
+        b.getAttribute('aria-pressed'),
+      ]),
       pickerLabel: text(section.querySelector('.tsel-l')),
-      pickerOptions: [...section.querySelectorAll<HTMLElement>('.tsel-o')].map((o) => [o.dataset.k ?? '', text(o), o.getAttribute('aria-selected')]),
+      pickerOptions: [...section.querySelectorAll<HTMLElement>('.tsel-o')].map((o) => [
+        o.dataset.k ?? '',
+        text(o),
+        o.getAttribute('aria-selected'),
+      ]),
       cards: [...grid.children].map((card) => {
         const custom = card.classList.contains('cu')
         const link = card.querySelector<HTMLAnchorElement>('a.btn')
@@ -80,6 +86,10 @@ const pricesFacts = (page: Page) =>
           lead: custom ? text(card.querySelector('p')) : null,
           points: custom ? [...card.querySelectorAll('li')].map(text) : null,
           button: text(link),
+          // the card's "Most asked" label, its points (and which of them are not included) and its highlight
+          tag: text(card.querySelector('.tag')),
+          highlighted: card.classList.contains('pop'),
+          items: custom ? null : [...card.querySelectorAll('li')].map((li) => [li.className, text(li)]),
           // On load the design rewrites its quote links to "contact.html?service=…#contact" so they work when the file is opened
           // alone (plan 15.4: the site keeps the values in data attributes, never in the URL). After a tab click they are
           // "#contact" again. Compare where they go on the page: the part after the "#".
@@ -96,16 +106,8 @@ const pricesFacts = (page: Page) =>
     }
   })
 
-// What the built page must NOT show while nothing is confirmed (the design shows sample text there).
-const builtHidden = (page: Page) =>
-  area(page).evaluate((section) => ({
-    tags: section.querySelectorAll('.pc .tag').length,
-    lists: section.querySelectorAll('.pc:not(.cu) ul').length,
-    popular: section.querySelectorAll('.pc.pop').length,
-    rupees: /₹/.test((section as HTMLElement).innerText),
-    scopeNotes: section.querySelectorAll('.pc:not(.cu) .pc-scope-note').length,
-    plans: section.querySelectorAll('.pc:not(.cu)').length,
-  }))
+// No figure is shown while nothing is confirmed (the design's default view shows "Quote after a call" too).
+const noFigures = (page: Page) => area(page).evaluate((section) => /₹/.test((section as HTMLElement).innerText))
 
 test("every service: plan names, units, card count, quote data and copy are the design's", async ({ context }) => {
   for (const width of [1440, 390]) {
@@ -116,21 +118,22 @@ test("every service: plan names, units, card count, quote data and copy are the 
       const d = await pricesFacts(design)
       const b = await pricesFacts(built)
       expect(b, `${key}, ${width}px`).toEqual(d)
+      expect(await noFigures(built), `${key}: no figure while unconfirmed`).toBe(false)
       // the plan cards: every one has a quote link carrying its own name
       for (const card of b.cards.filter((c) => !c.custom)) {
         expect(card.message, key).toBe('Plan: ' + card.heading)
         expect([card.service, card.source, card.href, card.price]).toEqual([key, 'pricing', '#contact', 'Quote after a call'])
       }
-      expect(b.cards.at(-1)).toMatchObject({ custom: true, heading: 'Something else?', button: 'Tell us about it', service: 'other', source: 'pricing' })
-      const hidden = await builtHidden(built)
-      expect(hidden, `${key} built hides what is unconfirmed`).toEqual({
-        tags: 0,
-        lists: 0,
-        popular: 0,
-        rupees: false,
-        scopeNotes: hidden.plans,
-        plans: b.cards.length - 1,
+      expect(b.cards.at(-1)).toMatchObject({
+        custom: true,
+        heading: 'Something else?',
+        button: 'Tell us about it',
+        service: 'other',
+        source: 'pricing',
       })
+      // the design's default view shows the plan points and the "Most asked" card as they are on the built page
+      const cardsDesign = d.cards.filter((c) => !c.custom)
+      expect(cardsDesign.filter((c) => c.highlighted).length, key).toBe(1)
     }
   }
 })
@@ -224,12 +227,14 @@ function recorder(scratch: Page, info: TestInfo) {
 }
 
 for (const width of WIDTHS) {
-  test(`Prices: heading, service controls, plan heads, "Something else?" and quote steps match the design at ${width}px`, async ({ context }, info) => {
+  test(`Prices: heading, service controls, plan heads, "Something else?" and quote steps match the design at ${width}px`, async ({
+    context,
+  }, info) => {
     const { design, built } = await pair(context, width)
     const scratch = await context.newPage()
     const r = recorder(scratch, info)
-    const tabs = async (page: Page) => ((await area(page).locator('#pt').isVisible()) ? area(page).locator('#pt') : area(page).locator('.tsel'))
-    const skipped: string[] = []
+    const tabs = async (page: Page) =>
+      (await area(page).locator('#pt').isVisible()) ? area(page).locator('#pt') : area(page).locator('.tsel')
 
     await r.same(design, built, area(design).locator('.hd'), area(built).locator('.hd'), `pricing-heading-${width}`)
     await r.same(design, built, area(design).locator('.how'), area(built).locator('.how'), `pricing-steps-${width}`)
@@ -238,20 +243,16 @@ for (const width of WIDTHS) {
       for (const page of [design, built]) await chooseService(page, key)
       await r.same(design, built, await tabs(design), await tabs(built), `pricing-controls-${key}-${width}`)
 
+      // every plan card as a whole picture (points, "Most asked" label, button included)
       const names = await area(built).locator('#pg > .pc:not(.cu) h3').allTextContents()
       for (const [i, name] of names.entries()) {
         const dCard = area(design)
           .locator('#pg > .pc:not(.cu)')
           .filter({ has: design.locator('h3', { hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }) })
-        if (await dCard.evaluate((el) => el.classList.contains('pop'))) {
-          skipped.push(`${key}/${name} (the design marks it "Most asked")`)
-          continue
-        }
-        await r.same(design, built, dCard, area(built).locator('#pg > .pc:not(.cu)').nth(i), `pricing-plan-${key}-${i + 1}-${width}`, '.un')
+        await r.same(design, built, dCard, area(built).locator('#pg > .pc:not(.cu)').nth(i), `pricing-plan-${key}-${i + 1}-${width}`)
       }
-      await r.same(design, built, area(design).locator('#pg > .pc.cu'), area(built).locator('#pg > .pc.cu'), `pricing-else-${key}-${width}`, 'ul')
+      await r.same(design, built, area(design).locator('#pg > .pc.cu'), area(built).locator('#pg > .pc.cu'), `pricing-else-${key}-${width}`)
     }
-    if (skipped.length) console.log(`skipped plan heads at ${width}px: ${skipped.join('; ')}`)
     expect(r.failures, r.failures.join('\n')).toEqual([])
   })
 }
@@ -278,7 +279,11 @@ const calcFacts = (page: Page) =>
       range: [range.min, range.max, range.step, range.value, range.getAttribute('aria-label')],
       ticks: [...section.querySelectorAll('.tk span')].map((t) => [...t.querySelectorAll('i')].map(text)),
       stepLabel: text(section.querySelector('.step > span')),
-      stepButtons: [...section.querySelectorAll('.step button')].map((b) => [b.getAttribute('aria-label'), text(b), (b as HTMLButtonElement).disabled]),
+      stepButtons: [...section.querySelectorAll('.step button')].map((b) => [
+        b.getAttribute('aria-label'),
+        text(b),
+        (b as HTMLButtonElement).disabled,
+      ]),
       size: text(section.querySelector('.step output')),
       reset: shown(section.querySelector('.rst')) ? text(section.querySelector('.rst')) : null,
       resultHeading: text(section.querySelector('.rs h3')),
@@ -287,7 +292,13 @@ const calcFacts = (page: Page) =>
       tiles: [section.querySelectorAll('.tiles .pn').length, section.querySelectorAll('.tiles .pn.on').length],
       howHeading: text(section.querySelector('.how-sz-t')),
       how: [...section.querySelectorAll('.how-sz li')].map(text),
-      quote: [text(quote), '#' + (quote.getAttribute('href') ?? '').split('#')[1], quote.dataset.service, quote.dataset.source, quote.dataset.message],
+      quote: [
+        text(quote),
+        '#' + (quote.getAttribute('href') ?? '').split('#')[1],
+        quote.dataset.service,
+        quote.dataset.source,
+        quote.dataset.message,
+      ],
     }
   })
 
@@ -351,7 +362,9 @@ for (const width of [1440, 390]) {
 }
 
 for (const width of WIDTHS) {
-  test(`calculator: the number box, slider, size steps, result, panels and how-we-worked-it-out match the design at ${width}px`, async ({ context }, info) => {
+  test(`calculator: the number box, slider, size steps, result, panels and how-we-worked-it-out match the design at ${width}px`, async ({
+    context,
+  }, info) => {
     const { design, built } = await pair(context, width)
     const scratch = await context.newPage()
     const r = recorder(scratch, info)
@@ -376,7 +389,13 @@ for (const width of WIDTHS) {
       )
     }
     // the slider track and thumb, from the input itself
-    await r.same(design, built, design.locator('#calculator input[type=range]'), built.locator('#calculator input[type=range]'), `calculator-slider-${width}`)
+    await r.same(
+      design,
+      built,
+      design.locator('#calculator input[type=range]'),
+      built.locator('#calculator input[type=range]'),
+      `calculator-slider-${width}`,
+    )
     expect(r.failures, r.failures.join('\n')).toEqual([])
   })
 }
@@ -391,8 +410,15 @@ test("every plan CTA carries the design's Plan message; the custom CTA stays sep
       const cards = (await pricesFacts(page)).cards
       const plans = cards.filter((c) => !c.custom)
       expect(plans.length, key + ' plans').toBeGreaterThan(0)
-      for (const plan of plans) expect([plan.href, plan.service, plan.source, plan.message]).toEqual(['#contact', key, 'pricing', 'Plan: ' + plan.heading])
-      expect(cards.at(-1)).toMatchObject({ heading: 'Something else?', button: 'Tell us about it', service: 'other', source: 'pricing', href: '#contact' })
+      for (const plan of plans)
+        expect([plan.href, plan.service, plan.source, plan.message]).toEqual(['#contact', key, 'pricing', 'Plan: ' + plan.heading])
+      expect(cards.at(-1)).toMatchObject({
+        heading: 'Something else?',
+        button: 'Tell us about it',
+        service: 'other',
+        source: 'pricing',
+        href: '#contact',
+      })
     }
   }
 })
