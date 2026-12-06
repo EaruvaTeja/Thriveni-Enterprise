@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 5 December 2026, by Claude (plan version 3.0 plus the T16 update) |
-| Current sub-task | T20 contact (`task/T19-contact-final`), waiting for Teja's preview check and merge. Merged already: T16 final designs (PR #33), T17 hero (PR #34, frozen), T18 services (PR #35). About and pricing are Teja's own work in progress: not touched |
-| Next action | Teja opens the pull request for `task/T19-contact-final` into `Final-production`, checks the preview (the contact form at phone and laptop width: send a test enquiry, see the thank-you screen), merges. About and pricing wait for Teja's update. Open for Teja: tariff and subsidy confirmations (plan 11.3, 11.5); prices, inclusions and GST per plan (plan 12); About wording and real photos; the 16 FAQ answers; OK on the intended differences listed in `PROGRESS.md` T20.1 |
-| Task branch | `task/T19-contact-final` |
-| Blocked by | Nothing for T11 except Teja's go-ahead. T0.1.4 and T0.1.5 are deferred by Teja |
+| Last updated | 5 December 2026, by Claude (T23: Hero + Services ready for freeze) |
+| Current sub-task | T20 final Hero + Services audit on `final-hero_services`, created from `bed10ae`. PR #39 is open into `Final-production`; PR #38 is a separate Pricing task. T16, T17, T18 and T19 are already in the `bed10ae` baseline. PR #37's floating-icon work is now merged into `Final-production`. |
+| Next action | Wait for PR #39's required `check` workflow and inspect Hero/Services proof artifacts when uploaded. Teja checks the Netlify preview at phone and laptop widths (all Hero controls and all five Services states), then merges only after CI and preview review. The branch now includes the latest `Final-production` merge; do not merge for Teja. |
+| Task branch | `final-hero_services` |
+| Blocked by | The sandbox Git CLI cannot resolve github.com; npm and Playwright have not run locally. GitHub Actions and the Netlify preview are required proof. Physical-device and screen-reader checks remain for Teja. |
 
 ---
 
@@ -57,6 +57,42 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 5 December 2026: T23 Hero and Services ready for Teja's approval and freeze
+
+- Work on PR #39 (`final-hero_services`), on the same branch with normal commits. The review said keep the work: the click-ring was read again line by line against `design/hero.html` and `design/footer.html` and is the same algorithm.
+- T23.1: the ring test's simulated frame now runs all waiting animation callbacks. T23.2: the ring also loads the mono face by name, like the design. Nothing else in production code changed.
+- Merged `Final-production` (`08ce526`, with Contact) into the branch so the pull request has no docs conflicts. Both sides' log entries are kept.
+- Full proof is in `PROGRESS.md` T23. Hero + Services are waiting for **Teja**: his look at the Netlify preview, then his word that they are frozen. No approval box was ticked.
+- Merge order: this PR (#39) first, then PR #38 (pricing).
+
+### 5 December 2026: T22 fix the 320 px Hero click-ring CI assertion
+
+- Teja confirmed the latest PR preview's click effect now matches the approved HTML.
+- Investigated the single failure in workflow `47519878360`: all 25-frame and repeated-press pixel checks were blocked first by the full canvas backing-store height assertion, which expected 977 but received 978 at 320 px.
+- The approved HTML and React canvas use the same sizing formula. Their responsive content heights land on fractional CSS pixels and the browser rounds their backing stores to adjacent device-pixel heights. The extra pixel is outside the fixed ring-comparison crop; it does not alter the visible ring.
+- Test now allows a maximum one-device-pixel backing-height difference only. Canvas width, pixel-crop dimensions, exact SHA-256 pixel equality on every animation frame, immediate first paint, repeated press and cleared final frame remain enforced. No production animation code or CSS is changed for this test-only correction.
+- Full CI rerun on the new head required before marking Hero/Services frozen or merging.
+
+
+### 5 December 2026: T21 exact Hero click-effect parity
+
+- Teja reported the click-ring still felt slower than the standalone HTML after the green PR #39 run.
+- Root cause confirmed against `design/hero.html`: it uses a 25-increment requestAnimationFrame loop and paints the first increment immediately on pointerdown. The prior React change used a 420 ms elapsed-time clock, so it did not match the reference, particularly on high-refresh displays.
+- Restored the 25-step HTML timing and repeat-press behaviour in the shared `ClickRing` component, retaining the resolved Next font family and observing hero resizes. The approved footer reference uses the same frame-count sequence.
+- Replaced tolerance-based ring assertions with deterministic RAF stepping and pixel-hash comparison on all 25 frames at 1440, 390 and 320 px. A second press during the animation is also verified through the restarted 25-frame sequence. Button ripple geometry and CSS timing remain compared to the reference.
+- New commit and CI result pending. Keep PR #39 open until CI passes and Teja verifies the latest preview.
+
+
+### 5 December 2026: T20 final Hero + Services audit
+
+- Started from the exact commit `bed10aed2b572d78f8e6542a7dce4a1a29c001a5` on `final-hero_services`. PR #39 targets `Final-production`; PR #38 is a separate, already-open Pricing PR and was not reused.
+- Inventory at the requested baseline: 157 tracked files. Authoritative design files are `design/hero.html` and `design/services.html`; no files named `hero_final.html` or `services_final.html` exist.
+- Finding/fix: Hero canvas click-ring used the literal `IBM Plex Mono` family although `next/font` loads the mono face through the generated `--mono` family. Canvas now resolves the loaded site font.
+- Tests: added Hero parity checks for button ripple geometry, no ring on button presses, plus-glyph metrics, and elapsed-time ring completion. Services visual comparison expanded to all five states at 1440, 1024, 390 and 320 px; CI runs that suite.
+- Docs: PLAN, CHECKS, README, PROGRESS, HANDOVER and DEVELOPER updated. Approved files in `design/` are unchanged.
+- Local proof not available: Git CLI could not resolve github.com; local npm/build/lint/unit/Playwright commands and screenshot inspection were not run. Hosted CI, screenshot artifacts and Netlify preview remain pending. Physical devices, Safari and screen-reader checks remain Teja's.
+
 
 ### 5 December 2026: T20 contact
 
