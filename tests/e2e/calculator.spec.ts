@@ -21,14 +21,14 @@ test('unverified tariff and subsidy: no savings, no subsidy, no bill input', asy
   await expect(page.getByText(/sq ft of roof/)).toBeVisible()
 })
 
-test('unverified: Business mode shows no savings and no government panel, and its bill option stays off', async ({ page }) => {
+test('unverified: Business mode shows no savings and no government panel; its bill option stays off', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
   await section.getByRole('button', { name: 'Business', exact: true }).click()
   await expect(section.locator('#gvh')).toHaveCount(0)
   await expect(section.locator('#gvb')).toHaveCount(0)
   await expect(section.locator('#sbr')).toHaveCount(0)
-  // the switch is shown as in the design, with its bill option off until the tariff is confirmed
+  // the switch is shown as in the design; a business roof keeps the units option only (approved deviation 8)
   await expect(section.getByRole('button', { name: 'Bill in ₹' })).toBeDisabled()
   await expect(section.getByText(/saves about|Energy charges now|subsidy/i)).toHaveCount(0)
   await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
@@ -128,4 +128,18 @@ test('the panel tiles show round(kW × 2) panels and follow the size', async ({ 
   await expect(page.locator('#calculator .pn.on')).toHaveCount(6)
   await page.getByRole('button', { name: 'Larger system' }).click()
   await expect(page.locator('#calculator .pn.on')).toHaveCount(7)
+})
+
+test('a home can switch to Bill in ₹ and type a bill, as in the design', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  const bill = section.getByRole('button', { name: 'Bill in ₹' })
+  await expect(bill).toBeEnabled()
+  await bill.click()
+  await expect(bill).toHaveAttribute('aria-pressed', 'true')
+  await expect(section.getByText('Monthly electricity bill')).toBeVisible()
+  await expect(section.locator('#units-input')).toHaveValue(/₹?[\d,]+/)
+  await expect(section.getByText(/That is about [\d,]+ units a month\./)).toBeVisible()
+  await section.getByRole('button', { name: 'Units', exact: true }).click()
+  await expect(section.getByText('Monthly electricity used')).toBeVisible()
 })

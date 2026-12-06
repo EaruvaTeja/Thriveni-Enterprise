@@ -42,8 +42,8 @@ describe('calculator with the tariff and the subsidy unverified (the shipped sta
     expect(html).toContain('Suggested system')
     expect(html).toContain('sq ft of roof')
     expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
-    // The switch is shown as in the design, but its bill option is off until the tariff is confirmed.
-    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Bill in ₹<\/button>/)
+    // The switch is shown as in the design, and a home can enter its bill (no money figure is shown while unverified).
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Bill in ₹<\/button>/)
     expect(html).toContain('>Units<')
     expect(html).not.toContain('id="gvh"')
     expect(html).not.toContain('Government support')

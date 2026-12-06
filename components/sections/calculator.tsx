@@ -58,7 +58,8 @@ export const CalculatorSection: React.FC = () => {
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
-  const allowBillInput = showSavings && home
+  // A home can enter its bill, as in the design. Business stays on units (approved deviation 8): a business roof must not be sized from the home tariff.
+  const allowBillInput = home
   const effectiveBy = allowBillInput ? by : 'units'
   const u = effectiveBy === 'units' ? units : unitsFromBill(bill)
   const sKw = suggestedKw(u)
@@ -146,7 +147,7 @@ export const CalculatorSection: React.FC = () => {
                   <button type="button" aria-pressed={effectiveBy === 'units'} onClick={() => switchBy('units')}>
                     Units
                   </button>
-                  {/* A bill needs the home tariff: until Teja confirms it (solarConfig.tariffVerified), this stays off. */}
+                  {/* Business: the bill option is off (approved deviation 8). Home: on, as in the design. */}
                   <button type="button" aria-pressed={effectiveBy === 'bill'} disabled={!allowBillInput} onClick={() => switchBy('bill')}>
                     Bill in ₹
                   </button>
