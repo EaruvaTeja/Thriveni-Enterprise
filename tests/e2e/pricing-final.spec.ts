@@ -1,15 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// Prices section, final pass. The first spec (pricing.spec.ts) covers names, quote buttons and the keyboard.
+// Prices section, final pass (T19.2: plan names and the grid follow design/pricing.html; the column counts are compared
+// with the design page in pricing-design-parity.spec.ts). The first spec (pricing.spec.ts) covers names, quote buttons and the keyboard.
 // This one covers layout at every width, the phone dropdown, quote values for every plan, focus,
 // JavaScript off and console errors.
 
 const TABS: Record<string, { key: string; names: string[] }> = {
   Solar: { key: 'solar', names: ['1 kW system', '3 kW system', '5 kW and above'] },
-  Construction: { key: 'construction', names: ['Basic', 'Standard', 'Premium'] },
-  Drawings: { key: 'drawings', names: ['Floor plan', 'Plan and elevation', 'Full set'] },
-  Accounts: { key: 'accounts', names: ['Setup', 'Monthly bookkeeping', 'Training'] },
-  Websites: { key: 'websites', names: ['One page', 'Business site', 'Custom'] },
+  Construction: { key: 'construction', names: ['Basic structure', 'Standard turnkey', 'Premium villa'] },
+  Drawings: { key: 'drawings', names: ['Floor plan', 'Full ready-to-build set'] },
+  Accounts: { key: 'accounts', names: ['Tally set-up and audit', 'Monthly bookkeeping'] },
+  Websites: { key: 'websites', names: ['Business landing page', 'Full business site'] },
 }
 const WIDTHS = [1440, 1280, 1024, 768, 640, 390, 320]
 
@@ -30,40 +31,24 @@ async function pick(page: Page, label: string, key: string) {
 }
 
 for (const width of WIDTHS) {
-  test(`every tab fits at ${width}px: no sideways scroll, and the cards fill their rows`, async ({ page }) => {
+  test(`every tab fits at ${width}px: no sideways scroll, and no card narrower than the design's 250px minimum`, async ({ page }) => {
     await open(page, width)
     for (const [label, { key }] of Object.entries(TABS)) {
       await pick(page, label, key)
-      const grid = await page.locator('#pg').evaluate((el) => {
-        const box = el.getBoundingClientRect()
-        const rows = new Map<number, DOMRect[]>()
-        for (const card of el.children) {
-          const r = card.getBoundingClientRect()
-          const k = Math.round(r.top / 4)
-          rows.set(k, [...(rows.get(k) ?? []), r])
-        }
-        return {
-          left: box.left,
-          right: box.right,
-          rows: [...rows.values()].map((row) => ({
-            first: Math.min(...row.map((r) => r.left)),
-            last: Math.max(...row.map((r) => r.right)),
-            count: row.length,
-          })),
-          scrollW: document.documentElement.scrollWidth,
-          innerW: window.innerWidth,
-        }
-      })
+      const grid = await page.locator('#pg').evaluate((el) => ({
+        gridWidth: el.getBoundingClientRect().width,
+        widths: [...el.children].map((card) => card.getBoundingClientRect().width),
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      }))
       expect(grid.scrollW, `${label} sideways scroll`).toBeLessThanOrEqual(grid.innerW)
-      for (const row of grid.rows) {
-        expect(Math.abs(row.first - grid.left), `${label} row start`).toBeLessThanOrEqual(2)
-        expect(Math.abs(row.last - grid.right), `${label} row end (a gap means a card is alone)`).toBeLessThanOrEqual(2)
-      }
+      // grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) in the design; a narrower container holds one column
+      for (const w of grid.widths) expect(w, `${label} card width`).toBeGreaterThanOrEqual(Math.min(250, grid.gridWidth) - 1)
     }
   })
 }
 
-test('desktop: three Solar plans and "Something else?" share the approved four-card row', async ({ page }) => {
+test('desktop: three Solar plans and "Something else?" share one four-card row (the design\'s auto-fit grid at 1440px)', async ({ page }) => {
   await open(page, 1440)
   const section = page.locator('.pricing-list')
   await section.getByRole('button', { name: 'Solar', exact: true }).click()
@@ -104,7 +89,7 @@ for (const [label, { key, names }] of Object.entries(TABS)) {
   })
 }
 
-test('"Tell us about it" saves service "other" for both three-plan tabs', async ({ page }) => {
+test('"Tell us about it" saves service "other" from a three-plan tab and a two-plan tab', async ({ page }) => {
   await open(page, 1440)
   for (const label of ['Solar', 'Accounts']) {
     await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()

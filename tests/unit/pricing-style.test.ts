@@ -2,9 +2,11 @@ import { readFileSync } from 'node:fs'
 import postcss from 'postcss'
 import { describe, expect, it } from 'vitest'
 
-// T19.2: keep the live Prices styles tied to the approved, read-only HTML.
-// Only the shared section header, controls, pricing cards and quote steps are in scope;
-// the solar calculator styles earlier in design/pricing.html belong to T6.
+// T19.2: keep every style of the live pricing page tied to the approved, read-only design/pricing.html: the solar
+// calculator (top half: .cg .lc .in .row2 .lbl .big .tk .step .rst .rs .kwr .kw .ku .sg .tiles .pn .df .sv .sb .mg
+// .how-sz .how-sz-t .fine .gv .bd .sl .el .ub .dash .sgw .sgc .gsgo .lf .sf .frame .vh ...) and the Prices (bottom half).
+// Nothing is filtered by selector: every rule of the file is read, so a style added to the design cannot be missed.
+// Differences that are on purpose are listed in SHARED_BASE and INTENDED, each with the reason.
 
 const designHtml = readFileSync('design/pricing.html', 'utf8').replace(/\r\n/g, '\n')
 const designCss = [...designHtml.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
@@ -19,40 +21,6 @@ const selector = (s: string) =>
     .replace(/\s*([>+~,])\s*/g, '$1')
     .trim()
 
-const priceRoots = [
-  'section',
-  'h1',
-  'h2',
-  'h3',
-  '.hd',
-  '.lead',
-  '.card',
-  '.btn',
-  '.seg',
-  '.pg',
-  '.pc',
-  '.tag',
-  '.pr',
-  '.un',
-  '.sw2',
-  '.how',
-  '.stp',
-  '.snote',
-  '.tsel',
-]
-
-function isPricingSelector(value: string) {
-  return priceRoots.some((root) =>
-    value === root ||
-    value.startsWith(root + ' ') ||
-    value.startsWith(root + '.') ||
-    value.startsWith(root + ':') ||
-    value.startsWith(root + '[') ||
-    ((root === '.btn' || root === '.tsel') && value.startsWith(root + '-')) ||
-    value.startsWith(root + '#')
-  )
-}
-
 type Rules = Map<string, Map<string, string>>
 
 function collect(css: string): Rules {
@@ -66,7 +34,6 @@ function collect(css: string): Rules {
         : ''
     for (const raw of rule.selectors) {
       const clean = selector(raw)
-      if (!isPricingSelector(clean)) continue
       const key = context + ' | ' + clean
       const props = rules.get(key) ?? new Map<string, string>()
       rule.walkDecls((declaration) => {
@@ -78,20 +45,27 @@ function collect(css: string): Rules {
   return rules
 }
 
-describe('Prices styles against design/pricing.html', () => {
+// Rules the page takes from somewhere else on purpose: the site's own base styles and colour tokens (app/globals.css).
+const SHARED_BASE = new Set([' | :root', ' | html', ' | body', '@media (prefers-reduced-motion:reduce) | html', ' | *', ' | *::before', ' | *::after'])
+const INTENDED: Record<string, string> = {}
+const globals = readFileSync('app/globals.css', 'utf8')
+
+describe('Pricing styles (calculator and Prices) against design/pricing.html', () => {
   const design = collect(designCss)
   const built = collect(builtCss)
 
-  it('reads the pricing styles from both the reference and the live stylesheet', () => {
-    expect(design.size).toBeGreaterThan(35)
-    expect(built.size).toBeGreaterThan(35)
+  it('reads the styles of the whole design file and of the live stylesheet', () => {
+    expect(design.size).toBeGreaterThan(150)
+    expect(built.size).toBeGreaterThan(200)
   })
 
-  it('keeps every pricing declaration and responsive rule from the approved design', () => {
+  it('keeps every declaration and responsive rule of the approved design, calculator and Prices', () => {
     const problems: string[] = []
     for (const [key, properties] of design) {
+      if (SHARED_BASE.has(key)) continue
       const actual = built.get(key)
       for (const [property, expected] of properties) {
+        if (INTENDED[key + '|' + property]) continue
         if (!actual) problems.push('rule missing: ' + key + ' { ' + property + ': ' + expected + ' }')
         else if (!actual.has(property)) problems.push('declaration missing: ' + key + ' { ' + property + ': ' + expected + ' }')
         else if (actual.get(property) !== expected) {
@@ -114,5 +88,16 @@ describe('Prices styles against design/pricing.html', () => {
       })
     })
     expect(overrides, overrides.join('\\n')).toEqual([])
+  })
+
+  it('turns smooth scrolling off for people who ask for less motion (the site does it in globals.css)', () => {
+    expect(collect(globals).get('@media (prefers-reduced-motion:reduce) | html')?.get('scroll-behavior')).toBe('auto')
+  })
+
+  it('covers the calculator half: every selector the design uses for it is present in the design rules read here', () => {
+    const wanted = ['.cg', '.lc', '.in', '.row2', '.lbl', '.big', '.tk', '.step', '.rst', '.rs', '.kwr', '.kw', '.ku', '.sg', '.tiles', '.pn', '.df', '.sv', '.sb', '.mg', '.how-sz', '.how-sz-t', '.fine', '.gv', '.bd', '.sl', '.el', '.ub', '.dash', '.sgw', '.sgc', '.gsgo', '.lf', '.sf', '.frame', '.vh']
+    const keys = [...design.keys()].join(' ')
+    const missing = wanted.filter((w) => !new RegExp('(^|[^\\w-])' + w.replace('.', '\\.') + '([^\\w-]|$)').test(keys))
+    expect(missing, 'selectors the design file does not style: ' + missing.join(' ')).toEqual([])
   })
 })

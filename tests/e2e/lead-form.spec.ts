@@ -196,12 +196,12 @@ test('"Get a quote" on the Accounts tab selects Accounts, adds its message once,
   await readyForm(page)
   const form = page.locator('#contact form')
   await expect(form.locator('#lead-service')).toHaveValue('accounts')
-  await expect(form.locator('#lead-message')).toHaveValue('Plan: Setup')
+  await expect(form.locator('#lead-message')).toHaveValue('Plan: Tally set-up and audit')
   await form.locator('#lead-name').fill('Test Person')
   await form.locator('#lead-phone').fill('9000000000')
   await form.getByRole('button', { name: 'Request a callback' }).click()
   await expect(page.locator('#contact .ok')).toBeVisible()
-  expect(bodies[0]).toMatchObject({ service: 'accounts', message: 'Plan: Setup', source: 'pricing' })
+  expect(bodies[0]).toMatchObject({ service: 'accounts', message: 'Plan: Tally set-up and audit', source: 'pricing' })
 })
 
 test('"Ask about this" on a service selects that service', async ({ page }) => {
