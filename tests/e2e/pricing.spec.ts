@@ -14,7 +14,7 @@ const tabs: Record<string, string[]> = {
 }
 
 for (const [tab, names] of Object.entries(tabs)) {
-  test(`${tab} tab: plan names, one "Get a quote" button, no prices`, async ({ page }) => {
+  test(`${tab} tab: plan names, card points, one "Most asked", one "Get a quote" button, no prices`, async ({ page }) => {
     await page.goto('/')
     const section = page.locator('.pricing-list')
     await section.getByRole('button', { name: tab, exact: true }).click()
@@ -26,7 +26,8 @@ for (const [tab, names] of Object.entries(tabs)) {
     // one "Get a quote" for each plan, plus "Tell us about it" on the last card
     await expect(section.getByRole('link', { name: 'Get a quote' })).toHaveCount(names.length)
     await expect(section.getByText('Quote after a call')).toHaveCount(names.length)
-    await expect(section.getByText('Most asked')).toHaveCount(0)
+    // one "Most asked" card per service, as in the design; the card points are shown
+    await expect(section.getByText('Most asked')).toHaveCount(1)
     await expect(section.getByText('Includes')).toHaveCount(0)
     await expect(section.getByText(/₹/)).toHaveCount(0)
   })

@@ -6,7 +6,7 @@ import { SERVICES } from '@/content/services'
 import { SECTIONS } from '@/content/site'
 import { solarConfig } from '@/content/solar'
 import { CalculatorSection } from './calculator'
-import { canShowPrice, extrasVisible, formatInr, gstNote, plansFor } from '@/lib/pricing'
+import { canShowPrice, formatInr, gstNote, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
 import { TopicSelect } from '@/components/v4/topic-select'
 import './pricing.css'
@@ -44,93 +44,91 @@ export const PricingSection: React.FC = () => {
         </>
       )}
       <div className="pricing-subsection pricing-list">
-      <div className="hd">
-        <div>
-          <h2>{COPY.title}</h2>
-          <p className="lead">{COPY.lead}</p>
+        <div className="hd">
+          <div>
+            <h2>{COPY.title}</h2>
+            <p className="lead">{COPY.lead}</p>
+          </div>
         </div>
-      </div>
-      <TopicSelect items={TABS} value={tab} onPick={(k) => setTab(k as ServiceId)} label="Service" />
-      <div className="seg" id="pt" role="group" aria-label="Service" ref={tabs} style={{ marginBottom: 22 }}>
-        {TABS.map((t) => (
-          <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => setTab(t.key)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-      <div className="pg" id="pg" aria-live="polite">
-        {plans.map((p) => {
-          const show = canShowPrice(p)
-          const extras = extrasVisible(p)
-          const popular = extras && p.popular
-          const gst = gstNote(p)
-          return (
-            <article key={p.id} className={`pc${popular ? ' pop' : ''}`}>
-              {popular && <span className="tag">{COPY.popularTag}</span>}
-              <h3>{p.name}</h3>
-              {show ? (
-                <div className="pr">
-                  {p.prefix === 'from' && <small>{COPY.from}</small>}
-                  {formatInr(p.price as number)}
+        <TopicSelect items={TABS} value={tab} onPick={(k) => setTab(k as ServiceId)} label="Service" />
+        <div className="seg" id="pt" role="group" aria-label="Service" ref={tabs} style={{ marginBottom: 22 }}>
+          {TABS.map((t) => (
+            <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => setTab(t.key)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="pg" id="pg" aria-live="polite">
+          {plans.map((p) => {
+            const gst = gstNote(p)
+            return (
+              <article key={p.id} className={`pc${p.popular ? ' pop' : ''}`}>
+                {p.popular && <span className="tag">{COPY.popularTag}</span>}
+                <h3>{p.name}</h3>
+                {canShowPrice(p) ? (
+                  <div className="pr">
+                    {p.prefix === 'from' && <small>{COPY.from}</small>}
+                    {formatInr(p.price as number)}
+                  </div>
+                ) : (
+                  <div className="pr q">{COPY.quoteAfterCall}</div>
+                )}
+                <div className="un">
+                  {p.unit}
+                  {gst ? `, ${gst === 'included' ? COPY.gstIncluded : COPY.gstExtra}` : ''}
                 </div>
-              ) : (
-                <div className="pr q">{COPY.quoteAfterCall}</div>
-              )}
-              <div className="un">
-                {p.unit}
-                {gst ? `, ${gst === 'included' ? COPY.gstIncluded : COPY.gstExtra}` : ''}
-              </div>
-              {!extras && <p className="pc-scope-note">{COPY.scopeNote}</p>}
-              {extras && (p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
                 <ul>
-                  {p.includes.map((i, n) => (
-                    <li key={`in-${n}`}>{i}</li>
+                  {p.includes.map((i) => (
+                    <li key={`in-${i}`}>{i}</li>
                   ))}
-                  {p.excludes?.map((i, n) => (
-                    <li key={`ex-${n}`} className="x">
+                  {p.excludes?.map((i) => (
+                    <li key={`ex-${i}`} className="x">
                       {i}, {COPY.notIncluded}
                     </li>
                   ))}
                 </ul>
-              )}
-              <a
-                className={`btn ${popular ? 'btn-p' : 'btn-s'}`}
-                href="#contact"
-                data-quote
-                data-service={tab}
-                data-source="pricing"
-                data-message={`Plan: ${p.name}`}
-              >
-                {COPY.get}
-              </a>
-            </article>
-          )
-        })}
-        <article className="pc cu">
-          <h3>{COPY.customTitle}</h3>
-          <p>{COPY.customLead}</p>
-          <ul>
-            {COPY.customPoints.map((t) => (
-              <li key={t}>{t}</li>
+                <a
+                  className={`btn ${p.popular ? 'btn-p' : 'btn-s'}`}
+                  href="#contact"
+                  data-quote
+                  data-service={tab}
+                  data-source="pricing"
+                  data-message={`Plan: ${p.name}`}
+                >
+                  {COPY.get}
+                </a>
+              </article>
+            )
+          })}
+          <article className="pc cu">
+            <h3>{COPY.customTitle}</h3>
+            <p>{COPY.customLead}</p>
+            <ul>
+              {COPY.customPoints.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <a className="btn btn-s" href="#contact" data-quote data-service="other" data-source="pricing">
+              {COPY.customCta}
+            </a>
+          </article>
+        </div>
+        {anyConfirmed && PRICES_UPDATED && (
+          <p className="snote">
+            {COPY.updated} {PRICES_UPDATED}
+          </p>
+        )}
+        <div className="how card">
+          <h3>{COPY.howTitle}</h3>
+          <ol className="stp">
+            {COPY.how.map(([b, s]) => (
+              <li key={b}>
+                <b>{b}</b>
+                <span>{s}</span>
+              </li>
             ))}
-          </ul>
-          <a className="btn btn-s" href="#contact" data-quote data-service="other" data-source="pricing">
-            {COPY.customCta}
-          </a>
-        </article>
-      </div>
-      {anyConfirmed && PRICES_UPDATED && <p className="snote">{COPY.updated} {PRICES_UPDATED}</p>}
-      <div className="how card">
-        <h3>{COPY.howTitle}</h3>
-        <ol className="stp">
-          {COPY.how.map(([b, s]) => (
-            <li key={b}>
-              <b>{b}</b>
-              <span>{s}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+          </ol>
+        </div>
       </div>
     </section>
   )

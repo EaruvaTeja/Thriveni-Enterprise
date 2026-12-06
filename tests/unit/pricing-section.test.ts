@@ -7,7 +7,15 @@ import type { Plan } from '../../content/pricing'
 // These tests render the section with confirmed plans (made-up test figures) to prove what happens the day
 // the client confirms prices: figures, GST wording, the label and the lists. Nothing here is a real price.
 
-const base = { service: 'solar', prefix: 'from', unit: 'per system', includes: [] as string[], gst: null, confirmed: false, price: null } satisfies Omit<Plan, 'id' | 'name'>
+const base = {
+  service: 'solar',
+  prefix: 'from',
+  unit: 'per system',
+  includes: [] as string[],
+  gst: null,
+  confirmed: false,
+  price: null,
+} satisfies Omit<Plan, 'id' | 'name'>
 
 async function render(plans: Plan[], updated: string | null) {
   vi.resetModules()
@@ -25,10 +33,20 @@ afterEach(() => {
 })
 
 const four: Plan[] = [
-  { ...base, id: 'a', name: 'Alpha', price: 65000, gst: 'included', confirmed: true, popular: true, includes: ['Panels', 'Wiring'], excludes: ['Fees'] },
+  {
+    ...base,
+    id: 'a',
+    name: 'Alpha',
+    price: 65000,
+    gst: 'included',
+    confirmed: true,
+    popular: true,
+    includes: ['Panels', 'Wiring'],
+    excludes: ['Fees'],
+  },
   { ...base, id: 'b', name: 'Beta', price: 170000, gst: 'extra', prefix: 'fixed', confirmed: true },
-  // not confirmed, but data carries extras: the section must not print them
-  { ...base, id: 'c', name: 'Gamma', popular: true, includes: ['Should stay hidden'] },
+  // not confirmed: no figure, but its card points and "Most asked" label are printed, as in the design
+  { ...base, id: 'c', name: 'Gamma', popular: true, includes: ['Shown as in the design'] },
   { ...base, id: 'd', name: 'Delta' },
 ]
 
@@ -50,20 +68,25 @@ describe('Prices section with confirmed plans', () => {
     expect(html.match(/<small>From<\/small>/g)).toHaveLength(1)
   })
 
-  it('keeps an unconfirmed plan at "Quote after a call", with no label and no list', async () => {
+  it('keeps an unconfirmed plan at "Quote after a call", and still shows its points and label', async () => {
     const html = await render(four, null)
     expect(html.match(/Quote after a call/g)).toHaveLength(2)
-    expect(html).not.toContain('Should stay hidden')
-    expect(html.match(/Most asked/g)).toHaveLength(1)
+    expect(html).toContain('Shown as in the design')
+    expect(html.match(/Most asked/g)).toHaveLength(2)
   })
 
   it('shows "Prices updated" only with a date and at least one confirmed plan', async () => {
     expect(await render(four, 'December 2026')).toContain('Prices updated December 2026')
     expect(await render(four, null)).not.toContain('Prices updated')
-    expect(await render(four.map((p) => ({ ...p, confirmed: false })), 'December 2026')).not.toContain('Prices updated')
+    expect(
+      await render(
+        four.map((p) => ({ ...p, confirmed: false })),
+        'December 2026',
+      ),
+    ).not.toContain('Prices updated')
   })
 
-  it('keeps the design\'s own grid: no forced column count and no wide last card, for any number of plans', async () => {
+  it("keeps the design's own grid: no forced column count and no wide last card, for any number of plans", async () => {
     for (const count of [2, 3, 4]) {
       const html = await render(four.slice(0, count), null)
       expect(html, `${count} plans`).not.toContain('data-n=')
@@ -72,13 +95,10 @@ describe('Prices section with confirmed plans', () => {
     }
   })
 
-  it('reads the scope note from content/pricing.ts, not from the component', async () => {
-    const { PRICE_COPY } = await import('../../content/pricing')
+  it('has no scope note: the design does not show one', async () => {
     const html = await render(four, null)
-    expect(PRICE_COPY.scopeNote).toBe('Scope is confirmed before we prepare your written quote.')
-    expect(html).toContain('<p class="pc-scope-note">' + PRICE_COPY.scopeNote + '</p>')
-    // shown on the plans whose lists stay hidden (not confirmed), and not on a confirmed plan
-    expect(html.match(/pc-scope-note/g)).toHaveLength(2)
+    expect(html).not.toContain('pc-scope-note')
+    expect(html).not.toContain('Scope is confirmed')
   })
 
   it('sends each plan to the form with its service and a message', async () => {

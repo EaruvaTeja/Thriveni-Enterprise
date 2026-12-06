@@ -26,11 +26,6 @@ export function formatInr(amount: number): string {
   return (whole < 0 ? '-' : '') + '₹' + grouped
 }
 
-// Plan 12: inclusions, exclusions and the "most asked" label belong to a confirmed plan only.
-export function extrasVisible(plan: Plan): boolean {
-  return plan.confirmed
-}
-
 export function gstNote(plan: Plan): 'included' | 'extra' | null {
   return canShowPrice(plan) ? plan.gst : null
 }

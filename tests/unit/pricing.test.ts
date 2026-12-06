@@ -19,13 +19,15 @@ describe('Pricing content (plan 12)', () => {
     expect(plansFor(service as Plan['service']).map((p) => p.name)).toEqual(names)
   })
 
-  it('shows no price, inclusion, exclusion or "popular" on an unconfirmed plan', () => {
+  it('shows no price on an unconfirmed plan, but its card points and "Most asked" come from the design', () => {
     for (const plan of PRICING_PLANS.filter((p) => !p.confirmed)) {
       expect(plan.price, plan.id).toBeNull()
-      expect(plan.includes, plan.id).toEqual([])
-      expect(plan.excludes ?? [], plan.id).toEqual([])
-      expect(plan.popular ?? false, plan.id).toBe(false)
+      expect(plan.includes.length, plan.id).toBeGreaterThan(0)
       expect(canShowPrice(plan), plan.id).toBe(false)
+    }
+    // one "Most asked" card per service, as in the design
+    for (const service of ['solar', 'construction', 'drawings', 'accounts', 'websites'] as const) {
+      expect(plansFor(service).filter((p) => p.popular).length, service).toBe(1)
     }
   })
 
@@ -37,8 +39,15 @@ describe('Pricing content (plan 12)', () => {
 
   it('needs a price and a GST setting before a price can show', () => {
     const base: Plan = {
-      id: 'x', service: 'solar', name: 'x', price: 1000, prefix: 'from',
-      unit: 'per system', includes: [], gst: 'included', confirmed: true,
+      id: 'x',
+      service: 'solar',
+      name: 'x',
+      price: 1000,
+      prefix: 'from',
+      unit: 'per system',
+      includes: [],
+      gst: 'included',
+      confirmed: true,
     }
     expect(canShowPrice(base)).toBe(true)
     expect(canShowPrice({ ...base, gst: null })).toBe(false)
