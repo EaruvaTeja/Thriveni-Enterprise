@@ -17,7 +17,7 @@ Teja replaced the look of the hero, footer, services, pricing, about and contact
 | --- | --- |
 | 9 Hero, 17 Footer | New hero buttons and brand name ("Thriveni Enterprise", "Thriveni" on small screens), new footer wordmark, "Contact us" link to `#contact`, Privacy Policy link to `/privacy`. The pixel compare uses the new files (limit 0.3%) |
 | 10 Services | "Start from what you want" (five lines, each opens a service) and "What we do" (tabs on wide screens, a list on screens up to 900 px). Each service shows what is included, who it suits and what it pairs with |
-| 11 Calculator | New layout with panels, kW stepper and a "How we worked this out" list. Savings and the home support panel show only while source-check flags and the scheme date permit them. Business mode never uses domestic savings or residential CFA. The calculator is now nested inside the single Pricing navigation section. All sums stay in `lib/estimate.ts` |
+| 11 Calculator | New layout with panels, kW stepper and a "How we worked this out" list. **Rules do not change:** savings, the bill input and the government panel stay hidden until `tariffVerified` and `subsidyVerified` (and the subsidy date) are true; Teja alone switches them on. Business mode never uses the home tariff. The calculator sits inside the single Pricing section (#pricing). All sums stay in `lib/estimate.ts` |
 | 12 Pricing | Five service buttons (a dropdown on phones), one card per proposed plan, a "Something else?" card and a three-step quote process. A price shows only when `canShowPrice(plan)` is true, otherwise "Quote after a call". The sample prices and "Show sample prices" switch in `design/pricing.html` are **not shipped** |
 | 13 About | New About section with a "Who we are" quote, "What we help with", "From plan to finished work" (three pictures), "How we work" and a "Start here" band. Pictures are placeholders in `public/images/about-*.svg`. The wording is `[CONFIRM]` until Teja approves it |
 | 14 FAQ | Four topic groups (solar, building, pricing, working). Still hidden until at least four answers are `confirmed: true` |
@@ -498,6 +498,8 @@ Desktop                                          Phone
 
 **Heading:** "How much solar does your roof need?" **Line:** "Tell us how much power you use. We will suggest a size and show what it could save."
 
+**Lead line:** the design's sentence shows while savings are shown. While the tariff is unconfirmed (and in Business mode) it reads "Tell us how much power you use. We will suggest a size for your roof." (approved deviation, CHECKS 8c).
+
 **Navigation and structure:** This calculator is the top part of the single Pricing section (#pricing). It keeps #calculator as an internal anchor, followed by the dashed divider and the Prices area; it is not a separate page-navigation section.
 
 ### 11.1 Layout
@@ -529,22 +531,21 @@ Results use the leader-line style, figures in mono. The roof shows `round(kW × 
 | Setting | Value | Basis | Check |
 | --- | --- | --- | --- |
 | enabled | true | Set false to hide the calculator inside Pricing | |
-| Units per kW per month | 100 | [TGSPDCL solar FAQ](https://tgsouthernpower.org/solarfaqs) states about 1,000–1,200 units a year for south-facing panels; 100/month uses the upper end | [CONFIRM with client's installs] |
-| Roof area per kW | 108 sq ft (about 10 m²) | [TGSPDCL solar FAQ](https://tgsouthernpower.org/solarfaqs) | |
-| Subsidy (eligible homes) | ₹30,000/kW for the first 2 kW, ₹18,000 for the third, maximum ₹78,000 | [MNRE PM-Surya Ghar guidelines](https://mnre.gov.in/static/uploads/2025/07/f33438b00a6b6ef9609cd33aae52ba60.pdf) | Official scheme figures checked 5 December 2026; residential CFA only, subject to eligibility, DCR modules, registered vendor and portal approval |
-| Subsidy shown until | 2027-03-31 | MNRE scheme implementation period | After this date hide it unless an extension is officially confirmed. Check the date in the visitor's browser; test with a faked date |
-| tariffVerified | true | [TGSPDCL retail supply tariff schedule FY 2026–27](https://tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf), effective 1 April 2026–31 March 2027 | Official domestic energy rates checked 5 December 2026 |
-| subsidyVerified | true | [MNRE scheme guidance](https://mnre.gov.in/static/uploads/2025/07/f33438b00a6b6ef9609cd33aae52ba60.pdf) and [MNRE/PIB update, 28 July 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290407&lang=1&reg=3) | Scheme figures checked 5 December 2026. This is scheme information, not confirmation that Thriveni is an empanelled vendor |
+| Units per kW per month | 100 | TGSPDCL gives [about 1,000 to 1,200 a year](https://tgsouthernpower.org/solarfaqs) for south-facing panels | `[CONFIRM with client's installs]` |
+| Roof area per kW | 108 sq ft (10 m²) | [TGSPDCL](https://tgsouthernpower.org/solarfaqs) | |
+| Subsidy (homes) | ₹30,000 per kW up to 2 kW, ₹18,000 for the third, cap ₹78,000 | [Government figures](https://solar.delhi.gov.in/page/central-subsidy) | `[CONFIRM on pmsuryaghar.gov.in before launch]` |
+| Subsidy shown until | `2027-03-31` | The scheme's stated goal runs to FY 2026-27 | After this date hide it unless an extension is confirmed. Check the date in the visitor's browser, not only at build time (calculator and FAQ); test with a faked date |
+| `tariffVerified`, `subsidyVerified` | `false` | | Savings and subsidy show only when `true`. While `tariffVerified` is `false`, also hide the bill input |
 
-**Domestic energy rates, ₹ per unit (TGSPDCL FY 2026–27 official schedule).** The consumer's monthly units determine which tariff group applies:
+**Domestic energy rates, ₹ per unit.** The whole bill uses one group, chosen by the month's units:
 
 | Group (monthly units) | Slabs |
 | --- | --- |
 | Up to 100 | 0–50: 1.95 · 51–100: 3.10 |
-| Above 100 and up to 200 | 0–100: 3.40 · 101–200: 4.80 |
+| 101 to 200 | 0–100: 3.40 · 101–200: 4.80 |
 | Above 200 | 0–200: 5.10 · 201–300: 7.70 · 301–400: 9.00 · 401–800: 9.50 · above 800: 10.00 |
 
-The calculator estimates domestic energy charges only; fixed charges, fuel cost adjustments and electricity duty are excluded. It does not calculate commercial savings.
+These come from third-party summaries ([electricbill.in](https://electricbill.in/en/tariffs/telangana), [rajuginni.com](https://rajuginni.com/telangana/telangana-electricity-slab-rates/)), not the official order. `[CONFIRM against the current TGERC tariff order or a recent bill]` Fixed charges, customer charges and duty are left out because the sources disagree.
 
 ### 11.4 Formulas (`lib/estimate.ts`, pure functions)
 
@@ -559,7 +560,7 @@ subsidy      = home ? min(78000, 30000 × min(kW,2) + 18000 × clamp(kW−2, 0, 
 roofSqFt     = kW × 108
 ```
 
-The estimator models the energy charge against net monthly units as a guide; it does not promise credit or income for exported units. Confirm applicable net-metering terms and installation details for each customer. Show money rounded **down** to the nearest ₹10.
+Billing on **net** units matches Telangana's net metering, which [reports say](https://www.thehansindia.com/telangana/no-power-tariff-hike-for-202627-tgerc-1061820) applies again for FY 2026-27. `[CONFIRM]` Extra exported units are not counted as income. Show money rounded **down** to the nearest ₹10.
 
 Cost and payback appear only when the client supplies confirmed per-kW prices (payback also needs `tariffVerified`): `cost − subsidy`, divided by `yearly`.
 
@@ -571,7 +572,7 @@ Cost and payback appear only when the client supplies confirmed per-kW prices (p
 | Home, 200 units or fewer | "If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide." |
 | Business | Do not apply domestic tariff savings or residential subsidy. Show size/roof guidance and explain that commercial tariffs differ. |
 | Units need more than 10 kW | "For larger systems, talk to us." |
-| Subsidy shown | "For eligible homes, installed by a registered vendor with Indian-made (DCR) panels." The visitor must check current eligibility and portal approval. |
+| Subsidy shown | "For eligible homes, installed by a registered vendor with Indian-made (DCR) panels. Checked <date>." |
 
 `[CONFIRM: is Thriveni a registered PM Surya Ghar vendor?]` If not, do not suggest Thriveni can get the subsidy for the customer.
 
@@ -590,7 +591,7 @@ Cost and payback appear only when the client supplies confirmed per-kW prices (p
 
 Values are before display rounding. Bill to units: ₹300 → 100, ₹1,000 → 200, ₹1,790 → 300, ₹3,640 → 500.
 
-"Get an exact quote" goes to the form with service Solar and adds to the message: "Calculator: 300 units a month, 3 kW."
+"Get an exact quote" goes to the form with service Solar and adds to the message: "Solar estimate: 3.0 kW for about 300 units a month."
 
 ---
 
@@ -599,9 +600,11 @@ Values are before display rounding. Bill to units: ₹300 → 100, ₹1,000 → 
 **Heading:** "Prices" **Line:** "Clear starting points. Your written quote follows a call or site visit."
 
 - The calculator is the top visual inside the same #pricing navigation section, separated from Prices by the approved dashed divider. Five service buttons are sourced from `content/services.ts`; the active service is selected without changing the URL hash. On phones, use the accessible topic dropdown with Arrow keys, Home, End and Escape.
+- **Plan names, units and counts are the design's, word for word** (`PL` and `U` in `design/pricing.html`; checked by `tests/unit/pricing-content-parity.test.ts`): Solar 3, Construction 3, Drawings 2, Accounts 2, Websites 2 plans, then "Something else?".
+- **The grid is the design's own** `repeat(auto-fit, minmax(250px, 1fr))` with a 16px gap. No column count is forced. On 5 December 2026 Teja reversed the earlier T19.1 rule that avoided a card alone on a row; a last row with fewer cards is now normal, as in the design.
 - Show one card per proposed plan, followed by "Something else?". Each plan card has its name, approved unit, price state and a "Get a quote" link. The section ends with the three-step "How you get a price" strip from `design/pricing.html`.
 - Plan 12 remains the source of plan names, units and client-supplied facts. Until a plan is confirmed, its card says "Quote after a call"; it does not invent a price, inclusions, exclusions, GST treatment or "Most asked" label.
-- The production-safe paragraph used while plan details are unconfirmed (for example, "Scope is confirmed before we prepare your written quote.") remains a normal paragraph inside the card. It inherits the approved `.pc p` typography and spacing; do not add a smaller one-off font or margin rule. Unit and browser tests guard this against drift.
+- The production-safe paragraph used while plan details are unconfirmed (`PRICE_COPY.scopeNote` in `content/pricing.ts`: "Scope is confirmed before we prepare your written quote.") remains a normal paragraph inside the card. It inherits the approved `.pc p` typography and spacing; do not add a smaller one-off font or margin rule. Unit and browser tests guard this against drift.
 - Responsive visual parity is checked against the approved reference at 1440, 1024, 768, 640, 390 and 320 px. The browser test compares computed font size, weight, line-height and paragraph spacing; it does not compare the raw `font-family` serialization because Next.js appends its generated fallback family name. The 0.3% pixel-difference threshold is the final rendered-font and layout check and must not be raised to make a test pass.
 - A price is visible only when `canShowPrice(plan)` is true (confirmed, a price is supplied and GST treatment is supplied). Inclusions, exclusions and "Most asked" are visible only for confirmed plans. "Prices updated <month year>" appears only when at least one plan can show a price and `PRICES_UPDATED` has a date.
 - A plan quote link goes to `#contact` with `data-service`, `data-source="pricing"` and `data-message="Plan: <plan name>"`. "Something else?" uses `data-service="other"` and `data-source="pricing"`. No values go in the URL.
@@ -609,11 +612,11 @@ Values are before display rounding. Bill to units: ₹300 → 100, ₹1,000 → 
 
 | Service | Proposed plans | Unit | Client supplies `[CONFIRM]` |
 | --- | --- | --- | --- |
-| Solar | 1 kW system, 3 kW system, 5 kW and above | Per system | Price, panel and inverter brands, warranty, net-meter charges, subsidy handling |
-| Construction | Basic, Standard, Premium | Per sq ft | Rate, materials per level, exclusions |
-| Drawings | Floor plan · Plan and elevation · Full set | Per sq ft or sheet | Rate, revisions, delivery days |
-| Accounts | Setup · Monthly bookkeeping · Training | One-time or monthly | Rate, limits |
-| Websites | One page · Business site · Custom | Starting price | Rate, hosting, upkeep |
+| Solar | 1 kW system, 3 kW system, 5 kW and above | per system | Price, panel and inverter brands, warranty, net-meter charges, subsidy handling |
+| Construction | Basic structure, Standard turnkey, Premium villa | per sq ft | Rate, materials per level, exclusions |
+| Drawings | Floor plan · Full ready-to-build set | per floor, up to 1,000 sq ft | Rate, revisions, delivery days |
+| Accounts | Tally set-up and audit (one-time) · Monthly bookkeeping (per month) | one-time or per month | Rate, limits |
+| Websites | Business landing page · Full business site | starting price | Rate, hosting, upkeep |
 
 ```ts
 type Plan = { id: string; service: ServiceId; name: string;
@@ -1511,7 +1514,7 @@ Before a command exists, say so; never claim it passed. Tests that find nothing 
 | --- | --- |
 | Unit (Vitest) | Design files unchanged, `iso`, `contour`, `estimate` (11.6), pricing data, lead schema, popup rules |
 | End to end (Playwright) | Page styled and fitting at four widths; nested controls; links; repeated ids; tabs and sun; Pause and Play; click ring; footer hover only on letters; menu; calculator; form success and each failure with a mocked script; popup once; floating button scroll |
-| Comparison | Hero and footer against their designs; pricing calculator and Prices against `design/pricing.html` at 1440, 1024, 768, 640, 390 and 320 px (T19.2; 0.3% pixel-difference limit) |
+| Comparison | Hero, footer, services and contact against their designs (`npm run compare`, 0.3% limit at 1440, 1024, 390, 320 px). The pricing calculator and Prices are compared with `design/pricing.html` by `tests/e2e/pricing-design-parity.spec.ts` (run by `npm run e2e`, not by `npm run compare`) at 1440, 1024, 768, 640, 390 and 320 px, 0.3% limit, only for the regions that are the same on both pages; the rest is compared by words and attributes (CHECKS 8c) |
 | By hand | Real Android and iPhone, keyboard only, screen reader spot check, slow network, reduced motion, JavaScript off |
 
 **Before launch**
