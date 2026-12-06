@@ -18,7 +18,7 @@ export const SOLAR_NOTES = {
   freePower: 'If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.',
   larger: 'For larger systems, talk to us.',
   business: 'Business tariffs differ. We will work out your saving with you.',
-  subsidyFootnote: '* For eligible homes, installed by a registered vendor with Indian-made (DCR) panels.',
+  subsidyLine: 'Subsidy applies to eligible homes with a registered vendor.',
   estimateOnly: 'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
 } as const

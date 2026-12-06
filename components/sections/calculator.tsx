@@ -20,8 +20,20 @@ const RANGE = {
 } as const
 
 const TICKS = {
-  units: [['50', '50'], ['500', '500'], ['1,000', '1k'], ['1,500', '1.5k'], ['2,000', '2k']],
-  bill: [['₹200', '₹200'], ['₹5,000', '₹5k'], ['₹10,000', '₹10k'], ['₹15,000', '₹15k'], ['₹20,000', '₹20k']],
+  units: [
+    ['50', '50'],
+    ['500', '500'],
+    ['1,000', '1k'],
+    ['1,500', '1.5k'],
+    ['2,000', '2k'],
+  ],
+  bill: [
+    ['₹200', '₹200'],
+    ['₹5,000', '₹5k'],
+    ['₹10,000', '₹10k'],
+    ['₹15,000', '₹15k'],
+    ['₹20,000', '₹20k'],
+  ],
 } as const
 
 export const CalculatorSection: React.FC = () => {
@@ -85,12 +97,12 @@ export const CalculatorSection: React.FC = () => {
   const step = (d: number) => setCustomKw(clamp(kw + d, 1, 10))
   const slab = kw <= 1 ? 0 : kw <= 2 ? 1 : 2
   // Plan 11.5: each note shows on its own conditions, so more than one can show together.
-  const notes: string[] = []
-  if (!showSavings && !home) notes.push(NOTES.business)
-  if (home && u <= 200) notes.push(NOTES.freePower)
-  if (u > 1000) notes.push(NOTES.larger)
-  if (home && showSubsidy) {
-    notes.push(`${NOTES.subsidyFootnote}${solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''}`)
+  // The design shows one note for a home, the first that applies: free power, then larger systems, then the subsidy line.
+  let note: string | null = null
+  if (home) {
+    if (u <= 200) note = NOTES.freePower
+    else if (Math.ceil((u / solarConfig.unitsPerKwPerMonth) * 2) / 2 > 10) note = NOTES.larger
+    else if (showSubsidy) note = NOTES.subsidyLine
   }
 
   const goGov = () => {
@@ -126,21 +138,20 @@ export const CalculatorSection: React.FC = () => {
                   ))}
                 </div>
               </div>
-              {allowBillInput && (
-                <div className="sgw">
-                  <span className="sgc" aria-hidden="true">
-                    Enter as
-                  </span>
-                  <div className="seg" role="group" aria-label="Enter by">
-                    <button type="button" aria-pressed={by === 'units'} onClick={() => switchBy('units')}>
-                      Units
-                    </button>
-                    <button type="button" aria-pressed={by === 'bill'} onClick={() => switchBy('bill')}>
-                      Bill in ₹
-                    </button>
-                  </div>
+              <div className="sgw">
+                <span className="sgc" aria-hidden="true">
+                  Enter as
+                </span>
+                <div className="seg" role="group" aria-label="Enter by">
+                  <button type="button" aria-pressed={effectiveBy === 'units'} onClick={() => switchBy('units')}>
+                    Units
+                  </button>
+                  {/* A bill needs the home tariff: until Teja confirms it (solarConfig.tariffVerified), this stays off. */}
+                  <button type="button" aria-pressed={effectiveBy === 'bill'} disabled={!allowBillInput} onClick={() => switchBy('bill')}>
+                    Bill in ₹
+                  </button>
                 </div>
-              )}
+              </div>
             </div>
             <label className="lbl" htmlFor="units-input" id="ll">
               {effectiveBy === 'units' ? 'Monthly electricity used' : 'Monthly electricity bill'}
@@ -285,12 +296,8 @@ export const CalculatorSection: React.FC = () => {
               </div>
             </div>
           )}
-          {showSavings && (
-            <p className="sv">
-              {home
-                ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.`
-                : NOTES.business}
-            </p>
+          {(showSavings || !home) && (
+            <p className="sv">{home ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.` : NOTES.business}</p>
           )}
           {showSubsidy && home && res.subsidyAmount > 0 && (
             <div className="sb">
@@ -306,11 +313,7 @@ export const CalculatorSection: React.FC = () => {
               </svg>
             </a>
           )}
-          {notes.map((t) => (
-            <p className="mg" key={t}>
-              {t}
-            </p>
-          ))}
+          {note && <p className="mg">{note}</p>}
           <h4 className="how-sz-t">How we worked this out</h4>
           <ul className="how-sz">
             <li>

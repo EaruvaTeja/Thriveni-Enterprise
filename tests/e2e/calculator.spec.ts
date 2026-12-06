@@ -21,14 +21,15 @@ test('unverified tariff and subsidy: no savings, no subsidy, no bill input', asy
   await expect(page.getByText(/sq ft of roof/)).toBeVisible()
 })
 
-test('unverified: Business mode shows no bill input, no savings and no government panel either', async ({ page }) => {
+test('unverified: Business mode shows no savings and no government panel, and its bill option stays off', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
   await section.getByRole('button', { name: 'Business', exact: true }).click()
   await expect(section.locator('#gvh')).toHaveCount(0)
   await expect(section.locator('#gvb')).toHaveCount(0)
   await expect(section.locator('#sbr')).toHaveCount(0)
-  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toHaveCount(0)
+  // the switch is shown as in the design, with its bill option off until the tariff is confirmed
+  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toBeDisabled()
   await expect(section.getByText(/saves about|Energy charges now|subsidy/i)).toHaveCount(0)
   await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
 })

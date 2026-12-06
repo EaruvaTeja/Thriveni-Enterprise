@@ -42,7 +42,9 @@ describe('calculator with the tariff and the subsidy unverified (the shipped sta
     expect(html).toContain('Suggested system')
     expect(html).toContain('sq ft of roof')
     expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
-    expect(html).not.toContain('Bill in ₹')
+    // The switch is shown as in the design, but its bill option is off until the tariff is confirmed.
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Bill in ₹<\/button>/)
+    expect(html).toContain('>Units<')
     expect(html).not.toContain('id="gvh"')
     expect(html).not.toContain('Government support')
     expect(html).toContain('We will suggest a size for your roof.')
@@ -64,10 +66,24 @@ describe('calculator with both confirmed (made by mocking the content module)', 
     expect(html).toContain('We will suggest a size and show what it could save.')
   })
 
+  it("prints the design's exact figures for 300 units and 3 kW (the user's example)", async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('Energy charges now')
+    expect(html).toContain('about ₹1,790')
+    expect(html).toContain('With solar')
+    expect(html).toContain('about ₹0')
+    expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
+    expect(html).toContain('Central subsidy for eligible homes')
+    expect(html).toContain('up to ₹78,000')
+    expect(html).toContain('See government support')
+    expect(html).toContain('Subsidy applies to eligible homes with a registered vendor.')
+  })
+
   it('shows the tariff alone without the government panel, and the other way round', async () => {
     const tariffOnly = await render({ tariffVerified: true, subsidyVerified: false })
     expect(tariffOnly).toContain('Energy charges now')
     expect(tariffOnly).not.toContain('id="gvh"')
+    expect(tariffOnly).not.toContain('See government support')
     const subsidyOnly = await render({ tariffVerified: false, subsidyVerified: true })
     expect(subsidyOnly).not.toContain('Energy charges now')
     expect(subsidyOnly).toContain('id="gvh"')
