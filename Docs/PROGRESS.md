@@ -370,8 +370,10 @@ Owner's instruction (6 December 2026): match `design/pricing.html` exactly, end 
 - [x] **T24.2** Calculator: "Enter as: Units / Bill in ₹" is always shown; "Bill in ₹" is disabled until `tariffVerified` (and in Business mode). Business line "Business tariffs differ…" is always shown in the result, as in the design. The one home note follows the design's order: free power (up to 200 units), larger systems (above 1,000 units), then the subsidy line "Subsidy applies to eligible homes with a registered vendor." (only when `subsidyVerified`).
 - [x] **T24.3** Tests: the old "hidden until confirmed" assertions are rewritten to the new contract (`pricing-section`, `pricing-format`, `pricing`, `pricing-content-parity`, `pricing.spec`, `calculator.spec`, `calculator-gates`). `calculator-gates` has a new ON-state test with the user's example: 300 units, 3 kW gives "about ₹1,790", "about ₹0", "That saves about ₹1,790 a month, or ₹21,480 a year.", "up to ₹78,000".
 - [x] **T24.4** `tests/e2e/pricing-design-parity.spec.ts`: every plan card is now compared as a whole picture (no skipped cards), and the card facts (points, "Most asked", highlight) are compared word for word with the design.
-- Proof: see the proof line below once the run finishes.
-- Not checked: the savings lines, the government panel and the subsidy line with the flags on, as pictures; they are proved by text in `calculator-gates.test.ts` only (the flags stay off in the code). Real phone, Safari, screen reader.
+- [x] **T24.5** Bill in ₹ is clickable for a home (`f6bf61c`); Business keeps it disabled (deviation 8).
+- [x] **T24.6** The Home / Business and Units / Bill row is compared with the design as a picture (`c90ff6f`).
+- [x] **T24.7** Flags on after Teja's answer (6 December 2026): `tariffVerified` and `subsidyVerified` are `true`. The savings lines, the subsidy row, "See government support" and the government panel show. Lead line follows savings. The subsidy amount is one text string, which fixed a 0.32% sub-pixel difference at 640 px (the amount was split into two text nodes). Server render shows the subsidy panel; the browser hides it after 31 March 2027. Calculator pictures (savings, subsidy row, government panel, lead, note, small print, saves line, all gated parts) are compared with the design at 1440, 1024, 768, 640, 390 and 320 px.
+- Not checked: real phone, Safari, screen reader. The FAQ subsidy answer stays hidden (its answers are unconfirmed).
 
 ### T21 Final footer (5 December 2026)
 

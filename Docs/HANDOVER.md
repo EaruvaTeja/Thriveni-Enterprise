@@ -12,9 +12,9 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | --- | --- |
 | Last updated | 6 December 2026, by Claude (T24: pricing section end to end, branch `task/T24-pricing-end-to-end`) |
 | Current sub-task | T24: pricing section end to end against `design/pricing.html`, on `Final-production` `fccac08`. |
-| Next action | Teja checks the preview and decides the tariff and subsidy facts (decision 1). Then the About section. |
+| Next action | Teja checks the preview on phone and desktop. Then the About section. |
 | Task branch | `task/T24-pricing-end-to-end` |
-| Blocked by | Decision 1: the savings lines, bill input and government panel stay hidden until Teja checks the TGSPDCL tariff and MNRE subsidy sources and switches the flags on. Real-phone, Safari and screen-reader checks. |
+| Blocked by | Nothing in code. Real-phone, Safari and screen-reader checks. Teja keeps the TGSPDCL tariff and MNRE subsidy sources on file (flags on since 6 December 2026). |
 
 ---
 
