@@ -631,7 +631,7 @@ These tests already exist in the repo. Do not loosen them.
 | `tests/unit/design.test.ts` | The six files in `design/` are unchanged |
 | `tests/unit/final-content.test.ts` | Services, prices, about and calculator wording: every service has four notes, pairs only with real services, no price or number typed into unconfirmed text, the subsidy footnote names the registered-vendor and DCR condition |
 | `tests/unit/hero-style.test.ts` | Every CSS rule and declaration of `design/hero.html` exists in the built hero styles with the same values (button and brand timings, `touch-action`, media rules). Intended differences are listed inside the test |
-| `tests/e2e/hero-design-parity.spec.ts` | The design file and the built hero get the same actions (tabs, layer hover, sun, Pause/Play, step hover, phone menu) and end in the same state; every part of the hero sits within 1 px of the design at 1440, 1024, 390 and 320 px |
+| `tests/e2e/hero-design-parity.spec.ts` | The design file and the built hero get the same actions (tabs, layer hover, sun, Pause/Play, step hover, phone menu); the press ripple matches origin, size and timing; the click-ring is compared by SHA-256 hashes of its rendered pixel crop on each of the 25 animation frames at 1440, 390 and 320 px (including a second press/restart case); the overall backing-store height may differ by at most one device pixel because of fractional mobile CSS sizing; every part sits within 1 px of the design at 1440, 1024, 390 and 320 px |
 | `tests/e2e/final-designs.spec.ts` | No sideways scroll at 1440, 1024, 390 and 320 px. Floating Contact and WhatsApp stay on screen, Contact saves source `floating`. Footer "Contact us" and Privacy Policy links. Phone service dropdown and price topic dropdown (keyboard). About band links |
 | `tests/e2e/services.spec.ts`, `calculator.spec.ts`, `pricing.spec.ts`, `about.spec.ts`, `faq.spec.ts`, `lead-form.spec.ts`, `work.spec.ts` | Rewritten for the new markup. The gating rules did not change |
 | `tests/visual/hero.spec.ts`, `footer.spec.ts` | Built hero and footer against the new design files, limit 0.3% |
@@ -642,7 +642,7 @@ Services (T18), same method as the hero:
 | --- | --- |
 | `tests/unit/services-style.test.ts` | Every CSS declaration of `design/services.html` is in `components/v4/te4.css` with the same value; `h3` is bold |
 | `tests/e2e/services-design-parity.spec.ts` | Design and built page get the same clicks and keys; the open service, roles, words, buttons and the place of 20 kinds of part match within 1 px at 1440, 1024, 390, 320 |
-| `tests/visual/services.spec.ts` | "Start from what you want" and "What we do" against the design, Solar open and Websites open, limit 0.3%. The built section is moved to the same fraction of a pixel as the design's, because it sits under the hero |
+| `tests/visual/services.spec.ts` | "Start from what you want" and "What we do" against the design with each of the five services open at 1440, 1024, 390 and 320 px, limit 0.3%. The built section is moved to the same fraction of a pixel as the design's, because it sits under the hero |
 | `tests/e2e/services.spec.ts` | Start lines, tabs, phone list, See prices, calculator link, About cards open their service, "Pairs well with" |
 
 Contact (T20), same method:
@@ -728,5 +728,6 @@ Later, add one line directly below `- run: npm run e2e`, with the same indentati
 
 - in T3.3.1: `- run: npx playwright test tests/visual/hero.spec.ts`
 - in T4.1.3, below that: `- run: npx playwright test tests/visual/footer.spec.ts`
+- In the final Hero + Services audit: `- run: npx playwright test tests/visual/services.spec.ts`
 
 From T3.3.1 the comparison pictures can be downloaded from the finished check on GitHub (artifact `proof`). Before that there is no artifact; that is normal.

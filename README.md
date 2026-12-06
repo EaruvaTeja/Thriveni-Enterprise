@@ -37,7 +37,7 @@ npm run test         # unit tests (vitest)
 npm run build
 npm run e2e          # browser tests (Playwright). Builds and serves the site itself
 npm run shots        # screenshots into proof/ (never committed)
-npm run compare      # hero and footer against design/*.html, limit 0.3%
+npm run compare      # hero, services and footer against design/*.html, limit 0.3%
 ```
 
 Keys and addresses are set as variables in Netlify. Never write them in a file. See `Docs/DEVELOPER.md`.

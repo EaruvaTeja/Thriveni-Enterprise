@@ -310,7 +310,7 @@ Animate `transform` and `opacity` (progress line width is the exception). With r
 | F4 | Footer | Remove `min-height: 100svh` |
 | F5 | Hero drawing labels | Add a background halo so "Solar" stays readable over the website window. Exact CSS below |
 | F6 | Hero at ≤ 360 px | Smaller headline, call text and button padding so the full phone number shows. Exact CSS below |
-| F7 | Click ring | Drive it by time (about 420 ms to radius 200) so it runs at the same speed on 60 and 120 Hz screens |
+| F7 | Click ring | Match the approved HTML's 25 requestAnimationFrame increments exactly, including the immediate first increment on pointerdown; keep the responsive radius in section 9.5 |
 | F8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount |
 | F9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer |
 | F10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date |
@@ -435,8 +435,11 @@ Contour lines and height labels generated from the `HILLS` list in the design (`
 | Setting | Value |
 | --- | --- |
 | Character | `+`, snapped to a 7 × 12 px grid, drawn twice 0.5 px apart |
-| Colour | Ink `#0F1D18`, opacity `1 − (r/200)^2.4` |
-| Size | Radius 0 to 200 px; `max(10, r·0.5)` characters |
+| Font | The site's mono stack (`--mono`), resolved to the actual loaded font before drawing to canvas |
+| Colour | Ink `#0F1D18`, opacity `1 − (r/maxRadius)^2.4` |
+| Radius | 0 to `clamp(round(canvasWidth × 0.13), 84, 130)` CSS px; add `maxRadius / 25` per animation-frame step, with the first step drawn synchronously on pointerdown |
+| Frames | Exactly 25 increments per press; intentionally follows the approved HTML's refresh-rate-dependent timing |
+| Count | `max(10, round(radius × 0.5))` characters |
 | Trigger | Pointer press anywhere except links, buttons and drawing layers |
 | Off | Reduced motion |
 
@@ -463,20 +466,16 @@ Along the bottom of the hero; a green line moves to the next step every 2600 ms;
 
 ## 10. Services
 
-**Heading:** "What we do". **Line:** "Five services from one team. Pick the one you need."
+**Design authority:** the T16 final in `design/services.html` replaces the earlier service-drawing layout described in old notes. This final Services design has no hero house drawing, sticky drawing panel or per-row illustrations. Do not add them back.
 
-```
-Desktop                                          Phone
-┌ What we do ─────────── line ┐                  What we do
-│ Solar                        │   ┌─────────┐   [drawing]
-│ one line · 4 items           │   │ drawing │   Solar
-│ See prices   Ask about this  │   │ of the  │   one line, items
-├──────────────────────────────┤   │ active  │   See prices · Ask
-│ Construction …               │   │ service │   ─────────
-├──────────────────────────────┤   └─ sticky ┘   [drawing]
-```
+**Sections and exact copy**
 
-| Service | Line | Includes `[CONFIRM each]` |
+- `#start`: **Start from what you want** — “Pick the line that sounds like you. We will show what is inside.”
+- `#services`: **What we do** — “Five services from one team. Pick one to see what is inside.”
+
+The first section has five problem-led buttons and a sixth “Something else?” quote link. Each of the five buttons opens the matching service in the second section.
+
+| Service | Line | Included items |
 | --- | --- | --- |
 | Solar | Rooftop solar designed around your roof. | Rooftop systems · Net metering · Installation · Maintenance |
 | Construction | Homes and buildings, floor by floor. | House construction · Villas · Structural work · Turnkey projects |
@@ -484,13 +483,28 @@ Desktop                                          Phone
 | Accounts | Tally accounting, kept in order. | GST filing · Bookkeeping · Payroll · Accounting support |
 | Websites | Fast websites that turn visits into enquiries. | Business sites · Corporate sites · Landing pages · SEO |
 
-- Left: ruled rows. Right (desktop): a sticky large drawing of the single active layer from `lib/iso.ts`, with leader-line labels naming its included items. The row in the middle of the screen is active; hover or focus overrides. The drawing changes with a 700 ms layer move.
-- Phone: every row shows its own small drawing; nothing is hidden in accordions.
-- "See prices" opens the matching pricing tab. "Ask about this" goes to the form with the service selected. Solar also has "Estimate your savings" → `#calculator`.
-- Each row has an id `service-<id>`. IDs used everywhere: `solar`, `construction`, `drawings`, `accounts`, `websites`, plus `other` in the form.
-- Order may change if the client names a lead service. `[CONFIRM]`
+**Layout and behaviour**
 
-**Rule:** one data file drives rows, drawings, form options and pricing tabs. Later tasks reuse it.
+- Wide screens (above 900 px): a vertical service tab rail on the left and one detail card on the right.
+- Screens up to and including 900 px: the service rail becomes a full-width list. The selected detail card is placed directly below its own row; the selected row expands and the detail title and lead are hidden inside the expanded card, as in the design.
+- Solar is selected initially. Selecting another row changes the one detail panel; it does not add a URL hash.
+- Each detail panel shows the service line, four included-item notes, “Good for”, “Pairs well with”, the three-step flow and its actions.
+- On wide screens, Arrow Up/Down and Left/Right move between tabs and wrap. Only the selected tab is in the tab sequence. On narrow screens, all rows remain individually tabbable and arrow keys do not change the selected row.
+- “Start from what you want” and “Pairs well with” open their matching service. About cards with `a[data-go]` also open their matching service.
+- “Ask about this” opens the enquiry form with the selected service and source `services`; “See prices” selects the matching pricing tab; Solar also links to `#calculator`.
+- Service names, lines, included-item notes, fit, start prompts, flow and action labels live in `content/services.ts`. The hero tabs and descriptions also read the shared `SERVICES` list.
+
+**Hooks and IDs**
+
+- Sections: `#start`, `#services`; service container: `#wwd`; tab/list: `#rail`; detail panel: `#dp`.
+- Each service row has id `t-<service-id>` and `data-k="<service-id>"`; the form also accepts `other`.
+- Keep the service IDs stable: `solar`, `construction`, `drawings`, `accounts`, `websites`.
+
+**Acceptance**
+
+- At 1440, 1024, 390 and 320 px, compare the built section with `design/services.html`; no part may drift by more than 1 px in the layout parity test.
+- Compare both Services sections in every service's open state at all four widths; visual difference must remain at or below 0.3%.
+- Compare click, keyboard, role, content, pairing and placement behaviour with the design; keep the About-card integration and quote/pricing/calculator actions covered by end-to-end tests.
 
 ---
 
