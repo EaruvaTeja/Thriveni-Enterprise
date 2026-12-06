@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 5 December 2026, by ChatGPT through the authenticated GitHub API |
-| Current sub-task | T19.2: finish the exact `design/pricing.html` parity check for the combined Solar calculator and Prices section, with production-safe content intact. |
-| Next action | Verify the single-commit PR #38 head with GitHub Actions and its six-width screenshots; inspect the Netlify preview. Keep PR #38 open and unmerged until Teja decides. |
+| Last updated | 6 December 2026, by Claude (T19.3) |
+| Current sub-task | T19.3: Pricing and calculator, work order from Teja, waiting for Teja's preview check and merge. |
+| Next action | Teja merges PR #39 (hero and services) first, then PR #38 (`Pricing-Section-Final`, already merged with `Final-production` `08ce526`). Then About, then footer. |
 | Task branch | `Pricing-Section-Final` |
-| Blocked by | Local npm/browser checks are unavailable in this sandbox; use the latest exact-head GitHub Actions results and proof screenshots. Physical Android/iPhone, Safari and screen-reader checks remain for Teja. |
+| Blocked by | Decision 1: only Teja can switch `tariffVerified` / `subsidyVerified` on after checking the tariff and subsidy sources himself. Real-phone, Safari and screen-reader checks. |
 
 ---
 
@@ -57,6 +57,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 6 December 2026: T19.3 pricing freeze
+
+- On `Pricing-Section-Final` (PR #38) only. Plan names, units and counts are the design's; the design's grid is back (T19.1 "no orphan card" reversed on Teja's instruction); flags `tariffVerified` / `subsidyVerified` are `false` again and `subsidyCheckedOn` is empty; Business mode keeps the safe behaviour (approved deviation); comparison rebuilt honestly (CHECKS 8c); footer compare given the sub-pixel top fix.
+- Merged `Final-production` `08ce526`; docs conflicts in HANDOVER and CHECKS kept both sides.
+- Merge order: PR #39 first (it adds a T23 log entry, a T23 approvals row and PROGRESS/HANDOVER "Now" text), then this branch. Expect conflicts in HANDOVER "Now" and log, PROGRESS (T23 vs T19.3 blocks, Approvals) and CHECKS; keep both sides, and write the "Now" table for whichever is merged last.
+- Decision for Teja: switch the tariff/subsidy flags on? Recommendation: no, not until he has checked the TGSPDCL tariff and the MNRE subsidy sources himself.
 
 ### 5 December 2026: T19.2 — correct the computed-style regression assertion
 

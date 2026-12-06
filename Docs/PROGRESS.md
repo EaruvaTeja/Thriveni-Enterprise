@@ -397,6 +397,19 @@ Branch `pricing-final` (from `Final-production` at `38bdbe7`, then merged with t
   - The raw font-family string comparison is removed; the measured metrics and six strict pixel comparisons remain. The branch is now a single commit directly on `Final-production`; the full original 19-file PR diff is preserved. A fresh Actions run on this exact single-commit head is required before T19.2 can be marked complete. Do not merge until that run is green and Teja has reviewed the preview.
   - Not checked: physical Android/iPhone, Safari and screen-reader testing; Teja's visual approval.
 
+### T19.3 Pricing freeze work (6 December 2026)
+
+Work order from Teja, on the existing branch `Pricing-Section-Final` (PR #38). Normal commits on top of `8dc7a37`; no new branch, no force push. This entry **replaces** the T19.2 claims above where they differ: the flags are `false` again, the "no orphan card" rule is reversed, and the comparison is rebuilt. T19.2 stays unticked until Teja approves.
+
+- [x] **T19.3.1** Plan names, units and card counts are the design's (solar 3 + Something else?, construction 3, drawings 2, accounts 2, websites 2); the design's `auto-fit, minmax(250px, 1fr)` grid is back; `PRICE_COPY.scopeNote` holds the scope sentence; the calculator and its dashed divider appear together. **Reversal, on Teja's instruction (6 December 2026): the T19.1 "no orphan card" rule is removed.** Real column counts, measured against the design at 1440, 1024, 768, 640, 390, 320: 4 (solar/construction/accounts/websites rows as the design), 3 at 1024, 2 at 768 and 640, 1 at 390 and 320; identical to the design at every width.
+- [x] **T19.3.2** `tariffVerified` and `subsidyVerified` are `false`, `subsidyCheckedOn` is empty, the government panel wording is the design's again. Only Teja can switch them on (see HANDOVER, decision 1). New `tests/unit/calculator-gates.test.ts` (flags off hides savings, bill input and subsidy; flags on, with the content module mocked, shows them; the shipped settings are `false`). Business mode keeps the safe behaviour (no Bill-in-₹ toggle, so a business roof never gets a home-tariff estimate): approved deviation. Same as the design now: quote message "Solar estimate: 3.0 kW for about 300 units a month.", result line is one text node, size buttons are not disabled at the ends.
+- [x] **T19.3.3** Tests rewritten: the old test copied markup and injected CSS into the design page (removed). `pricing-style.test.ts` covers the whole design file including the calculator selectors; new `pricing-content-parity.test.ts` checks every service against the design's own tables, with a written allow-list; `pricing-design-parity.spec.ts` rebuilt (facts, grid, pictures of the regions that are the same, calculator actions and pictures, phone picker). Rewritten because they encoded wrong data: `pricing.spec.ts`, `pricing-final.spec.ts`, `pricing.test.ts`, `pricing-section.test.ts`, `pricing-format.test.ts`, `calculator.spec.ts`, and the quote prefill in `lead-form.spec.ts`.
+- [x] **T19.3.4** PLAN and CHECKS (section 8c: both new checks, 11 approved deviations) describe what the code does.
+- [x] **T19.3.5** `tests/visual/footer.spec.ts`: the built footer is given the design's sub-pixel top, like services and contact. Before this the footer comparison failed at 1024, 390 and 320 (10.07%, 8.94%, 8.61%) because the longer page rounded the footer one pixel taller. Footer code and the 0.3% limit are unchanged.
+- Proof (head of this branch after merging `Final-production` `08ce526`): `npm run lint` 0 errors (6 warnings, all older); `npm run typecheck` clean; `npm run test` 25 files, 190 passed; `npm run build` compiled; `npm run e2e` 218 passed; `npm run compare` 24 passed; `visual/services` 8 passed; `hero-design-parity` 15 passed; `pricing-design-parity` 23 passed. Pricing region pictures: 0.00% at every width (114 pictures); calculator pictures: 0.00% at 1440, 640, 390 and 320, 0.12% at 1024, 0.05% at 768 (limit 0.3%).
+- Break checks: old plan names fail the content-parity test; switching `tariffVerified` on fails the shipped-settings test; both restored.
+- Not checked: a real phone (Android/iPhone), Safari, a screen reader, a slow network; Teja's visual approval; Teja's check of the tariff and subsidy sources.
+
 ## Chosen AI model (T0.1.5)
 
 | | |
@@ -443,6 +456,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | Built footer (T4.1.4) | Teja | 29 November 2026 (chat: "approved", with the known footer compare gap) |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
+| Pricing and calculator frozen (T19.3) | Teja | **waiting**: not given yet |
 | Launch | Teja and client | |
 
 ---
