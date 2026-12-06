@@ -7,7 +7,7 @@ import { extrasVisible, formatInr, gstNote } from '../../lib/pricing'
 
 const plan = (over: Partial<Plan> = {}): Plan => ({
   id: 'x', service: 'solar', name: 'x', price: 1000, prefix: 'from',
-  unit: 'Per system', includes: ['a'], gst: 'included', confirmed: true, ...over,
+  unit: 'per system', includes: ['a'], gst: 'included', confirmed: true, ...over,
 })
 
 describe('formatInr (Indian digit grouping)', () => {

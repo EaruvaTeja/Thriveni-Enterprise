@@ -17,34 +17,44 @@ export type Plan = {
 // Shown as "Prices updated <month year>" only with a confirmed sheet. Set by Teja when prices are confirmed.
 export const PRICES_UPDATED: string | null = null
 
-// Plan 12. The names and units are the proposed ones. Nothing is confirmed yet, so no price,
-// inclusion, exclusion or "popular" label is written here. The client supplies those (plan 12 table).
+// Plan 12. The plan names and units are the ones in design/pricing.html (its PL and U tables), word for word.
+// Nothing is confirmed yet, so no price, inclusion, exclusion or "popular" label is written here. The design's
+// sample figures, lists and "Most asked" tags are not facts and are not copied (plan 12, locked rule: never invent).
+// The ids stay as they were so saved links keep working; a plan the design does not have was removed.
+const plan = (id: string, service: ServiceId, name: string, unit: string): Plan => ({
+  id,
+  service,
+  name,
+  price: null,
+  prefix: 'from',
+  unit,
+  includes: [],
+  gst: null,
+  confirmed: false,
+})
+
 export const PRICING_PLANS: Plan[] = [
   // Solar
-  { id: 'solar-1kw', service: 'solar', name: '1 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-2kw', service: 'solar', name: '2 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-3kw', service: 'solar', name: '3 kW', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
-  { id: 'solar-5kw', service: 'solar', name: '5 kW or more', price: null, prefix: 'from', unit: 'Per system', includes: [], gst: null, confirmed: false },
+  plan('solar-1kw', 'solar', '1 kW system', 'per system'),
+  plan('solar-3kw', 'solar', '3 kW system', 'per system'),
+  plan('solar-5kw', 'solar', '5 kW and above', 'per system'),
 
   // Construction
-  { id: 'cons-basic', service: 'construction', name: 'Basic', price: null, prefix: 'from', unit: 'Per sq ft', includes: [], gst: null, confirmed: false },
-  { id: 'cons-standard', service: 'construction', name: 'Standard', price: null, prefix: 'from', unit: 'Per sq ft', includes: [], gst: null, confirmed: false },
-  { id: 'cons-premium', service: 'construction', name: 'Premium', price: null, prefix: 'from', unit: 'Per sq ft', includes: [], gst: null, confirmed: false },
+  plan('cons-basic', 'construction', 'Basic structure', 'per sq ft'),
+  plan('cons-standard', 'construction', 'Standard turnkey', 'per sq ft'),
+  plan('cons-premium', 'construction', 'Premium villa', 'per sq ft'),
 
-  // Drawings
-  { id: 'draw-floor', service: 'drawings', name: 'Floor plan', price: null, prefix: 'from', unit: 'Per sq ft or sheet', includes: [], gst: null, confirmed: false },
-  { id: 'draw-elevation', service: 'drawings', name: 'Plan and elevation', price: null, prefix: 'from', unit: 'Per sq ft or sheet', includes: [], gst: null, confirmed: false },
-  { id: 'draw-full', service: 'drawings', name: 'Full set', price: null, prefix: 'from', unit: 'Per sq ft or sheet', includes: [], gst: null, confirmed: false },
+  // Drawings (two plans in the design)
+  plan('draw-floor', 'drawings', 'Floor plan', 'per floor, up to 1,000 sq ft'),
+  plan('draw-full', 'drawings', 'Full ready-to-build set', 'per floor, up to 1,000 sq ft'),
 
-  // Accounts
-  { id: 'acc-setup', service: 'accounts', name: 'Setup', price: null, prefix: 'from', unit: 'One-time', includes: [], gst: null, confirmed: false },
-  { id: 'acc-monthly', service: 'accounts', name: 'Monthly bookkeeping', price: null, prefix: 'from', unit: 'Monthly', includes: [], gst: null, confirmed: false },
-  { id: 'acc-training', service: 'accounts', name: 'Training', price: null, prefix: 'from', unit: 'One-time', includes: [], gst: null, confirmed: false },
+  // Accounts (two plans in the design)
+  plan('acc-setup', 'accounts', 'Tally set-up and audit', 'one-time'),
+  plan('acc-monthly', 'accounts', 'Monthly bookkeeping', 'per month'),
 
-  // Websites
-  { id: 'web-one-page', service: 'websites', name: 'One page', price: null, prefix: 'from', unit: 'Starting price', includes: [], gst: null, confirmed: false },
-  { id: 'web-business', service: 'websites', name: 'Business site', price: null, prefix: 'from', unit: 'Starting price', includes: [], gst: null, confirmed: false },
-  { id: 'web-custom', service: 'websites', name: 'Custom', price: null, prefix: 'from', unit: 'Starting price', includes: [], gst: null, confirmed: false },
+  // Websites (two plans in the design)
+  plan('web-one-page', 'websites', 'Business landing page', 'starting price'),
+  plan('web-business', 'websites', 'Full business site', 'starting price'),
 ]
 
 // ---- T11: wording of the finalised Prices section (design/pricing.html) ----
@@ -52,6 +62,8 @@ export const PRICE_COPY = {
   title: 'Prices',
   lead: 'Clear starting points. Your written quote follows a call or site visit.',
   quoteAfterCall: 'Quote after a call',
+  // Shown on a plan card until its inclusions are confirmed (the design's lists are sample text, so they are not shown).
+  scopeNote: 'Scope is confirmed before we prepare your written quote.',
   popularTag: 'Most asked',
   from: 'From',
   gstIncluded: 'GST included',

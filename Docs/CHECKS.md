@@ -654,6 +654,36 @@ Contact (T20), same method:
 | `tests/visual/contact.spec.ts` | The contact section against the design, empty and with all errors, limit 0.3% |
 | `tests/helpers/contact.ts` | Fake Turnstile and fake `/api/lead` for the tests above; reads the same facts from both pages |
 
+## 8c. Pricing: solar calculator and Prices (T19.2), same method, with approved deviations
+
+| File | What it proves |
+| --- | --- |
+| `tests/unit/pricing-style.test.ts` | Every CSS declaration and media rule of the **whole** `design/pricing.html` (calculator half and Prices half, nothing filtered by selector) is in `components/v4/te4.css` with the same value. Only the page-level base rules (`:root`, `html`, `body`, reduced motion) come from `app/globals.css` instead |
+| `tests/unit/pricing-content-parity.test.ts` | Reads the design's `PL` and `U` tables from the file and compares plan names, units and card counts per service with `content/pricing.ts`; any difference not in its (empty) allow-list fails. Also: every plan unconfirmed, no copied price, GST, list or "Most asked", stable ids |
+| `tests/unit/calculator-gates.test.ts` | The shipped flags are `false` with no checked-on date. The calculator renders without savings, bill input or government panel in that state, and with them (design wording) when the content module is **mocked** to confirmed. The flags in `content/solar.ts` are never changed by a test |
+| `tests/e2e/calculator.spec.ts` | The unconfirmed-state guard (no savings, no subsidy, no bill input, also in Business mode) against the real page |
+| `tests/e2e/pricing-design-parity.spec.ts` | `design/pricing.html` is loaded exactly as it is on disk (no markup copied into it, no CSS added to it). Same words, units, card counts, quote data and copy for every service; the same grid columns, left edges and widths at 1440, 1024, 768, 640, 390 and 320 px; the same calculator actions; pictures of the regions that are the same, limit **0.3%**; the phone picker. Runs under `npm run e2e` |
+
+Only built-page parts are hidden for the pictures (`[data-added]`, `[data-sticky]`, `.fc`) and each region's top edge is moved by under one pixel so both pages paint on the same pixel grid, as in `tests/visual/compare.ts`. The 0.3% limit is not raised anywhere.
+
+**Approved deviations (pricing).** Each exists because the site shows nothing the client has not confirmed (plan 11.3, plan 12 locked rule), or for a reason given. Teja approves this list when he merges.
+
+| # | Design has | Built page has | Why | How it is checked instead of by picture |
+| --- | --- | --- | --- | --- |
+| 1 | Sample inclusions and exclusions in every plan card | No list | Never invent content; nothing confirmed (plan 12) | The plan card **head** (name, price line, unit) is a picture; built has no `ul`, no `.tag` (`pricing-design-parity` "hides what is unconfirmed", `pricing.spec`) |
+| 2 | A "Most asked" tag, highlighted card and primary button on one plan per service | None | Only if the client names a popular plan | A design plan marked "Most asked" is skipped for the picture (printed in the test log); built has no `.pop` |
+| 3 | Sample prices and the "Show sample prices" switch | "Quote after a call", switch not shipped | Plan 12 | Rupee sign never printed (`pricing-final.spec`) |
+| 4 | Nothing between the unit and the button | One line, `PRICE_COPY.scopeNote` ("Scope is confirmed before we prepare your written quote."), in the normal card paragraph style | Explains why there is no list yet | Counted per card in `pricing-design-parity`; style guarded in `pricing-style.test.ts` |
+| 5 | Plan cards as tall as their lists | Shorter cards | Follows from 1 | Plan cards in a row are compared by columns, left edge and width, not by height or picture |
+| 6 | "Enter as: Units / Bill in ₹" switch, the savings lines, the subsidy row, "See government support" and the Government support panels | Hidden | Plan 11.3: `tariffVerified` and `subsidyVerified` are `false` until **Teja** switches them on. The panel wording in `content/solar.ts` is the design's, word for word, for the day they are on | `calculator-gates.test.ts` renders both states; `calculator.spec.ts` guards the real page |
+| 7 | Lead line "…and show what it could save." | "Tell us how much power you use. We will suggest a size for your roof." while savings are hidden and in Business mode | The design's line promises savings the page does not show | Not compared; asserted in `calculator-gates.test.ts` |
+| 8 | In Business mode the "Bill in ₹" switch stays | Hidden in Business mode, **even when the flags are on** | The design turns a bill into units with the home tariff table; for a business roof that sizes the system from a home tariff. Safe behaviour kept (B8) | Not compared in Business mode |
+| 9 | Calculator heading is an `h1` | `h2` | The hero owns the page's one `h1` | `pricing-design-parity` compares the words |
+| 10 | `section#calculator` and `section#pricing` as two sections | `div#calculator` inside the one `section#pricing` (with a divider that is drawn only when the calculator is) | Navigation has one Pricing entry (`components/hero/hero-header.tsx` no longer watches `#calculator`) | `calculator.spec.ts` structure test; the pricing area is found by one selector on both pages |
+| 11 | Plain browser padding on the number box and the size steppers | Written out in `te4.css` (`padding: 1px 2px` and `1px 6px`) | Tailwind's reset removes the browser default the design relies on | `pricing-style` and the pictures |
+
+Reversal recorded on Teja's instruction (5 December 2026): the earlier T19.1 rule that forced four or two plan columns to avoid a card alone on a row is removed. The grid is the design's `repeat(auto-fit, minmax(250px, 1fr))`.
+
 Hero compare note (T16): the final hero design has its own Contact and WhatsApp pill. `tests/visual/hero.spec.ts` hides the built pill (`data-added`) and now also hides the design's `.fc`, one line, approved with the new hero. With the pill visible on both sides the hero matched the design at 0.00%, 0.00%, 0.00% and 0.11%; the pill itself is checked by `tests/e2e/final-designs.spec.ts`.
 
 Footer compare note: `.foot` has `will-change: transform` and the floating pill has `data-added`, so the compare ignores it.

@@ -6,7 +6,8 @@ import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/s
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
 // Plan 11.3: savings, the bill input and the government panel stay hidden until the client confirms the tariff
-// and the subsidy (content/solar.ts). Size, roof space and panels never depend on them.
+// and the subsidy (content/solar.ts). Size, roof space and panels never depend on them. Business mode never uses
+// the home tariff (no bill input, no savings), even when the flags are on: see the approved deviations in CHECKS.
 
 const noSubscribe = () => () => {}
 const IN = (n: number) => Math.round(n).toLocaleString('en-IN')
@@ -45,7 +46,8 @@ export const CalculatorSection: React.FC = () => {
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
-  const effectiveBy = showSavings ? by : 'units'
+  const allowBillInput = showSavings && home
+  const effectiveBy = allowBillInput ? by : 'units'
   const u = effectiveBy === 'units' ? units : unitsFromBill(bill)
   const sKw = suggestedKw(u)
   const kw = customKw ?? sKw
@@ -97,12 +99,12 @@ export const CalculatorSection: React.FC = () => {
   }
 
   return (
-    <section id="calculator">
+    <div id="calculator" className="pricing-subsection calculator-subsection">
       <div className="hd">
         <div>
           <h2>How much solar does your roof need?</h2>
           <p className="lead">
-            {showSavings
+            {showSavings && home
               ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
               : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
@@ -124,7 +126,7 @@ export const CalculatorSection: React.FC = () => {
                   ))}
                 </div>
               </div>
-              {showSavings && (
+              {allowBillInput && (
                 <div className="sgw">
                   <span className="sgc" aria-hidden="true">
                     Enter as
@@ -194,18 +196,17 @@ export const CalculatorSection: React.FC = () => {
             <div className="step">
               <span>System size</span>
               <div>
-                <button type="button" aria-label="Smaller system" disabled={kw <= 1} onClick={() => step(-0.5)}>
+                <button type="button" aria-label="Smaller system" onClick={() => step(-0.5)}>
                   &minus;
                 </button>
-                <span className="kwv" aria-live="polite">
+                <output className="kwv" aria-live="polite">
                   {kw.toFixed(1)} kW
-                </span>
-                <button type="button" aria-label="Larger system" disabled={kw >= 10} onClick={() => step(0.5)}>
+                </output>
+                <button type="button" aria-label="Larger system" onClick={() => step(0.5)}>
                   +
                 </button>
               </div>
             </div>
-            <p className="sugg">Suggested size: {sKw} kW</p>
             {customKw !== null && (
               <button className="rst" type="button" onClick={() => setCustomKw(null)}>
                 Back to our suggestion
@@ -266,9 +267,7 @@ export const CalculatorSection: React.FC = () => {
             <span className="kw">{kw.toFixed(1)}</span>
             <span className="ku">kW</span>
           </div>
-          <p className="sg">
-            about {panels} panels and {IN(res.roofArea)} sq ft of roof
-          </p>
+          <p className="sg">{`about ${panels} panels and ${IN(res.roofArea)} sq ft of roof`}</p>
           <div className="tiles" aria-hidden="true">
             {Array.from({ length: PANEL_TILES }, (_, i) => (
               <i key={i} className={i < panels ? 'pn on' : 'pn'} />
@@ -334,13 +333,13 @@ export const CalculatorSection: React.FC = () => {
             data-quote
             data-service="solar"
             data-source="calculator"
-            data-message={`Calculator: ${u} units a month, ${kw} kW.`}
+            data-message={`Solar estimate: ${kw.toFixed(1)} kW for about ${IN(u)} units a month.`}
           >
             Get an exact quote
           </a>
           <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

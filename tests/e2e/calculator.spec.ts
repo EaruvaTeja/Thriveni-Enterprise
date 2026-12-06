@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
 
 // Plan 11.3: with the tariff and the subsidy not yet verified, the calculator shows no savings,
-// no subsidy and no bill input. These tests run against the settings as they are in content/solar.ts.
+// no subsidy and no bill input. These tests run against the settings as they are in content/solar.ts
+// (both flags false: Teja alone switches them on, see Docs/PROGRESS.md T19.2).
+// The ON state is proved without changing the flags: tests/unit/calculator-gates.test.ts mocks the content module.
 // The subsidy date rule is tested as pure functions in tests/unit/estimate.test.ts (both sides of midnight).
 
 test.use({ viewport: { width: 1440, height: 900 } })
@@ -19,6 +21,18 @@ test('unverified tariff and subsidy: no savings, no subsidy, no bill input', asy
   await expect(page.getByText(/sq ft of roof/)).toBeVisible()
 })
 
+test('unverified: Business mode shows no bill input, no savings and no government panel either', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  await section.getByRole('button', { name: 'Business', exact: true }).click()
+  await expect(section.locator('#gvh')).toHaveCount(0)
+  await expect(section.locator('#gvb')).toHaveCount(0)
+  await expect(section.locator('#sbr')).toHaveCount(0)
+  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toHaveCount(0)
+  await expect(section.getByText(/saves about|Energy charges now|subsidy/i)).toHaveCount(0)
+  await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
+})
+
 test('typing 300 in the units box gives 300', async ({ page }) => {
   await page.goto('/')
   const units = page.locator('#units-input')
@@ -32,7 +46,7 @@ test('typing 300 in the units box gives 300', async ({ page }) => {
   await units.press('Enter')
   await expect(units).toHaveValue('300')
   await expect(page.locator('#rg')).toHaveValue('300')
-  await expect(page.getByText('Suggested size: 3 kW')).toBeVisible()
+  await expect(page.locator('#calculator').getByText(/Suggested size:/)).toHaveCount(0)
 })
 
 test('a units value below the minimum is limited when the box is left', async ({ page }) => {
@@ -56,6 +70,24 @@ test('the calculator renders without a hydration error', async ({ page }) => {
   expect(hydration).toEqual([])
 })
 
+test('the solar estimate sits inside the single Pricing section, with the same service separator', async ({ page }) => {
+  await page.goto('/')
+  const structure = await page.locator('#pricing').evaluate((section) => ({
+    calculator: section.querySelector('#calculator')?.tagName ?? null,
+    calculatorIsSection: section.querySelector('section#calculator') !== null,
+    pricingList: section.querySelector('.pricing-list') !== null,
+    divider: section.querySelector(':scope > .dash') !== null,
+  }))
+  expect(structure).toEqual({
+    calculator: 'DIV',
+    calculatorIsSection: false,
+    pricingList: true,
+    divider: true,
+  })
+  await expect(page.locator('section#calculator')).toHaveCount(0)
+  await expect(page.locator('#pricing #calculator')).toBeVisible()
+})
+
 test('the heading, the size and the roof space show', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
@@ -71,7 +103,7 @@ test('the quote link carries the calculator values as data, not in the address',
   await expect(link).toHaveAttribute('data-quote', 'true')
   await expect(link).toHaveAttribute('data-service', 'solar')
   await expect(link).toHaveAttribute('data-source', 'calculator')
-  await expect(link).toHaveAttribute('data-message', 'Calculator: 300 units a month, 3 kW.')
+  await expect(link).toHaveAttribute('data-message', 'Solar estimate: 3.0 kW for about 300 units a month.')
 })
 
 test('on a phone the inputs come before the results', async ({ page }) => {

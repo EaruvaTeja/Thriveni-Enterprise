@@ -7,7 +7,7 @@ import type { Plan } from '../../content/pricing'
 // These tests render the section with confirmed plans (made-up test figures) to prove what happens the day
 // the client confirms prices: figures, GST wording, the label and the lists. Nothing here is a real price.
 
-const base = { service: 'solar', prefix: 'from', unit: 'Per system', includes: [] as string[], gst: null, confirmed: false, price: null } satisfies Omit<Plan, 'id' | 'name'>
+const base = { service: 'solar', prefix: 'from', unit: 'per system', includes: [] as string[], gst: null, confirmed: false, price: null } satisfies Omit<Plan, 'id' | 'name'>
 
 async function render(plans: Plan[], updated: string | null) {
   vi.resetModules()
@@ -37,7 +37,7 @@ describe('Prices section with confirmed plans', () => {
     const html = await render(four, 'December 2026')
     expect(html).toContain('₹65,000')
     expect(html).toContain('<small>From</small>')
-    expect(html).toContain('Per system, GST included')
+    expect(html).toContain('per system, GST included')
     expect(html).toContain('Most asked')
     expect(html).toContain('<li>Panels</li>')
     expect(html).toContain('Fees, not included')
@@ -46,7 +46,7 @@ describe('Prices section with confirmed plans', () => {
   it('prints a fixed price without "From" and with "plus GST"', async () => {
     const html = await render(four, null)
     expect(html).toContain('₹1,70,000')
-    expect(html).toContain('Per system, plus GST')
+    expect(html).toContain('per system, plus GST')
     expect(html.match(/<small>From<\/small>/g)).toHaveLength(1)
   })
 
@@ -63,18 +63,27 @@ describe('Prices section with confirmed plans', () => {
     expect(await render(four.map((p) => ({ ...p, confirmed: false })), 'December 2026')).not.toContain('Prices updated')
   })
 
-  it('gives every tab a grid that fills its rows: plan count and a wide last card for four plans', async () => {
+  it('keeps the design\'s own grid: no forced column count and no wide last card, for any number of plans', async () => {
+    for (const count of [2, 3, 4]) {
+      const html = await render(four.slice(0, count), null)
+      expect(html, `${count} plans`).not.toContain('data-n=')
+      expect(html, `${count} plans`).toContain('class="pc cu"')
+      expect(html, `${count} plans`).not.toContain(' wide')
+    }
+  })
+
+  it('reads the scope note from content/pricing.ts, not from the component', async () => {
+    const { PRICE_COPY } = await import('../../content/pricing')
     const html = await render(four, null)
-    expect(html).toContain('data-n="4"')
-    expect(html).toContain('class="pc cu wide"')
-    const three = await render(four.slice(0, 3), null)
-    expect(three).toContain('data-n="3"')
-    expect(three).toContain('class="pc cu"')
+    expect(PRICE_COPY.scopeNote).toBe('Scope is confirmed before we prepare your written quote.')
+    expect(html).toContain('<p class="pc-scope-note">' + PRICE_COPY.scopeNote + '</p>')
+    // shown on the plans whose lists stay hidden (not confirmed), and not on a confirmed plan
+    expect(html.match(/pc-scope-note/g)).toHaveLength(2)
   })
 
   it('sends each plan to the form with its service and a message', async () => {
     const html = await render(four, null)
-    expect(html).toContain('data-message="Pricing: Solar, Alpha"')
+    expect(html).toContain('data-message="Plan: Alpha"')
     expect(html).toContain('data-source="pricing"')
     expect(html).toContain('data-service="other"')
   })

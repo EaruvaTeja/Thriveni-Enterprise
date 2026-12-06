@@ -2,15 +2,16 @@ import { describe, it, expect } from 'vitest'
 import { PRICING_PLANS, type Plan } from '../../content/pricing'
 import { plansFor, canShowPrice, confirmedPlansFor } from '../../lib/pricing'
 
-// Plan 12 and T7.1.1. The old pricing data (made-up inclusions and "Popular" labels) was replaced
-// with the proposed names and units from the plan table; nothing is confirmed yet.
+// Plan 12 and T7.1.1. The names and units are the ones in design/pricing.html (its PL and U tables), word for word
+// (T19.2: the older Basic / Standard / Premium, three drawing plans, Setup / Training and One page / Custom were wrong).
+// Nothing is confirmed yet. tests/unit/pricing-content-parity.test.ts compares the file with the design itself.
 
 const proposed: Record<string, string[]> = {
-  solar: ['1 kW', '2 kW', '3 kW', '5 kW or more'],
-  construction: ['Basic', 'Standard', 'Premium'],
-  drawings: ['Floor plan', 'Plan and elevation', 'Full set'],
-  accounts: ['Setup', 'Monthly bookkeeping', 'Training'],
-  websites: ['One page', 'Business site', 'Custom'],
+  solar: ['1 kW system', '3 kW system', '5 kW and above'],
+  construction: ['Basic structure', 'Standard turnkey', 'Premium villa'],
+  drawings: ['Floor plan', 'Full ready-to-build set'],
+  accounts: ['Tally set-up and audit', 'Monthly bookkeeping'],
+  websites: ['Business landing page', 'Full business site'],
 }
 
 describe('Pricing content (plan 12)', () => {
@@ -37,7 +38,7 @@ describe('Pricing content (plan 12)', () => {
   it('needs a price and a GST setting before a price can show', () => {
     const base: Plan = {
       id: 'x', service: 'solar', name: 'x', price: 1000, prefix: 'from',
-      unit: 'Per system', includes: [], gst: 'included', confirmed: true,
+      unit: 'per system', includes: [], gst: 'included', confirmed: true,
     }
     expect(canShowPrice(base)).toBe(true)
     expect(canShowPrice({ ...base, gst: null })).toBe(false)

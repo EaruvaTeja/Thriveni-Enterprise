@@ -1,52 +1,15 @@
-/* Prices: grid layout only. The look of the cards stays in te4.css (design/pricing.html).
-   Why this file exists: te4.css lets the grid choose its own column count, which leaves one card
-   alone on the last row (Solar has four plans and "Something else?" makes five). Here the columns are
-   chosen so the cards always fill their rows:
-   - 1130px and wider: four columns; the "Something else?" card sits in the fourth column for three plans,
-     or takes a full row under four plans.
-   - 600px to 1129px: two columns; three plans plus "Something else?" make a perfect 2 x 2.
-   - under 600px: one column (te4.css). */
-
-@media (min-width: 1130px) {
-  .te4 #pricing .pg[data-n="3"],
-  .te4 #pricing .pg[data-n="4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.te4 #pricing.pricing-experience {
+  padding: 0;
 }
 
-@media (min-width: 600px) and (max-width: 1129px) {
-  .te4 #pricing .pg[data-n="3"],
-  .te4 #pricing .pg[data-n="4"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.te4 #pricing .pricing-subsection {
+  padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 56px);
 }
 
-/* Four plans: the "Something else?" card takes the whole last row and reads as a band. */
-.te4 #pricing .pc.cu.wide {
-  grid-column: 1 / -1;
+.te4 #pricing #calculator {
+  scroll-margin-top: 72px;
 }
 
-@media (min-width: 600px) {
-  .te4 #pricing .pc.cu.wide {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(24px, 4vw, 56px);
-    align-content: start;
-  }
-  .te4 #pricing .pc.cu.wide h3,
-  .te4 #pricing .pc.cu.wide p {
-    grid-column: 1;
-  }
-  .te4 #pricing .pc.cu.wide ul {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: start;
-    margin: 0;
-  }
-  .te4 #pricing .pc.cu.wide .btn {
-    grid-column: 1;
-    justify-self: start;
-    width: min(100%, 260px);
-    margin-top: 24px;
-  }
-}
+/* The plan grid is the design's own rule in te4.css: .pg { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px }.
+   Nothing here changes it. (T19.1 forced four or two columns to avoid a card alone on a row; Teja reversed that on
+   5 December 2026 so the page matches design/pricing.html.) */
