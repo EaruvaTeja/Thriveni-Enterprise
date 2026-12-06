@@ -708,3 +708,48 @@ On the preview, check at phone width and laptop width:
 - [ ] Prices: every plan says "Quote after a call"; the topic dropdown works on a phone
 - [ ] Contact: send one test enquiry with fake data ("Test Person", 9000000000, test@example.com); one row, one email
 - [ ] The floating Contact and WhatsApp buttons stay on screen and do not cover the form's Send button
+
+---
+
+## After T21: checking the final Footer on the Netlify preview
+
+Branch `task/T21-footer-final` holds the final footer. Where to change what:
+
+| To change | Edit |
+| --- | --- |
+| The footer's line under the brand | `FOOTER_TAGLINE` in `content/site.ts` |
+| Footer links, the privacy pill, the © lines | `components/footer/site-footer.tsx` |
+| The look of the footer | `components/footer/footer.css` (keep it equal to `design/footer.html`; `npm run test` checks every value) |
+| The drawn word | `components/footer/ascii-wordmark.tsx` |
+| The click ring of the hero and the footer | `components/effects/click-ring.tsx` (one shared file; `tests/e2e/footer-ring.spec.ts` and `hero-ring.spec.ts` compare it frame by frame with the design) |
+| `design/footer.html` | Never. It is Teja's approved final and a test guards it |
+
+Commands, on your own computer (they need the real Google Fonts, which the AI's sandbox did not have):
+
+```
+npm ci
+npm run lint
+npm run typecheck
+npm run test
+npm run e2e                                      # all browser tests, including the footer and ring ones
+npm run compare                                  # hero, footer, services, contact against the designs, limit 0.3%
+npx playwright test tests/visual/footer.spec.ts  # the footer alone; pictures go to proof/compare/
+npx playwright test tests/e2e/footer-design-parity.spec.ts tests/e2e/footer-ring.spec.ts tests/e2e/footer-behaviour.spec.ts tests/e2e/hero-ring.spec.ts
+```
+
+If a compare fails, open `proof/compare/footer-<width>-3-difference.png` first. The two tests that depend on the real fonts are `tests/e2e/hero-acceptance.spec.ts` ("no console errors") and the footer compare numbers.
+
+On the preview, check at laptop width, then at phone width (and 320 px if you have a small phone):
+
+- [ ] The brand reads "Thriveni Enterprise" on a laptop and "Thriveni" on a phone; the dashed line next to it runs when you hover it
+- [ ] The word **Thriveni** is drawn in characters (`%`, `#`, `.`). Move the pointer over the letters: they turn green, grow and tilt, and `#` and `%` swap. The space around the letters and the dots do nothing. The "e" has no stray dots inside
+- [ ] On a phone: touch a letter; the effect fades about a second after you lift your finger. The page still scrolls up and down when you drag on the word
+- [ ] Press anywhere in the footer that is not a link: a ring of `+` grows and fades (about 0.4 seconds). Press again while it grows: it starts again from the new place
+- [ ] Press on a link: no ring
+- [ ] Links: Services, Pricing, About and Contact us land just under the header; the brand goes to the top; Privacy Policy opens the privacy page. There is no Work link
+- [ ] Keyboard only (Tab): the six links in order, each with a dark outline
+- [ ] Links and the Privacy Policy pill lift a little and turn green when you hover them
+- [ ] At 320 px nothing scrolls sideways
+- [ ] The floating Contact and WhatsApp buttons do not cover the footer links
+- [ ] Both © lines show the same year (this year)
+

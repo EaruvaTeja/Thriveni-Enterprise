@@ -2,15 +2,27 @@
 
 import { useEffect, useRef } from 'react'
 
-// The ring of dark "+" characters that grows from a press (design/hero.html, plan 9.5).
-// Follows the approved HTML's 25-frame loop, including its immediate first increment on press.
+// The ring of dark "+" characters that grows from a press. It follows the click effect of
+// design/footer.html and design/hero.html line by line (both files use the same code):
+//  - 25 animation frames, `radius += max / 25` on each one;
+//  - the first increment is painted at once, inside the press handler;
+//  - a press while a ring is growing moves the origin and starts the radius again, without a
+//    second loop and without an immediate paint;
+//  - presses on links and buttons do not start a ring.
 // Not shown with reduced motion. Used by the hero and by the footer (plan section 5).
 // `area` is the section whose presses start the ring; the canvas sits inside it.
 
 const CW = 7 // grid cell, px
 const CH = 12
-const RING_MAX_FALLBACK = 120
+const FRAMES = 25
 const INK = '15, 29, 24'
+const FALLBACK_FAMILY = '"IBM Plex Mono", ui-monospace, Menlo, monospace'
+
+/** The mono family that next/font really loaded. A canvas cannot read CSS variables, so read it here. */
+function monoFamily(): string {
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--mono').trim()
+  return value || FALLBACK_FAMILY
+}
 
 export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -20,14 +32,15 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
     const hero = canvas?.closest<HTMLElement>(area) ?? canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     if (!canvas || !hero || !ctx) return
-    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion:reduce)')
     let width = 0
     let height = 0
     let origin = { x: 0, y: 0 }
     let radius = -1 // -1 means no ring is showing
-    let ringMax = RING_MAX_FALLBACK // radius in px: 84 on phones up to 130 on desktop, as the final designs do
+    let ringMax = 120 // 84 on phones up to 130 on desktop, set by layout()
     let frame = 0
+    let family = monoFamily()
 
     const paint = () => {
       ctx.clearRect(0, 0, width, height)
@@ -43,38 +56,24 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
       }
     }
 
-    // next/font serves the mono face under its generated family name. Resolve the
-    // site's actual --mono stack instead of asking canvas for an unloaded Google name.
-    const monoFamily = () => {
-      const probe = document.createElement('span')
-      probe.style.cssText = 'position:absolute;visibility:hidden;font-family:var(--mono)'
-      hero.appendChild(probe)
-      const family = getComputedStyle(probe).fontFamily
-      probe.remove()
-      return family || '"IBM Plex Mono", monospace'
-    }
-
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = canvas.clientWidth
       height = canvas.clientHeight
       ringMax = Math.round(Math.min(130, Math.max(84, width * 0.13)))
-      canvas.width = width * dpr
-      canvas.height = height * dpr
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-
-      ctx.font = `500 11px ${monoFamily()}`
+      ctx.font = `500 11px ${family}`
       ctx.textBaseline = 'top'
       paint()
     }
 
-    // Match design/hero.html exactly: 25 requestAnimationFrame increments, with the
-    // first increment and paint performed synchronously in the pointerdown handler.
-    const step = () => {
-      radius += ringMax / 25
+    const go = () => {
+      radius += ringMax / FRAMES
       paint()
       if (radius < ringMax) {
-        frame = requestAnimationFrame(step)
+        frame = requestAnimationFrame(go)
       } else {
         radius = -1
         frame = 0
@@ -83,39 +82,44 @@ export function ClickRing({ id = 'ascii', area = '#home' }: { id?: string; area?
     }
 
     const onPress = (e: PointerEvent) => {
-      if ((e.target as Element).closest('a,button,.ly')) return
+      if ((e.target as Element).closest('a,button,.ly') || reducedMotion.matches) return
       const box = hero.getBoundingClientRect()
-      const alreadyRunning = radius >= 0
+      const running = radius >= 0
       origin = { x: e.clientX - box.left, y: e.clientY - box.top }
       radius = 0
-      // A second press moves the active ring's origin and restarts its radius without
-      // creating a second animation loop, just as the standalone design does.
-      if (!alreadyRunning) step()
+      if (!running) go()
     }
+
+    // Redraw when the canvas changes size without a window resize (the footer grows when its word is built).
+    const onBoxChange = () => {
+      if (canvas.clientWidth !== width || canvas.clientHeight !== height) layout()
+    }
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onBoxChange)
 
     layout()
     hero.addEventListener('pointerdown', onPress)
     window.addEventListener('resize', layout)
-    const resizeObserver =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => {
-            // Other hero controls can resize without changing the canvas. Do not reset
-            // an in-flight ring unless the canvas itself actually needs new dimensions.
-            if (canvas.clientWidth !== width || canvas.clientHeight !== height) layout()
-          })
-        : null
-    resizeObserver?.observe(hero)
-    // The design asks for the mono face by name (document.fonts.load) as well as waiting for fonts.ready: nothing
-    // on a page has to use the face for it to be loaded. Do the same for the site's resolved face.
+    observer?.observe(hero)
+
+    // Ask for the mono face with the character the ring draws, then lay out again once it is there.
     // A failed font load must not surface as a page error.
-    void document.fonts?.ready.then(layout, () => undefined)
-    void document.fonts?.load(`500 12px ${monoFamily()}`).then(layout, () => undefined)
+    let alive = true
+    void document.fonts?.load(`500 11px ${family}`, '+').then(
+      () => {
+        if (!alive) return
+        family = monoFamily()
+        layout()
+      },
+      () => undefined,
+    )
 
     return () => {
+      alive = false
       cancelAnimationFrame(frame)
-      resizeObserver?.disconnect()
+      radius = -1
       hero.removeEventListener('pointerdown', onPress)
       window.removeEventListener('resize', layout)
+      observer?.disconnect()
     }
   }, [area])
 

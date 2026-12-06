@@ -15,17 +15,16 @@ test('only the letters of the word react to the pointer', async ({ page }) => {
     if (!ctx) throw new Error('no 2d context')
     const { width, height } = c
     const data = ctx.getImageData(0, 0, width, height).data
-    // First dark pixel is a letter: letters are drawn in the ink colour, the dots are light.
-    let letter: [number, number] | null = null
-    for (let y = 0; y < height && !letter; y++) {
+    // Letters are drawn in the ink colour (15,29,24), the dots in a light grey-green (128,152,139). Take a letter
+    // pixel from the middle of the word, not the first one found: the first is often a thin edge pixel.
+    const letters: [number, number][] = []
+    for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const i = (y * width + x) * 4
-        if (data[i + 3] > 200 && data[i] < 60 && data[i + 1] < 60 && data[i + 2] < 60) {
-          letter = [x, y]
-          break
-        }
+        if (data[i + 3] > 60 && data[i] < 100 && data[i + 1] < 110 && data[i + 2] < 105) letters.push([x, y])
       }
     }
+    const letter = letters.length ? letters[Math.floor(letters.length / 2)] : null
     const rect = c.getBoundingClientRect()
     return { letter, scale: width / rect.width, x: rect.x, y: rect.y, cssWidth: rect.width }
   })

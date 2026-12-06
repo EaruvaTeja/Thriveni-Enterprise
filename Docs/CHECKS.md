@@ -508,38 +508,7 @@ for (const width of WIDTHS) {
 
 **`tests/visual/footer.spec.ts`**
 
-```ts
-import { expect, test } from '@playwright/test'
-import { WIDTHS, expectSameLook, openBoth, settle, visibleControls } from './compare'
-
-for (const width of WIDTHS) {
-  test(`footer matches the design at ${width}px`, async ({ context }, info) => {
-    const design = await context.newPage()
-    const built = await context.newPage()
-    await openBoth(design, built, 'design/footer.html', width)
-
-    // F4: no full-screen minimum height
-    await design.addStyleTag({ content: '.foot{min-height:0!important}' })
-    if ((await built.locator('#site-footer a[href$="#work"]').count()) === 0) {
-      await design.addStyleTag({ content: 'a[href="#work"]{display:none!important}' })
-    }
-    // hide what later tasks add on purpose
-    await built.addStyleTag({
-      content: '[data-added],[data-sticky]{display:none!important}#site-footer{--float-space:0px!important}',
-    })
-    await settle(design, built)
-
-    await expect(built.locator('#site-footer'), 'the page needs an element with id site-footer').toHaveCount(1)
-    // soft: report a link difference, and still take the pictures
-    expect
-      .soft(await visibleControls(built, '#site-footer a'), 'visible footer links')
-      .toEqual(await visibleControls(design, '.foot a'))
-    const a = await design.locator('.foot').screenshot()
-    const b = await built.locator('#site-footer').screenshot()
-    await expectSameLook(a, b, `footer-${width}`, await context.newPage(), info)
-  })
-}
-```
+The first version of this file is no longer copied here. The real file is `tests/visual/footer.spec.ts`; it was rewritten in T21 (see "Footer (T21)" in section 8b for what it does and why).
 
 Add the script `"compare": "playwright test tests/visual"`.
 
@@ -686,7 +655,45 @@ Reversal recorded on Teja's instruction (5 December 2026): the earlier T19.1 rul
 
 Hero compare note (T16): the final hero design has its own Contact and WhatsApp pill. `tests/visual/hero.spec.ts` hides the built pill (`data-added`) and now also hides the design's `.fc`, one line, approved with the new hero. With the pill visible on both sides the hero matched the design at 0.00%, 0.00%, 0.00% and 0.11%; the pill itself is checked by `tests/e2e/final-designs.spec.ts`.
 
-Footer compare note: `.foot` has `will-change: transform` and the floating pill has `data-added`, so the compare ignores it.
+Footer (T21), same method as the hero:
+
+| File | What it proves |
+| --- | --- |
+| `tests/unit/footer-style.test.ts` | Every CSS declaration of `design/footer.html` is in `components/footer/footer.css` (and the shared `.bn-full`/`.bn-short` rules in `hero.css`) with the same final value. The design defines some selectors twice (`.fpriv`); the test merges rules per selector and media context so the later block wins, as in the browser. The footer sets the design's easing curve on itself, because the site's shared `--ease` is a different curve. Site colour variables equal the design's. No `min-height` on `.foot` |
+| `tests/unit/footer-year.test.ts` | Both © lines and the drawing's label take their year from the date (clock faked at 2026, 2027 and 2031); the rest of the wording and casing is the design's |
+| `tests/e2e/footer-design-parity.spec.ts` | The design file and the built page side by side at 1440, 1024, 390 and 320 px: same parts in the same order with the same class names, same words, same links, every part within 1 px, same text settings, word canvas and ring canvas of the same size. Plus: the years, every in-page link lands below the header, the privacy link opens `/privacy` |
+| `tests/e2e/footer-ring.spec.ts` | The footer click ring against the design's: a clock moved by hand, the same press, a SHA-256 of every pixel of the ring canvas after the press and after each of the 25 frames; a second press while it grows restarts it with one loop and no picture of its own; a press on a link starts nothing; none with reduced motion. No tolerance: the two canvases have the same size |
+| `tests/e2e/hero-ring.spec.ts` | The same comparison for the hero ring against `design/hero.html` (the ring is one shared component). 1440 and 390 px, second press, reduced motion |
+| `tests/e2e/footer-behaviour.spec.ts` | The word reacts on its letters and not on the space just outside them (points chosen where a broken check would show); the keyboard reaches the six footer links in order and each shows the design's focus ring; hovering leaves nothing running; repeated resizing across every breakpoint, and leaving the page and coming back (client navigation) add no listener or observer; a hidden tab and a footer off screen keep nothing running; reduced motion switched on and off after load; no sideways scroll at 360 and 320 px |
+| `tests/e2e/footer.spec.ts` | Letters-only hover (rewritten in T21: picks a letter pixel from the middle of the word, using the ink/dots colour split, instead of the first dark pixel), and the plain word without JavaScript |
+| `tests/visual/footer.spec.ts` | The whole footer against the design at four widths, limit 0.3%; and again at 1440, 390 and 320 px with the page above the footer moved by fractions of a pixel |
+| `tests/helpers/ring.ts` | The shared helpers of the two ring specs: the manual animation clock, the site's fonts served to the design page, the canvas hash |
+
+How the footer compare is set up, and why (T21):
+
+- **Nothing is added to the design page.** The first version added `.foot{min-height:0!important}` and hid a Work link. The design's `min-height: 100svh` only fills its preview screen, so the design window is made short (300 px) and the rule does nothing. The only thing hidden is the floating Contact/WhatsApp pill on both sides (`[data-added]` on the built page, `.fc` on the design), as in the hero check.
+- **The built footer is moved to a whole-pixel position before the picture is taken** (`wholePixel` in the spec): it adds the missing fraction of a pixel below `#main`. The footer sits at the end of a long page, at a fractional position that changes whenever a section above it changes height. For some fractions the browser draws every line of the footer one pixel lower, which showed as 5% to 9% (390 and 320 px) although the two pictures, aligned by one row, differ by 0.00%. The design page has its footer at position 0. The last tests of the file prove that the fraction no longer matters. This is a change to the built page's offset only, in the test; no markup or style of the design is touched.
+- **What remains.** 0.14% at 1440 px and 0.16% at 320 px are one extra row at the bottom (1 row of 695 and of 632): the design page's document height is rounded down by the screenshot, the built footer's is not. No footer content differs in the difference picture.
+- **Ring tests** replace `requestAnimationFrame` on both pages with a clock the test moves, press at the same point, and hash the ring canvas. Both pages get the site's own font files (the design page asks Google Fonts, which is answered with the site's faces) so both draw the same "+".
+- There is no random number in the footer's drawing, so no fixed seed is needed.
+
+Footer approved differences from `design/footer.html` (T21). Each is on purpose; anything else that differs fails a test:
+
+| # | Difference | Why |
+| --- | --- | --- |
+| 1 | The footer is `id="site-footer"`, the design's is `id="contact"` | On the one-page site `#contact` is the enquiry form (fix F3) |
+| 2 | Privacy Policy goes to `/privacy`; the design points at `privacy-policy.html` | The page is `/privacy` |
+| 3 | The year in both © lines (and in the drawing's label) is the build year; the design types 2026 | Fix F10; `footer-year.test.ts` fakes the clock so it cannot rot |
+| 4 | `p.wordmark-fallback` inside `#stage`: the plain word shown only without JavaScript | Plan 17. A class, not an id |
+| 5 | No `min-height: 100svh` on `.foot` | Fix F4. The design file says to remove it when the footer joins the page |
+| 6 | The floating Contact and WhatsApp buttons are Teja's approved layout (two circles, contact above, WhatsApp below, labels to the left), not the design's `.fc` pill | T11.1.3. Covered by `floating-icons-layout.spec.ts` and `final-designs.spec.ts`; hidden on both sides in the compare |
+| 7 | The footer sets `--ease` to the design's curve on itself | The site's shared `--ease` is `cubic-bezier(.2, .8, .2, 1)`; the design's is `cubic-bezier(.22, 1, .36, 1)` |
+| 8 | The ring checks reduced motion when a press happens (the design reads it once at load); under reduced motion the ring canvas is still sized, as the design does | A visitor who switches reduced motion on later gets no ring. Sizing it matches the design's canvas size |
+| 9 | The ring watches its section for size changes and asks for the mono face with the "+" character; presses on `.ly` are also ignored | Robustness, not visible. The hero has `.ly` layers; the footer has none, so the press rule is the design's `a,button` there |
+| 10 | The ring's font is read from `--mono` (the face next/font loaded), not the literal Google name | A canvas cannot read CSS variables; the literal name would draw in a fallback face |
+| 11 | `will-change: transform` on `.foot` | Keeps the footer on its own layer so the text rasterises the same however far down the page it is |
+
+Hero side effect of T21: the hero ring is the same shared component, so it now follows the design's click effect exactly (25 frames, first picture at once, restart without a second loop). The component now sizes its canvas under reduced motion, as `design/hero.html` does; the compare runs with reduced motion, so the hero compare reads 0.25% at 1440 px and 0.22% at 1024 px instead of 0.20% and 0.21% (limit 0.3%; 390 and 320 px unchanged at 0.00% and 0.11%). The built hero differs from the earlier run in about 700 pixels of the house drawing, average 15 of 255, which is how the browser draws that drawing beside a full-size canvas layer.
 
 ---
 
@@ -729,5 +736,7 @@ Later, add one line directly below `- run: npm run e2e`, with the same indentati
 - in T3.3.1: `- run: npx playwright test tests/visual/hero.spec.ts`
 - in T4.1.3, below that: `- run: npx playwright test tests/visual/footer.spec.ts`
 - In the final Hero + Services audit: `- run: npx playwright test tests/visual/services.spec.ts`
+
+**T21:** the footer compare step was documented here but was not in the workflow. It was added, directly below the hero step: `- run: npx playwright test tests/visual/footer.spec.ts`. The new footer and ring specs are under `tests/e2e`, so `npm run e2e` already runs them; no other step was added.
 
 From T3.3.1 the comparison pictures can be downloaded from the finished check on GitHub (artifact `proof`). Before that there is no artifact; that is normal.

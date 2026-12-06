@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 6 December 2026, by Claude (T19.3) |
-| Current sub-task | T19.3: Pricing and calculator, work order from Teja, waiting for Teja's preview check and merge. |
-| Next action | PR #39 is merged (`cd55177`). Teja merges PR #38 (`Pricing-Section-Final`) after checking its Netlify preview. Then About, then footer. |
-| Task branch | `Pricing-Section-Final` |
-| Blocked by | Decision 1: only Teja can switch `tariffVerified` / `subsidyVerified` on after checking the tariff and subsidy sources himself. Real-phone, Safari and screen-reader checks. |
+| Last updated | 6 December 2026, by Claude (T21: final footer, branch `task/T21-footer-final`) |
+| Current sub-task | T21: final footer checked against `design/footer.html`, from the T21 patch and bundle, on top of `Final-production` `1cc7cf5` (PR #38 merged). |
+| Next action | Teja checks the footer preview and records his approval. Then About, then footer is done. |
+| Task branch | `task/T21-footer-final` |
+| Blocked by | Teja's footer approval. Decision 1 in PR #38 (tariff and subsidy flags) is still his. Real-phone, Safari and screen-reader checks. |
 
 ---
 
@@ -58,6 +58,15 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 5 December 2026: T21 final footer
+
+- Branch `task/T21-footer-final` from `Final-production` at `08ce526`. Same method as the hero, services and contact: CSS values, the same actions on both pages, pixels, and now also the click ring frame by frame. Worked independently of pull requests #38 and #39, as Teja asked.
+- Fixed: the footer's easing curve (the site's shared one differs from the design's), the touch highlight on links, the "e" of the drawn word, the shared click ring (25 frames, first picture inside the press, restart without a second loop, the loaded mono font, cleanup). The CI workflow now runs the footer compare. `PLAN.md` section 17 and the F4, F8, F9 and F10 rows describe the footer as shipped; `CHECKS.md` 8b lists the tests and the 11 approved differences.
+- New tests: `footer-style.test.ts`, `footer-year.test.ts`, `footer-design-parity.spec.ts`, `footer-ring.spec.ts`, `hero-ring.spec.ts`, `footer-behaviour.spec.ts`, `tests/helpers/ring.ts`. Rewritten: `tests/visual/footer.spec.ts`, and the letters-only test in `tests/e2e/footer.spec.ts`.
+- Lesson: a pixel compare of an element near the end of a long page depends on the fraction of a pixel where the element stands. Anything that changes the height above it can move the result by several percent without any visible change. The footer compare now moves the built footer to a whole pixel first. The contact compare at 390 and 320 px has the same weakness (about 6% in the AI's sandbox); not fixed, not part of this task.
+- Sandbox: no Google Fonts, no GitHub login. The build used `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` with a file outside the repo; one e2e test (`hero-acceptance` console check) fails because of that and also fails on `08ce526`. The branch could not be pushed from the sandbox; Teja receives it as a bundle.
+- Decisions for Teja: (1) The hero compare reads 0.25% at 1440 and 0.22% at 1024 px (was 0.20% and 0.21%) because the shared ring now sizes its canvas under reduced motion as the design does; going back is a three-line change that makes the footer's ring canvas differ from the design's. Recommendation: keep. (2) Under reduced motion the design's word still turns green on hover, without tilt; the work order said "static". Kept as the design. (3) The ring checks reduced motion when a press happens, the design only at load. Recommendation: keep. (4) The footer's id stays `site-footer` and the © year comes from the build date.
+- Open: Teja's preview check and approval (T4.1.4 row in Approvals); a real-phone look at the footer ring and the word.
 ### 6 December 2026: T19.3 pricing freeze
 
 - On `Pricing-Section-Final` (PR #38) only. Plan names, units and counts are the design's; the design's grid is back (T19.1 "no orphan card" reversed on Teja's instruction); flags `tariffVerified` / `subsidyVerified` are `false` again and `subsidyCheckedOn` is empty; Business mode keeps the safe behaviour (approved deviation); comparison rebuilt honestly (CHECKS 8c); footer compare given the sub-pixel top fix.
