@@ -645,6 +645,15 @@ Services (T18), same method as the hero:
 | `tests/visual/services.spec.ts` | "Start from what you want" and "What we do" against the design, Solar open and Websites open, limit 0.3%. The built section is moved to the same fraction of a pixel as the design's, because it sits under the hero |
 | `tests/e2e/services.spec.ts` | Start lines, tabs, phone list, See prices, calculator link, About cards open their service, "Pairs well with" |
 
+Contact (T20), same method:
+
+| File | What it proves |
+| --- | --- |
+| `tests/unit/contact-style.test.ts` | Every CSS declaration of `design/contact.html` is in `components/v4/te4.css` with the same value (the `.fine` centring is checked under `#contact`) |
+| `tests/e2e/contact-design-parity.spec.ts` | Design and built page get the same actions (validation order, focus, thank-you and failure screens, `data-quote` link, dropdown, pills, many phone, name and email inputs); the place of 17 kinds of part matches within 1 px at 1440, 1024, 390, 320, empty and with errors |
+| `tests/visual/contact.spec.ts` | The contact section against the design, empty and with all errors, limit 0.3% |
+| `tests/helpers/contact.ts` | Fake Turnstile and fake `/api/lead` for the tests above; reads the same facts from both pages |
+
 ## 8c. Pricing: solar calculator and Prices (T19.2), same method, with approved deviations
 
 | File | What it proves |

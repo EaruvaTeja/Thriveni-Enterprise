@@ -10,10 +10,11 @@ export const NAME_MESSAGE = 'Enter your name'
 export const SERVICE_MESSAGE = 'Choose a service'
 export const MESSAGE_MESSAGE = 'Keep it under 1,000 characters'
 
-// Spaces, dashes and brackets are ignored. +91 or a leading 0 is removed. Saved as 10 digits.
+// Spaces, dashes and brackets are ignored. +91, 91 (before exactly 10 digits) or a leading 0 is removed. Saved as 10 digits.
 export function normalisePhone(value: string): string {
   let digits = value.replace(/[\s\-()]/g, '')
   if (digits.startsWith('+91')) digits = digits.slice(3)
+  else if (/^91\d{10}$/.test(digits)) digits = digits.slice(2)
   else if (digits.startsWith('0')) digits = digits.slice(1)
   return digits
 }
