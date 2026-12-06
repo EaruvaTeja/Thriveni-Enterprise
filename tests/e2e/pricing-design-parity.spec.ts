@@ -369,6 +369,7 @@ for (const width of WIDTHS) {
     const scratch = await context.newPage()
     const r = recorder(scratch, info)
     const parts: [string, string][] = [
+      ['for-and-enter-as', '.row2'],
       ['number', '.big'],
       ['ticks', '.tk'],
       ['size', '.step'],
