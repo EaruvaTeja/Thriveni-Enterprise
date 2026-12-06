@@ -3,9 +3,12 @@
  * Changes: rules are prefixed with :where(.foot) so they cannot reach other sections; the
  * design's :root, body and base reset are left out because app/globals.css provides them;
  * min-height is removed (fix F4); the Work link is not rendered (fix F9).
+ * --ease is the design's own curve, set on the footer only: the site's shared --ease is a different curve,
+ * and the footer's link, button and brand transitions must move the way design/footer.html does.
  */
 
 :where(.foot) {
+  --ease: cubic-bezier(.22, 1, .36, 1);
   position: relative;
   isolation: isolate;
   will-change: transform; /* own layer: text rows snap the same wherever the footer lands on the page (page height above is fractional) */
@@ -20,7 +23,7 @@
   /* 84px at the bottom: room for the floating pill below the copyright line */
   padding: clamp(56px, 9vw, 120px) 0 calc(84px + env(safe-area-inset-bottom, 0px));
 }
-:where(.foot) a { color: inherit; text-decoration: none; }
+:where(.foot) a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 :where(.foot) :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
 :where(.foot) #ring { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 :where(.foot) .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
@@ -41,7 +44,7 @@
   align-items: center;
   gap: 10px;
   transform-origin: left center;
-  transition: transform .2s var(--ease);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
 }
 :where(.foot) .brand:active { transform: scale(.97); }
 @keyframes dash { to { background-position: 0 8px; } }

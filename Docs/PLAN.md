@@ -307,13 +307,13 @@ Animate `transform` and `opacity` (progress line width is the exception). With r
 | F1 | Hero "WhatsApp us" | Link to the WhatsApp URL (16.3), not `#whatsapp` |
 | F2 | All "Get a quote" and "Contact" links | Go to the contact form section `#contact` |
 | F3 | Footer element | Its id becomes `site-footer`. `contact` belongs to the form section only |
-| F4 | Footer | Remove `min-height: 100svh` |
+| F4 | Footer | Remove `min-height: 100svh`. Done and held by `footer-style.test.ts` (T21) |
 | F5 | Hero drawing labels | Add a background halo so "Solar" stays readable over the website window. Exact CSS below |
 | F6 | Hero at ≤ 360 px | Smaller headline, call text and button padding so the full phone number shows. Exact CSS below |
 | F7 | Click ring | Match the approved HTML's 25 requestAnimationFrame increments exactly, including the immediate first increment on pointerdown; keep the responsive radius in section 9.5 |
-| F8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount |
-| F9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer |
-| F10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date |
+| F8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount. For the footer the word and the ring only ask for frames while they are used, and clean up on unmount (`footer-behaviour.spec.ts`, T21) |
+| F9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer. Footer checked in `footer-design-parity.spec.ts` (T21) |
+| F10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date. Held by `footer-year.test.ts` (T21) |
 | F11 | Header | Add the sticky behaviour and current-section marker (section 8.2) |
 | F12 | Mobile menu | Close on link, Escape and outside tap; move focus back to the menu button |
 | F13 | Hero call box number | The number is a `tel:+919704618853` link marked `data-fix`. It looks exactly the same |
@@ -792,16 +792,21 @@ Why it is gentle: Google [advises against dialogs that block the page](https://d
 
 ---
 
-## 17. Footer (approved: port from `design/footer.html`)
+## 17. Footer (final, T21: ported from `design/footer.html` and checked against it)
 
-- Top: brand, line "Thriveni is a Hyderabad team for rooftop solar, construction, drawings, accounts and websites.", links Services, Pricing, Work, About, Call us, Privacy (thin underlines), and "© <year> Thriveni" on the link row.
-- Bottom: the **Thriveni** wordmark drawn in characters on a dotted baseline, ending in "© <year> Thriveni enterprise all rights reserved". Only the wordmark: no buildings or other character art. Keep both © lines.
-- Wordmark method (see the file): eight letter shapes (cap height 100) painted on a hidden canvas; each character cell's coverage picks `%` (80% or more), `*` (42%), `:` (10%; 18% on narrow screens), with `#` and `@` texture patches. Narrow screens use fewer, taller cells. Below a width limit the © line moves under the word.
-- **Hover and touch:** only when the pointer is on or within one cell of a letter. Nearby letter characters turn green, grow and tilt. Dots, the © line and empty space do nothing. On touch the effect fades 700 ms after lifting. Vertical page scrolling must still work.
-- **Click ring:** same as 9.5, anywhere in the footer except links.
-- Accessibility: canvas has `role="img"` and a label with the brand and © line. Draw a plain-text "Thriveni" fallback in HTML for no-JavaScript visitors.
+Where it lives: `components/footer/site-footer.tsx` (markup), `footer.css` (styles), `ascii-wordmark.tsx` (the drawn word), the shared `components/effects/click-ring.tsx` (the ring), and `content/site.ts` (`FOOTER_TAGLINE`). It sits outside `<main>`, on every page that has a footer.
 
-**Done when:** `npm run compare` passes the footer at all four widths; the word reads "Thriveni"; hover rules pass; it redraws correctly after resize and font load.
+- **Parts, in order** (ids and class names are the design's): `footer.foot#site-footer` > `canvas#ring`, `div.wrap` > `div.ftop` (`a.brand` with `i` and the two names `span.bn-full` "Thriveni Enterprise" and `span.bn-short` "Thriveni"; `p.ftag`; `nav.flinks` with Services, Pricing, About and Contact us; `div.fmeta` with `span.fcopy` "© <year> Thriveni" and the pill `a.fpriv` "Privacy Policy" with a shield icon), then `div.fstage#stage` with the drawn word `canvas#fcv` and, for visitors without JavaScript, `p.wordmark-fallback`. The full name shows above 600 px, "Thriveni" only on phones.
+- **Links:** `#home` (brand), `#services`, `#pricing`, `#about`, `#contact`, `/privacy`. Work is not a link (F9). Anchors land just below the fixed header.
+- **The word:** **Thriveni**, eight letters (cap height 100), painted once on a hidden canvas and read as how much of each character cell is covered: `%` (80% or more), `#` (42%; also the texture patches), `.` (10%, 18% on narrow screens), and a dotted baseline of `.`. The "e" is one even-odd shape (outer and inner ellipse), a bar, and the opening cut out of the ring. A lone `.` that touches no other character is dropped. Characters per stem: `max(4, round(20·s / 5.6))`. Narrow screens use taller cells (1.15 under 520 px, 1.2 under 700 px). The © line sits beside the word when it fits, under it otherwise.
+- **Rebuild rule:** the word is rebuilt only when the stage's width or the pixel ratio changes (never on height), and again when the mono face has loaded (asked for with the label text). Everything is removed when the component unmounts.
+- **Hover and touch:** only when the pointer is on or within one cell of a letter. Nearby letter characters turn the darker green, grow and tilt, and `#` and `%` swap. Dots, the © line and empty space do nothing. On touch the effect fades 700 ms after lifting. Vertical page scrolling still works (`touch-action: pan-y`). With reduced motion the colour change stays, without tilt or easing, as in the design.
+- **Click ring:** one shared component for the hero and the footer, the design's code: 25 frames, `radius += max/25`, max = `round(min(130, max(84, width·0.13)))`, characters `+` on a 7 × 12 grid drawn twice half a pixel apart, ink `15,29,24`, opacity `1-(r/max)^2.4`. The first picture is drawn inside the press; a second press moves the origin and restarts the radius with no new loop and no immediate picture. Presses on links and buttons start nothing. None with reduced motion.
+- **Look and motion:** the footer's own easing curve is the design's `cubic-bezier(.22,1,.36,1)`. Links and the privacy pill lift 2 px and turn green on hover (pointer devices only); the pill's icon grows; the brand's dashed rule runs on hover.
+- **Accessibility:** the canvas has `role="img"` and the label "Thriveni. © <year> Thriveni enterprise all rights reserved"; the plain-text word for no-JavaScript visitors; focus ring 2 px solid ink, 4 px away.
+- **Differences from `design/footer.html`** are listed, with reasons, in `CHECKS.md` section 8b ("Footer approved differences"). Everything else is held by `footer-style.test.ts`, `footer-design-parity.spec.ts`, the ring specs and `tests/visual/footer.spec.ts`.
+
+**Done when:** `npx playwright test tests/visual/footer.spec.ts` passes at all four widths; the word reads "Thriveni"; the hover rules pass; the word redraws correctly after resize and font load; the ring matches the design on all 25 frames.
 
 ---
 
@@ -1234,6 +1239,9 @@ Read: 7, 17; all of `design/footer.html`.
 **T4.1.4 Approve the footer** (Teja)
 - Do: Compare the preview with `design/footer.html` on a phone and a computer.
 - Done when: Teja says "footer approved"; recorded under Approvals in the commit `T4.1.4: record footer approval`. **T4.2 cannot start without it.**
+
+**T21 Final footer** (AI, 5 December 2026, after the T16 rebuild; branch `task/T21-footer-final`)
+- Do: check the built footer against `design/footer.html` part by part, fix what differs, add the tests in `CHECKS.md` 8b, and leave the footer ready for Teja's approval. The approval itself is Teja's (T4.1.4 above) and is not recorded by the AI.
 
 #### T4.2 Sections, header and links
 
