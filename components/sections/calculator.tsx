@@ -50,7 +50,8 @@ export const CalculatorSection: React.FC = () => {
   const subsidyOpen = useSyncExternalStore(
     noSubscribe,
     () => subsidyStillShown(new Date(), solarConfig.subsidyExpiryDate),
-    () => false,
+    // The server cannot know the visitor's date: it shows the panel (as the design does) and the browser decides after load.
+    () => true,
   )
   const showSavings = solarConfig.tariffVerified
   const showSubsidy = solarConfig.subsidyVerified && subsidyOpen
@@ -117,7 +118,7 @@ export const CalculatorSection: React.FC = () => {
         <div>
           <h2>How much solar does your roof need?</h2>
           <p className="lead">
-            {showSavings && home
+            {showSavings
               ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
               : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
@@ -148,7 +149,12 @@ export const CalculatorSection: React.FC = () => {
                     Units
                   </button>
                   {/* Business: the bill option is off (approved deviation 8). Home: on, as in the design. */}
-                  <button type="button" aria-pressed={effectiveBy === 'bill'} disabled={!allowBillInput} onClick={() => switchBy('bill')}>
+                  <button
+                    type="button"
+                    aria-pressed={effectiveBy === 'bill'}
+                    disabled={!allowBillInput}
+                    onClick={() => switchBy('bill')}
+                  >
                     Bill in ₹
                   </button>
                 </div>
@@ -191,7 +197,9 @@ export const CalculatorSection: React.FC = () => {
               max={r.max}
               step={r.step}
               value={value}
-              style={{ ['--p' as string]: `${((value - r.min) / (r.max - r.min)) * 100}%` }}
+              style={{
+                ['--p' as string]: `${((value - r.min) / (r.max - r.min)) * 100}%`,
+              }}
               onChange={(e) => {
                 setDraft(null)
                 setValue(parseInt(e.target.value, 10))
@@ -298,12 +306,14 @@ export const CalculatorSection: React.FC = () => {
             </div>
           )}
           {(showSavings || !home) && (
-            <p className="sv">{home ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.` : NOTES.business}</p>
+            <p className="sv">
+              {home ? `That saves about ₹${IN(month)} a month, or ₹${IN(month * 12)} a year.` : NOTES.business}
+            </p>
           )}
           {showSubsidy && home && res.subsidyAmount > 0 && (
             <div className="sb">
               <span>Central subsidy for eligible homes</span>
-              <b>up to ₹{IN(res.subsidyAmount)}</b>
+              <b>{`up to ₹${IN(res.subsidyAmount)}`}</b>
             </div>
           )}
           {showSubsidy && home && (

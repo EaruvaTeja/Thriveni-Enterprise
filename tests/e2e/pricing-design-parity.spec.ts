@@ -37,7 +37,9 @@ async function pair(context: BrowserContext, width: number) {
   const design = await context.newPage()
   const built = await context.newPage()
   await openBoth(design, built, 'design/pricing.html', width)
-  await built.addStyleTag({ content: '[data-added],[data-sticky],.fc{display:none!important}' })
+  await built.addStyleTag({
+    content: '[data-added],[data-sticky],.fc{display:none!important}',
+  })
   return { design, built }
 }
 
@@ -122,7 +124,12 @@ test("every service: plan names, units, card count, quote data and copy are the 
       // the plan cards: every one has a quote link carrying its own name
       for (const card of b.cards.filter((c) => !c.custom)) {
         expect(card.message, key).toBe('Plan: ' + card.heading)
-        expect([card.service, card.source, card.href, card.price]).toEqual([key, 'pricing', '#contact', 'Quote after a call'])
+        expect([card.service, card.source, card.href, card.price]).toEqual([
+          key,
+          'pricing',
+          '#contact',
+          'Quote after a call',
+        ])
       }
       expect(b.cards.at(-1)).toMatchObject({
         custom: true,
@@ -149,7 +156,12 @@ const gridGeometry = (page: Page) =>
         const r = c.getBoundingClientRect()
         return { left: r.left, width: r.width }
       })
-      return { left: box.left, width: box.width, cards, columns: new Set(cards.map((c) => Math.round(c.left))).size }
+      return {
+        left: box.left,
+        width: box.width,
+        cards,
+        columns: new Set(cards.map((c) => Math.round(c.left))).size,
+      }
     })
 
 for (const width of WIDTHS) {
@@ -198,13 +210,23 @@ async function alignFraction(design: Locator, built: Locator) {
 // A picture of an element from its top to the bottom of `endSelector` inside it (or the whole element).
 async function region(page: Page, element: Locator, endSelector?: string) {
   await element.scrollIntoViewIfNeeded()
-  await element.evaluate((el) => window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 60, behavior: 'instant' }))
+  await element.evaluate((el) =>
+    window.scrollTo({
+      top: window.scrollY + el.getBoundingClientRect().top - 60,
+      behavior: 'instant',
+    }),
+  )
   await page.mouse.move(0, 0)
   await page.waitForTimeout(80)
   const clip = await element.evaluate((el, end) => {
     const box = el.getBoundingClientRect()
     const bottom = end ? el.querySelector(end)!.getBoundingClientRect().bottom : box.bottom
-    return { x: box.left, y: box.top, width: box.width, height: bottom - box.top }
+    return {
+      x: box.left,
+      y: box.top,
+      width: box.width,
+      height: bottom - box.top,
+    }
   }, endSelector)
   return page.screenshot({ clip })
 }
@@ -248,10 +270,26 @@ for (const width of WIDTHS) {
       for (const [i, name] of names.entries()) {
         const dCard = area(design)
           .locator('#pg > .pc:not(.cu)')
-          .filter({ has: design.locator('h3', { hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }) })
-        await r.same(design, built, dCard, area(built).locator('#pg > .pc:not(.cu)').nth(i), `pricing-plan-${key}-${i + 1}-${width}`)
+          .filter({
+            has: design.locator('h3', {
+              hasText: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'),
+            }),
+          })
+        await r.same(
+          design,
+          built,
+          dCard,
+          area(built).locator('#pg > .pc:not(.cu)').nth(i),
+          `pricing-plan-${key}-${i + 1}-${width}`,
+        )
       }
-      await r.same(design, built, area(design).locator('#pg > .pc.cu'), area(built).locator('#pg > .pc.cu'), `pricing-else-${key}-${width}`)
+      await r.same(
+        design,
+        built,
+        area(design).locator('#pg > .pc.cu'),
+        area(built).locator('#pg > .pc.cu'),
+        `pricing-else-${key}-${width}`,
+      )
     }
     expect(r.failures, r.failures.join('\n')).toEqual([])
   })
@@ -307,7 +345,9 @@ async function sameFacts(design: Page, built: Page, step: string) {
 }
 
 for (const width of [1440, 390]) {
-  test(`calculator: the same actions give the same sizes, panels, steps and quote data at ${width}px`, async ({ context }) => {
+  test(`calculator: the same actions give the same sizes, panels, steps and quote data at ${width}px`, async ({
+    context,
+  }) => {
     const { design, built } = await pair(context, width)
     const both = async (act: (page: Page) => Promise<unknown>) => {
       for (const page of [design, built]) await act(page)
@@ -370,6 +410,13 @@ for (const width of WIDTHS) {
     const r = recorder(scratch, info)
     const parts: [string, string][] = [
       ['for-and-enter-as', '.row2'],
+      ['lead', '.hd .lead'],
+      ['government-panel', '#gvh'],
+      ['savings', '.df'],
+      ['saves-line', '.sv'],
+      ['subsidy-row', '.sb'],
+      ['note', '.mg'],
+      ['small-print', '.fine'],
       ['number', '.big'],
       ['ticks', '.tk'],
       ['size', '.step'],
@@ -412,7 +459,12 @@ test("every plan CTA carries the design's Plan message; the custom CTA stays sep
       const plans = cards.filter((c) => !c.custom)
       expect(plans.length, key + ' plans').toBeGreaterThan(0)
       for (const plan of plans)
-        expect([plan.href, plan.service, plan.source, plan.message]).toEqual(['#contact', key, 'pricing', 'Plan: ' + plan.heading])
+        expect([plan.href, plan.service, plan.source, plan.message]).toEqual([
+          '#contact',
+          key,
+          'pricing',
+          'Plan: ' + plan.heading,
+        ])
       expect(cards.at(-1)).toMatchObject({
         heading: 'Something else?',
         button: 'Tell us about it',

@@ -4,10 +4,11 @@ export const solarConfig = {
   roofAreaPerKwSqFt: 108,
   subsidyHomeMax: 78000,
   subsidyExpiryDate: '2027-03-31',
-  // Plan 11.3: stay false until the client confirms the figures on the official sources.
+  // Plan 11.3. Confirmed by Teja on 6 December 2026 (the figures in design/pricing.html, shown exactly as designed).
   // Savings show only when tariffVerified is true; the subsidy only when subsidyVerified is true.
-  tariffVerified: false,
-  subsidyVerified: false,
+  // The subsidy panel stops on its own after subsidyExpiryDate (plan 11.3).
+  tariffVerified: true,
+  subsidyVerified: true,
   // Date the subsidy figures were last checked (shown with the subsidy line, plan 11.5).
   subsidyCheckedOn: null as string | null,
 }
@@ -15,11 +16,13 @@ export const solarConfig = {
 // ---- T16: wording of the calculator that makes a claim (final design, design/pricing.html). ----
 // Shown only through the flags above: the government panel when subsidyVerified, savings when tariffVerified.
 export const SOLAR_NOTES = {
-  freePower: 'If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.',
+  freePower:
+    'If your home gets free power under Gruha Jyothi, solar may not lower your bill. Ask us before you decide.',
   larger: 'For larger systems, talk to us.',
   business: 'Business tariffs differ. We will work out your saving with you.',
   subsidyLine: 'Subsidy applies to eligible homes with a registered vendor.',
-  estimateOnly: 'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
+  estimateOnly:
+    'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
 } as const
 
