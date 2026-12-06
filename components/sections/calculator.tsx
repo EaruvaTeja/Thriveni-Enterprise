@@ -5,8 +5,9 @@ import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidySti
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
-// Plan 11.3: savings and residential scheme details appear only while the checked tariff/subsidy flags
-// and scheme date allow them. Business properties never use domestic tariff estimates or residential CFA.
+// Plan 11.3: savings, the bill input and the government panel stay hidden until the client confirms the tariff
+// and the subsidy (content/solar.ts). Size, roof space and panels never depend on them. Business mode never uses
+// the home tariff (no bill input, no savings), even when the flags are on: see the approved deviations in CHECKS.
 
 const noSubscribe = () => () => {}
 const IN = (n: number) => Math.round(n).toLocaleString('en-IN')
@@ -89,7 +90,7 @@ export const CalculatorSection: React.FC = () => {
   if (home && u <= 200) notes.push(NOTES.freePower)
   if (u > 1000) notes.push(NOTES.larger)
   if (home && showSubsidy) {
-    notes.push(NOTES.subsidyFootnote)
+    notes.push(`${NOTES.subsidyFootnote}${solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''}`)
   }
 
   const goGov = () => {
@@ -195,13 +196,13 @@ export const CalculatorSection: React.FC = () => {
             <div className="step">
               <span>System size</span>
               <div>
-                <button type="button" aria-label="Smaller system" disabled={kw <= 1} onClick={() => step(-0.5)}>
+                <button type="button" aria-label="Smaller system" onClick={() => step(-0.5)}>
                   &minus;
                 </button>
                 <output className="kwv" aria-live="polite">
                   {kw.toFixed(1)} kW
                 </output>
-                <button type="button" aria-label="Larger system" disabled={kw >= 10} onClick={() => step(0.5)}>
+                <button type="button" aria-label="Larger system" onClick={() => step(0.5)}>
                   +
                 </button>
               </div>
@@ -247,7 +248,7 @@ export const CalculatorSection: React.FC = () => {
               </p>
             </div>
           )}
-          {!home && (
+          {showSubsidy && !home && (
             <div className="gv" id="gvb">
               <span className="bd">{GOV.businessBadge}</span>
               <h3>{GOV.businessTitle}</h3>
@@ -266,9 +267,7 @@ export const CalculatorSection: React.FC = () => {
             <span className="kw">{kw.toFixed(1)}</span>
             <span className="ku">kW</span>
           </div>
-          <p className="sg">
-            about {panels} panels and {IN(res.roofArea)} sq ft of roof
-          </p>
+          <p className="sg">{`about ${panels} panels and ${IN(res.roofArea)} sq ft of roof`}</p>
           <div className="tiles" aria-hidden="true">
             {Array.from({ length: PANEL_TILES }, (_, i) => (
               <i key={i} className={i < panels ? 'pn on' : 'pn'} />
@@ -334,7 +333,7 @@ export const CalculatorSection: React.FC = () => {
             data-quote
             data-service="solar"
             data-source="calculator"
-            data-message={`Calculator: ${u} units a month, ${kw} kW.`}
+            data-message={`Solar estimate: ${kw.toFixed(1)} kW for about ${IN(u)} units a month.`}
           >
             Get an exact quote
           </a>

@@ -1,0 +1,75 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { solarConfig as real } from '../../content/solar'
+
+// T19.2 (plan 11.3): the calculator's savings, bill input and government panel appear only when the client has
+// confirmed the tariff and the subsidy. Both states are rendered here from the same component; the ON state is made
+// by mocking the content module, never by changing the flags in content/solar.ts (Teja alone does that).
+
+async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }) {
+  vi.resetModules()
+  vi.doMock('@/content/solar', async (orig) => {
+    const actual = await orig<typeof import('../../content/solar')>()
+    return { ...actual, solarConfig: { ...actual.solarConfig, ...flags } }
+  })
+  // The subsidy panel depends on today's date, so the page decides it in the browser (the server snapshot is "closed").
+  // Use the browser's snapshot here, as a visitor's page would.
+  vi.doMock('react', async (orig) => {
+    const actual = await orig<typeof import('react')>()
+    return { ...actual, useSyncExternalStore: (_subscribe: unknown, getSnapshot: () => unknown) => getSnapshot() }
+  })
+  const { CalculatorSection } = await import('../../components/sections/calculator')
+  return renderToStaticMarkup(createElement(CalculatorSection))
+}
+
+afterEach(() => {
+  vi.doUnmock('@/content/solar')
+  vi.doUnmock('react')
+})
+
+describe('the shipped settings', () => {
+  it('have the tariff and the subsidy unverified, with no checked-on date', () => {
+    expect(real.tariffVerified).toBe(false)
+    expect(real.subsidyVerified).toBe(false)
+    expect(real.subsidyCheckedOn).toBeNull()
+  })
+})
+
+describe('calculator with the tariff and the subsidy unverified (the shipped state)', () => {
+  it('shows the size and the roof space but no savings, no bill input and no government panel', async () => {
+    const html = await render({ tariffVerified: false, subsidyVerified: false })
+    expect(html).toContain('Suggested system')
+    expect(html).toContain('sq ft of roof')
+    expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
+    expect(html).not.toContain('Bill in ₹')
+    expect(html).not.toContain('id="gvh"')
+    expect(html).not.toContain('Government support')
+    expect(html).toContain('We will suggest a size for your roof.')
+  })
+})
+
+describe('calculator with both confirmed (made by mocking the content module)', () => {
+  it("shows the savings sentence, the bill toggle and the government panel, with the design's wording", async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('Bill in ₹')
+    expect(html).toContain('Energy charges now')
+    expect(html).toMatch(/That saves about ₹[\d,]+ a month, or ₹[\d,]+ a year\./)
+    expect(html).toContain('id="gvh"')
+    expect(html).toContain('Government support')
+    // verbatim from design/pricing.html
+    expect(html).toContain('Low-interest loans, around 7%, with no collateral, for systems up to 3 kW')
+    expect(html).toContain('We help with the application, approval and net metering')
+    expect(html).toContain('Amounts can change, so check')
+    expect(html).toContain('We will suggest a size and show what it could save.')
+  })
+
+  it('shows the tariff alone without the government panel, and the other way round', async () => {
+    const tariffOnly = await render({ tariffVerified: true, subsidyVerified: false })
+    expect(tariffOnly).toContain('Energy charges now')
+    expect(tariffOnly).not.toContain('id="gvh"')
+    const subsidyOnly = await render({ tariffVerified: false, subsidyVerified: true })
+    expect(subsidyOnly).not.toContain('Energy charges now')
+    expect(subsidyOnly).toContain('id="gvh"')
+  })
+})
