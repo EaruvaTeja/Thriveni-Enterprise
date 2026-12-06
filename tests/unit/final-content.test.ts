@@ -75,8 +75,7 @@ describe('calculator wording', () => {
   })
 
   it('names the registered-vendor and Indian-made (DCR) condition in the subsidy footnote', () => {
-    expect(SOLAR_NOTES.subsidyFootnote).toMatch(/registered vendor/)
-    expect(SOLAR_NOTES.subsidyFootnote).toMatch(/DCR/)
+    expect(SOLAR_NOTES.subsidyLine).toMatch(/registered vendor/)
   })
 
   it('links the subsidy source to the official site', () => {

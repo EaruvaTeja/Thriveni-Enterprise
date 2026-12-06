@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 6 December 2026, by Claude (T21: final footer, branch `task/T21-footer-final`) |
-| Current sub-task | T21: final footer checked against `design/footer.html`, from the T21 patch and bundle, on top of `Final-production` `1cc7cf5` (PR #38 merged). |
-| Next action | Teja checks the footer preview and records his approval. Then About, then footer is done. |
-| Task branch | `task/T21-footer-final` |
-| Blocked by | Teja's footer approval. Decision 1 in PR #38 (tariff and subsidy flags) is still his. Real-phone, Safari and screen-reader checks. |
+| Last updated | 6 December 2026, by Claude (T24: pricing section end to end, branch `task/T24-pricing-end-to-end`) |
+| Current sub-task | T24: pricing section end to end against `design/pricing.html`, on `Final-production` `fccac08`. |
+| Next action | Teja checks the preview on phone and desktop. Then the About section. |
+| Task branch | `task/T24-pricing-end-to-end` |
+| Blocked by | Nothing in code. Real-phone, Safari and screen-reader checks. Teja keeps the TGSPDCL tariff and MNRE subsidy sources on file (flags on since 6 December 2026). |
 
 ---
 
@@ -57,6 +57,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 6 December 2026: T24 pricing section end to end
+
+- Card points and "Most asked" now show as in the design (owner's instruction). The design's price default (Quote after a call) is kept. The scope note is removed.
+- Calculator: "Enter as: Units / Bill in ₹" always shown; "Bill in ₹" disabled until the tariff is confirmed. Business line shown as in the design. The home note follows the design's order.
+- Gated, unchanged: savings lines, government panel, "See government support", subsidy row (flags `tariffVerified` / `subsidyVerified` are `false`). Their exact figures are proved in `calculator-gates.test.ts` with the flags mocked on: ₹1,790, ₹21,480, ₹78,000.
+- Decision for Teja (1): switch the tariff and subsidy flags on? Recommendation: after he checks the official sources himself.
+- Decision for Teja (2): confirm the card points and "Most asked" plans are real content for the client (they come from his design).
 
 ### 5 December 2026: T21 final footer
 

@@ -362,6 +362,19 @@ Teja said "hero frozen" on 4 December 2026 (about 18:26 IST), so the hero (`desi
   - Proof: `npm run lint` 0 errors (5 warnings, all older); `npm run typecheck` clean; `npm run test` 149 passed; `npm run e2e` 141 passed; `npm run compare` 16 passed: hero 0.00 / 0.00 / 0.00 / 0.11%, footer 0.00 / 0.16 / 0.19 / 0.19%, services between 0.00% and 0.13% (largest 0.13%, at 390 px); `npm run shots` 8 passed. Opened `services-services-websites-390-2-built.png`: the Websites row is open with its details under it, bold title. Showed the tests fail when broken: with the `a[data-go]` listener removed the two About-card tests fail; with the first start line's words changed the two "starts in the same state" parity tests fail; a changed hover value fails `services-style.test.ts`. The first visual run (before the `h3` fix) showed the title difference at 0.2% to 0.25%, and the pictures led to the fix.
   - Not checked: a real phone, Safari, a screen reader; the Netlify preview (Teja does this after the pull request).
 
+### T24 Pricing section end to end (6 December 2026)
+
+Owner's instruction (6 December 2026): match `design/pricing.html` exactly, end to end, on a new branch from `Final-production` `fccac08` (PR #41 merged). Missing things he listed: the calculator's "Enter as" switch, the savings lines, the government panel and its "See government support" link, the subsidy row, "Most asked" and the card points. Teja asked for the card points and "Most asked" to show; the tariff and subsidy numbers stay behind their flags (decision 1 in HANDOVER).
+
+- [x] **T24.1** Card points and "Most asked" are the design's, word for word (`content/pricing.ts` copies the design's `PL` table). Prices stay "Quote after a call" (the design's own default view). The scope note that was added in T19.3 is removed (the design has none). `extrasVisible` is removed from `lib/pricing.ts`.
+- [x] **T24.2** Calculator: "Enter as: Units / Bill in ₹" is always shown; "Bill in ₹" is disabled until `tariffVerified` (and in Business mode). Business line "Business tariffs differ…" is always shown in the result, as in the design. The one home note follows the design's order: free power (up to 200 units), larger systems (above 1,000 units), then the subsidy line "Subsidy applies to eligible homes with a registered vendor." (only when `subsidyVerified`).
+- [x] **T24.3** Tests: the old "hidden until confirmed" assertions are rewritten to the new contract (`pricing-section`, `pricing-format`, `pricing`, `pricing-content-parity`, `pricing.spec`, `calculator.spec`, `calculator-gates`). `calculator-gates` has a new ON-state test with the user's example: 300 units, 3 kW gives "about ₹1,790", "about ₹0", "That saves about ₹1,790 a month, or ₹21,480 a year.", "up to ₹78,000".
+- [x] **T24.4** `tests/e2e/pricing-design-parity.spec.ts`: every plan card is now compared as a whole picture (no skipped cards), and the card facts (points, "Most asked", highlight) are compared word for word with the design.
+- [x] **T24.5** Bill in ₹ is clickable for a home (`f6bf61c`); Business keeps it disabled (deviation 8).
+- [x] **T24.6** The Home / Business and Units / Bill row is compared with the design as a picture (`c90ff6f`).
+- [x] **T24.7** Flags on after Teja's answer (6 December 2026): `tariffVerified` and `subsidyVerified` are `true`. The savings lines, the subsidy row, "See government support" and the government panel show. Lead line follows savings. The subsidy amount is one text string, which fixed a 0.32% sub-pixel difference at 640 px (the amount was split into two text nodes). Server render shows the subsidy panel; the browser hides it after 31 March 2027. Calculator pictures (savings, subsidy row, government panel, lead, note, small print, saves line, all gated parts) are compared with the design at 1440, 1024, 768, 640, 390 and 320 px.
+- Not checked: real phone, Safari, screen reader. The FAQ subsidy answer stays hidden (its answers are unconfirmed).
+
 ### T21 Final footer (5 December 2026)
 
 Branch `task/T21-footer-final` from `Final-production` at `1cc7cf5cbed2a6d6c17b7a03f89b10e7b1ea3957` (PR #38 merged). The T21.1 commit was the bundle's commit `068a3e8` (built on `08ce526`), cherry-picked onto this base with conflicts resolved in CI workflow, README, the click-ring (kept the bundle's version), and the docs (both sides kept). Note: the hero click-effect entry below also uses the ID T21, which is a clash. Teja said to work independently of the open pull requests #38 and #39 and not to take code from them, and authorised changing the shared click ring (hero too) to follow the design. The ring was written from `design/footer.html`.
@@ -516,6 +529,7 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
 | Pricing and calculator frozen (T19.3) | Teja | **waiting**: not given yet |
+| Pricing section end to end (T24) | Teja | **waiting**: not given yet |
 | Launch | Teja and client | |
 
 ---

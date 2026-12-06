@@ -17,7 +17,10 @@ async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean
   // Use the browser's snapshot here, as a visitor's page would.
   vi.doMock('react', async (orig) => {
     const actual = await orig<typeof import('react')>()
-    return { ...actual, useSyncExternalStore: (_subscribe: unknown, getSnapshot: () => unknown) => getSnapshot() }
+    return {
+      ...actual,
+      useSyncExternalStore: (_subscribe: unknown, getSnapshot: () => unknown) => getSnapshot(),
+    }
   })
   const { CalculatorSection } = await import('../../components/sections/calculator')
   return renderToStaticMarkup(createElement(CalculatorSection))
@@ -29,20 +32,39 @@ afterEach(() => {
 })
 
 describe('the shipped settings', () => {
-  it('have the tariff and the subsidy unverified, with no checked-on date', () => {
-    expect(real.tariffVerified).toBe(false)
-    expect(real.subsidyVerified).toBe(false)
+  it('have the tariff and the subsidy confirmed by Teja (6 December 2026), with no checked-on date', () => {
+    expect(real.tariffVerified).toBe(true)
+    expect(real.subsidyVerified).toBe(true)
     expect(real.subsidyCheckedOn).toBeNull()
   })
 })
 
-describe('calculator with the tariff and the subsidy unverified (the shipped state)', () => {
+describe('the shipped page (the real settings, nothing mocked)', () => {
+  it('shows the savings, the bill switch and the government panel, as in design/pricing.html', async () => {
+    vi.resetModules()
+    vi.doUnmock('@/content/solar')
+    const { renderToStaticMarkup: render2 } = await import('react-dom/server')
+    const { CalculatorSection } = await import('../../components/sections/calculator')
+    const html = render2(createElement(CalculatorSection))
+    expect(html).toContain('Energy charges now')
+    expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
+    expect(html).toContain('Bill in ₹')
+    expect(html).toContain('Government support')
+  })
+})
+
+describe('calculator with the tariff and the subsidy unverified (what the page shows if Teja turns the flags off)', () => {
   it('shows the size and the roof space but no savings, no bill input and no government panel', async () => {
-    const html = await render({ tariffVerified: false, subsidyVerified: false })
+    const html = await render({
+      tariffVerified: false,
+      subsidyVerified: false,
+    })
     expect(html).toContain('Suggested system')
     expect(html).toContain('sq ft of roof')
     expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
-    expect(html).not.toContain('Bill in ₹')
+    // The switch is shown as in the design, and a home can enter its bill (no money figure is shown while unverified).
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Bill in ₹<\/button>/)
+    expect(html).toContain('>Units<')
     expect(html).not.toContain('id="gvh"')
     expect(html).not.toContain('Government support')
     expect(html).toContain('We will suggest a size for your roof.')
@@ -64,11 +86,31 @@ describe('calculator with both confirmed (made by mocking the content module)', 
     expect(html).toContain('We will suggest a size and show what it could save.')
   })
 
+  it("prints the design's exact figures for 300 units and 3 kW (the user's example)", async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('Energy charges now')
+    expect(html).toContain('about ₹1,790')
+    expect(html).toContain('With solar')
+    expect(html).toContain('about ₹0')
+    expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
+    expect(html).toContain('Central subsidy for eligible homes')
+    expect(html).toContain('up to ₹78,000')
+    expect(html).toContain('See government support')
+    expect(html).toContain('Subsidy applies to eligible homes with a registered vendor.')
+  })
+
   it('shows the tariff alone without the government panel, and the other way round', async () => {
-    const tariffOnly = await render({ tariffVerified: true, subsidyVerified: false })
+    const tariffOnly = await render({
+      tariffVerified: true,
+      subsidyVerified: false,
+    })
     expect(tariffOnly).toContain('Energy charges now')
     expect(tariffOnly).not.toContain('id="gvh"')
-    const subsidyOnly = await render({ tariffVerified: false, subsidyVerified: true })
+    expect(tariffOnly).not.toContain('See government support')
+    const subsidyOnly = await render({
+      tariffVerified: false,
+      subsidyVerified: true,
+    })
     expect(subsidyOnly).not.toContain('Energy charges now')
     expect(subsidyOnly).toContain('id="gvh"')
   })

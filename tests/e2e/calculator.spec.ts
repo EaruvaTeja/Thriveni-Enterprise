@@ -1,35 +1,38 @@
 import { expect, test } from '@playwright/test'
 
-// Plan 11.3: with the tariff and the subsidy not yet verified, the calculator shows no savings,
-// no subsidy and no bill input. These tests run against the settings as they are in content/solar.ts
-// (both flags false: Teja alone switches them on, see Docs/PROGRESS.md T19.2).
-// The ON state is proved without changing the flags: tests/unit/calculator-gates.test.ts mocks the content module.
-// The subsidy date rule is tested as pure functions in tests/unit/estimate.test.ts (both sides of midnight).
+// Plan 11.3: the tariff and the subsidy are confirmed (content/solar.ts, Teja, 6 December 2026), so the calculator
+// shows the savings, the subsidy and the government panel as in design/pricing.html. The subsidy stops by itself after
+// subsidyExpiryDate. The rules themselves are unit-tested in tests/unit/calculator-gates.test.ts and estimate.test.ts.
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-test('unverified tariff and subsidy: no savings, no subsidy, no bill input', async ({ page }) => {
+test('home: savings, subsidy row, government panel and "See government support" show as in the design', async ({
+  page,
+}) => {
   await page.goto('/')
-  await expect(page.locator('#units-input')).toBeVisible()
-
-  await expect(page.locator('#bill-input')).toHaveCount(0)
-  await expect(page.locator('#calculator').getByText(/saves about|Energy charges now/)).toHaveCount(0)
-  await expect(page.locator('#calculator').getByText(/subsidy|Government support/i)).toHaveCount(0)
-
-  // The size and roof figures still show, because they do not depend on the tariff.
+  const section = page.locator('#calculator')
+  await expect(section.getByText('Energy charges now')).toBeVisible()
+  await expect(section.getByText('That saves about ₹1,790 a month, or ₹21,480 a year.')).toBeVisible()
+  await expect(section.getByText('Central subsidy for eligible homes')).toBeVisible()
+  await expect(section.locator('#gvh')).toBeVisible()
+  // as in the design, the jump link shows only on phones and small tablets (900 px and less)
+  await expect(section.getByRole('link', { name: 'See government support' })).toBeHidden()
+  // the size and roof figures still show
   await expect(page.getByText('Suggested system', { exact: true })).toBeVisible()
   await expect(page.getByText(/sq ft of roof/)).toBeVisible()
 })
 
-test('unverified: Business mode shows no bill input, no savings and no government panel either', async ({ page }) => {
+test('business: no savings and no home subsidy; the business panel shows; bill option stays off', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
   await section.getByRole('button', { name: 'Business', exact: true }).click()
   await expect(section.locator('#gvh')).toHaveCount(0)
-  await expect(section.locator('#gvb')).toHaveCount(0)
+  await expect(section.locator('#gvb')).toBeVisible()
   await expect(section.locator('#sbr')).toHaveCount(0)
-  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toHaveCount(0)
-  await expect(section.getByText(/saves about|Energy charges now|subsidy/i)).toHaveCount(0)
+  await expect(section.getByText('Energy charges now')).toHaveCount(0)
+  await expect(section.getByText('Business tariffs differ. We will work out your saving with you.')).toBeVisible()
+  // the switch is shown as in the design; a business roof keeps the units option only (approved deviation 8)
+  await expect(section.getByRole('button', { name: 'Bill in ₹' })).toBeDisabled()
   await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
 })
 
@@ -91,7 +94,11 @@ test('the solar estimate sits inside the single Pricing section, with the same s
 test('the heading, the size and the roof space show', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
-  await expect(section.getByRole('heading', { name: 'How much solar does your roof need?' })).toBeVisible()
+  await expect(
+    section.getByRole('heading', {
+      name: 'How much solar does your roof need?',
+    }),
+  ).toBeVisible()
   await expect(section.locator('.kw')).toHaveText('3.0')
   await expect(section.getByText('about 6 panels and 324 sq ft of roof')).toBeVisible()
 })
@@ -127,4 +134,18 @@ test('the panel tiles show round(kW × 2) panels and follow the size', async ({ 
   await expect(page.locator('#calculator .pn.on')).toHaveCount(6)
   await page.getByRole('button', { name: 'Larger system' }).click()
   await expect(page.locator('#calculator .pn.on')).toHaveCount(7)
+})
+
+test('a home can switch to Bill in ₹ and type a bill, as in the design', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  const bill = section.getByRole('button', { name: 'Bill in ₹' })
+  await expect(bill).toBeEnabled()
+  await bill.click()
+  await expect(bill).toHaveAttribute('aria-pressed', 'true')
+  await expect(section.getByText('Monthly electricity bill')).toBeVisible()
+  await expect(section.locator('#units-input')).toHaveValue(/₹?[\d,]+/)
+  await expect(section.getByText(/That is about [\d,]+ units a month\./)).toBeVisible()
+  await section.getByRole('button', { name: 'Units', exact: true }).click()
+  await expect(section.getByText('Monthly electricity used')).toBeVisible()
 })

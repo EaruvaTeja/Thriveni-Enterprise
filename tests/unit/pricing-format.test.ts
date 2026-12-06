@@ -1,13 +1,21 @@
 import { describe, it, expect } from 'vitest'
 import type { Plan } from '../../content/pricing'
 import { PRICE_COPY } from '../../content/pricing'
-import { extrasVisible, formatInr, gstNote } from '../../lib/pricing'
+import { formatInr, gstNote } from '../../lib/pricing'
 
 // Pricing finalisation: money text, and the rule that extras and GST wording follow a confirmed plan.
 
 const plan = (over: Partial<Plan> = {}): Plan => ({
-  id: 'x', service: 'solar', name: 'x', price: 1000, prefix: 'from',
-  unit: 'per system', includes: ['a'], gst: 'included', confirmed: true, ...over,
+  id: 'x',
+  service: 'solar',
+  name: 'x',
+  price: 1000,
+  prefix: 'from',
+  unit: 'per system',
+  includes: ['a'],
+  gst: 'included',
+  confirmed: true,
+  ...over,
 })
 
 describe('formatInr (Indian digit grouping)', () => {
@@ -30,12 +38,7 @@ describe('formatInr (Indian digit grouping)', () => {
   })
 })
 
-describe('extras and GST follow the confirmed state', () => {
-  it('shows inclusions, exclusions and the label only for a confirmed plan', () => {
-    expect(extrasVisible(plan())).toBe(true)
-    expect(extrasVisible(plan({ confirmed: false }))).toBe(false)
-  })
-
+describe('GST follows the confirmed state', () => {
   it('names GST only when the price itself can show', () => {
     expect(gstNote(plan({ gst: 'included' }))).toBe('included')
     expect(gstNote(plan({ gst: 'extra' }))).toBe('extra')

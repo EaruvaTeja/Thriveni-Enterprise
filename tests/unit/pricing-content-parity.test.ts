@@ -5,8 +5,8 @@ import { PRICING_PLANS, type ServiceId } from '../../content/pricing'
 // T19.2: the plan names, units and card counts of the live Prices come from the design, not from memory.
 // The design's own tables (PL and U in design/pricing.html) are read from the file as it is on disk and compared with
 // content/pricing.ts. Anything that differs must be listed in ALLOWED with its reason; nothing is listed, so any
-// difference fails. The design's sample prices, included and excluded items and "Most asked" tags are NOT compared:
-// they are sample text, hidden on the site until the client confirms them (plan 12, locked rule: never invent).
+// difference fails. Prices are not compared: the design's sample prices stay hidden ("Quote after a call"). The card points
+// and "Most asked" are compared: the owner asked for them to show exactly as in the design (6 December 2026).
 
 const html = readFileSync('design/pricing.html', 'utf8')
 
@@ -56,16 +56,27 @@ describe('Prices content against design/pricing.html', () => {
     },
   )
 
-  it('keeps every plan unconfirmed: no price, GST, inclusion, exclusion or "most asked" copied from the design', () => {
+  it('keeps every price unshown: no price and no GST until the client confirms them', () => {
     for (const plan of PRICING_PLANS) {
       expect(plan.price, plan.id).toBeNull()
       expect(plan.gst, plan.id).toBeNull()
       expect(plan.confirmed, plan.id).toBe(false)
-      expect(plan.includes, plan.id).toEqual([])
-      expect(plan.excludes ?? [], plan.id).toEqual([])
-      expect(plan.popular ?? false, plan.id).toBe(false)
     }
   })
+
+  it.each(['solar', 'construction', 'drawings', 'accounts', 'websites'] as const)(
+    '%s: the card points and the "Most asked" card are the design\'s, in the same order',
+    (service) => {
+      const design = PL[service].map((p) => ({ name: p[0], includes: p[2], excludes: p[3], popular: p[4] === 1 }))
+      const built = PRICING_PLANS.filter((p) => p.service === service).map((p) => ({
+        name: p.name,
+        includes: p.includes,
+        excludes: p.excludes ?? [],
+        popular: p.popular === true,
+      }))
+      expect(built).toEqual(design)
+    },
+  )
 
   it('has unique, stable ids', () => {
     const ids = PRICING_PLANS.map((p) => p.id)
