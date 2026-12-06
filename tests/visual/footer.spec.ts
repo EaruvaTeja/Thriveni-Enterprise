@@ -23,6 +23,23 @@ for (const width of WIDTHS) {
     expect
       .soft(await visibleControls(built, '#site-footer a'), 'visible footer links')
       .toEqual(await visibleControls(design, '.foot a'))
+    // Same trick as the services and contact compares: the built footer sits at the bottom of a long page, so its top
+    // can fall between two pixels in another place than the design's (at 0). Give it the design's fraction of a pixel.
+    // The footer itself is not changed.
+    const fraction = (page: typeof design, selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const top = el.getBoundingClientRect().top + window.scrollY
+        return top - Math.floor(top)
+      })
+    const want = await fraction(design, '.foot')
+    await built.locator('#site-footer').evaluate((el) => {
+      el.style.position = 'relative'
+      el.style.top = '0px'
+    })
+    const have = await fraction(built, '#site-footer')
+    await built.locator('#site-footer').evaluate((el, shift) => {
+      el.style.top = `${shift}px`
+    }, want - have)
     const a = await design.locator('.foot').screenshot()
     const b = await built.locator('#site-footer').screenshot()
     await expectSameLook(a, b, `footer-${width}`, await context.newPage(), info)
