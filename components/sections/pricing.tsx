@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { PRICES_UPDATED, PRICE_COPY as COPY, type ServiceId } from '@/content/pricing'
 import { SERVICES } from '@/content/services'
 import { SECTIONS } from '@/content/site'
+import { solarConfig } from '@/content/solar'
 import { CalculatorSection } from './calculator'
 import { canShowPrice, extrasVisible, formatInr, gstNote, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
@@ -31,11 +32,17 @@ export const PricingSection: React.FC = () => {
 
   const plans = plansFor(tab)
   const anyConfirmed = plans.some(canShowPrice)
+  // The calculator and the divider under it are shown together or not at all (CalculatorSection returns nothing when solar is off).
+  const showCalculator = SECTIONS.calculator && solarConfig.enabled
 
   return (
     <section id="pricing" className="pricing-experience">
-      {SECTIONS.calculator && <CalculatorSection />}
-      <div className="dash" role="separator" />
+      {showCalculator && (
+        <>
+          <CalculatorSection />
+          <div className="dash" role="separator" />
+        </>
+      )}
       <div className="pricing-subsection pricing-list">
       <div className="hd">
         <div>
@@ -51,7 +58,7 @@ export const PricingSection: React.FC = () => {
           </button>
         ))}
       </div>
-      <div className="pg" id="pg" aria-live="polite" data-n={plans.length}>
+      <div className="pg" id="pg" aria-live="polite">
         {plans.map((p) => {
           const show = canShowPrice(p)
           const extras = extrasVisible(p)
@@ -73,7 +80,7 @@ export const PricingSection: React.FC = () => {
                 {p.unit}
                 {gst ? `, ${gst === 'included' ? COPY.gstIncluded : COPY.gstExtra}` : ''}
               </div>
-              {!extras && <p className="pc-scope-note">Scope is confirmed before we prepare your written quote.</p>}
+              {!extras && <p className="pc-scope-note">{COPY.scopeNote}</p>}
               {extras && (p.includes.length > 0 || (p.excludes?.length ?? 0) > 0) && (
                 <ul>
                   {p.includes.map((i, n) => (
@@ -99,7 +106,7 @@ export const PricingSection: React.FC = () => {
             </article>
           )
         })}
-        <article className={`pc cu${plans.length >= 4 ? ' wide' : ''}`}>
+        <article className="pc cu">
           <h3>{COPY.customTitle}</h3>
           <p>{COPY.customLead}</p>
           <ul>
