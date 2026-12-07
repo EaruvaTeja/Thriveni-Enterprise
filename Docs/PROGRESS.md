@@ -20,7 +20,7 @@
 | F1 | Baseline: checks run, numbers recorded, status reconciled | merged, frozen | yes | #44 (merged 7 Dec 2026) | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
 | F2 | Test review, code by code | review done, pull request open | no | pending (see F2 pull request) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
 | F3 | Hero | frozen | **yes** | #34, #39, F3 pull request (open) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
-| F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
+| F4 | Floating buttons (Contact and WhatsApp) | frozen, verified | **yes** | #37, F4 pull request (open) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
 | F5 | Footer | merged | no | #18, #41 | 29 Nov and 6 Dec 2026 | Review in F5 |
 | F6 | Services | merged | no | #35, #39 | 5 Dec and 6 Dec 2026 | Review in F6 |
 | F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
@@ -780,4 +780,34 @@ Branch `task/F3-hero`, from `c432a51` (F2 merged as PR #45).
 **Manual for Teja:** look at the hero on a real phone (step 4 overlap, menu, call box).
 
 **Freeze decision:** frozen. Every F3 review item is fixed, or assigned to F20 above, and no open item belongs to F3. The freeze takes effect when the pull request is merged. If you ask for changes, the hero returns to "not frozen" and a sub-task is added.
+
+---
+
+## Part log: F4 (floating buttons, frozen: verify only)
+
+Branch `task/F4-floating`, from `c9a9fd0` (F3 merged as PR #46). No look, order, size or wording was changed (PLAN 16.0).
+
+| Sub-task | What | Proof |
+| --- | --- | --- |
+| F4.1 | Contact scrolls to `#contact`, saves the quote values with source `floating` | `tests/e2e/floating-buttons.spec.ts` (new), passes |
+| F4.2 | WhatsApp opens a new tab with safe `rel`, and the text matches `design/footer.html` after decoding (the built page does not encode the apostrophe; the words are the same) | same file, passes |
+| F4.3 | At 320 px, no footer link or the copyright line is under the buttons at the page end | same file, passes |
+| F4.4 | Layout at nine widths, from 320 to 1440 px (stack, insets, labels, tooltips, hover and focus) | `tests/e2e/floating-icons-layout.spec.ts`, passes (already in CI) |
+| F4.5 | Mutation checks (CHECKS 11.2 style): | see below |
+
+**Mutations (all run on this branch, restored afterwards):**
+- F4-M1, Contact source `floating` to `direct`: CAUGHT.
+- F4-M2, WhatsApp text changed: CAUGHT.
+- F4-M3, WhatsApp new-tab `target` removed: CAUGHT.
+- F4-M4, right inset of the stack moved by 6 px in `floating.css`: CAUGHT (9 failed, one per width).
+
+**Results:** lint 0 errors (6 warnings, the same as before); typecheck clean; unit 216 pass; browser 28 pass (floating buttons, floating layout, links, controls, final designs).
+
+**Not changed, on purpose:** the two buttons, the stack, the look, the WhatsApp text and the Contact target. The plan's note that the Contact button in the design links to `contact.html#contact` is a known, approved difference: the build uses `#contact` with the source (PLAN 16.0).
+
+**Found, not in F4's scope:** the `controls.spec.ts` skip on a 404 (F2-29) stays with F20.
+
+**Manual for Teja:** look at the two buttons on a real phone at 320 px (PLAN 16.0; F20 device list).
+
+**Freeze decision:** frozen. Verified and recorded; no open item in F4's scope.
 

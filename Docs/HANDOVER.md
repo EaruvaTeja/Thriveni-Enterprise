@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F3 hero done: branch `task/F3-hero`, pull request open) |
+| Last updated | 7 December 2026, by Claude (F4 floating buttons verified: branch `task/F4-floating`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F3 hero: frozen in its pull request (open) |
-| Next action | Teja merges the F3 pull request and looks at the hero on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F4 checks in a new chat |
-| Task branch | `task/F3-hero` |
+| Current part | F4 floating buttons: verified and frozen, in its pull request (open) |
+| Next action | Teja merges the F4 pull request and looks at the two buttons on a real phone at 320 px. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F5 (footer) in a new chat |
+| Task branch | `task/F4-floating` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 7 December 2026: F4 floating buttons (branch `task/F4-floating`)
+
+- Verify only; frozen buttons not changed (PLAN 16.0).
+- New `tests/e2e/floating-buttons.spec.ts`: Contact saves source `floating`; WhatsApp text matches the design; no footer link under the buttons at 320 px.
+- Mutations: source, WhatsApp text, new-tab target and the right inset: all CAUGHT.
+- Lint 0 errors; unit 216 pass; browser 28 pass.
+- Manual for Teja: the buttons on a real phone at 320 px.
 
 ### 7 December 2026: F3 hero (branch `task/F3-hero`)
 
