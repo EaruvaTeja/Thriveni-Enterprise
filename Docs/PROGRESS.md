@@ -19,7 +19,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Baseline: checks run, numbers recorded, status reconciled | merged, frozen | yes | #44 (merged 7 Dec 2026) | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
 | F2 | Test review, code by code | review done, pull request open | no | pending (see F2 pull request) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
-| F3 | Hero | merged | no | #34, #39 | 4 Dec and 6 Dec 2026 | Review in F3 |
+| F3 | Hero | frozen | **yes** | #34, #39, F3 pull request (open) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
 | F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
 | F5 | Footer | merged | no | #18, #41 | 29 Nov and 6 Dec 2026 | Review in F5 |
 | F6 | Services | merged | no | #35, #39 | 5 Dec and 6 Dec 2026 | Review in F6 |
@@ -65,7 +65,7 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | test closed in F2 (M10 now caught); form side still open in F14 |
 | R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | open |
 | R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed in F2 (any image type allowed); file-exists check still open in F9 |
-| R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | open |
+| R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | labels fixed in F3 (exact match); the rest of the quality list stays in F20 |
 | R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
 | R7 | several e2e files | About 28 fixed waits (`waitForTimeout`) | F20 | open |
 | R8 | the whole project | No automatic accessibility scanner | F20 (proposal first; a package needs Teja's OK) | open |
@@ -746,4 +746,38 @@ Result: 11 of 12 caught. M12 belongs to F13.
 **Weak points R1 to R10 after F2:** R1, R2, R4, R10 closed for the test part (source records and the form side stay with F7, F14, F9). R3 to F13. R5 to F3 and F20. R6, R7, R8 to F20. R13 to F14. R9 closed in F1. R11, R12 closed in version 5.
 
 **Freeze decision for F2:** not frozen yet. Open items are assigned above and in the R table, and each has a part that owns it. Freeze F2 when Teja has answered F2.5 and the pull request is merged.
+
+---
+
+## Part log: F3 (hero)
+
+Branch `task/F3-hero`, from `c432a51` (F2 merged as PR #45).
+
+| Sub-task | What | Proof |
+| --- | --- | --- |
+| F3.1 | Baseline: hero look check and hero browser tests on `c432a51` before any change | 39 passed; look 1440 0.06%, 1024 0.00%, 390 0.00%, 320 0.11% (limit 0.3%) |
+| F3.2 | Style test (F2-18, hero part): keyframes are now compared with the design, not skipped | `tests/unit/hero-style.test.ts`: 4 passed |
+| F3.3 | Keyboard: the Drawings test uses a real Tab press (was `.focus()`) and reads the pressed tab once, so the auto-cycle cannot make it pass. Found while mutating: the polled check passed through the 5.2 s auto-cycle | `tests/e2e/hero.spec.ts`; mutation H3 CAUGHT |
+| F3.4 | Accessible keyboard labels: exact, case-insensitive match (R5). A substring match let other text pass | `tests/e2e/hero-acceptance.spec.ts` |
+| F3.5 | Click ring: reduced motion now has a control (normal motion draws a ring in the same test). Ring frames compare the whole canvas, not only a 300 px crop, when both canvases are the same height (F2-24) | `tests/e2e/hero-ring.spec.ts`, `tests/e2e/hero-design-parity.spec.ts` |
+| F3.6 | Menu: the tap-outside point is computed from the open sheet's box (F2-25). Dead Chromium guard removed from the Copy test | `tests/e2e/header.spec.ts` |
+| F3.7 | Mutation checks on the hero (CHECKS 11.2 style): H1 keyframe timing changed: CAUGHT by the style test. H2 headline weight 700 to 400: CAUGHT by the look check at all four widths (4 failed). H3 tab focus listener removed: CAUGHT by the keyboard test (was MISSED before F3.3) | runs on this branch |
+| F3.8 | Look check after the changes: 1440 0.06%, 1024 0.00%, 390 0.00%, 320 0.11%, all under 0.3% (no visible code changed in F3, so the numbers are the same as F3.1) | 50 passed (hero look and browser tests, header and mobile menu) |
+| F3.9 | 390 px overlap of the floating buttons on step 4 | see below |
+
+**390 px overlap (decision).** At 390 px, with the page scrolled so step 4 sits at the same height on both pages, the floating buttons cover part of step 4's text in the design too (the design capsule also covers the end of step 3). The built page keeps the overlap: its frozen buttons (F4) stand on the right and cover the end of step 4's text. **Decision: keep it, as the design has it.** Pictures: `/tmp/bwt-overlap-design.png` and `/tmp/bwt-overlap-built.png` (scratch files on the AI's workspace, not in the repo). Teja looks at it on a real phone (manual).
+
+**Review result (F3 scope):** tabs, layers, Pause and Play, the four steps, the menu, the phone link and Copy → Copied are each covered by a test that passes (`hero.spec`, `header.spec`, `hero-acceptance.spec`), and the pictures match the design within the limit.
+
+**Findings and owners (F3 scope):**
+- F2-12 (`contour.test.ts` counts only): the path shapes are also compared with the design by `tests/visual/hero.spec.ts` (`mapLines`). Kept; no change.
+- F2-23 (hero keyboard, `.focus()`, loose labels): fixed F3.3 and F3.4.
+- F2-24 (ring reduced motion, 300 px crop): fixed F3.5.
+- F2-25 (header guard and fixed tap point): fixed F3.6.
+- F2-18 (hero keyframes skipped): fixed F3.2.
+- Still open, owned by F20 (quality): the fixed waits in the hero specs (`waitForTimeout` in `hero.spec.ts` and `hero-design-parity.spec.ts`), and the visual compare's missing size check (F2-33). Neither changes what the hero shows.
+
+**Manual for Teja:** look at the hero on a real phone (step 4 overlap, menu, call box).
+
+**Freeze decision:** frozen. Every F3 review item is fixed, or assigned to F20 above, and no open item belongs to F3. The freeze takes effect when the pull request is merged. If you ask for changes, the hero returns to "not frozen" and a sub-task is added.
 

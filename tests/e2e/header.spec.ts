@@ -38,8 +38,11 @@ test('a tap outside closes the menu', async ({ page }) => {
   await openHome(page)
   await page.locator('#burger').click()
   await expect(page.locator('#sheet')).toHaveClass(/\bopen\b/)
-  // The open sheet covers the top of the page, so the tap goes lower down, outside the sheet.
-  await page.mouse.click(200, 520)
+  // F3 fix: the tap point is computed from the open sheet's box and must lie below it, so it can never hit a menu link.
+  const sheet = await page.locator('#sheet').boundingBox()
+  const tap = { x: 200, y: sheet!.y + sheet!.height + 40 }
+  expect(tap.y, 'the tap is below the open menu').toBeLessThan(844)
+  await page.mouse.click(tap.x, tap.y)
   await expect(page.locator('#sheet')).not.toHaveClass(/\bopen\b/)
 })
 
@@ -54,8 +57,7 @@ test('the pill highlight slides under the link that has the pointer', async ({ p
   await expect(ind).toHaveCSS('opacity', '0')
 })
 
-test('Copy puts the number on the clipboard and reads Copied for a moment', async ({ page, context, browserName }) => {
-  test.skip(browserName !== 'chromium', 'clipboard permission is set up for Chromium only')
+test('Copy puts the number on the clipboard and reads Copied for a moment', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:3100' })
   await openHome(page)
   const copy = page.locator('#copy')

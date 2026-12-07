@@ -94,6 +94,18 @@ async function runOne(page: Page) {
 }
 
 test('hero: reduced motion shows no ring on either page', async ({ context }) => {
+  // Control (F3 fix): the same kind of press with normal motion draws a ring, so "no ring" below
+  // can only mean the press did register and reduced motion stopped the ring.
+  const normal = await context.browser()!.newContext()
+  try {
+    const control = await openRingPair(normal, 'design/hero.html', 1440, 900, false)
+    const [cx, cy] = await commonPoint(control.design, control.built, 0.5)
+    await control.built.mouse.click(cx, cy)
+    expect(await canvasInked(control.built, RING), 'control: normal motion draws a ring').toBe(true)
+  } finally {
+    await normal.close()
+  }
+
   const { design, built } = await openRingPair(context, 'design/hero.html', 1440, 900, true)
   for (const page of [design, built]) await page.evaluate(() => window.scrollTo(0, 0))
   const [x, y] = await commonPoint(design, built, 0.5)

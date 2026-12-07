@@ -400,9 +400,15 @@ test(`the click ring and press ripple match the final design at ${width}px`, asy
       stableBytes.set(bytes)
       const digest = await crypto.subtle.digest('SHA-256', stableBytes)
       const hash = [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, '0')).join('')
+      // F3 fix: the crop only sees 300 x 300 px. A ring drawn anywhere else on the canvas is compared too.
+      const whole = context.getImageData(0, 0, element.width, element.height).data
+      const wholeCopy = new Uint8Array(whole.byteLength)
+      wholeCopy.set(whole)
+      const fullDigest = await crypto.subtle.digest('SHA-256', wholeCopy)
+      const fullHash = [...new Uint8Array(fullDigest)].map((value) => value.toString(16).padStart(2, '0')).join('')
       let visiblePixels = 0
       for (let i = 3; i < bytes.length; i += 4) if (bytes[i] !== 0) visiblePixels++
-      return { canvasWidth: element.width, canvasHeight: element.height, cropWidth: width, cropHeight: height, hash, visiblePixels }
+      return { canvasWidth: element.width, canvasHeight: element.height, cropWidth: width, cropHeight: height, hash, fullHash, visiblePixels }
     })
 
   // Install a manual RAF clock so the standalone and React versions receive exactly the
@@ -422,6 +428,10 @@ test(`the click ring and press ripple match the final design at ${width}px`, asy
     expect(implementation.cropWidth, `frame ${frame}: pixel crop width`).toBe(reference.cropWidth)
     expect(implementation.cropHeight, `frame ${frame}: pixel crop height`).toBe(reference.cropHeight)
     expect(implementation.hash, `frame ${frame}: every click-ring pixel must match design/hero.html`).toBe(reference.hash)
+    // Whole canvas, when both backing stores have the same height (see the one-pixel allowance above).
+    if (implementation.canvasHeight === reference.canvasHeight) {
+      expect(implementation.fullHash, `frame ${frame}: every pixel of the click-ring canvas must match`).toBe(reference.fullHash)
+    }
     expect(implementation.visiblePixels, `frame ${frame}: visible pixel coverage`).toBe(reference.visiblePixels)
     return implementation.visiblePixels
   }

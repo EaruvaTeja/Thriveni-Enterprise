@@ -38,10 +38,16 @@ test('hovering a tab with the mouse chooses its layer', async ({ page }) => {
   await expect(stageLayer(page, 'web')).toHaveClass(/\bon\b/)
 })
 
-test('focusing a tab with the keyboard chooses its layer', async ({ page }) => {
+test('Tab key reaches the Drawings tab, and focusing it chooses its layer', async ({ page }) => {
+  // F3 fix: a real Tab press, not .focus(), so an unreachable tab fails this test.
   await openHome(page)
-  await page.locator('#home .tab', { hasText: 'Drawings' }).focus()
-  await expect(pressed(page)).toHaveText('Drawings')
+  await page.locator('#home .tab', { hasText: 'Solar' }).focus()
+  for (let i = 0; i < 4 && !(await page.locator('#home .tab:focus').textContent())?.includes('Drawings'); i++) {
+    await page.keyboard.press('Tab')
+  }
+  await expect(page.locator('#home .tab:focus')).toHaveText('Drawings')
+  // Read once, without waiting: a polled check would pass when the auto-cycle reaches Drawings after 5.2 s.
+  expect(await pressed(page).textContent()).toBe('Drawings')
 })
 
 test('the sun reacts with Solar, never with Websites', async ({ page }) => {
@@ -67,7 +73,7 @@ test('the auto-cycle moves to the next layer and stops after a visitor chooses',
   await expect(pressed(page)).toHaveText('Accounts')
 })
 
-test('choosing Solar lifts it and leaves the layers below it in place', async ({ page }) => {
+test('choosing Solar lifts it, and the layers below move by their rule (not left in place)', async ({ page }) => {
   await openHome(page)
   const offset = (key: string) =>
     stageLayer(page, key).evaluate((el) => (el as SVGGElement).style.transform)

@@ -829,7 +829,7 @@ Never leave a mutation in a commit.
 | 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 (test fixed in F2; form side still open) |
 | 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 |
 | 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 (fixed in F2; file-exists check open in F9) |
-| 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F20 |
+| 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F3 (fixed: a real Tab press and exact labels) |
 | 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
 | 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 |
 | 8 | No accessibility scanner (for example axe) | Contrast and labels are checked only by hand | F20 (proposal first; a package needs approval) |

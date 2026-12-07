@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F2 review done: branch `task/F2-test-review`, pull request open) |
+| Last updated | 7 December 2026, by Claude (F3 hero done: branch `task/F3-hero`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F2 test review: review done, pull request open |
-| Next action | Teja merges the F2 pull request after answering the five decisions in PROGRESS 'Part log: F2' (F2.5). Then F3 (hero) in a new chat |
-| Task branch | `task/F2-test-review` |
+| Current part | F3 hero: frozen in its pull request (open) |
+| Next action | Teja merges the F3 pull request and looks at the hero on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F4 checks in a new chat |
+| Task branch | `task/F3-hero` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 7 December 2026: F3 hero (branch `task/F3-hero`)
+
+- Baseline on `c432a51`: 39 hero tests pass; look 1440 0.06%, 1024 0.00%, 390 0.00%, 320 0.11%.
+- Fixed: keyboard test uses a real Tab press and a non-polled check; exact keyboard labels; reduced-motion ring control; whole-canvas ring comparison; keyframes in the hero style test; menu tap point from the sheet's box; dead Chromium guard removed.
+- Mutations: H1 (keyframes) CAUGHT, H2 (headline weight) CAUGHT at four widths, H3 (tab focus) CAUGHT after the test fix (it was MISSED at first).
+- 390 px step 4 overlap: kept, the design has it too.
+- Frozen on the pull request. Teja's manual step: the hero on a real phone.
 
 ### 7 December 2026: F2 test review (branch `task/F2-test-review`)
 

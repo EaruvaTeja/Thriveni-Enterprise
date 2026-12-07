@@ -26,8 +26,9 @@ test('the keyboard can reach the tabs, Pause, the links and Copy', async ({ page
     })
     reached.push(label)
   }
+  // F3 fix: exact labels (case-insensitive). A substring match let "Solar" or "copy" inside other text pass.
   for (const want of ['Get a quote', 'Solar', 'Accounts', 'motion', 'copy']) {
-    expect(reached.some((r) => r.includes(want)), `keyboard reaches "${want}"`).toBe(true)
+    expect(reached.some((r) => r.toLowerCase() === want.toLowerCase()), `keyboard reaches "${want}"`).toBe(true)
   }
 })
 
