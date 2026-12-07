@@ -37,7 +37,6 @@ function collect(css: string): Rules {
   const rules: Rules = new Map()
   postcss.parse(css).walkRules((rule) => {
     const parent = rule.parent
-    if (parent?.type === 'atrule' && /keyframes/.test((parent as postcss.AtRule).name)) return
     const context =
       parent?.type === 'atrule' ? `@${(parent as postcss.AtRule).name} ${(parent as postcss.AtRule).params.replace(/\s+/g, '')}` : ''
     for (const sel of rule.selectors) {
