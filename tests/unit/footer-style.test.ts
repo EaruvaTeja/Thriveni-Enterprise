@@ -28,7 +28,20 @@ const brandNameCss = (() => {
   })
   return root.toString()
 })()
-const builtCss = footerCss + '\n' + brandNameCss
+// F5 fix: the footer's two floating-button animations (fc-in, fc-rp, fc-ping) are defined in floating.css, which
+// the design keeps in footer.html. Only their keyframes are taken here; the button rules stay with F4's tests.
+const floatingKeyframesCss = (() => {
+  const root = postcss.parse(readFileSync('components/floating/floating.css', 'utf8'))
+  root.walkRules((rule) => {
+    const parent = rule.parent
+    if (!(parent?.type === 'atrule' && /keyframes/.test((parent as postcss.AtRule).name))) rule.remove()
+  })
+  root.walkAtRules((rule) => {
+    if (!/keyframes/.test(rule.name)) rule.remove()
+  })
+  return root.toString()
+})()
+const builtCss = footerCss + '\n' + brandNameCss + '\n' + floatingKeyframesCss
 
 // The built CSS puts :where(...) in front of every rule so it cannot reach other sections.
 const selector = (s: string) => {
@@ -55,7 +68,6 @@ function collect(css: string): Rules {
   const rules: Rules = new Map()
   postcss.parse(css).walkRules((rule) => {
     const parent = rule.parent
-    if (parent?.type === 'atrule' && /keyframes/.test((parent as postcss.AtRule).name)) return
     const context =
       parent?.type === 'atrule' ? `@${(parent as postcss.AtRule).name} ${(parent as postcss.AtRule).params.replace(/\s+/g, '')}` : ''
     for (const sel of rule.selectors) {

@@ -21,7 +21,7 @@
 | F2 | Test review, code by code | review done, pull request open | no | pending (see F2 pull request) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
 | F3 | Hero | frozen | **yes** | #34, #39, F3 pull request (open) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
 | F4 | Floating buttons (Contact and WhatsApp) | frozen, verified | **yes** | #37, F4 pull request (open) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
-| F5 | Footer | merged | no | #18, #41 | 29 Nov and 6 Dec 2026 | Review in F5 |
+| F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
 | F6 | Services | merged | no | #35, #39 | 5 Dec and 6 Dec 2026 | Review in F6 |
 | F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
 | F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
@@ -810,4 +810,53 @@ Branch `task/F4-floating`, from `c9a9fd0` (F3 merged as PR #46). No look, order,
 **Manual for Teja:** look at the two buttons on a real phone at 320 px (PLAN 16.0; F20 device list).
 
 **Freeze decision:** frozen. Verified and recorded; no open item in F4's scope.
+
+---
+
+## Part log: F5 (footer)
+
+Branch `task/F5-footer`, from `5be2947` (F4 merged as PR #47).
+
+| Sub-task | What | Proof |
+| --- | --- | --- |
+| F5.1 | Baseline on `5be2947`: footer unit and browser checks | 53 browser and 13 unit pass; look 1440 0.00%, 1024 0.01%, 390 0.02%, 320 0.19% (limit 0.3%) |
+| F5.2 | Year test (F2-11): the expected years are written out (2026, 2027, 2031) and the time zone is pinned to India, so the test no longer depends on the machine | `tests/unit/footer-year.test.ts` |
+| F5.3 | Style test (F2-18, footer part): keyframes are compared. The floating-button keyframes (`fc-in`, `fc-rp`, `fc-ping`) are checked from `floating.css`; its button rules stay with F4 | `tests/unit/footer-style.test.ts` |
+| F5.4 | Ring (F2-26): a ring that starts on release is checked after the mouse is let go; reduced motion has a normal-motion control in the same test | `tests/e2e/footer-ring.spec.ts` |
+| F5.5 | Redraw after resize: a page resized from 1440 to 390 px holds the same picture of the word as a fresh page at 390 px (new) | `tests/e2e/footer-behaviour.spec.ts` |
+| F5.6 | Mutation checks: | see below |
+
+**Mutations, all run on this branch and restored:**
+- F5-M1, the word is not redrawn on resize: CAUGHT by the new resize test.
+- F5-M2, `.fcopy` font size changed in `footer.css`: CAUGHT by the style test.
+- F5-M3, the year fixed to 2026 in the component: CAUGHT by the year test (2 cases fail).
+
+**Results after F5:** lint 0 errors (6 warnings, the same as before); typecheck clean; unit 216 pass; browser 54 pass (footer look at four widths, behaviour, parity, ring). Look: 1440 0.00%, 1024 0.01%, 390 0.02%, 320 0.19% (limit 0.3%). The shift pictures at 0.21, 0.5 and 0.79 px are 0.00 to 0.19%.
+
+**Done-when check (PLAN 17):**
+- Look at four widths: pass.
+- The word reads "Thriveni": the drawn word matches the design's picture within the limit at four widths (pixel check).
+- Hover rules: pass (`footer-behaviour`, `footer-design-parity`).
+- Redraw after resize: pass, new test (F5-M1 proves it can fail).
+- Redraw after the font loads: **not tested on its own.** The look check takes its picture after the fonts load, so the final state is checked, but the moment of the redraw is not. Recorded as an open item below.
+- Ring matches the design on all 25 frames: pass (`footer-ring`).
+
+**Findings and owners (F5 scope):**
+- F2-11 (year, time zone): fixed F5.2.
+- F2-18 (footer keyframes): fixed F5.3.
+- F2-26 (footer fixed waits, about 20 in the footer specs): **left with F20** (R7, the fixed-wait clean-up). Replacing them safely needs the manual clock that `footer-ring` uses. They do not change what the footer shows.
+- The shift pictures in `tests/visual/footer.spec.ts` (F2 visual note): **kept.** They test sub-pixel placement at 0.21, 0.5 and 0.79 px, which the first test does not cover.
+- `ALLOWED` in `footer-design-parity.spec.ts`: documentation only, read by no code. Kept with a comment, a nit.
+- Font-load redraw: **open, owner F20** (a test that waits for the font and checks the picture at that moment).
+
+**Freeze decision:** frozen. Every F5 item is fixed, or owned by F20 as above. The font-load redraw is recorded as an F20 item because it is a quality test, not a look or behaviour change. If you want it before the freeze, say so in chat and it becomes F5.7.
+
+**Manual for Teja:** look at the footer on a real phone (the word, the links, the © line).
+
+### F5 CI fix (PR #48 check failed: run 47836193635, job cancelled at the 20-minute limit)
+
+- **Cause:** the job runs about 17 to 19 minutes on the main branch. The end-to-end step ran with one worker (14.1 min), and the total went over `timeout-minutes: 20`. Nothing failed: the 275 end-to-end tests and all look checks had passed before the cancel.
+- **Fix 1 (time):** `playwright.config.ts` uses two workers in CI (`process.env.CI ? 2 : 1`). Locally it stays at one. The end-to-end step now takes 8.2 min. The whole sequence (lint, typecheck, test, e2e, hero, services, footer) took 12.5 min locally in CI mode. `check.yml` and its 20-minute cap are unchanged; they belong to Teja.
+- **Fix 2 (flake found by Fix 1):** with two workers the hero ring test at 390 px and 320 px failed (canvas heights 21 and 62 device px apart). The hero cycles its layers every 5.2 s and each layer has a different height, and the two pages cycle on their own clocks. The test now pauses both pages (`#motion`), selects Solar on both, and waits until both pages report the same height four reads in a row. The test passes in CI mode.
+- **Result:** lint 0 errors, typecheck clean, unit 216 pass, e2e 275 pass, hero 4 pass, services 20 pass, footer 7 pass, all in CI mode.
 

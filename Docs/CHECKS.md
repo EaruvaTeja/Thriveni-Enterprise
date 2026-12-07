@@ -225,7 +225,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   forbidOnly: !!process.env.CI,
-  workers: 1,
+  workers: process.env.CI ? 2 : 1, // since F5: two in CI so the job stays under its 20-minute cap
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://localhost:3100' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
@@ -831,7 +831,7 @@ Never leave a mutation in a commit.
 | 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 (fixed in F2; file-exists check open in F9) |
 | 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F3 (fixed: a real Tab press and exact labels) |
 | 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
-| 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 |
+| 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 (footer waits included; see PROGRESS F5) |
 | 8 | No accessibility scanner (for example axe) | Contrast and labels are checked only by hand | F20 (proposal first; a package needs approval) |
 | 9 | The sandbox's stub fonts cause 2 browser failures (console "font decode" warnings and one letter-hover check). With real fonts both pass | False red runs in a sandbox. Proof of the real-font run on GitHub is still needed | F20 |
 | 10 | Helper-based tests (`same()`, `expectSameLook()`) are real but harder to read; a future editor might weaken them | Reduced trust over time | Keep `CHECKS.md` section 5 as the rule |
