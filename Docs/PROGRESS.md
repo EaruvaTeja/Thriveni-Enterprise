@@ -22,7 +22,7 @@
 | F3 | Hero | frozen | **yes** | #34, #39, F3 pull request (open) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
 | F4 | Floating buttons (Contact and WhatsApp) | frozen, verified | **yes** | #37, F4 pull request (open) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
 | F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
-| F6 | Services | merged | no | #35, #39 | 5 Dec and 6 Dec 2026 | Review in F6 |
+| F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
 | F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
 | F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
 | F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
@@ -859,4 +859,47 @@ Branch `task/F5-footer`, from `5be2947` (F4 merged as PR #47).
 - **Fix 1 (time):** `playwright.config.ts` uses two workers in CI (`process.env.CI ? 2 : 1`). Locally it stays at one. The end-to-end step now takes 8.2 min. The whole sequence (lint, typecheck, test, e2e, hero, services, footer) took 12.5 min locally in CI mode. `check.yml` and its 20-minute cap are unchanged; they belong to Teja.
 - **Fix 2 (flake found by Fix 1):** with two workers the hero ring test at 390 px and 320 px failed (canvas heights 21 and 62 device px apart). The hero cycles its layers every 5.2 s and each layer has a different height, and the two pages cycle on their own clocks. The test now pauses both pages (`#motion`), selects Solar on both, and waits until both pages report the same height four reads in a row. The test passes in CI mode.
 - **Result:** lint 0 errors, typecheck clean, unit 216 pass, e2e 275 pass, hero 4 pass, services 20 pass, footer 7 pass, all in CI mode.
+
+---
+
+## Part log: F6 (services)
+
+Branch `task/F6-services`, from `e010685` (F5 merged as PR #48; that merge is the current Final-production head).
+
+| Sub-task | What | Proof |
+| --- | --- | --- |
+| F6.1 | Baseline on `e010685`: services unit, browser and look checks | unit 18 pass; browser 44 pass; look max 0.13% (390 px, limit 0.3%) |
+| F6.2 | Style test (F2-18, services part): keyframes are compared with the design, as for hero and footer | `tests/unit/services-style.test.ts` |
+| F6.3 | Content test (F2-21): the test named "unique keys" checked no uniqueness. Now: ids and drawing keys are unique, and each service has its own drawing key (solar, cons, plan, acc, web) | `tests/unit/services.test.ts` |
+| F6.4 | "Pairs well with" (F2-30): every button is tried; each opens its own service and Solar closes (was: first button only) | `tests/e2e/services.spec.ts` |
+| F6.5 | Calculator link (F2-30): the hash must change to `#calculator` (a page already near the calculator could pass) | same file |
+| F6.6 | Tab test (F2 services note): renamed to what it checks (tabindex 0). A real Tab test is a follow-up | `tests/e2e/services-design-parity.spec.ts` |
+| F6.7 | Mutation checks: | see below |
+
+**Mutations, all run on this branch and restored:**
+- F6-M1, construction's drawing key set to `solar` (duplicate): CAUGHT by the content test.
+- F6-M2, every "Pairs well with" button opens Solar: CAUGHT by the pairs test.
+- F6-M3, the open service title size changed (`.dp h3`) in `te4.css`: CAUGHT by the look check at 1440 px.
+- F6-M4, the rail hover colour changed in `te4.css`: CAUGHT by the style test.
+
+**Results after F6:** lint 0 errors (6 warnings, the same as before); typecheck clean; unit 218 pass; browser (services, parity) 24 pass; look: max 0.07% at 1440 and 1024, 0.13% at 390, 0.04% at 320 (limit 0.3%).
+
+**Done-when check (PLAN F6):**
+- Five services, open and closed states, four widths: the look check compares every service open at four widths (20 pictures); the closed state is the start picture in each of those runs. Pass.
+- Tabs: pass (`services-design-parity`, rail states and aria).
+- List layout under 900 px: pass (the phone tests and the 390 and 320 pictures).
+- Arrow keys: pass (`services-design-parity`, arrow keys on the phone list do nothing; the wide-screen keys are compared with the design).
+- "Pairs well with" buttons: pass, now every button (F6.4).
+
+**Findings and owners (F6 scope):**
+- F2-18 (services keyframes), F2-21 (content test name), F2-30 (pairs, calculator): fixed F6.2 to F6.5.
+- Real Tab order through the rows: **not tested** (F6.6 renamed the test instead). Owner F20 (quality).
+- `SHARED_BASE` skips the whole `a` and `button` rules in `services-style.test.ts`. Intended (the design sets link colour and no underline). Kept, with the reason in the code. Nit.
+- One-way comparison in the style test (a new declaration in te4.css is not flagged). Kept; the design is the reference. Nit.
+- Fixed waits in `services-design-parity.spec.ts` (150 and 80 ms): **owner F20** (R7).
+- `tests/visual/services.spec.ts` checks the start and services sections in one test. Kept; `expect.soft` would be a F20 quality change.
+
+**Freeze decision:** frozen. Every F6 item is fixed, or owned by F20 as above. The freeze takes effect when the pull request is merged.
+
+**Manual for Teja:** look at the services on a real phone (the list, the open service, Pairs well with).
 

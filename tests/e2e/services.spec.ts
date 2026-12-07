@@ -72,6 +72,8 @@ test('Solar has the savings estimate link, and it leads to the calculator', asyn
   await expect(page.locator('#dp a', { hasText: 'Estimate your savings' })).toHaveCount(0)
   await page.locator('#t-solar').click()
   await link.click()
+  // F6 fix: the hash must change, so a page already near the calculator cannot pass
+  await expect(page).toHaveURL(/#calculator$/)
   await expect
     .poll(() => page.locator('#calculator').evaluate((el) => el.getBoundingClientRect().top), { timeout: 5000 })
     .toBeLessThan(200)
@@ -108,12 +110,18 @@ for (const [width, height] of [
   })
 }
 
-test('"Pairs well with" opens the other service', async ({ page }) => {
+// F6 fix: every "Pairs well with" button is tried, and each one must open its own service and close Solar.
+// The earlier test tried only the first button and did not check that the other service was closed.
+test('every "Pairs well with" button opens its own service, and Solar closes', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.locator('#t-solar').click()
-  const first = page.locator('#dp .cl button').first()
-  const target = await first.getAttribute('data-go')
-  expect(target).toBeTruthy()
-  await first.click()
-  await expect(page.locator(`#t-${target}`)).toHaveAttribute('data-on', 'true')
+  const targets = await page.locator('#dp .cl button').evaluateAll((els) => els.map((el) => el.getAttribute('data-go') ?? ''))
+  expect(targets.length, '"Pairs well with" lists at least one service').toBeGreaterThan(0)
+  for (const target of targets) {
+    await page.locator('#t-solar').click()
+    await expect(page.locator('#t-solar')).toHaveAttribute('data-on', 'true')
+    await page.locator(`#dp .cl button[data-go="${target}"]`).click()
+    await expect(page.locator(`#t-${target}`), `opens ${target}`).toHaveAttribute('data-on', 'true')
+    await expect(page.locator('#t-solar'), 'Solar closes').toHaveAttribute('data-on', 'false')
+  }
 })
