@@ -17,7 +17,7 @@
 
 | Part | Work | Status | Frozen | Pull request | Date | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Baseline: checks run, numbers recorded, status reconciled | frozen | yes | this pull request | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
+| F1 | Baseline: checks run, numbers recorded, status reconciled | frozen | yes | #44 | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
 | F2 | Test review, code by code | todo | | | | |
 | F3 | Hero | merged | no | #34, #39 | 4 Dec and 6 Dec 2026 | Review in F3 |
 | F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
