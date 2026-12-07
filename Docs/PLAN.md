@@ -847,6 +847,7 @@ Teja finalised the two floating buttons, Contact and WhatsApp, in one horizontal
 - Contact scrolls to the contact form and saves the source `floating`. WhatsApp opens the chat.
 - **Do not change the look, the order, the size or the wording of these buttons.** Changing them needs a new sub-task that Teja asks for in the chat.
 - Part F4 verifies them and records the check. Part F20 checks them at 320 px and on the device list.
+- **Verified in F4 (7 December 2026):** Contact scrolls to `#contact` and saves source `floating`; WhatsApp opens a new tab with the design's text; no footer link or copyright line is covered at 320 px; four mutation checks caught (PROGRESS 'Part log: F4'). The look was not changed.
 - The tests that protect them are `tests/e2e/floating-icons-layout.spec.ts` and the floating-button checks in `tests/e2e/controls.spec.ts` and `tests/e2e/links.spec.ts`. Those tests may be strengthened, never weakened.
 
 ### 16.1 Popup: shown once
@@ -1190,7 +1191,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F1 | Baseline: run every check on `Final-production`, record the numbers, reconcile the status | `task/F1-baseline` | v5 docs | Merged (PR #44, 7 December 2026) and frozen |
 | F2 | Test review, code by code: every test read, verdict per file, findings with IDs, mutation checks | `task/F2-test-review` | F1 | Not started |
 | F3 | Hero: review, match `design/hero.html`, compare at four widths, freeze | `task/F3-hero` | F2 | Built and merged (PRs #34, #39). Frozen in F3 (7 December 2026, PR open) |
-| F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026** |
+| F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026. Verified in F4** |
 | F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Not frozen |
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Not frozen |
 | F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Not frozen |
