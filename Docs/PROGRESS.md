@@ -17,22 +17,22 @@
 
 | Part | Work | Status | Frozen | Pull request | Date | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Baseline: checks run, numbers recorded, status reconciled | todo | | | | |
+| F1 | Baseline: checks run, numbers recorded, status reconciled | frozen | yes | #44 | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
 | F2 | Test review, code by code | todo | | | | |
-| F3 | Hero | merged | no | #34, #39 | 4 Dec 2026 | Review in F3 |
-| F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
-| F5 | Footer | merged | no | #18, #41 | 5 Dec 2026 | Review in F5 |
-| F6 | Services | merged | no | #35, #39 | 4 Dec 2026 | Review in F6 |
+| F3 | Hero | merged | no | #34, #39 | 4 Dec and 6 Dec 2026 | Review in F3 |
+| F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
+| F5 | Footer | merged | no | #18, #41 | 29 Nov and 6 Dec 2026 | Review in F5 |
+| F6 | Services | merged | no | #35, #39 | 5 Dec and 6 Dec 2026 | Review in F6 |
 | F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
 | F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
 | F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
-| F10 | Work | built, hidden | no | #24 | | Hidden until content |
-| F11 | Reviews | built, hidden | no | #24 | | Hidden until permission |
-| F12 | FAQ | built, hidden | no | #24 | | Hidden until four confirmed answers |
-| F13 | Apps Script | partly done | no | #25, #27 | | On the test copy. Not tested by an automatic check |
+| F10 | Work | built, hidden | no | #24 | 1 Dec 2026 | Hidden until content |
+| F11 | Reviews | built, hidden | no | #24 | 1 Dec 2026 | Hidden until permission |
+| F12 | FAQ | built, hidden | no | #24 | 1 Dec 2026 | Hidden until four confirmed answers |
+| F13 | Apps Script | partly done | no | #25, #27 | 1 Dec 2026 | On the test copy. Not tested by an automatic check |
 | F14 | Lead form and API | merged | no | #26, #28 to #31 | 1 Dec 2026 | Quote-link test and Turnstile wiring in F14 |
 | F15 | Popup | todo | | | | Not built |
-| F16 | Final designs check | partly done | no | #33 | 3 Dec 2026 | Look checks exist for four files; About has none |
+| F16 | Final designs check | partly done | no | #33 | 4 Dec 2026 | Look checks exist for four files; About has none |
 | F17 | Contact | merged | no | #40 | 5 Dec 2026 | Sheet address and Cloudflare keys: Teja |
 | F18 | Brand and photos | todo | | | | Files from Teja |
 | F19 | SEO and privacy | todo | | | | |
@@ -42,7 +42,7 @@
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
 
-**Head of `Final-production` at version 5.0:** `c38e4e6` (pull request #42 merged). **Last recorded check results** (on the head of PR #42, `5703416`, 7 December 2026): lint 0 errors, 6 warnings; typecheck clean; unit 209 passed (27 files); end-to-end 270 passed; look checks 39 passed; build clean; GitHub check green. These are re-run in F1.
+**Head of `Final-production`:** `c2a500a` (pull request #43, the version 5 docs, merged on 7 December 2026; same tree as the passing PR head `671beaa`). **Check results recorded in F1 on `c2a500a`** (7 December 2026): lint 0 errors, 6 warnings (5 come from local sandbox files that are not in the repo, 1 is a real warning, finding R13); typecheck clean; unit 209 passed (27 files); build clean; end-to-end 270 passed; design comparison 39 passed, highest 0.19% (limit 0.3%).
 
 ---
 
@@ -51,6 +51,7 @@
 | Part | Frozen on | Commit | By | Note |
 | --- | --- | --- | --- | --- |
 | F4 Floating buttons | 7 December 2026 | `4c654a4` (merged) | Teja's instruction in the chat | Do not change without a new sub-task asked for by Teja |
+| F1 Baseline | 7 December 2026 | `c2a500a` (the head checked) | The AI's review, zero open items of its own (open items assigned to later parts, see Findings) | Frozen when Teja merges this pull request |
 
 ---
 
@@ -68,7 +69,10 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
 | R7 | several e2e files | About 28 fixed waits (`waitForTimeout`) | F20 | open |
 | R8 | the whole project | No automatic accessibility scanner | F20 (proposal first; a package needs Teja's OK) | open |
-| R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 (re-check) | open |
+| R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 | closed in F1: no failure in the run on `c2a500a`. The sandbox needs its font mock; CI has network access and passed on `671beaa` |
+| R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open |
+| R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirms the settings himself | F1 (Teja) | open until Teja confirms |
+| R15 | Netlify test site | The AI cannot open the Netlify test site of `Final-production`. Teja opens it and confirms | F1 (Teja) | open until Teja confirms |
 | R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | open |
 | R11 | `README.md` | Shows the calculator and the government panel as hidden. Updated in the version 5 docs pull request | v5 docs | closed in version 5 docs |
 | R12 | `Docs/*.md` | Version 4 documents dropped about 3,700 lines of rules and history. Restored in version 5 (DOCS-REVIEW-V5.md) | v5 docs | closed in version 5 docs |
@@ -105,6 +109,23 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 **Finished before version 3.0 (kept):** hero and footer designs approved (27 November 2026); tag `v1-legacy` and `Final-production` set up; no secrets found in the new code (review, 28 November 2026).
 
 ---
+
+---
+
+## Part log: F1 (7 December 2026)
+
+| Sub-task | What was done | Proof |
+| --- | --- | --- |
+| F1.1 | Installed exact dependencies (`npm ci`). Ran every check on `c2a500a` | lint: 0 errors, 6 warnings (see R13 and the sandbox note). typecheck: exit 0. unit: 27 files, 209 passed. build: exit 0. end-to-end: 270 passed (14.0 min). design comparison: 39 passed, highest 0.19% (limit 0.3%). Full output kept in the sandbox log, not committed |
+| F1.2 | Scanned all 174 tracked files: `.env` files, script URLs, sheet IDs, key and token patterns, Turnstile secret values, e-mail and phone patterns, `.env.example` contents, Apps Script constants | Tracked `.env` file: only `.env.example`, with names only after `=`. No script URL, sheet ID, key or token found. Keys are read from Script Properties and the environment. The only e-mail and phone are the business contact (public on the site by design, `content/site.ts`). Test e-mails and the test secret are made up. Result: none found |
+| F1.3 | Reconciled the F table with the merge history (`git log --merges`): PRs #18 to #43 | Corrected dates in the F table: hero #39 on 6 Dec; floating buttons #37 on 5 Dec; services #35 on 5 Dec; footer #41 on 6 Dec; final designs #33 on 4 Dec; work, reviews and FAQ #24 on 1 Dec. Status words unchanged otherwise |
+| F1.4 | Read the GitHub check on the head | `c2a500a` has no check run, because `check.yml` runs on pull requests only. Its tree is identical to `671beaa` (`git diff` empty). CI run 47770481186 on `671beaa`: `success` |
+
+**F1 manual for Teja** (the AI cannot do these):
+- Confirm branch protection on `main` and `Final-production` (DEVELOPER 4). The AI got HTTP 403 when it tried to read it.
+- Open the Netlify test site for `Final-production` and say it loads.
+
+**F1 findings handed to later parts:** R13 (lead form warning, F14). R1 to R8 and R10 stay with F2, F7, F9, F13, F14 and F20 as recorded above.
 
 ---
 
