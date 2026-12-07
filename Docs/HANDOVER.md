@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F5 footer done: branch `task/F5-footer`, pull request open) |
+| Last updated | 8 December 2026, by Claude (F6 services done: branch `task/F6-services`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F5 footer: frozen in its pull request (open) |
-| Next action | Teja merges the F5 pull request and looks at the footer on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F6 (services) in a new chat |
-| Task branch | `task/F5-footer` |
+| Current part | F6 services: frozen in its pull request (open) |
+| Next action | Teja merges the F6 pull request and looks at the services on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F7 (calculator) in a new chat |
+| Task branch | `task/F6-services` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,15 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 8 December 2026: F6 services (branch `task/F6-services`)
+
+- Teja's message gave Final-production as 5be2947; GitHub shows the merge of PR #48 (e010685). F6 starts from e010685.
+- Baseline: unit 18 pass; browser 44 pass; look max 0.13%.
+- Fixed: keyframes compared; content test checks real uniqueness; every "Pairs well with" button tried; calculator link checks the hash; the Tab test renamed to what it checks.
+- Mutations: drawing key, pairs button, look value, hover colour: all CAUGHT.
+- Left with F20: fixed waits in the parity spec, a real Tab-order test, and the soft-assert note for the visual pair.
+- Frozen on the pull request. Teja's manual step: the services on a real phone.
 
 ### 7 December 2026: F5 footer (branch `task/F5-footer`)
 

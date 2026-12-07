@@ -139,7 +139,8 @@ test.describe('keyboard on wide screens', () => {
 })
 
 test.describe('keyboard on phones', () => {
-  test('arrow keys do nothing on the list; every row can be reached with Tab', async ({ context }) => {
+  // F6 note: this checks that every row has tabindex 0 (what the test below states), not that Tab reaches each row.
+  test('arrow keys do nothing on the list; every row has tabindex 0', async ({ context }) => {
     const { design, built } = await pair(context, 390)
     for (const page of [design, built]) {
       await page.locator('#rail .rb[data-k="construction"]').focus()
