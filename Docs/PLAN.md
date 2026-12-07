@@ -183,7 +183,7 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Floating buttons (F4) | Merged (PR #37) | **Yes, by Teja's instruction (7 December 2026)** |
 | Footer (F5) | Merged (PRs #18, #41) | No |
 | Services (F6) | Merged (PRs #35, #39); frozen in F6 | Yes |
-| Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026 | No |
+| Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026. Frozen in F7 (pull request open) | **Yes, in F7** |
 | Pricing (F8) | Merged (PRs #36, #38, #42) | No |
 | About (F9) | Built. Placeholder pictures (`public/images/about-*.svg`) | No |
 | Work, Reviews, FAQ (F10 to F12) | Built, hidden until content | No |
@@ -660,6 +660,8 @@ Results use the leader-line style, figures in mono. The roof shows `round(kW × 
 | Above 200 | 0–200: 5.10 · 201–300: 7.70 · 301–400: 9.00 · 401–800: 9.50 · above 800: 10.00 |
 
 These come from third-party summaries ([electricbill.in](https://electricbill.in/en/tariffs/telangana), [rajuginni.com](https://rajuginni.com/telangana/telangana-electricity-slab-rates/)), not the official order. `[CONFIRM against the current TGERC tariff order or a recent bill]` Fixed charges, customer charges and duty are left out because the sources disagree.
+
+**Source record (F7, 8 December 2026).** The code is `lib/estimate.ts` (`energy`), and `design/pricing.html` uses the same formula. The whole bill uses one group, so the bill steps up at 101 units (₹252.50 to ₹344.80) and at 201 units (₹820 to ₹1,027.70). That is the plan's rule, and it is pinned in `tests/unit/estimate.test.ts`. Teja to file: (1) a copy of the official TGSPDCL tariff order and confirm every rate above; (2) a dated copy of the subsidy figures and vendor rule from pmsuryaghar.gov.in. The Delhi link in the subsidy row is not a source for Telangana and should be replaced by the official page when filed.
 
 ### 11.4 Formulas (`lib/estimate.ts`, pure functions)
 
@@ -1194,7 +1196,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026. Verified in F4** |
 | F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Frozen in F5 (7 December 2026, PR open); font-load redraw test open in F20 |
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Frozen in F6 (7 December 2026, PR open); fixed waits and a real Tab test open in F20 |
-| F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Not frozen |
+| F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Frozen in F7 (pull request open) |
 | F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Not frozen |
 | F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with placeholder pictures. Not frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden. Not frozen |
@@ -1380,8 +1382,8 @@ Work does not stop for these. Use the default until the answer arrives.
 | Included items per service | Old-site lists, held for approval | T5.1 |
 | Quotes free? Step wording | Design wording, flagged | Launch |
 | Prices, inclusions, GST | "Get a quote" | T7.1 |
-| Units per kW, tariff order, net metering | Confirmed by Teja on 6 December 2026; `tariffVerified: true`. The source record still needs filing | F7 |
-| Subsidy check and vendor registration | Confirmed by Teja on 6 December 2026; `subsidyVerified: true`. The panel stops after 31 March 2027. The source record still needs filing | F7 |
+| Units per kW, tariff order, net metering | Confirmed by Teja on 6 December 2026; `tariffVerified: true`. Source record in PLAN 27 (F7). Official copies still to file | F7 |
+| Subsidy check and vendor registration | Confirmed by Teja on 6 December 2026; `subsidyVerified: true`. The panel stops after 31 March 2027. Source record in PLAN 27 (F7). Official copies still to file | F7 |
 | About text, start year, project count | Draft text without numbers, flagged | T8.1 |
 | Work and team photos, permission | Sections or photo hidden | T8.1, T12.1 |
 | Reviews with permission | Section hidden | T8.1 |
@@ -1398,7 +1400,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | Sheet test address and Cloudflare test keys | Not set in Netlify; the form is not live | F17 |
 | Client's privacy approval, retention period, contact person | Privacy page keeps its `[CONFIRM]` lines; launch waits | F19, F23 |
 | Real phones, Safari, screen reader | Listed for Teja in the F20 report | F20 |
-| Tariff and subsidy source records | Confirmed by Teja on 6 December 2026; the sources to be filed | F7 |
+| Tariff and subsidy source records | Confirmed by Teja on 6 December 2026; record in PLAN 27 (F7). Teja files the official copies | F7 |
 
 ---
 

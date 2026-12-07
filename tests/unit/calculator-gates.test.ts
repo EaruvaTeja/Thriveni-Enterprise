@@ -7,11 +7,11 @@ import { solarConfig as real } from '../../content/solar'
 // confirmed the tariff and the subsidy. Both states are rendered here from the same component; the ON state is made
 // by mocking the content module, never by changing the flags in content/solar.ts (Teja alone does that).
 
-async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }) {
+async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }, now = new Date('2026-12-07T12:00:00+05:30')) {
   vi.resetModules()
   // F2 fix: the subsidy panel closes on 31 March 2027. Pin the clock so the tests do not change over time.
   vi.useFakeTimers({ toFake: ['Date'] })
-  vi.setSystemTime(new Date('2026-12-07T12:00:00+05:30'))
+  vi.setSystemTime(now)
   vi.doMock('@/content/solar', async (orig) => {
     const actual = await orig<typeof import('../../content/solar')>()
     return { ...actual, solarConfig: { ...actual.solarConfig, ...flags } }
@@ -54,6 +54,23 @@ describe('the shipped page (the real settings, nothing mocked)', () => {
     expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
     expect(html).toContain('Bill in ₹')
     expect(html).toContain('Government support')
+  })
+})
+
+describe('the subsidy stops after its expiry date (F7)', () => {
+  // Local-time dates, so the cut-off is the visitor's own midnight, as in lib/estimate.ts.
+  it('shows the subsidy row and the government panel on 31 March 2027, and hides both from 1 April 2027', async () => {
+    const lastDay = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 2, 31, 23, 0, 0))
+    expect(lastDay).toContain('Central subsidy for eligible homes')
+    expect(lastDay).toContain('id="gvh"')
+    expect(lastDay).toContain('See government support')
+
+    const after = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 3, 1, 0, 0, 0))
+    expect(after).not.toContain('Central subsidy for eligible homes')
+    expect(after).not.toContain('id="gvh"')
+    expect(after).not.toContain('See government support')
+    // The savings are a separate flag and stay on.
+    expect(after).toContain('Energy charges now')
   })
 })
 

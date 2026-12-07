@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 8 December 2026, by Claude (F6 services done: branch `task/F6-services`, pull request open) |
+| Last updated | 8 December 2026, by Claude (F7 calculator done: branch `task/F7-calculator`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F6 services: frozen in its pull request (open) |
-| Next action | Teja merges the F6 pull request and looks at the services on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F7 (calculator) in a new chat |
-| Task branch | `task/F6-services` |
+| Current part | F7 calculator: frozen in its pull request (open) |
+| Next action | Teja merges the F7 pull request and files the official tariff and subsidy copies (PLAN 27). Then F8 (pricing) in a new chat |
+| Task branch | `task/F7-calculator` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 8 December 2026: F7 calculator (branch `task/F7-calculator`)
+
+- Slab tests (each slab alone and each boundary), expiry test on 31 March and 1 April 2027, bill-box check anchored (F2-31).
+- Mutations: first-slab rate +0.01 CAUGHT (4 tests); expiry one day later CAUGHT (2 tests).
+- Unit 234 pass; calculator browser 12 pass; lint 0 errors; typecheck clean.
+- Source record in PLAN 27. Teja files the official TGSPDCL tariff order and the pmsuryaghar.gov.in figures.
+- Frozen on the pull request. Teja's manual steps: keep both source copies on file; confirm the bill steps at 101 and 201 units; a real-phone look at the calculator.
 
 ### 8 December 2026: F6 services (branch `task/F6-services`)
 
