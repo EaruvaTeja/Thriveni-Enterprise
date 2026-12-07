@@ -1,6 +1,6 @@
-# CHECKS.md: ready-made setup and test code
+# CHECKS.md: ready-made setup and test code, the GitHub checks and the test trust audit
 
-**Version 3.0, 29 November 2026.** Used by the sub-tasks in `PLAN.md` section 24.
+**Version 5.0, 7 December 2026.** Used by the parts in `PLAN.md` section 24 (the F parts). The earlier T numbers are in PLAN Appendix C. Sections 10 and 11 were added in version 5.0.
 
 ## How to use this file
 
@@ -740,3 +740,124 @@ Later, add one line directly below `- run: npm run e2e`, with the same indentati
 **T21:** the footer compare step was documented here but was not in the workflow. It was added, directly below the hero step: `- run: npx playwright test tests/visual/footer.spec.ts`. The new footer and ring specs are under `tests/e2e`, so `npm run e2e` already runs them; no other step was added.
 
 From T3.3.1 the comparison pictures can be downloaded from the finished check on GitHub (artifact `proof`). Before that there is no artifact; that is normal.
+
+
+---
+
+## 10. What GitHub runs (parts F2, F20 and F21)
+
+The workflow `.github/workflows/check.yml` runs on every pull request into `Final-production` or `main`, in this order:
+
+1. `npm run lint`
+2. `npm run typecheck`
+3. `npm run test`
+4. `npx playwright install --with-deps chromium`
+5. `npm run e2e`
+6. `npx playwright test tests/visual/hero.spec.ts` (the **hero** look check)
+7. `npx playwright test tests/visual/services.spec.ts` (the **services** look check)
+8. `npx playwright test tests/visual/footer.spec.ts` (the **footer** look check)
+9. Uploads `proof/` as an artifact.
+
+Checked on 7 December 2026 against `.github/workflows/check.yml`: the contact look check (`tests/visual/contact.spec.ts`) and the About look check are **not** in the workflow. The pricing comparison runs inside `npm run e2e`.
+
+The contact and About look checks are **not** in the workflow yet. Footer and services are now in it. Adding them changes a protected file, so the AI proposes the exact new text in its report and Teja applies it.
+
+A failing check is a blocker: fix it on the same branch with a new sub-task ID; do not merge.
+
+---
+
+## 11. How much to trust the tests (audit of 5 December 2026)
+
+> **Status of this section (7 December 2026).** The audit in section 11 was made on commit `08ce526`. Pull requests #37 to #42 have changed the code since, and the numbers in 11.1 are history. Part F2 re-runs the mutation checks and F21 repeats them. Until then, treat the audit as a list of weak points to close, not as a current result.
+
+
+This section is the audit. It says what was run, what it proved, and what it did not. Re-run section 11.3 when a test changes.
+
+### 11.1 What was run, and the numbers
+
+| Run | Commit | Result | Notes |
+| --- | --- | --- | --- |
+| Unit tests (`npm run test`) | `08ce526` | **172 passed, 0 failed** (22 files) | Run again in this audit |
+| Typecheck | `08ce526` | Clean | Run again in this audit |
+| Lint | `08ce526` | 0 errors, 1 warning (`lead-form.tsx`) | Run again in this audit |
+| Browser suite, stub fonts (`npm run e2e`, in 3 shards) | `08ce526` | **191 passed, 2 failed, of 193** | The 2 failures are sandbox artefacts (see 9.4, item 9) |
+| The 2 failing browser tests, real font files | `08ce526` | **5 passed, 0 failed** (in those 2 files) | Checked by hand in this audit |
+| Look checks (`npm run compare`) | `08ce526` | **Not re-run in this audit** | Last recorded numbers are in PROGRESS; treat them as old |
+| Real phones, Safari, screen reader | — | **Not done** | Manual, listed for Teja in the report of F20 |
+
+**Count note.** The old docs said "192 passed, 1 failed". That was an earlier run. This audit reports the current numbers above.
+
+**Why the static scan is not used.** A quick text scan flagged 39 tests as having no assertion. Reading them showed the assertions are inside loops or helper functions (for example `same()` and `expectSameLook()`), so the scan is wrong. Do not use a text scan as evidence. Use the mutation checks in 9.3, which test the tests.
+
+### 11.2 Mutation checks run in this audit
+
+A mutation check breaks the product on purpose, runs the tests, and records whether a test failed. A test that still passes after a real break is a gap.
+
+| # | Break made on purpose | Where | Caught by | Verdict |
+| --- | --- | --- | --- | --- |
+| M1 | Price shown on an unconfirmed plan (`canShowPrice` always true) | `lib/pricing.ts` | 7 unit tests | **Caught** |
+| M2 | About shows unverified facts | `lib/about.ts` | 2 unit tests | **Caught** |
+| M3 | About allows 5 facts instead of 3 | `lib/about.ts` | 1 unit test | **Caught** |
+| M4 | FAQ shows unconfirmed answers | `lib/faq.ts` | 2 unit tests | **Caught** |
+| M5 | Rounding goes to the nearest ₹10 instead of down | `lib/estimate.ts` | 1 unit test | **Caught** |
+| M6 | Suggested kW off by half | `lib/estimate.ts` | 1 unit test | **Caught** |
+| M7 | Phone number accepts any 10 digits | `lib/lead-schema.ts` | 1 unit test | **Caught** |
+| M8 | Each retry gets a new id, so duplicates would not be detected | `lib/lead-api.ts` | 2 unit tests | **Caught** |
+| M9 | Services arrow keys stop at the ends instead of wrapping | `components/sections/services.tsx` | 1 browser test | **Caught** |
+| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | none | **MISSED** |
+| M11 | First electricity slab rate 1.95 changed to 1.96 | `lib/estimate.ts` | none | **MISSED** |
+| M12 | Apps Script duplicate guard removed | `apps-script/Code.gs` | no test reads this file | **Not testable today** |
+
+Result: 9 of 12 caught. The three misses are real gaps, each with a part (F14, F7, F13).
+
+### 11.3 How to re-run the mutation checks
+
+For each row in 11.2:
+
+1. Make the single change in the file. Save a copy first.
+2. Run the test command for that area (`npx vitest run tests/unit` for M1 to M8; `npx playwright test <file> -g "<name>"` for M9).
+3. Record the result line: `CAUGHT` if a test fails, `MISSED` if all pass.
+4. Restore the copy. Check `git status` shows no change.
+
+Never leave a mutation in a commit.
+
+### 11.4 Weak points found
+
+| # | Weak point | Why it matters | Task |
+| --- | --- | --- | --- |
+| 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 |
+| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 |
+| 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 |
+| 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 |
+| 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F20 |
+| 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
+| 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 |
+| 8 | No accessibility scanner (for example axe) | Contrast and labels are checked only by hand | F20 (proposal first; a package needs approval) |
+| 9 | The sandbox's stub fonts cause 2 browser failures (console "font decode" warnings and one letter-hover check). With real fonts both pass | False red runs in a sandbox. Proof of the real-font run on GitHub is still needed | F20 |
+| 10 | Helper-based tests (`same()`, `expectSameLook()`) are real but harder to read; a future editor might weaken them | Reduced trust over time | Keep `CHECKS.md` section 5 as the rule |
+
+Strong parts, for balance: the design fingerprint guard, the style checks (each caught a real break in the audit), the lead API's secret and duplicate tests, the pricing and About rules, and the mutation checks themselves.
+
+### 11.5 Confidence by area
+
+| Area | Confidence | Basis |
+| --- | --- | --- |
+| Design files unchanged (fingerprints) | High | Hash check; protected |
+| Style match: hero, services, contact, about | High for hero and About; medium for services and contact | Hero and About style checks were broken on purpose in earlier sessions and caught. Services and contact were **not** broken on purpose in this audit |
+| Lead API: secrets, duplicates, retries | High | M8 caught; secret-leak test present |
+| Phone and name validation | High | M7 caught |
+| Pricing and About rules | High | M1, M2, M3 caught |
+| FAQ rules | High | M4 caught |
+| Calculator: rounding and kW | Medium | M5, M6 caught; **M11 missed** |
+| Quote links | Medium | Values tested; **M10 missed** |
+| Apps Script (save once, retries) | **Low** | No automated test |
+| Browser: hero, services, contact behaviour | Medium-high | M9 caught; parity tests cover many actions |
+| Look (pixels) | Medium | Passing in the last recorded runs; not re-run in this audit; only hero in CI |
+| Keyboard and accessibility | Low-medium | Weak keyboard test; no automatic scanner |
+| Console errors and hydration | Medium | Real-font run clean for the 2 files checked; full run with real fonts not done |
+| Real phones, Safari, screen reader | **None yet** | Manual, not done |
+| SEO, sitemap, privacy, analytics | **None** | Not built |
+
+### 11.6 What "perfect" means here
+
+No test suite proves a website is perfect. These tests prove the rules the docs state, and they catch the breaks in 11.2. The trust level above is what you can rely on today. Before a launch, the items marked Low or None must be closed or accepted by Teja in writing.

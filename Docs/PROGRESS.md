@@ -1,19 +1,81 @@
 # PROGRESS.md: what is done
 
-**Version 3.0, 29 November 2026.** The single place for task status. What to build is in `PLAN.md` section 24; where work stopped is in `HANDOVER.md`.
+**Version 5.0, 7 December 2026.** The single place for status. What to build is in `PLAN.md` section 24 (the F parts). Where work stands is in `HANDOVER.md`. The earlier T numbers are kept below as history.
 
-**Status words:** `todo` not started · `doing` in progress · `blocked` waiting (say why) · `review` pushed or ready for Teja · `done` merged into `Final-production` (for T0: all boxes ticked).
+**Status words:** `todo` not started · `doing` in progress · `partly done` waiting for something only Teja or the client can supply (say what) · `review` pushed, waiting for Teja's merge · `merged` in `Final-production` · `frozen` the AI's review passed with zero open items (date and commit recorded).
 
 **Rules for updating**
-- Tick a sub-task only when its "Done when" (plan 24) is proved, and write the proof on its "Proof" line: command and result, and which pictures were looked at.
-- "Not checked" stays unticked. Write why.
-- Sub-tasks marked **(Teja)** are ticked only when Teja says he did them.
-- Never remove a task or a box. If the plan changes, add a line under "Changes to the plan".
-- The ticks of version 2.1 were reset on 29 November 2026 after the review. Old work counts only when a new sub-task proves it.
+- A part is ticked (`frozen`) only when its review in PLAN 24.0 passes with zero open items. Write the date and the commit in "Freeze record".
+- Every sub-task's proof goes on its line: the command, the result line (for example "209 passed"), and the pictures that were opened and what was seen. "Not checked" stays visible with the reason.
+- Findings from the test review (F2, F21) and the repo review (F22) go in "Findings" with an ID, the file and line, and an outcome. Nothing is dropped silently.
+- Never remove a row. A redone sub-task gets a new ID and the old one keeps a note.
+- Merged means on staging. Frozen means the AI's review passed. They are different columns.
 
 ---
 
-## Overview
+## Overview: the F parts (live status)
+
+| Part | Work | Status | Frozen | Pull request | Date | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 | Baseline: checks run, numbers recorded, status reconciled | todo | | | | |
+| F2 | Test review, code by code | todo | | | | |
+| F3 | Hero | merged | no | #34, #39 | 4 Dec 2026 | Review in F3 |
+| F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
+| F5 | Footer | merged | no | #18, #41 | 5 Dec 2026 | Review in F5 |
+| F6 | Services | merged | no | #35, #39 | 4 Dec 2026 | Review in F6 |
+| F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
+| F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
+| F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
+| F10 | Work | built, hidden | no | #24 | | Hidden until content |
+| F11 | Reviews | built, hidden | no | #24 | | Hidden until permission |
+| F12 | FAQ | built, hidden | no | #24 | | Hidden until four confirmed answers |
+| F13 | Apps Script | partly done | no | #25, #27 | | On the test copy. Not tested by an automatic check |
+| F14 | Lead form and API | merged | no | #26, #28 to #31 | 1 Dec 2026 | Quote-link test and Turnstile wiring in F14 |
+| F15 | Popup | todo | | | | Not built |
+| F16 | Final designs check | partly done | no | #33 | 3 Dec 2026 | Look checks exist for four files; About has none |
+| F17 | Contact | merged | no | #40 | 5 Dec 2026 | Sheet address and Cloudflare keys: Teja |
+| F18 | Brand and photos | todo | | | | Files from Teja |
+| F19 | SEO and privacy | todo | | | | |
+| F20 | Quality | todo | | | | Device list for Teja |
+| F21 | Test review, final | todo | | | | |
+| F22 | Repo review, production ready | todo | | | | |
+| F23 | Launch readiness | todo | | | | |
+| F24 | Launch | todo | | | | Teja merges to `main` |
+
+**Head of `Final-production` at version 5.0:** `c38e4e6` (pull request #42 merged). **Last recorded check results** (on the head of PR #42, `5703416`, 7 December 2026): lint 0 errors, 6 warnings; typecheck clean; unit 209 passed (27 files); end-to-end 270 passed; look checks 39 passed; build clean; GitHub check green. These are re-run in F1.
+
+---
+
+## Freeze record
+
+| Part | Frozen on | Commit | By | Note |
+| --- | --- | --- | --- | --- |
+| F4 Floating buttons | 7 December 2026 | `4c654a4` (merged) | Teja's instruction in the chat | Do not change without a new sub-task asked for by Teja |
+
+---
+
+## Findings
+
+Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, and the review that made version 5). Each row names the part that owns the fix. Status changes only with proof.
+
+| ID | Where | Finding | Owner | Status |
+| --- | --- | --- | --- | --- |
+| R1 | `lib/estimate.ts` | The first electricity slab rate is never pinned by a test: a change of 0.01 passes (mutation M11) | F7 | open |
+| R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | open |
+| R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | open |
+| R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | open |
+| R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | open |
+| R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
+| R7 | several e2e files | About 28 fixed waits (`waitForTimeout`) | F20 | open |
+| R8 | the whole project | No automatic accessibility scanner | F20 (proposal first; a package needs Teja's OK) | open |
+| R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 (re-check) | open |
+| R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | open |
+| R11 | `README.md` | Shows the calculator and the government panel as hidden. Updated in the version 5 docs pull request | v5 docs | closed in version 5 docs |
+| R12 | `Docs/*.md` | Version 4 documents dropped about 3,700 lines of rules and history. Restored in version 5 (DOCS-REVIEW-V5.md) | v5 docs | closed in version 5 docs |
+
+---
+
+## Earlier overview (T numbers, history)
 
 | Part | Work | Status | Pull request | Date done | Note |
 | --- | --- | --- | --- | --- | --- |
@@ -40,11 +102,16 @@
 | T14.1 | Testing and fixes | todo | | | |
 | T15.1 | Launch and handover | todo | | | |
 
-**Finished before this version:** hero and footer designs approved (27 November 2026); tag `v1-legacy` and `Final-production` set up; no secrets found in the new code (review, 28 November 2026).
+**Finished before version 3.0 (kept):** hero and footer designs approved (27 November 2026); tag `v1-legacy` and `Final-production` set up; no secrets found in the new code (review, 28 November 2026).
 
 ---
 
-## Sub-tasks
+---
+
+## Sub-tasks (earlier numbering T: history)
+
+The sub-tasks below use the earlier T numbers. Their ticks are as recorded at the time; the F table above is the live status. Appendix C in `PLAN.md` holds the earlier list.
+
 
 ### T0 Setup
 
@@ -518,25 +585,30 @@ Status: `waiting`, `received`, `not needed`. While waiting, use the default in p
 
 ## Approvals
 
+Rows changed on 7 December 2026 (the wording before the change is in git history at `c38e4e6`).
+
 | What | By | Date |
 | --- | --- | --- |
 | Hero design file | Teja | 27 November 2026 |
 | Footer design file | Teja | 27 November 2026 |
 | Built hero (T3.3.2) | Teja | 29 November 2026 (chat: "approve T3.3.2") |
 | Built footer (T4.1.4) | Teja | 29 November 2026 (chat: "approved", with the known footer compare gap) |
-| Hero and Services frozen (T23) | Teja | **waiting**: not given yet |
+| Hero and Services frozen (T23) | Teja | **not given**. Both are merged (PRs #34, #35, #39). Freezing now comes from the AI review in PLAN 24.0; Teja can ask to reopen a part in the chat |
 | Final footer (T21), ready for approval | Teja | |
 | Content, prices and claims | Client | |
 | Privacy policy | Client | |
-| Pricing and calculator frozen (T19.3) | Teja | **waiting**: not given yet |
-| Pricing section end to end (T24) | Teja | **waiting**: not given yet |
+| Pricing and calculator frozen (T19.3) | Teja | **not given**. Both are merged (PRs #36, #38, #42). Freezing now comes from the F8 review (PLAN 24.0) |
+| Pricing section end to end (T24) | Teja | 6 December 2026 (chat: "exactly like the html file … go ahead"). Merged in PR #42 (`c38e4e6`) |
+| Tariff and subsidy figures (flags on) | Teja | 6 December 2026 (chat). The source record still needs filing (F7) |
+| Floating buttons (Contact and WhatsApp), frozen | Teja | 7 December 2026 (chat: frozen as they are) |
+| Version 5 docs (this pull request) | Teja | Waiting for Teja's merge |
 | Launch | Teja and client | |
 
 ---
 
 ## Known problems
 
-Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the status when the fixing sub-task is proved.
+Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). **Not re-checked since then:** the rows marked open are checked again in F1 and F2 before any of them is called fixed. Change the status only when the fixing sub-task is proved.
 
 | Problem | Fixed in | Status |
 | --- | --- | --- |
@@ -553,7 +625,7 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | No roof drawing | T6.2.2 | fixed |
 | Made-up plan inclusions and "Popular" labels | T7.1.1 | fixed |
 | Form API accepts anything (stub) | T10.1.3 | fixed |
-| Old README | T14.1.4 | open |
+| Old README | T14.1.4 | closed in the version 5 docs pull request (R11) |
 | Design files not tested on real phones or Safari | T3.3.2, T4.1.4, T14.1.5 | open |
 
 ---
@@ -565,3 +637,6 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). Change the sta
 | 28 November 2026 | Version 2.1: staging branch is `Final-production`; rules for test-site indexing, form origin check, Netlify variables and Lighthouse on staging | Branch already existed; setup checks |
 | 29 November 2026 | Version 3.0: sub-tasks (T1.1.1 style), one commit each; T1 to T7 redone or repaired; automatic design, style and comparison checks; proof required; approvals now block; `Docs/CHECKS.md` added; merge commits instead of squash | Review found T1 to T7 unfinished although reported as passing |
 | 5 December 2026 | T19.2 visual rework: put the solar calculator and Prices inside one `#pricing` navigation section; restore source-checked residential support panel; return Solar to three proposed system cards plus "Something else?" | Teja's comparison against the approved `design/pricing.html` showed the support panel and card layout were missing/mismatched |
+| 5 December 2026 | Version 4.0 (F parts F1 to F21, freeze rule, test audit) | Teja's request for parts that end in a freeze. See `PLAN.md` section 29 |
+| 6 December 2026 | Tariff and subsidy confirmed; flags on; Bill in ₹ clickable for a home | Teja's answer in the chat. See `PLAN.md` section 29 |
+| 7 December 2026 | Version 5.0: one part per chat, F1 to F24, test review, repo review, launch part; floating buttons frozen | Teja's request for a finished, production-ready site. See `PLAN.md` section 29 |
