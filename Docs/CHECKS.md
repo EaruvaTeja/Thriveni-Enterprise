@@ -225,7 +225,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   forbidOnly: !!process.env.CI,
-  workers: 1,
+  workers: process.env.CI ? 2 : 1, // since F5: two in CI so the job stays under its 20-minute cap
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://localhost:3100' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

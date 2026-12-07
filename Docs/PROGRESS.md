@@ -853,3 +853,10 @@ Branch `task/F5-footer`, from `5be2947` (F4 merged as PR #47).
 
 **Manual for Teja:** look at the footer on a real phone (the word, the links, the © line).
 
+### F5 CI fix (PR #48 check failed: run 47836193635, job cancelled at the 20-minute limit)
+
+- **Cause:** the job runs about 17 to 19 minutes on the main branch. The end-to-end step ran with one worker (14.1 min), and the total went over `timeout-minutes: 20`. Nothing failed: the 275 end-to-end tests and all look checks had passed before the cancel.
+- **Fix 1 (time):** `playwright.config.ts` uses two workers in CI (`process.env.CI ? 2 : 1`). Locally it stays at one. The end-to-end step now takes 8.2 min. The whole sequence (lint, typecheck, test, e2e, hero, services, footer) took 12.5 min locally in CI mode. `check.yml` and its 20-minute cap are unchanged; they belong to Teja.
+- **Fix 2 (flake found by Fix 1):** with two workers the hero ring test at 390 px and 320 px failed (canvas heights 21 and 62 device px apart). The hero cycles its layers every 5.2 s and each layer has a different height, and the two pages cycle on their own clocks. The test now pauses both pages (`#motion`), selects Solar on both, and waits until both pages report the same height four reads in a row. The test passes in CI mode.
+- **Result:** lint 0 errors, typecheck clean, unit 216 pass, e2e 275 pass, hero 4 pass, services 20 pass, footer 7 pass, all in CI mode.
+

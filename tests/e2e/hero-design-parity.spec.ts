@@ -131,6 +131,30 @@ async function openMotionPair(design: Page, built: Page, width: number) {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(1000)
   }
+  // F5 CI fix: the hero cycles its layers every 5.2 s, and each layer has a different height. The two pages cycle
+  // on their own clocks, so under load they can be on different layers when the press comes. Pause both and select
+  // the same layer, so both pages are in one state.
+  for (const page of [design, built]) {
+    await page.locator('#motion').click()
+    await page.locator('#home').getByRole('button', { name: 'Solar', exact: true }).click()
+  }
+  // F5 CI fix: under load the hero can still change height after the fixed wait (CI run 47836193635 had
+  // canvas heights 21 and 62 device px apart). Wait until both pages report the same height four reads in a row.
+  for (const page of [design, built]) {
+    await expect
+      .poll(
+        async () => {
+          const samples: number[] = []
+          for (let i = 0; i < 4; i++) {
+            samples.push(await page.evaluate(() => document.documentElement.scrollHeight))
+            await page.waitForTimeout(150)
+          }
+          return samples.every((value) => value === samples[0]) ? 'still' : 'moving'
+        },
+        { timeout: 15_000, intervals: [200] },
+      )
+      .toBe('still')
+  }
 }
 
 for (const width of [1440, 390]) {

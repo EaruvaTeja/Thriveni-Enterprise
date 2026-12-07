@@ -70,6 +70,7 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Mutations: resize redraw, footer font size and the year: all CAUGHT.
 - Left with F20: footer fixed waits (R7) and the font-load redraw test.
 - Frozen on the pull request. Teja's manual step: the footer on a real phone.
+- CI check failed on the first run (job cancelled at the 20-minute limit, not a test failure). Fixed in the same pull request: two workers in CI and a settle wait in the hero ring test. Full sequence now 12.5 min locally in CI mode. Teja may want to raise `timeout-minutes` in `check.yml` as the suite grows (not changed here).
 
 ### 7 December 2026: F4 floating buttons (branch `task/F4-floating`)
 
