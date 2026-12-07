@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F4 floating buttons verified: branch `task/F4-floating`, pull request open) |
+| Last updated | 7 December 2026, by Claude (F5 footer done: branch `task/F5-footer`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F4 floating buttons: verified and frozen, in its pull request (open) |
-| Next action | Teja merges the F4 pull request and looks at the two buttons on a real phone at 320 px. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F5 (footer) in a new chat |
-| Task branch | `task/F4-floating` |
+| Current part | F5 footer: frozen in its pull request (open) |
+| Next action | Teja merges the F5 pull request and looks at the footer on a real phone. The five F2 decisions (PROGRESS 'Part log: F2', F2.5) are still open. Then F6 (services) in a new chat |
+| Task branch | `task/F5-footer` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 7 December 2026: F5 footer (branch `task/F5-footer`)
+
+- Baseline: 53 browser and 13 unit pass; look 1440 0.00%, 1024 0.01%, 390 0.02%, 320 0.19%.
+- Fixed: year test pinned to India time with literal years (F2-11); footer keyframes compared (F2-18); ring checks after release and a reduced-motion control (F2-26 part); a resize test checks the drawn word (new).
+- Mutations: resize redraw, footer font size and the year: all CAUGHT.
+- Left with F20: footer fixed waits (R7) and the font-load redraw test.
+- Frozen on the pull request. Teja's manual step: the footer on a real phone.
 
 ### 7 December 2026: F4 floating buttons (branch `task/F4-floating`)
 

@@ -326,3 +326,37 @@ for (const width of [360, 320]) {
     expect(overflow.out, 'no part sticks out of the footer').toEqual([])
   })
 }
+
+// F5 fix: the word must be redrawn after a resize, not only counted. A page resized from 1440 to 390 px must
+// hold the same picture of the word as a page opened at 390 px. The picture is hashed from the canvas itself.
+test('after a resize the drawn word is the same picture as a fresh page at that width', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  try {
+    const resized = await context.newPage()
+    await resized.goto('/', { waitUntil: 'networkidle' })
+    await resized.setViewportSize({ width: 390, height: 844 })
+    await resized.waitForFunction(() => {
+      const c = document.querySelector<HTMLCanvasElement>('#fcv')
+      return !!c && c.clientWidth > 0 && c.clientWidth <= 400
+    })
+    await resized.evaluate(() => document.fonts.ready)
+    await resized.waitForTimeout(600)
+    const fresh = await context.newPage()
+    await fresh.setViewportSize({ width: 390, height: 844 })
+    await fresh.goto('/', { waitUntil: 'networkidle' })
+    await fresh.evaluate(() => document.fonts.ready)
+    await fresh.waitForTimeout(600)
+    const picture = (page: typeof resized) =>
+      page.locator('#fcv').evaluate((el) => {
+        const canvas = el as HTMLCanvasElement
+        return { width: canvas.width, height: canvas.height, data: canvas.toDataURL() }
+      })
+    const a = await picture(resized)
+    const b = await picture(fresh)
+    expect(a.width, 'the same backing width after the resize').toBe(b.width)
+    expect(a.height, 'the same backing height after the resize').toBe(b.height)
+    expect(a.data === b.data, 'the resized word is drawn exactly as a fresh page draws it').toBe(true)
+  } finally {
+    await context.close()
+  }
+})

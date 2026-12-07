@@ -111,11 +111,25 @@ test('a press on a link starts no ring', async ({ context }) => {
       expect(await pending(page), `${which} ${selector}: no frame waiting`).toBe(0)
       await page.mouse.move(box.x - 20, box.y - 20) // ... and let go somewhere else, so the link is not followed
       await page.mouse.up()
+      // F5 fix: a ring that starts on release, after the press, is checked too
+      expect(await inked(page), `${which} ${selector}: no ring after the release`).toBe(false)
+      expect(await pending(page), `${which} ${selector}: no frame waiting after the release`).toBe(0)
     }
   }
 })
 
 test('with reduced motion no ring appears on either page', async ({ context }) => {
+  // F5 fix: control first. The same press with normal motion draws a ring, so "no ring" below means reduced motion
+  // stopped it, not that the press did not register.
+  const normal = await context.browser()!.newContext()
+  try {
+    const control = await openPair(normal, 1440, false)
+    await settleIdle(control.built, 'built')
+    await press(control.built, 'built', 500, 20)
+    expect(await inked(control.built), 'control: normal motion draws a ring').toBe(true)
+  } finally {
+    await normal.close()
+  }
   const { design, built } = await openPair(context, 1440, true)
   await settleIdle(design, 'design')
   await settleIdle(built, 'built')
