@@ -10,12 +10,12 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F1: baseline, branch `task/F1-baseline`) |
-| Head of `Final-production` | `c2a500a` (pull request #43, the version 5 docs, merged) |
-| Current part | F1 baseline is frozen in its pull request, waiting for Teja's merge. Nothing else is in progress |
-| Next action | Teja merges the F1 pull request. Then he confirms the two F1 manual items (PROGRESS, F1 proof) and starts F2 in a new chat |
-| Task branch | `task/F1-baseline` (F1 pull request) |
-| Blocked by | Nothing in code. Teja's F1 items: confirm branch protection (the AI cannot read it) and the Netlify test site. Later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27) |
+| Last updated | 7 December 2026, by Claude (F2 started: branch `task/F2-test-review`) |
+| Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
+| Current part | F2 test review, in progress on `task/F2-test-review` |
+| Next action | The AI finishes F2 in this chat and opens its pull request. Teja merges it |
+| Task branch | `task/F2-test-review` |
+| Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
 

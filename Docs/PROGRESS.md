@@ -17,7 +17,7 @@
 
 | Part | Work | Status | Frozen | Pull request | Date | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| F1 | Baseline: checks run, numbers recorded, status reconciled | frozen | yes | #44 | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
+| F1 | Baseline: checks run, numbers recorded, status reconciled | merged, frozen | yes | #44 (merged 7 Dec 2026) | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
 | F2 | Test review, code by code | todo | | | | |
 | F3 | Hero | merged | no | #34, #39 | 4 Dec and 6 Dec 2026 | Review in F3 |
 | F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
@@ -51,7 +51,7 @@
 | Part | Frozen on | Commit | By | Note |
 | --- | --- | --- | --- | --- |
 | F4 Floating buttons | 7 December 2026 | `4c654a4` (merged) | Teja's instruction in the chat | Do not change without a new sub-task asked for by Teja |
-| F1 Baseline | 7 December 2026 | `c2a500a` (the head checked) | The AI's review, zero open items of its own (open items assigned to later parts, see Findings) | Frozen when Teja merges this pull request |
+| F1 Baseline | 7 December 2026 | `c2a500a` (the head checked; merged as `c2f4f45`) | The AI's review, zero open items of its own (open items assigned to later parts, see Findings) | Teja merged PR #44 on 7 December 2026 |
 
 ---
 
@@ -71,8 +71,8 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R8 | the whole project | No automatic accessibility scanner | F20 (proposal first; a package needs Teja's OK) | open |
 | R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 | closed in F1: no failure in the run on `c2a500a`. The sandbox needs its font mock; CI has network access and passed on `671beaa` |
 | R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open |
-| R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirms the settings himself | F1 (Teja) | open until Teja confirms |
-| R15 | Netlify test site | The AI cannot open the Netlify test site of `Final-production`. Teja opens it and confirms | F1 (Teja) | open until Teja confirms |
+| R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirmed both are protected, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
+| R15 | Netlify test site | The AI cannot open the Netlify test site. Teja confirmed the test environment variables are set in Netlify and the preview link appears on the pull request, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
 | R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | open |
 | R11 | `README.md` | Shows the calculator and the government panel as hidden. Updated in the version 5 docs pull request | v5 docs | closed in version 5 docs |
 | R12 | `Docs/*.md` | Version 4 documents dropped about 3,700 lines of rules and history. Restored in version 5 (DOCS-REVIEW-V5.md) | v5 docs | closed in version 5 docs |
