@@ -2,11 +2,11 @@
 
 This file is **your** checklist: everything the AI cannot or must not do. `Docs/PLAN.md` says what to build. `AGENTS.md` tells the AI how to work.
 
-Version 3.0, 29 November 2026. Menus on GitHub, Netlify, Google and Cloudflare change; if a button has moved, search that service's help.
+Version 5.0, 7 December 2026. The work is now in F parts (PLAN section 24). Menus on GitHub, Netlify, Google and Cloudflare change; if a button has moved, search that service's help.
 
 ## Contents
 
-1 Who does what · 2 Computer setup · 3 Add the new files (T0.1.1) · 4 GitHub protection · 5 Netlify · 6 OpenCode and model · 7 The work loop · 8 Your job in each part · 9 Apps Script · 10 Turnstile · 11 Ask the client · 12 Photos and logos · 13 Testing · 14 Launch and rollback · 15 After launch · 16 Making the repo private · 17 Problems
+1 Who does what · 2 Computer setup · 3 Add the new files (T0.1.1) · 4 GitHub protection · 5 Netlify · 6 OpenCode and model · 7 The F-part loop · 7b The earlier loop (history) · 8 Your job in each part (T numbers) · 8b Your job in each F part · 9 Apps Script · 10 Turnstile · 11 Ask the client · 12 Photos and logos · 13 Testing · 14 Launch and rollback · 15 After launch · 16 Making the repo private · 17 Problems · 18 Pull requests and merges · 19 Freezes and production readiness
 
 ---
 
@@ -15,14 +15,14 @@ Version 3.0, 29 November 2026. Menus on GitHub, Netlify, Google and Cloudflare c
 | You | The AI |
 | --- | --- |
 | Approve design and content | Writes code and tests |
-| Open pull requests and merge | Commits on a task branch |
+| Commits on a task branch and opens the pull request | Merges the pull request (you) |
 | Netlify, GitHub, Google, Cloudflare, domain | Never touches these |
 | Keys and passwords | Never sees them |
 | Real phone testing, client answers, photos | Prepares the places for them |
 
 **Four safety rules**
 
-1. Never merge into `main` until launch (T15.1). Merging into `main` changes the live website.
+1. Never merge into `main` until launch (F24). Merging into `main` changes the live website.
 2. Never paste a key, script URL or sheet ID into an AI chat, a file in the repo, or a pull request.
 3. Keep those values in a password manager.
 4. One sub-task at a time.
@@ -293,11 +293,69 @@ The two `tests` lines make OpenCode ask before it touches a comparison check. Al
 
 ---
 
-## 7. The work loop
+## 7. The F-part loop (version 5)
+
+One **part** (for example F3) is one chat, one branch and one pull request. The AI does the whole part in that chat (PLAN 24.0), then stops. You check the preview, do your manual steps, and merge.
+
+### 7.1 Start a part
+
+Open a **new** chat with the AI and paste, changing the number:
+
+```
+Follow AGENTS.md. Do part F3 end to end, in this chat.
+Start with your analysis and plan, then do the whole part.
+```
+
+Before you start, make sure the parts the part needs (its "Needs" column in PLAN 24.1) are **merged**.
+
+### 7.2 What you do during the part
+
+1. Read the AI's plan at the top of its reply. If something in it is wrong, say so. It keeps going unless you stop it.
+2. Do not switch branches or edit files on the AI's branch while it works.
+3. When the AI reports "partly done", read what is missing and do it, or decide with the AI what to do next.
+
+### 7.3 Check the part (about ten minutes)
+
+Run what the report names. These commands exist from version 5 on:
+
+```powershell
+git fetch origin
+git log --oneline -5 origin/task/F3-hero
+npm ci
+npm run lint
+npm run typecheck
+npm run test
+npm run e2e
+npm run compare
+npm run dev
+```
+
+- `npm run compare` checks the six design files at 1440, 1024, 390 and 320 px. The report gives each percentage. The limit is 0.3%.
+- If the report says "passed" and your command says "failed", believe your command. Send the AI the output.
+- Open the pull request's preview link on your phone and computer.
+
+### 7.4 Merge the part
+
+1. Do the manual steps that the report lists for this part (section 8b).
+2. Check the pull request on GitHub: the check is green, the description has the proof, the freeze line is there, and no file in `design/` changed.
+3. Merge with **Create a merge commit** (not squash), then delete the task branch.
+4. Tell the AI the part is merged. Then start the next part in a new chat.
+
+### 7.5 If a part is not right
+
+Say so in a **new** chat, naming the sub-task, for example "Fix F3.2: the pause button focus is missing". The AI makes a new sub-task ID (PLAN 24.0, step 4) and does the fix on the same branch, before the part is merged.
+
+---
+
+## 7b. The earlier loop (T numbers, history)
+
+The steps below were used for the T numbers (PLAN Appendix C). They are kept for reference. Use section 7 for the work now.
+
+### 7b.1 The old steps (T numbers)
 
 A **part** (T1.1) has several **sub-tasks** (T1.1.1, T1.1.2 …). One part = one branch = one pull request. One sub-task = one AI session = one commit.
 
-### 7.1 Start a part
+### 7b.1 Start a part (old)
 
 ```powershell
 cd $HOME\Documents\Thriveni-Enterprise
@@ -306,7 +364,7 @@ git pull
 npm ci
 ```
 
-### 7.2 For each sub-task
+### 7b.2 For each sub-task (old)
 
 **1.** Open a **new** OpenCode session and paste, changing the number:
 
@@ -339,7 +397,7 @@ npm run dev               # look at the site; stop with Ctrl+C
 
 **5.** If something is wrong, say so in the same session with the output or a screenshot. If the AI left a box unticked because it needs your check, do the check, tell it the result and ask it to **record the proof** (a small commit such as `T1.2.1: record proof`). Then close the session and do the next sub-task in a new one. **Do not switch branches** between sub-tasks of one part.
 
-### 7.3 Finish a part
+### 7b.3 Finish a part (old)
 
 **1.** Tell the AI: *"Push the task branch."* Approve the push when asked. Check the branch name starts with `task/`.
 
@@ -367,7 +425,7 @@ T1.2.5 is proved only here: when the check is green, tell the AI and have it com
 
 To abandon a bad attempt: close the pull request, delete that task branch on GitHub and on your computer (`git switch Final-production`, then `git branch -D task/...`), and start the part again.
 
-### 7.4 Break it on purpose (T1.2.1 and T1.2.2)
+### 7b.4 Break it on purpose (old) (T1.2.1 and T1.2.2)
 
 A check is worth something only if it can fail. You do these two tests yourself, because the AI is not allowed to touch those files.
 
@@ -393,7 +451,42 @@ Tell the AI both results so it can record the proof.
 
 ---
 
-## 8. Your job in each part
+## 8b. Your steps in each F part (version 5)
+
+| Part | You do | Before merging, confirm |
+| --- | --- | --- |
+| F1 | Branch protection on `main` and `Final-production` (section 4); open the Netlify test site | Both branches protected; the test site opens |
+| F2 | Answer the AI's questions about tests it wants removed | No protected test removed without your yes |
+| F3 | Look at the hero on a real phone | Behaves like the design |
+| F4 | Look at the floating buttons on a real phone (frozen; no change) | Both buttons work at 320 px |
+| F5 | Look at the footer on the preview | Wordmark reads Thriveni |
+| F6 | Try the five services on a phone | Lists and arrows behave like the design |
+| F7 | Keep the TGSPDCL tariff and MNRE subsidy sources on file; say if any figure changes | Savings and subsidy figures match those sources |
+| F8 | Check the plan cards with the client | No price shown without confirmation |
+| F9 | Send the four About photos with alt texts (section 12); approve the About wording | Pictures are sharp; no placeholder frame shows |
+| F10 | Send project photos with written permission (section 12) | Hidden until there is one confirmed project |
+| F11 | Send reviews with written permission | Hidden until a review has permission |
+| F12 | Get the client to confirm at least four answers | Four confirmed answers show in the FAQ |
+| F13 | Deploy the test copy of the script (section 9); send one test enquiry from the preview | One sheet row; one email; a repeated send adds no row |
+| F14 | Set the Turnstile test keys in Netlify (section 10) | The form saves one row; the email arrives |
+| F15 | Approve the popup wording; check the popup on a real phone | Opens once, after 15 seconds |
+| F16 | Look at the six designs on the preview | Each design matches its file |
+| F17 | Give the sheet test address and the Cloudflare keys to Netlify (names only in the report) | The thank-you and failure states work on the preview |
+| F18 | Send the logo, favicon and any other pictures (section 12) | Sharp pictures; no layout jump |
+| F19 | Send the privacy text and the retention period for approval | Old pages redirect; `/privacy` reads correctly |
+| F20 | Test on real Android and iPhone, Safari, a screen reader, slow network, reduced motion, JavaScript off (the AI's device list) | Each item in the list is done or marked as not checked |
+| F21 | Answer the AI's questions about test changes | Every test file has a verdict you have read |
+| F22 | Read the findings list; approve each fix that changes behaviour | Zero open findings; "production ready" written only then |
+| F23 | Do the manual items in the readiness list (production variables, live script, client's written approval) | Every item is done, not done, or waiting, with a reason |
+| F24 | Merge `Final-production` into `main` (merge commit) after approving F23 | The AI checks the live site; you check the phone and the sheet |
+
+**Giving the AI a file** (logo, photo, pictures): after it is on the part's branch, copy the file into the folder the part names and tell the AI in the chat.
+
+**Confirming facts:** give the AI the confirmed value in words ("2 kW price is …, GST extra, confirmed by the client today"). Only then may it set a `confirmed` or `verified` setting to `true`.
+
+---
+
+## 8. Your job in each part (T numbers, history)
 
 | Part | You do | Before merging, confirm |
 | --- | --- | --- |
@@ -753,3 +846,19 @@ On the preview, check at laptop width, then at phone width (and 320 px if you ha
 - [ ] The floating Contact and WhatsApp buttons do not cover the footer links
 - [ ] Both © lines show the same year (this year)
 
+## 18. Pull requests, previews and the merge (version 5)
+
+- The AI opens the pull request into `Final-production` at the end of each part. It has the description in PLAN 24.3.
+- The Netlify preview link is in the pull request's checks. Open it before you merge.
+- **Only you merge.** Use **Create a merge commit**, never squash. Then delete the task branch.
+- If GitHub blocks the AI from opening a pull request, the AI says so and gives you the branch name. You open it: base `Final-production`, compare the task branch.
+- Never merge into `main` before F24 (section 14). Merging into `main` changes the live website.
+
+## 19. Freezes and production readiness (version 5)
+
+- The AI writes "frozen" for a part only when its review has no open items, and records the date and commit in `Docs/PROGRESS.md`.
+- The floating buttons were frozen on 7 December 2026 by your instruction. Ask in the chat before anyone changes them.
+- The site is "production ready" only when F22 says so with zero open findings, and F23 has every checklist item recorded (PLAN 24.4).
+- Ask for the freeze list at any time: "Which parts are frozen?" The answer comes from PROGRESS.
+
+---

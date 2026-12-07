@@ -1,11 +1,16 @@
 # PLAN.md: Thriveni Enterprise website
 
-**Version 3.0 (master plan), 29 November 2026.** Replaces version 2.1. Tasks are now split into small sub-tasks, and T1 to T7 are redone or repaired.
-Updated 4 December 2026 for the six final designs (T16), and 5 December 2026 for the approved floating icon and final Prices layouts. Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Live site: https://thrivenienterprise.com/
+**Version 5.0 (final master plan), 7 December 2026.** Replaces version 4.0 (5 December 2026) and every earlier version. It keeps all the rules of version 3.0 and the design rules of version 4.0, and adds the F-part structure (section 24), the freeze rule (24.0), the test review and the repo review (F2, F21, F22), and the floating buttons frozen as Teja finalised them (16.0). Nothing is removed from the earlier versions without a line in section 29.
+
+Owner: Teja. Repo: `EaruvaTeja/Thriveni-Enterprise`. Staging: `Final-production` and its Netlify test site. Live site: https://thrivenienterprise.com (`main`, not yet changed).
+
+**Read first:** `AGENTS.md` (rules for the AI), then `Docs/HANDOVER.md` ("Now"), then `Docs/PROGRESS.md` (the F table).
+
+---
 
 ## Contents
 
-0 How to use · 1 Project · 2 Locked decisions · 3 Rules for the AI agent · 4 Starting point · 5 Stack and structure · 6 Design system · 7 Design files and required fixes · 8 Page map and header · 9 Hero · 10 Services · 11 Solar calculator · 12 Pricing · 13 Work, About, Reviews · 14 FAQ · 15 Contact form · 16 Popup and floating buttons · 17 Footer · 18 Lead API and Apps Script · 19 SEO, privacy, 404 · 20 Quality rules · 21 Images · 22 Environment and security · 23 Git workflow · 24 Tasks · 25 Testing and checklist · 26 Launch and rollback · 27 Inputs needed · 28 Risks · A Privacy policy · B Sources
+0 How to use the file and the F map · 1 Project · 2 Locked decisions · 3 Rules for the AI · 4 Status (4.0 now; 4.1 to 4.3 history) · 5 Stack and structure · 6 Design system · 7 Design files: exact match · 8 Page map and header · 9 Hero · 10 Services · 11 Solar calculator · 12 Pricing · 13 Work, About, Reviews · 14 FAQ · 15 Contact form · 16 Popup and floating buttons (16.0 frozen) · 17 Footer · 18 Lead API and Apps Script · 19 SEO, privacy, 404 · 20 Quality rules · 21 Images and brand files · 22 Environment and security · 23 Git workflow · 24 Tasks: the F parts · 25 Testing and launch checklist · 26 Launch and rollback · 27 Inputs needed · 28 Risks · 29 Changes to the plan · A Privacy policy · B Sources · C Earlier task list (T numbers, history)
 
 ---
 
@@ -34,33 +39,67 @@ Still needed from Teja: confirm the About wording, replace the About placeholder
 
 ## 0. How to use this file
 
-- This is the single source for **what** to build and **why**.
-- It lives at `Docs/PLAN.md`. The approved designs are already in the repo: the six files in `design/` (see the T16 update above). **Nobody edits them.** An automatic test protects them (T1.2.1).
-- **Order of authority:** section 7 fixes → design files (look and behaviour of hero and footer) → this plan (everything else). If something is still unclear, ask Teja.
-- `[CONFIRM]` marks a fact that Teja or the client must supply. **Never invent it. Never show the marker or a placeholder on the website.** Section 27 says what to do while it is missing.
-- To change a decision, edit this file in its own commit and note it in section 2.
-- Companion files:
+- This is the single source for **what** to build and **why**. Status lives in `Docs/PROGRESS.md`. Where work stands lives in `Docs/HANDOVER.md`. Teja's own steps live in `Docs/DEVELOPER.md`.
+- **The design files are the final designs.** The six files in `design/` (`hero`, `footer`, `services`, `pricing`, `about`, `contact`) are read only. The built site matches them exactly, in layout, spacing, type, colour, motion, states and behaviour. The only exceptions are listed in section 7.3. The floating buttons are the one place the site differs from the design on purpose: Teja finalised them, and they are frozen (16.0).
+- **Order of authority:** Teja's message in the current chat → `AGENTS.md` → section 7 (exact match) → the design file → this plan → `CHECKS.md`.
+- `[CONFIRM]` marks a fact that Teja or the client must supply. Never invent it. The marker never appears on the website. Section 27 says what to use while it is missing.
+- To change a decision, edit this file in its own commit and add a line in section 29.
+
+### 0.1 Naming: F numbers (the numbering used from version 4.0)
+
+- **Part** `F3` (one branch, one pull request, one chat). **Sub-task** `F3.2` (one commit). Example: `F3.2: match the hero pause button focus`.
+- Numbers only go up. A sub-task that is redone gets a new number and the old one stays with a note.
+- A commit message starts with the sub-task ID. A branch is `task/F<number>-<short-name>`.
+- The F map is section 24.1. Parts F1 to F24.
+
+**Older numbers.** Earlier documents use `T` numbers (for example `T3.3.2`). They are history. Appendix C keeps the full earlier list. The table below says which F part now owns each earlier item. Work merged under an earlier number is reviewed again in the part that now owns it.
+
+| Earlier ID | Now | Work |
+| --- | --- | --- |
+| T0.1, T0.2 | F1 | Repo, branches, client answers |
+| T1.1, T1.2, T2.1 | F2 and F3 (foundation, controls) | Styling, fonts, checks, controls (merged) |
+| T3.1 to T3.3, T17.1 | F3 | Hero |
+| T11.1 floating buttons | F4 | Contact and WhatsApp buttons (frozen) |
+| T4.1 to T4.2 | F5 (footer) and F16 (frame and links) | Footer, page frame, header, links |
+| T5.1, T18.1 | F6 | Services |
+| T6.1 to T6.2 | F7 | Solar calculator |
+| T7.1, T19.1, T19.2, T19.3, T24 | F8 | Pricing |
+| T8.1 | F9 (About), F10 (Work), F11 (Reviews), F12 (FAQ) | Content sections |
+| T9.1 | F13 | Apps Script |
+| T10.1 | F14 | Lead form and API |
+| T11.1 popup | F15 | Popup |
+| T12.1 | F18 | Brand and images |
+| T13.1 | F19 | SEO and privacy |
+| T14.1 | F20 | Testing and fixes |
+| T15.1 | F23 and F24 | Launch readiness and launch |
+| T16 | F16 | Six final designs |
+| T20.1 | F17 | Contact |
+| T21 | F5 | Footer (final) |
+
+### 0.2 Companion files
 
 | File | What it holds |
 | --- | --- |
-| `AGENTS.md` (top folder) | Rules for the AI |
-| `Docs/CHECKS.md` | Ready-made setup and test code. Copy it exactly |
-| `Docs/PROGRESS.md` | Status of every sub-task |
-| `Docs/HANDOVER.md` | Where work stands now |
-| `Docs/DEVELOPER.md` | Teja's manual steps |
-| `Docs/REVIEW-2026-11-28.md` | Why tasks T1 to T7 are being redone |
+| `AGENTS.md` (top folder) | Rules for the AI, the full cycle of a part, the report shape |
+| `Docs/CHECKS.md` | Ready-made setup and test code (sections 1 to 9), the GitHub checks (10), the test trust audit and how to re-run it (11) |
+| `Docs/PROGRESS.md` | The F table, the freeze record, the findings, the proof for every sub-task |
+| `Docs/HANDOVER.md` | Where work stands now, and the log |
+| `Docs/DEVELOPER.md` | Teja's manual steps and his part of each part |
+| `Docs/DOCS-REVIEW-V5.md` | What was reviewed to make version 5, and what changed from version 4 |
+| `Docs/REVIEW-2026-11-28.md` | Why the first tasks were redone (history) |
 
 - **Staging** in this plan means the `Final-production` branch and its Netlify test site. `main` is the live site.
-- **Numbering:** task `T1`, part `T1.1` (one branch, one pull request), sub-task `T1.1.1` (one commit). The list is in section 24.
 
-### Starting an AI session
+### 0.3 Starting an AI chat (version 5)
 
-Follow DEVELOPER 7.1 and 7.2. Open a **new** OpenCode session and paste, changing the number (the AI creates or switches the branch itself):
+Open a new chat and paste, changing the number:
 
 ```
-Follow AGENTS.md. Do sub-task T1.1.1 only.
-First tell me your plan, then wait for my OK.
+Follow AGENTS.md. Do part F3 end to end, in this chat.
+Start with your analysis and plan, then do the whole part.
 ```
+
+The AI reads AGENTS, HANDOVER and PROGRESS first, then does the full cycle in AGENTS and stops.
 
 ---
 
@@ -93,17 +132,21 @@ Expected traffic: about 10 to 20 visitors and fewer than 10 forms. **Keep the sy
 | D5 | One live Apps Script project and one web app URL, with two jobs: save a lead and email it (with retries). A test copy serves staging |
 | D6 | Light theme. **Hero and footer designs are approved** (27 November 2026) and are in `design/` |
 | D7 | The enquiry popup opens **once**, 15 s after arrival. It never reopens by itself |
-| D8 | Floating buttons at the bottom right: **form** (scrolls to the contact form) and **WhatsApp** |
+| D8 | Floating buttons at the bottom right: **Contact** (scrolls to the form) and **WhatsApp**. Teja finalised them; **frozen** (16.0) |
 | D9 | One enquiry form component, used in two places: popup and contact section. There is no other dialog |
 | D10 | Pricing section and solar calculator. Only confirmed numbers are published |
-| D11 | Branches: `task/T1.1-name` (one per part) → `Final-production` (staging) → `main` |
+| D11 | Branches: `task/F<n>-name` (one per part, the F table in 24.1) → `Final-production` (staging) → `main` (live, after Teja's approval) |
 | D12 | No animation library and no 3D library. SVG, canvas and CSS only |
 | D13 | The services section reuses the hero's drawings, so the site needs no AI-generated pictures |
 | D14 | The separate "process" section is dropped. The hero's four-step strip does that job |
 | D15 | The approved design files are protected by an automatic test. The hero and footer must pass an automatic comparison with them |
 | D16 | Nothing is "done" without proof: command output, and pictures for anything visible |
-| D17 | Teja's approval of the hero (T3.3.2) and of the footer (T4.1.4) blocks the work after it |
-| D18 | One sub-task at a time, each its own commit. One fixed, strong AI model for the whole project (DEVELOPER 6.3) |
+| D17 | A part is **frozen** when the AI's own review passes with zero open items (24.0). Teja can ask for a frozen part to be reopened in the chat |
+| D18 | One part at a time (section 3), each sub-task its own commit. One fixed, strong AI model for the whole project (DEVELOPER 6.3) |
+| D19 | One part per chat, with the full cycle (24.0). The AI opens the pull request; Teja merges |
+| D20 | The test review (F2, F21) and the repo review (F22) are parts of their own. The repo is marked production ready only at F22, with zero open findings |
+| D21 | The floating buttons are frozen by Teja's instruction (16.0). They are the one difference from the design files that Teja chose |
+| D22 | Launch: Teja merges `Final-production` into `main`; the AI checks the live site in F24 and never merges |
 
 Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.com/t/can-we-use-netlify-free-plan-for-commercial-purposes/41545/2) that the free plan can be used for commercial projects. Vercel's [terms](https://vercel.com/terms) limit its free Hobby plan to non-commercial use, so it is **not** the fallback.
 
@@ -111,21 +154,49 @@ Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.co
 
 ## 3. Rules for the AI agent
 
-1. Do **one sub-task** (for example T1.1.1), commit it, show the proof and **stop**. Do not start the next one.
-2. Read the sections and CHECKS parts the sub-task lists **before** writing code. Do not guess.
-3. **Port the design files by copying. Do not redesign** the hero or footer (section 7). Do not use theme or redesign skills on them.
-4. **Never edit** anything in `design/`, and never change, skip or delete a test from `CHECKS.md` to make it pass.
-5. Never invent content: no prices, inclusions, claims, reviews, years, project counts, photos or addresses.
-6. All business text and numbers live in `content/`. Components never hard-code them.
-7. Ask before adding any package not listed in section 5 or in `CHECKS.md`.
-8. This repo can be public. Never commit keys, script URLs, sheet IDs or real customer data. Use fake test data such as "Test Person", 9000000000.
-9. A sub-task is done only when its "Done when" is proved (section 25). Zero tests run is not a pass. Report failures honestly.
-10. Never merge a pull request, never push to `main` or `Final-production`, never change Netlify or domain settings, never touch the live sheet or live script.
-11. In the same commit, update `PROGRESS.md` and `HANDOVER.md`. Report: what changed, the proof, what was not checked, what is left, and any `[CONFIRM]` items hit.
+1. **One part per chat.** Teja sends "F<number>" (or "F<number>.<sub-task>"). The AI does the whole part in that chat, following the full cycle in section 24.0: analysis, plan, code, review, tests, end-to-end review, docs, push, pull request, freeze decision and report. Then it stops. It does not start the next part.
+2. **Do not wait for approval inside a part.** Write the plan at the top of the reply and carry it out. Anything that only Teja can do goes into the report under "Manual for Teja".
+3. Read the plan sections, the design file and `CHECKS.md` that the part names **before** writing code. Do not guess.
+4. **Match the design files exactly** (section 7). Copy, do not redesign. The floating buttons are frozen (16.0).
+5. **Never edit anything in `design/`.** Never change, skip, delete or loosen a protected test (AGENTS, hard rules). A dead test may be removed only after Teja says yes in the chat.
+6. Never invent content: no prices, inclusions, claims, reviews, years, counts, photos or addresses. Use the defaults in section 27.
+7. All business text and numbers live in `content/`.
+8. Add only packages that section 5 lists. Ask Teja before any other package.
+9. This repo can be public. Never commit keys, script addresses, sheet IDs or real customer data. Test data is fake.
+10. A part is done only when its "Done when" is proved (section 25). Zero tests run is not a pass. Report failures honestly.
+11. Push the task branch and open the pull request into `Final-production`. **Never merge.** Never push to `main` or `Final-production`. Never change Netlify, domain, GitHub, Google or Cloudflare settings. Never touch the live sheet or the live script.
+12. Test trust is the AI's job: for each rule a part touches, run a mutation check and report it (CHECKS 11).
+13. A part is frozen when the AI's own review passes with zero open items (section 24.0). Frozen parts change only by a new sub-task that Teja asks for in the chat.
+14. Every sub-task's commit updates `PROGRESS.md` and `HANDOVER.md`. A chat that may run out writes the next step into both files before it stops.
 
 ---
 
-## 4. Starting point
+## 4. Status
+
+### 4.0 Status at version 5.0 (7 December 2026)
+
+Status is taken from the merge history of `Final-production` at `c38e4e6` (pull request #42 merged). **Nothing is frozen except the floating buttons.** The table in section 24.1 is the live status; this summary matches it.
+
+| Part | What is merged | Frozen? |
+| --- | --- | --- |
+| Hero (F3) | Merged (PRs #34, #39) | No |
+| Floating buttons (F4) | Merged (PR #37) | **Yes, by Teja's instruction (7 December 2026)** |
+| Footer (F5) | Merged (PRs #18, #41) | No |
+| Services (F6) | Merged (PRs #35, #39) | No |
+| Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026 | No |
+| Pricing (F8) | Merged (PRs #36, #38, #42) | No |
+| About (F9) | Built. Placeholder pictures (`public/images/about-*.svg`) | No |
+| Work, Reviews, FAQ (F10 to F12) | Built, hidden until content | No |
+| Apps Script (F13) | On the test copy. Not tested by any automatic check | No |
+| Lead form and API (F14) | Merged (PRs #26, #28 to #31) | No |
+| Popup (F15) | **Not built** | No |
+| Final designs (F16) | Look checks for four of six files. About has none | No |
+| Contact (F17) | Merged (PR #40). Sheet address and Cloudflare keys not yet set | No |
+| Brand and photos (F18) | Not started | No |
+| SEO and privacy (F19) | Not started | No |
+| Quality (F20), test review (F21), repo review (F22), launch (F23, F24) | Not started | No |
+
+**Needed from Teja across the parts:** the four About pictures (F9); the sheet test address and Cloudflare keys, set only in Netlify (F17); real-phone checks (F20); the client's confirmations (section 27); the tariff and subsidy sources on file (F7).
 
 ### 4.1 The old live site (checked 26 November 2026)
 
@@ -138,7 +209,7 @@ Hosting note: a Netlify staff member [stated in 2021](https://answers.netlify.co
 
 **Do not carry over unless verified:** "12+ years" (the old site also says "Since 2010"), project counts, satisfaction percentages, testimonials, response-time promises. `[CONFIRM]`
 
-### 4.2 Where the rebuild stands (28 November 2026, commit `67853be`)
+### 4.2 Where the rebuild stood (history: 28 November 2026, commit `67853be`)
 
 T0 to T7 of version 2.1 were committed to `Final-production`. A review found that they are not finished. The live site (`main`) is untouched. Full report: `REVIEW-2026-11-28.md`.
 
@@ -300,25 +371,27 @@ Animate `transform` and `opacity` (progress line width is the exception). With r
 
 ## 7. Design files and required fixes
 
+The fix numbers in the table below are "Fix 1" to "Fix 13". They are not part numbers (the parts are F1 to F24).
+
 `design/hero.html` and `design/footer.html` are working prototypes. Rebuild them as React components that look and behave the same, with these **fixes applied during the build** (and the porting rules in 7.1 and 7.2):
 
 | # | Where | Fix |
 | --- | --- | --- |
-| F1 | Hero "WhatsApp us" | Link to the WhatsApp URL (16.3), not `#whatsapp` |
-| F2 | All "Get a quote" and "Contact" links | Go to the contact form section `#contact` |
-| F3 | Footer element | Its id becomes `site-footer`. `contact` belongs to the form section only |
-| F4 | Footer | Remove `min-height: 100svh`. Done and held by `footer-style.test.ts` (T21) |
-| F5 | Hero drawing labels | Add a background halo so "Solar" stays readable over the website window. Exact CSS below |
-| F6 | Hero at ≤ 360 px | Smaller headline, call text and button padding so the full phone number shows. Exact CSS below |
-| F7 | Click ring | Match the approved HTML's 25 requestAnimationFrame increments exactly, including the immediate first increment on pointerdown; keep the responsive radius in section 9.5 |
-| F8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount. For the footer the word and the ring only ask for frames while they are used, and clean up on unmount (`footer-behaviour.spec.ts`, T21) |
-| F9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer. Footer checked in `footer-design-parity.spec.ts` (T21) |
-| F10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date. Held by `footer-year.test.ts` (T21) |
-| F11 | Header | Add the sticky behaviour and current-section marker (section 8.2) |
-| F12 | Mobile menu | Close on link, Escape and outside tap; move focus back to the menu button |
-| F13 | Hero call box number | The number is a `tel:+919704618853` link marked `data-fix`. It looks exactly the same |
+| Fix 1 | Hero "WhatsApp us" | Link to the WhatsApp URL (16.3), not `#whatsapp` |
+| Fix 2 | All "Get a quote" and "Contact" links | Go to the contact form section `#contact` |
+| Fix 3 | Footer element | Its id becomes `site-footer`. `contact` belongs to the form section only |
+| Fix 4 | Footer | Remove `min-height: 100svh`. Done and held by `footer-style.test.ts` (T21) |
+| Fix 5 | Hero drawing labels | Add a background halo so "Solar" stays readable over the website window. Exact CSS below |
+| Fix 6 | Hero at ≤ 360 px | Smaller headline, call text and button padding so the full phone number shows. Exact CSS below |
+| Fix 7 | Click ring | Match the approved HTML's 25 requestAnimationFrame increments exactly, including the immediate first increment on pointerdown; keep the responsive radius in section 9.5 |
+| Fix 8 | Timers | Pause timers and animation when the tab is hidden or the hero or footer is off screen; remove listeners when components unmount. For the footer the word and the ring only ask for frames while they are used, and clean up on unmount (`footer-behaviour.spec.ts`, T21) |
+| Fix 9 | Navigation | Links to hidden sections (for example Work) are not rendered, in header, menu and footer. Footer checked in `footer-design-parity.spec.ts` (T21) |
+| Fix 10 | Footer links | Add "Privacy" (in T13.1.3, with the page). The year in both © lines comes from the build date. Held by `footer-year.test.ts` (T21) |
+| Fix 11 | Header | Add the sticky behaviour and current-section marker (section 8.2) |
+| Fix 12 | Mobile menu | Close on link, Escape and outside tap; move focus back to the menu button |
+| Fix 13 | Hero call box number | The number is a `tel:+919704618853` link marked `data-fix`. It looks exactly the same |
 
-**Exact CSS for F5 and F6** (add at the end of `hero.css`):
+**Exact CSS for Fix 5 and Fix 6** (add at the end of `hero.css`):
 
 ```css
 :where(.hero) #house .lb { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
@@ -350,14 +423,41 @@ The footer wordmark must read **Thriveni**, eight letters ending in "i". (An ear
 | Same hooks | Hero: `#home`, `#house`, `#eraser`, `#map`, `.tab`, `.steps li` and the other ids and classes of the design. Footer: the element is `<footer class="foot" id="site-footer">` |
 | Same shapes | The same number of shapes in `#house` and `#eraser`, the same map lines and labels, five tabs, four steps |
 | Same controls | The same visible link and button names |
-| Hidden sections | A link may be missing only because its section is hidden (F9) |
+| Hidden sections | A link may be missing only because its section is hidden (Fix 9) |
 | Added on purpose | Anything visible that the design does not have gets the attribute `data-added`: Privacy link, skip link, floating buttons, popup |
-| Fix F13 | The phone link gets `data-fix` |
+| Fix 13 | The phone link gets `data-fix` |
 | Sticky bar | The wrapper that becomes sticky gets `data-sticky` (8.2) |
 | Footer space | Room for floating buttons is written as `calc(<design value> + var(--float-space, 0px))` |
 | Reduced motion | Nothing moves; Construction is selected; the motion control reads "Play" |
 
 The test checks looks at rest. Hover, touch, timing and keyboard behaviour need their own tests and Teja's eyes.
+
+---
+
+### 7.3 Allowed differences (the only ones, version 5)
+
+Anything not in this table must match the design exactly. If a difference is found, it is a bug: fix it, or ask Teja.
+
+| Item | Why it may differ |
+| --- | --- |
+| Floating buttons (Contact and WhatsApp, bottom right) | **Teja finalised them and they are frozen** (16.0). They are a horizontal row, with no visible capsule |
+| Google Sheet link and any sheet or script address | Kept out of the design and the repo (section 22) |
+| Cloudflare Turnstile keys and wiring | Set per deploy in Netlify (section 22) |
+| Lead form endpoint and where the lead goes | Built to plan section 15 |
+| Form success and failure messages | Plan 15.3 wording where the design has only one line |
+| WhatsApp prefilled text | Carries the enquiry details (plan 15.3) |
+| Phone number as a `tel:` link | Needed on a real site |
+| Sample prices and the "Show sample prices" switch in `pricing.html` | Prices are not confirmed by the client; not shipped |
+| Pictures in `about.html` and the three plan pictures | Teja's own photos replace the design's pictures (section 21). Until then the frame shows |
+| Sticky header wrapper | Needed for the fixed header (plan 8.2) |
+| Drawing stops moving while off screen | Saves battery; the design's look is unchanged (plan 9.7) |
+| Only one `h1` on the page (the hero's) | Section titles are `h2`. The calculator's title is an `h2` as well |
+| The popup (F15) | Not in the design files. Built to plan 16.2 |
+| `[CONFIRM]` wording | Until Teja approves it |
+
+### 7.4 Where a design and the plan disagree
+
+The design wins for look and behaviour. The plan wins for content, rules, data and privacy. If they conflict on a rule (for example, a price shown), ask Teja. Record the answer in section 29.
 
 ---
 
@@ -740,6 +840,15 @@ Every "Get a quote", "Ask about this" and "Get this quote" control is a normal l
 
 ## 16. Popup and floating buttons
 
+### 16.0 Floating buttons: frozen (version 5.0)
+
+Teja finalised the two floating buttons, Contact and WhatsApp, in one horizontal row at the bottom right (`components/floating`). He asked for them to be **frozen as they are** on 7 December 2026. The row has no visible capsule.
+
+- Contact scrolls to the contact form and saves the source `floating`. WhatsApp opens the chat.
+- **Do not change the look, the order, the size or the wording of these buttons.** Changing them needs a new sub-task that Teja asks for in the chat.
+- Part F4 verifies them and records the check. Part F20 checks them at 320 px and on the device list.
+- The tests that protect them are `tests/e2e/floating-icons-layout.spec.ts` and the floating-button checks in `tests/e2e/controls.spec.ts` and `tests/e2e/links.spec.ts`. Those tests may be strengthened, never weakened.
+
 ### 16.1 Popup: shown once
 
 Settings in `content/site.ts`: `popup = { enabled: true, delayMs: 15000 }` (allowed 10,000 to 20,000).
@@ -799,7 +908,7 @@ Why it is gentle: Google [advises against dialogs that block the page](https://d
 Where it lives: `components/footer/site-footer.tsx` (markup), `footer.css` (styles), `ascii-wordmark.tsx` (the drawn word), the shared `components/effects/click-ring.tsx` (the ring), and `content/site.ts` (`FOOTER_TAGLINE`). It sits outside `<main>`, on every page that has a footer.
 
 - **Parts, in order** (ids and class names are the design's): `footer.foot#site-footer` > `canvas#ring`, `div.wrap` > `div.ftop` (`a.brand` with `i` and the two names `span.bn-full` "Thriveni Enterprise" and `span.bn-short` "Thriveni"; `p.ftag`; `nav.flinks` with Services, Pricing, About and Contact us; `div.fmeta` with `span.fcopy` "© <year> Thriveni" and the pill `a.fpriv` "Privacy Policy" with a shield icon), then `div.fstage#stage` with the drawn word `canvas#fcv` and, for visitors without JavaScript, `p.wordmark-fallback`. The full name shows above 600 px, "Thriveni" only on phones.
-- **Links:** `#home` (brand), `#services`, `#pricing`, `#about`, `#contact`, `/privacy`. Work is not a link (F9). Anchors land just below the fixed header.
+- **Links:** `#home` (brand), `#services`, `#pricing`, `#about`, `#contact`, `/privacy`. Work is not a link (Fix 9). Anchors land just below the fixed header.
 - **The word:** **Thriveni**, eight letters (cap height 100), painted once on a hidden canvas and read as how much of each character cell is covered: `%` (80% or more), `#` (42%; also the texture patches), `.` (10%, 18% on narrow screens), and a dotted baseline of `.`. The "e" is one even-odd shape (outer and inner ellipse), a bar, and the opening cut out of the ring. A lone `.` that touches no other character is dropped. Characters per stem: `max(4, round(20·s / 5.6))`. Narrow screens use taller cells (1.15 under 520 px, 1.2 under 700 px). The © line sits beside the word when it fits, under it otherwise.
 - **Rebuild rule:** the word is rebuilt only when the stage's width or the pixel ratio changes (never on height), and again when the mono face has loaded (asked for with the label text). Everything is removed when the component unmounts.
 - **Hover and touch:** only when the pointer is on or within one cell of a letter. Nearby letter characters turn the darker green, grow and tilt, and `#` and `%` swap. Dots, the © line and empty space do nothing. On touch the effect fades 700 ms after lifting. Vertical page scrolling still works (`touch-action: pan-y`). With reduced motion the colour change stays, without tilt or easing, as in the design.
@@ -1024,28 +1133,372 @@ Set values in the Netlify UI per deploy context, never in `netlify.toml`: values
 
 ## 23. Git workflow
 
-The tag `v1-legacy` and the branch `Final-production` exist. Teja finishes the remaining setup in T0.1. **Never merge the documents or design files into `main` before launch:** the old site publishes the repo as it is.
+The tag `v1-legacy` and the branch `Final-production` exist. **Never merge the documents or design files into `main` before launch:** the old site publishes the repo as it is.
 
 | Rule | Detail |
 | --- | --- |
-| Branch | One per part, from the latest `Final-production`: `task/T1.1-styling` (names in section 24) |
-| Commit | One per sub-task, starting with its ID: `T1.1.1: connect Tailwind`. A fix to it: `T1.1.1: fix ...` |
+| Branch | One per part, from the latest `Final-production`: `task/F<n>-<short-name>`, for example `task/F3-hero` |
+| Commit | One per sub-task, starting with its ID: `F3.1: match the hero drawing`. A fix to it: `F3.1: fix ...` |
 | Each commit holds | The work, plus the `PROGRESS.md` and `HANDOVER.md` update |
-| Push | The AI pushes its task branch only |
-| Pull request | One per part, into `Final-production`, titled `T1.1: styling, fonts and clean-up`, when the AI sub-tasks are done |
-| Teja's sub-tasks inside a part | Done on that pull request's preview, **before** merging. When Teja confirms, the AI records it in a commit with that ID |
-| Before merging | The GitHub check is green (from T1.2.5), Teja has looked at the preview and pictures |
-| Merge | **Create a merge commit** (not squash), so the sub-task IDs stay in the history. Delete the task branch |
-| A part is merged when | Its sub-task IDs appear in `git log origin/Final-production` |
-| Release | Pull request `Final-production` → `main` with a merge commit |
+| Push | The AI pushes its task branch at the end of its part (step 8 of 24.0). It pushes with `git push -u origin <task branch>` and never names `Final-production` or `main` |
+| Pull request | One per part, into `Final-production`, titled `F<n>: <name>`, with the description in 24.3 |
+| Before merging | The GitHub check is green, the preview has been opened, and Teja's manual steps for the part are done |
+| Merge | **Teja creates a merge commit** (not squash), so the sub-task IDs stay in the history. He deletes the task branch |
+| A part is merged when | Its sub-task IDs appear in `git log origin/Final-production`. Merged does not mean frozen |
+| Release | Pull request `Final-production` → `main` with a merge commit, only after Teja's approval (part F24) |
 | Urgent live fix | `hotfix/name` from `main`, then merge into `Final-production` too |
 | Only Teja | Merges pull requests, changes hosting, touches the live sheet |
 
-Exact commands and settings are in `DEVELOPER.md`.
+If GitHub's GraphQL interface is blocked in the session, the AI opens the pull request with the REST route (`POST /repos/{owner}/{repo}/pulls`, as a draft only if Teja asks). Exact commands and settings are in `DEVELOPER.md`.
 
 ---
 
-## 24. Tasks
+## 24. Tasks: the F parts (version 5.0)
+
+The work from here to launch is 24 parts, **F1 to F24**. One part is done in one chat: the AI does the whole cycle in that chat and then stops. The earlier T numbers are kept as history in Appendix C.
+
+### 24.0 How a part works
+
+1. **One part, one chat.** Teja sends "F<number>" (for example "F3"), or "F<number>.<sub-task>" to redo one sub-task. The AI does the whole part in that reply: analysis, plan, code, review, tests, end-to-end review, docs, push, pull request, freeze decision and report. Then it stops.
+2. **The full cycle, in this order, for every part:**
+
+| Step | What the AI does | Proof it leaves |
+| --- | --- | --- |
+| 1 Analysis | Reads the part's plan sections, its design file (if any), the code and tests it touches, and `CHECKS.md`. Lists what is wrong or missing | A numbered findings list in the reply and in PROGRESS |
+| 2 Plan | Writes the plan: sub-tasks `F<n>.<k>`, files, tests, what Teja must do | The plan at the top of the reply |
+| 3 Code | One commit per sub-task, starting with its ID | `git log` lines |
+| 4 Review | Re-reads its own diff against the plan and the design, line by line. Runs a mutation check for every rule the part touches (CHECKS 11) | Mutation results: `CAUGHT` or `MISSED` |
+| 5 Tests | Adds the tests the part needs. Runs lint, typecheck, unit tests, build, end-to-end tests, and the look checks the part names | Result lines (for example "209 passed") |
+| 6 End-to-end review | Runs the full browser suite and the look checks of the part. Opens every picture it names and says what it sees | Picture names and what was seen |
+| 7 Docs | Updates PROGRESS, HANDOVER, and any plan, CHECKS or DEVELOPER text the part changed. Adds a line to section 29 if a decision changed | The docs commit |
+| 8 Push and pull request | Pushes `task/F<n>-<name>` and opens the pull request into `Final-production` with the description in 24.3 | Branch name and pull request link |
+| 9 Freeze decision | Freezes the part only if the review in step 4 has zero open items. Records the freeze in PROGRESS with the date and commit | "Frozen" or "Not frozen, because ..." |
+| 10 Report | Uses the report shape in AGENTS.md, with the preview link and the list of Teja's manual steps | The report |
+
+3. **Chat limit.** A part is sized to fit one chat. If a chat is about to run out, the AI commits what is done, writes the exact next sub-task into HANDOVER and PROGRESS, and reports "partly done". The next chat starts from those two files.
+4. **Sub-tasks and numbers.** `F<n>.<k>` is one commit. A sub-task can have its own sub-tasks, `F<n>.<k>.<j>`. Numbers only go up. A redone sub-task gets a new number, and the old one stays with a note.
+5. **Findings from the test review and the repo review** (F2, F21, F22) each get their own sub-task ID, for example `F7.4`. The finding is written in PROGRESS with its file and line. It is fixed in the part that owns it, or in the review part itself when it is small. Nothing is dropped silently.
+6. **Freeze.** A part is **frozen** when its own review passes with zero open items. A frozen part changes only by a new sub-task that Teja asks for in the chat. Its tests are never weakened (AGENTS, hard rules). **Frozen parts stay frozen, and the list is in PROGRESS.**
+7. **Order.** Parts run in number order. A part may start when every part in its "Needs" column is **merged** into `Final-production`. Merged means on staging. It does not mean frozen. Teja merges; the AI never merges.
+8. **Pauses.** When a part needs something only Teja or the client can supply, the AI finishes everything else, marks the part "partly done" with exactly what is missing, and reports it. The next part may start once its own "Needs" are merged.
+9. **Teja's own work** (merges, Netlify, Google and Cloudflare settings, photos, client answers, real-phone checks) is listed in the report under "Manual for Teja". The AI never does it.
+
+### 24.1 The parts
+
+| Part | Work | Branch | Needs merged | State at v5.0 (7 December 2026) |
+| --- | --- | --- | --- | --- |
+| F1 | Baseline: run every check on `Final-production`, record the numbers, reconcile the status | `task/F1-baseline` | v5 docs | Not started |
+| F2 | Test review, code by code: every test read, verdict per file, findings with IDs, mutation checks | `task/F2-test-review` | F1 | Not started |
+| F3 | Hero: review, match `design/hero.html`, compare at four widths, freeze | `task/F3-hero` | F2 | Built and merged (PRs #34, #39). Not frozen |
+| F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026** |
+| F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Not frozen |
+| F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Not frozen |
+| F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Not frozen |
+| F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Not frozen |
+| F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with placeholder pictures. Not frozen |
+| F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden. Not frozen |
+| F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden. Not frozen |
+| F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Built, hidden. Not frozen |
+| F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-apps-script` | F12 | Built on the test copy. Not tested by any automatic check |
+| F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form` | F13 | Built and merged (PRs #26, #28 to #31). Not frozen |
+| F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | **Not built** |
+| F16 | Final designs: all six files, all states, four widths, every percentage reported | `task/F16-final-designs` | F15 | Partly done. Picture checks exist for hero, footer, services, contact (`tests/visual`) and pricing (`tests/e2e`). About has no picture check; the state list is not complete |
+| F17 | Contact: review, sheet link and Cloudflare test values in Netlify, freeze | `task/F17-contact` | F16 | Built and merged (PR #40). Waiting for Teja's sheet and Cloudflare |
+| F18 | Brand and photos: logo, favicon, the About photos, any further pictures | `task/F18-brand` | F17 | Not started. Waiting for Teja's files |
+| F19 | SEO, privacy, redirects, 404, noindex on staging only | `task/F19-seo-privacy` | F18 | Not started |
+| F20 | Quality: full browser suite, every look check, keyboard pass, device list | `task/F20-quality` | F19 | Not started |
+| F21 | Test review, final, code by code, after all the changes | `task/F21-test-review` | F20 | Not started |
+| F22 | Repo review, file by file and line by line; freeze everything; mark production ready | `task/F22-repo-review` | F21 | Not started |
+| F23 | Launch readiness: checklist item by item, rollback, merge plan for `main` | `task/F23-launch-readiness` | F22 | Not started |
+| F24 | Launch: Teja merges to `main`; the AI checks the live site and records the result | `task/F24-launch` | F23 and Teja's approval | Not started |
+
+Twenty-four parts means twenty-four chats, plus the chat that produced this version of the docs. Parts can be split into more sub-tasks, but the count of parts does not grow unless Teja adds one in section 29.
+
+### 24.2 What each part must deliver
+
+Every part also runs the full cycle in 24.0. The lines below say what is **added** to it.
+
+**F1 Baseline.**
+- F1.1 Run lint, typecheck, unit tests, build, end-to-end tests and the look checks on `Final-production`. Record the exact result lines in PROGRESS.
+- F1.2 Scan the tracked files for secrets, keys, script addresses and sheet IDs. Record "none found" only with the command and its output.
+- F1.3 Reconcile PROGRESS and HANDOVER with the merge history (pull requests #33 to #42 and what they changed).
+- F1.4 Check that the latest GitHub check on `Final-production` is green. Record the run number.
+- **Done when:** the numbers and the scan are recorded and the status tables match the merge history.
+- **Manual for Teja:** confirm branch protection on `main` and `Final-production` (DEVELOPER 4); open the Netlify test site for `Final-production`.
+
+**F2 Test review (code by code).**
+- F2.1 Inventory every file in `tests/` and every test helper. For each file write one verdict line: keep, fix, merge, or remove. Count the tests in each file.
+- F2.2 Find tests that cannot fail: no assertion, an assertion that always passes, a skipped test, a test that only checks that code runs. Read each one. A text scan is not evidence (CHECKS 11.1).
+- F2.3 Find duplicate tests and dead code in the test helpers.
+- F2.4 Run the mutation table in CHECKS 11.2 again. Every `MISSED` row gets a sub-task in the part that owns it.
+- F2.5 Re-check the ten weak points in CHECKS 11.4. Each is closed, or given its part.
+- F2.6 Fix the findings that belong here. Remove a dead test only after Teja says yes in the chat, because the test files are protected (AGENTS).
+- **Done when:** every test file has a verdict; every finding has an ID; the mutation table has no unexplained `MISSED`; PROGRESS lists what was removed and why.
+
+**F3 Hero.** Review `components/hero` against `design/hero.html` in every state: tabs, layers, Pause and Play, the four steps, the menu, the phone link. Run the hero look check at 1440, 1024, 390 and 320 px and report each percentage. Decide and report the 390 px overlap of the floating buttons on step 4 (the design has it too; keep it and say so). Mutation check on the hero style rules. **Manual for Teja:** look at the hero on a real phone.
+
+**F4 Floating buttons (frozen).** Do not change the buttons. Check: Contact scrolls to the form and saves source `floating`; WhatsApp opens the chat with the agreed text; the buttons do not hide any content at 320 px; the bottom space they need is in the page. Record the check in PROGRESS and in PLAN 16.0. The existing `tests/e2e/floating-icons-layout.spec.ts` is part of the check. Freeze is recorded on 7 December 2026 by Teja's instruction. **Manual for Teja:** look at them on a real phone.
+
+**F5 Footer.** Compare `components/footer` with `design/footer.html` at four widths. Check the character wordmark, the two links and the year. Freeze when the review passes.
+
+**F6 Services.** Finish the look check for all five services in both open and closed states at four widths (CHECKS 8b). Review the tabs, the list layout under 900 px, the arrow keys and the "Pairs well with" buttons. Freeze when the review passes.
+
+**F7 Calculator.** (a) Unit tests that pin each electricity slab alone (0, 1, 50 units) and each boundary (50, 200, 300, 400, 800 units). (b) Mutation check: change the first-slab rate by 0.01 and confirm a test fails. Today nothing fails (CHECKS 11.2, M11). (c) Test that the subsidy row and the government panel stop after `subsidyExpiryDate`. (d) Record where the tariff and the subsidy figures came from (see section 27). Review the panels, the stepper and the messages. Freeze when the review passes. **Manual for Teja:** keep the TGSPDCL tariff and MNRE subsidy sources on file.
+
+**F8 Pricing.** Review each topic tab and plan card against `design/pricing.html`. Keep "Quote after a call" wherever a price is not confirmed. Check that no rupee sign appears while no price is confirmed. Check the pricing parity test (CHECKS 8c) still passes. Freeze when the review passes.
+
+**F9 About.** (a) Replace the test in `tests/unit/final-content.test.ts` that requires `.svg` picture paths (CHECKS 11.4, weak point 4). The new test requires a picture file of an allowed type and a description. (b) Fix the rain animation: the visibility observer must act on the latest notice, not the first. The audit saw the rain stop for good in 3 of 40 page loads. (c) Match the About section to `design/about.html` at four widths. (d) Pictures: if the four photos are in `public/images/`, put them into `content/about.ts` and remove the SVG placeholders. If not, report the four files needed (name, size, place, alt text) and leave the placeholders showing. **Freeze only when the pictures are in.** Until then the part is "partly done". **Manual for Teja:** the four photos and their alt texts, and approval of the About wording.
+
+**F10 Work.** The Work section is built from the design's pattern with content in `content/work.ts`. It stays hidden until at least one project has a picture, a caption, and `confirmed: true`. Tests for the hidden state and the shown state. Freeze with the hidden state. **Manual for Teja:** project photos and written permission.
+
+**F11 Reviews.** The same pattern for reviews in `content/reviews.ts`. Hidden until a review has written permission. Never invent a review. Tests for hidden and shown. Freeze with the hidden state. **Manual for Teja:** reviews with permission.
+
+**F12 FAQ.** Check the four topic groups and the rule of at least four confirmed answers in `content/faq.ts`. Tests: hidden under four; shown at four; unconfirmed answers never shown; the subsidy answer hidden while `subsidyVerified` is false or after `subsidyExpiryDate`. Freeze when the review passes. **Manual for Teja:** the client confirms at least four answers (`confirmed: true`).
+
+**F13 Apps Script.** Move the script's decisions (the duplicate check on `submissionId`, the UUID check, the row building) into functions that Vitest can call, without changing what the script does. Tests: a repeated `submissionId` is not added twice; a bad UUID is refused; each guard fails its test when removed (mutation check M12). Review the email layout. **Manual for Teja:** deploy the test copy and send one enquiry from the preview; check the row and the email.
+
+**F14 Lead form and API.** Add the quote-link default test (no `data-source` sends `direct`; each link's values reach the form; mutation check M10). Test the failure states and focus. Check the Turnstile wiring with test keys set in Netlify (the AI never writes keys). Freeze when the review passes. **Manual for Teja:** set the test keys in Netlify for the preview.
+
+**F15 Popup.** Build the popup once, using the one enquiry form (D9): opens 15 seconds after arrival; never opens again in the same browser; closes by its button, Escape or a tap outside; remembers that it was shown. Tests for each. It never blocks the floating buttons. Freeze when the review passes. **Manual for Teja:** the popup wording (`[CONFIRM]`) and a real-phone check.
+
+**F16 Final designs.** Run the look check and the behaviour check for all six files (hero, footer, services, pricing, about, contact) at 1440, 1024, 390 and 320 px, including every state. Fix any difference that section 7.3 does not allow. Report every percentage. Done when every check passes at the limit of 0.3%. The limit is never raised.
+
+**F17 Contact.** Review the section once more against `design/contact.html`. Connect the sheet test address and the Cloudflare Turnstile test values in Netlify (the AI writes no key). Check the thank-you and failure states on the preview. Freeze when the review passes. **Manual for Teja:** give the sheet test address and the Cloudflare keys to Netlify; name them in the report, never their values.
+
+**F18 Brand and photos.** Place the logo, favicon and any other pictures Teja supplies in `public/images/` and wire them into `content/`. Check width, height, alt text and lazy loading below the fold. If nothing has arrived, report what is needed and stop as "partly done". **Manual for Teja:** send the files.
+
+**F19 SEO and privacy.** Build `robots`, the sitemap, the redirects from the old static pages to `/`, `X-Robots-Tag: noindex` on staging only, the `/privacy` page (text marked `[CONFIRM]` until the client approves), and the 404 wording. Analytics only when a real approved ID is set in Netlify. Tests for each rule. **Manual for Teja:** the client's privacy text and retention period.
+
+**F20 Quality.** Run the full browser suite in parts, and every look check. Run the mutation table again. Run a keyboard pass on every part. Check sideways scrolling at 320, 390, 1024 and 1440 px. Propose in the report the exact new `check.yml` lines so that the contact and About look checks run in GitHub too (`check.yml` is protected; Teja applies it). Propose any accessibility scanner in the report and ask before adding a package. Write the device list for Teja: real Android and iPhone, Safari, screen-reader spot check, slow network, reduced motion, JavaScript off. Freeze the parts that are not frozen yet and still pass. **Manual for Teja:** the device list.
+
+**F21 Test review, final.** Repeat F2 for every test file, including the tests added in F3 to F20. Every finding gets an ID and is fixed or assigned. Done when the verdict table of F2 is updated for every file, and the test suite is frozen.
+
+**F22 Repo review, file by file and line by line.** Read every tracked file: code, content, configuration, workflows, scripts, documentation. For each file, record what was checked and the result. Look for dead code, unused exports and packages, secrets, leftover debug output, placeholder text, `TODO` comments, wrong comments, accessibility basics, and package versions with known security fixes (`npm audit`). Every finding gets an ID and is fixed. If the repo is too large for one chat, the part is split into F22.1 to F22.n by folder, and each is committed and frozen on its own. **Freeze everything, then write "production ready" in PROGRESS and HANDOVER, and only if there are zero open findings.**
+
+**F23 Launch readiness.** Work through section 25 item by item, recording each item as done, not done, or waiting for Teja or the client. Write the rollback steps (section 26). Write the merge plan for `main`: the pull request from `Final-production` with a merge commit. Done when every item is recorded. **Manual for Teja:** the production Netlify variables, the live Apps Script, the client's written approval.
+
+**F24 Launch.** Only after Teja has approved F23 and merged `Final-production` into `main`. The AI then checks the live site in the chat (the old URLs redirect, `/privacy` loads, the form and the floating buttons are present, no `[CONFIRM]` text is visible) and records each result, with the date and the command or fetch used. **The AI never merges and never changes Netlify, the domain or the live script.** If a check fails, the AI reports it and the rollback in section 26 is used.
+
+### 24.3 Pull request description (every part)
+
+The pull request into `Final-production` has this text, in this order:
+
+1. **Part:** `F<n>: <name>`, and the list of its sub-tasks with their commit IDs.
+2. **What changed:** one line per sub-task.
+3. **Proof:** the result lines (lint, typecheck, unit, build, end-to-end, look checks) with their numbers, and the pictures that were opened.
+4. **Review:** the findings from step 4 of 24.0, each with its outcome.
+5. **Mutation checks:** each row `CAUGHT` or `MISSED`.
+6. **Frozen:** yes or no, with the reason.
+7. **Not checked:** each item, with the reason.
+8. **Manual for Teja:** each item, marked before merging.
+9. **Preview:** the Netlify preview link from the pull request checks.
+
+### 24.4 The gates before production
+
+The site is **production ready** only when all of these are true, and the F22 entry says so with the evidence:
+
+- Every part F3 to F20 is frozen, or is "partly done" with its missing item named and accepted by Teja in the chat.
+- F21 (test review) and F22 (repo review) have zero open findings.
+- F23 has every checklist item recorded.
+- The CI check is green on the `Final-production` head.
+- Teja has done his manual steps (section 27) and approved the launch in the chat.
+
+---
+
+## 25. Testing and launch checklist
+
+### Proof for every sub-task
+
+| Command | When it must pass | From |
+| --- | --- | --- |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Every AI sub-task | Now |
+| `npm run test` | Every AI sub-task. Includes the design guard | T1.2.1 |
+| `npm run e2e` | Every AI sub-task | T1.2.2 |
+| `npm run shots`, then **open the pictures** | Every sub-task that changes anything visible | T1.2.3 |
+| `npm run compare` (hero) | Any change to the hero, header, `globals.css` or layout | T3.3.1 |
+| `npm run compare` (footer) | The same, for the footer | T4.1.3 |
+
+Before a command exists, say so; never claim it passed. Tests that find nothing to run are not a pass. Proof means: the command, its result line (for example "9 passed"), and which pictures were looked at and what was seen. If the model cannot see pictures, it says so and asks Teja to look before the box is ticked.
+
+### Proof for the review parts (F2, F21, F22)
+
+| Review | Proof required |
+| --- | --- |
+| F2 and F21 test review | A verdict line for every test file (keep, fix, merge or remove, with the reason); the count of tests in each file; the mutation table with every row `CAUGHT`, or a sub-task for each `MISSED` row |
+| F22 repo review | A line for every tracked file with what was checked and the result, and the `npm audit` output. The file list is complete: the AI lists the files it read, and the count matches `git ls-files` |
+| F23 readiness | Each checklist item in this section marked done, not done, or waiting for Teja or the client |
+
+### What the tests cover
+
+| Type | Covers |
+| --- | --- |
+| Unit (Vitest) | Design files unchanged, `iso`, `contour`, `estimate` (11.6), pricing data, lead schema, popup rules |
+| End to end (Playwright) | Page styled and fitting at four widths; nested controls; links; repeated ids; tabs and sun; Pause and Play; click ring; footer hover only on letters; menu; calculator; form success and each failure with a mocked script; popup once; floating button scroll |
+| Comparison | Hero, footer, services and contact against their designs (`npm run compare`, 0.3% limit at 1440, 1024, 390, 320 px). The pricing calculator and Prices are compared with `design/pricing.html` by `tests/e2e/pricing-design-parity.spec.ts` (run by `npm run e2e`, not by `npm run compare`) at 1440, 1024, 768, 640, 390 and 320 px, 0.3% limit, only for the regions that are the same on both pages; the rest is compared by words and attributes (CHECKS 8c) |
+| By hand | Real Android and iPhone, keyboard only, screen reader spot check, slow network, reduced motion, JavaScript off |
+
+**Before launch**
+
+- [ ] No `[CONFIRM]` item visible; hidden items are intended
+- [ ] Client verified claims, services, prices, tariff, subsidy, hours, WhatsApp number
+- [ ] Popup, floating buttons and form tested on real phones
+- [ ] Production variables set; repo has no secrets
+- [ ] Privacy page approved and linked
+- [ ] Redirects, sitemap, analytics checked
+- [ ] No sideways scrolling at 320 px
+- [ ] Lighthouse targets met on the staging URL (its SEO "blocked from indexing" finding is expected there; check SEO again on the live site)
+- [ ] Rollback understood
+- [ ] F2 and F21 test reviews and the F22 repo review recorded, with zero open findings
+- [ ] The floating buttons are unchanged since their freeze (16.0)
+
+---
+
+## 26. Launch and rollback
+
+These steps run in part F24, after Teja has approved the readiness checklist in F23. The AI never runs steps 1 to 5 itself, except the checks.
+
+1. Create the live script (18.5) and set its properties. Run `setupSheet`, `installTrigger` and `sendTestEmail`, deploy it, then set the Netlify production variables.
+2. Merge `Final-production` → `main`. Check the deploy log.
+3. Send one real test lead from a phone. Check sheet and inbox.
+4. Check old URLs, popup, WhatsApp and call links.
+5. Keep the old script active for 48 hours, then archive its deployment.
+
+**Rollback:** in Netlify, publish the previous successful deploy, then [lock publishing](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview) so a later push cannot replace it. The old script is still active, so the old site keeps saving leads. Fix on a branch. `v1-legacy` holds the old code.
+
+**After launch:** monthly, check that a test lead arrives, run `npm audit` and apply security updates. Before 31 March 2027, review the subsidy. When a new tariff order appears, update the rates. Make the repo private again once the work is done, if wanted (read `DEVELOPER.md` section 16 first: branch protection and Netlify builds can be affected).
+
+---
+
+## 27. Inputs needed `[CONFIRM]`
+
+Work does not stop for these. Use the default until the answer arrives.
+
+| Input | Default while missing | Needed by |
+| --- | --- | --- |
+| Lead service and order | Order in section 10 | T5.1, T13.1 |
+| Included items per service | Old-site lists, held for approval | T5.1 |
+| Quotes free? Step wording | Design wording, flagged | Launch |
+| Prices, inclusions, GST | "Get a quote" | T7.1 |
+| Units per kW, tariff order, net metering | Confirmed by Teja on 6 December 2026; `tariffVerified: true`. The source record still needs filing | F7 |
+| Subsidy check and vendor registration | Confirmed by Teja on 6 December 2026; `subsidyVerified: true`. The panel stops after 31 March 2027. The source record still needs filing | F7 |
+| About text, start year, project count | Draft text without numbers, flagged | T8.1 |
+| Work and team photos, permission | Sections or photo hidden | T8.1, T12.1 |
+| Reviews with permission | Section hidden | T8.1 |
+| FAQ approval, response time | Only approved answers | T8.1 |
+| Hours, address, areas, WhatsApp number | Hide hours and address; keep phone | T8.1, T11.1 |
+| Email field optional or required | Optional | T10.1 |
+| Lead email recipients, developer alert email | Teja's test inbox | T9.1 |
+| Old sheet column meanings; sheet owner account | Old tab left untouched | T9.1 |
+| Netlify plan | Assume credit plan | T1.1 |
+| Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
+| English only | English only | T5.1 |
+| About pictures (four photos) and their alt texts | Placeholder frames show | F9, F18 |
+| Popup wording | No popup until approved | F15 |
+| Sheet test address and Cloudflare test keys | Not set in Netlify; the form is not live | F17 |
+| Client's privacy approval, retention period, contact person | Privacy page keeps its `[CONFIRM]` lines; launch waits | F19, F23 |
+| Real phones, Safari, screen reader | Listed for Teja in the F20 report | F20 |
+| Tariff and subsidy source records | Confirmed by Teja on 6 December 2026; the sources to be filed | F7 |
+
+---
+
+## 28. Risks
+
+| Risk | Response |
+| --- | --- |
+| The AI reports work as done when it is not | Proof for every sub-task, GitHub check, Teja looks at every pull request |
+| The AI drifts from the design | Design files protected by test, comparison test, copy rules in 7.1, Teja approvals at T3.3.2 and T4.1.4 |
+| A weak or changing free model | One fixed strong model, one sub-task per session (DEVELOPER 6.3). If a sub-task fails twice, stop and ask for help |
+| The AI changes a check to pass it | Rule 4 of section 3; Teja looks at the pull request's file list for `design/` and `tests/` changes |
+| Canvas and SVG behave differently after porting | Copy the numbers as they are; test on real phones |
+| Popup annoys visitors or hurts search | Once only, non-blocking; slim-bar fallback |
+| Wrong solar figures | Official check before showing; clear "estimate" wording; unit tests |
+| Subsidy ends or changes | Date switch and verification flag |
+| Missing prices or photos | Sections degrade safely |
+| Email quota or script failure | Row saved first, retry, alert |
+| Netlify credits run out | Few production deploys; watch usage |
+| Security flaws in packages | Monthly updates; at least Next 16.4.6 |
+| Personal data exposed | No secrets or real data in repo; restricted sheet |
+| The test suite passes but misses a break | Test review (F2, F21) and mutation checks (CHECKS 11) |
+| A part is frozen too early | Freeze needs zero open review items and a line in PROGRESS; the repo review (F22) re-checks every freeze |
+| The chat runs out in the middle of a part | One commit per sub-task; PROGRESS and HANDOVER name the next step before the chat stops (24.0 step 3) |
+| The AI cannot open the pull request in the session | The REST route (section 23); Teja opens it if that is blocked too |
+
+---
+
+## 29. Changes to the plan
+
+Every change to a decision or a rule is recorded here, with its date and reason. Older text is kept in the file or in Appendix C.
+
+| Date | Version | Change | Reason |
+| --- | --- | --- | --- |
+| 29 November 2026 | 3.0 | Plan written; tasks split into T numbers | Review of T1 to T7 (`REVIEW-2026-11-28.md`) |
+| 4 December 2026 | 3.0 update | Six final designs (T16) | Teja's final designs |
+| 5 December 2026 | 4.0 | F parts (F1 to F21) replace the T numbers as the working list; the freeze rule; the test audit in CHECKS 11; the floating buttons "not frozen" | Teja's request for parts that end in a freeze |
+| 6 December 2026 | 3.0 update (T24, PR #42) | Tariff and subsidy confirmed by Teja; flags set to true (`content/solar.ts`); the subsidy stops after 31 March 2027 | Teja's answer in the chat |
+| 6 December 2026 | 3.0 update (T24, PR #42) | Bill in ₹ clickable for a home. Business keeps it disabled (deviation 8) | Teja's report that the button could not be clicked |
+| 7 December 2026 | 5.0 | One part per chat, with the full cycle (24.0). F1 to F24, with a test review (F2, F21), a file-by-file repo review (F22), a launch-readiness part (F23) and a launch part (F24) | Teja's request for a finished, production-ready site |
+| 7 December 2026 | 5.0 | The floating buttons are **frozen** as Teja finalised them (16.0). They are the one allowed difference from the design (7.3) | Teja's instruction |
+| 7 December 2026 | 5.0 | Rule 1 of section 3 changed from "one sub-task, then stop" to "one part, then stop". The AI now opens the pull request itself; Teja still merges | Teja's instruction |
+| 7 December 2026 | 5.0 | The fix IDs of section 7 (formerly F1 to F13) are written as "Fix 1" to "Fix 13", so that they no longer clash with the part numbers F1 to F24 | Name clash found in review |
+| 7 December 2026 | 5.0 | Decision D8 (floating buttons) now reads: Contact and WhatsApp, frozen (16.0). D11 (branch names) now uses `task/F<n>-<name>`. D17 (approval gates) is replaced by the freeze rule (24.0) | Version 5.0 |
+| 7 December 2026 | 5.0 | README and the status rows of section 27 updated to the flags-on state | Review of the docs (see DOCS-REVIEW-V5.md) |
+
+---
+
+## Appendix A: Privacy policy (draft for `/privacy`)
+
+A draft, not legal advice. The client must check and approve it.
+
+**Privacy Policy: Thriveni Enterprise**
+Last updated: `[CONFIRM date]`
+
+**Who we are.** Thriveni Enterprise, `[CONFIRM legal name and address]`, Hyderabad. Contact: thrivenienterprise@gmail.com, +91 97046 18853.
+
+**What we collect.** When you send an enquiry: your name, phone number, the service you need and, if you choose to give them, email address, location and message. We also record the date, time and what led you to the form. Our website and service providers may process technical data such as IP address, browser, device and pages visited.
+
+**Why we use it.** To contact you about your enquiry, prepare quotes, deliver services, prevent spam, and understand how the website is used. We do not sell your information.
+
+**Your consent.** By sending the form you agree that we may contact you by phone, WhatsApp or email about your request. You may withdraw consent at any time by contacting us.
+
+**Who processes it.** Google (Sheets, email and Analytics), Netlify (website hosting) and Cloudflare (spam protection). If you contact us through WhatsApp, WhatsApp's own policy applies. These providers may process data outside India. We may also disclose data when the law requires it.
+
+**Cookies and similar storage.** Google Analytics uses cookies to measure visits. Spam protection may use technical signals. Your browser also stores a small setting so the enquiry popup is not shown again, and keeps what you type in the form until you close the tab. You can clear or block these in your browser.
+
+**How long we keep it.** Enquiry details are kept for up to `[CONFIRM: proposed 24 months]` after our last contact, unless a longer period is needed for a contract, accounts or law.
+
+**Security.** Access to enquiry records is limited to authorised people. No method of storage or transmission is completely secure.
+
+**Your rights.** You may ask to see, correct or delete your personal data, or raise a complaint. Write to thrivenienterprise@gmail.com. Contact person: `[CONFIRM name]`. We will reply within `[CONFIRM]` days.
+
+**Children.** The enquiry form is meant for adults.
+
+**Changes.** We may update this policy and will change the date above.
+
+India's [data protection rules](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf), announced in November 2025, phase in over 18 months. Review this page against them before May 2027.
+
+---
+
+## Appendix B: Facts and sources
+
+Checked 26 and 27 November 2026. Check again before launch.
+
+| Topic | Source |
+| --- | --- |
+| Next.js 16 requirements | https://nextjs.org/docs/app/guides/upgrading/version-16 |
+| Node release status | https://nodejs.org/en/about/releases/ |
+| Netlify Next.js, functions, credits | Links in sections 18.2 and 22 |
+| Apps Script quotas and triggers | Links in section 18.4 |
+| Subsidy | https://solar.delhi.gov.in/page/central-subsidy |
+| Solar output, roof area, net metering | https://tgsouthernpower.org/solarfaqs |
+| Tariff slabs (third party, to verify) | Links in section 11.3 |
+| Popup guidance | https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials |
+| OpenCode instruction files | https://opencode.ai/docs/rules/ |
+
+---
+
+## Appendix C: earlier task list (T numbers, history)
+
+This is the earlier list of tasks, kept in full. It is history. The work now is in section 24 (the F parts). The statuses shown in the T list are as they were recorded then; the F table in PROGRESS is the live status.
 
 Do parts in this order, and sub-tasks in number order. **A part may start only when everything in its "Needs" is merged** (T0 has no branch: it is finished when its boxes are ticked). T9.1 may start any time after T1.2. T10.1 also needs the test script deployed. A missing **client answer** does not block work (section 27); it blocks launch. Teja's **hero and footer approvals do block**.
 
@@ -1138,11 +1591,11 @@ Read: 25; CHECKS 4 to 9.
 
 **T1.2.1 Guard the design files** (AI)
 - Do: Add `vitest.config.mjs`, `tests/unit/design.test.ts` and the `test` script (CHECKS 4).
-- Done when: `npm run test` passes. Then **Teja** adds one space to a design file by hand, sees the test fail, and runs `git restore design/` (DEVELOPER 7.4).
+- Done when: `npm run test` passes. Then **Teja** adds one space to a design file by hand, sees the test fail, and runs `git restore design/` (DEVELOPER 7b.4).
 
 **T1.2.2 Browser checks** (AI)
 - Do: Add `playwright.config.ts`, `tests/e2e/smoke.spec.ts` and the `e2e` script (CHECKS 5). Run `npx playwright install chromium` once.
-- Done when: `npm run e2e`: 4 pass. Then **Teja** renames `postcss.config.mjs` by hand, sees them fail, and renames it back (DEVELOPER 7.4).
+- Done when: `npm run e2e`: 4 pass. Then **Teja** renames `postcss.config.mjs` by hand, sees them fail, and renames it back (DEVELOPER 7b.4).
 
 **T1.2.3 Pictures command** (AI)
 - Do: Add `tests/shots/shots.spec.ts` and the `shots` script (CHECKS 6).
@@ -1516,150 +1969,3 @@ Read: 25, 26.
 - Done when: Done and recorded.
 
 ---
-
-## 25. Testing and launch checklist
-
-### Proof for every sub-task
-
-| Command | When it must pass | From |
-| --- | --- | --- |
-| `npm run lint`, `npm run typecheck`, `npm run build` | Every AI sub-task | Now |
-| `npm run test` | Every AI sub-task. Includes the design guard | T1.2.1 |
-| `npm run e2e` | Every AI sub-task | T1.2.2 |
-| `npm run shots`, then **open the pictures** | Every sub-task that changes anything visible | T1.2.3 |
-| `npm run compare` (hero) | Any change to the hero, header, `globals.css` or layout | T3.3.1 |
-| `npm run compare` (footer) | The same, for the footer | T4.1.3 |
-
-Before a command exists, say so; never claim it passed. Tests that find nothing to run are not a pass. Proof means: the command, its result line (for example "9 passed"), and which pictures were looked at and what was seen. If the model cannot see pictures, it says so and asks Teja to look before the box is ticked.
-
-### What the tests cover
-
-| Type | Covers |
-| --- | --- |
-| Unit (Vitest) | Design files unchanged, `iso`, `contour`, `estimate` (11.6), pricing data, lead schema, popup rules |
-| End to end (Playwright) | Page styled and fitting at four widths; nested controls; links; repeated ids; tabs and sun; Pause and Play; click ring; footer hover only on letters; menu; calculator; form success and each failure with a mocked script; popup once; floating button scroll |
-| Comparison | Hero, footer, services and contact against their designs (`npm run compare`, 0.3% limit at 1440, 1024, 390, 320 px). The pricing calculator and Prices are compared with `design/pricing.html` by `tests/e2e/pricing-design-parity.spec.ts` (run by `npm run e2e`, not by `npm run compare`) at 1440, 1024, 768, 640, 390 and 320 px, 0.3% limit, only for the regions that are the same on both pages; the rest is compared by words and attributes (CHECKS 8c) |
-| By hand | Real Android and iPhone, keyboard only, screen reader spot check, slow network, reduced motion, JavaScript off |
-
-**Before launch**
-
-- [ ] No `[CONFIRM]` item visible; hidden items are intended
-- [ ] Client verified claims, services, prices, tariff, subsidy, hours, WhatsApp number
-- [ ] Popup, floating buttons and form tested on real phones
-- [ ] Production variables set; repo has no secrets
-- [ ] Privacy page approved and linked
-- [ ] Redirects, sitemap, analytics checked
-- [ ] No sideways scrolling at 320 px
-- [ ] Lighthouse targets met on the staging URL (its SEO "blocked from indexing" finding is expected there; check SEO again on the live site)
-- [ ] Rollback understood
-
----
-
-## 26. Launch and rollback
-
-1. Create the live script (18.5) and set its properties. Run `setupSheet`, `installTrigger` and `sendTestEmail`, deploy it, then set the Netlify production variables.
-2. Merge `Final-production` → `main`. Check the deploy log.
-3. Send one real test lead from a phone. Check sheet and inbox.
-4. Check old URLs, popup, WhatsApp and call links.
-5. Keep the old script active for 48 hours, then archive its deployment.
-
-**Rollback:** in Netlify, publish the previous successful deploy, then [lock publishing](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview) so a later push cannot replace it. The old script is still active, so the old site keeps saving leads. Fix on a branch. `v1-legacy` holds the old code.
-
-**After launch:** monthly, check that a test lead arrives, run `npm audit` and apply security updates. Before 31 March 2027, review the subsidy. When a new tariff order appears, update the rates. Make the repo private again once the work is done, if wanted (read `DEVELOPER.md` section 16 first: branch protection and Netlify builds can be affected).
-
----
-
-## 27. Inputs needed `[CONFIRM]`
-
-Work does not stop for these. Use the default until the answer arrives.
-
-| Input | Default while missing | Needed by |
-| --- | --- | --- |
-| Lead service and order | Order in section 10 | T5.1, T13.1 |
-| Included items per service | Old-site lists, held for approval | T5.1 |
-| Quotes free? Step wording | Design wording, flagged | Launch |
-| Prices, inclusions, GST | "Get a quote" | T7.1 |
-| Units per kW, tariff order, net metering | Savings hidden (`tariffVerified: false`) | T6.1 |
-| Subsidy check and vendor registration | Subsidy hidden (`subsidyVerified: false`) | T6.1 |
-| About text, start year, project count | Draft text without numbers, flagged | T8.1 |
-| Work and team photos, permission | Sections or photo hidden | T8.1, T12.1 |
-| Reviews with permission | Section hidden | T8.1 |
-| FAQ approval, response time | Only approved answers | T8.1 |
-| Hours, address, areas, WhatsApp number | Hide hours and address; keep phone | T8.1, T11.1 |
-| Email field optional or required | Optional | T10.1 |
-| Lead email recipients, developer alert email | Teja's test inbox | T9.1 |
-| Old sheet column meanings; sheet owner account | Old tab left untouched | T9.1 |
-| Netlify plan | Assume credit plan | T1.1 |
-| Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
-| English only | English only | T5.1 |
-
----
-
-## 28. Risks
-
-| Risk | Response |
-| --- | --- |
-| The AI reports work as done when it is not | Proof for every sub-task, GitHub check, Teja looks at every pull request |
-| The AI drifts from the design | Design files protected by test, comparison test, copy rules in 7.1, Teja approvals at T3.3.2 and T4.1.4 |
-| A weak or changing free model | One fixed strong model, one sub-task per session (DEVELOPER 6.3). If a sub-task fails twice, stop and ask for help |
-| The AI changes a check to pass it | Rule 4 of section 3; Teja looks at the pull request's file list for `design/` and `tests/` changes |
-| Canvas and SVG behave differently after porting | Copy the numbers as they are; test on real phones |
-| Popup annoys visitors or hurts search | Once only, non-blocking; slim-bar fallback |
-| Wrong solar figures | Official check before showing; clear "estimate" wording; unit tests |
-| Subsidy ends or changes | Date switch and verification flag |
-| Missing prices or photos | Sections degrade safely |
-| Email quota or script failure | Row saved first, retry, alert |
-| Netlify credits run out | Few production deploys; watch usage |
-| Security flaws in packages | Monthly updates; at least Next 16.4.6 |
-| Personal data exposed | No secrets or real data in repo; restricted sheet |
-
----
-
-## Appendix A: Privacy policy (draft for `/privacy`)
-
-A draft, not legal advice. The client must check and approve it.
-
-**Privacy Policy: Thriveni Enterprise**
-Last updated: `[CONFIRM date]`
-
-**Who we are.** Thriveni Enterprise, `[CONFIRM legal name and address]`, Hyderabad. Contact: thrivenienterprise@gmail.com, +91 97046 18853.
-
-**What we collect.** When you send an enquiry: your name, phone number, the service you need and, if you choose to give them, email address, location and message. We also record the date, time and what led you to the form. Our website and service providers may process technical data such as IP address, browser, device and pages visited.
-
-**Why we use it.** To contact you about your enquiry, prepare quotes, deliver services, prevent spam, and understand how the website is used. We do not sell your information.
-
-**Your consent.** By sending the form you agree that we may contact you by phone, WhatsApp or email about your request. You may withdraw consent at any time by contacting us.
-
-**Who processes it.** Google (Sheets, email and Analytics), Netlify (website hosting) and Cloudflare (spam protection). If you contact us through WhatsApp, WhatsApp's own policy applies. These providers may process data outside India. We may also disclose data when the law requires it.
-
-**Cookies and similar storage.** Google Analytics uses cookies to measure visits. Spam protection may use technical signals. Your browser also stores a small setting so the enquiry popup is not shown again, and keeps what you type in the form until you close the tab. You can clear or block these in your browser.
-
-**How long we keep it.** Enquiry details are kept for up to `[CONFIRM: proposed 24 months]` after our last contact, unless a longer period is needed for a contract, accounts or law.
-
-**Security.** Access to enquiry records is limited to authorised people. No method of storage or transmission is completely secure.
-
-**Your rights.** You may ask to see, correct or delete your personal data, or raise a complaint. Write to thrivenienterprise@gmail.com. Contact person: `[CONFIRM name]`. We will reply within `[CONFIRM]` days.
-
-**Children.** The enquiry form is meant for adults.
-
-**Changes.** We may update this policy and will change the date above.
-
-India's [data protection rules](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf), announced in November 2025, phase in over 18 months. Review this page against them before May 2027.
-
----
-
-## Appendix B: Facts and sources
-
-Checked 26 and 27 November 2026. Check again before launch.
-
-| Topic | Source |
-| --- | --- |
-| Next.js 16 requirements | https://nextjs.org/docs/app/guides/upgrading/version-16 |
-| Node release status | https://nodejs.org/en/about/releases/ |
-| Netlify Next.js, functions, credits | Links in sections 18.2 and 22 |
-| Apps Script quotas and triggers | Links in section 18.4 |
-| Subsidy | https://solar.delhi.gov.in/page/central-subsidy |
-| Solar output, roof area, net metering | https://tgsouthernpower.org/solarfaqs |
-| Tariff slabs (third party, to verify) | Links in section 11.3 |
-| Popup guidance | https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials |
-| OpenCode instruction files | https://opencode.ai/docs/rules/ |

@@ -1,6 +1,6 @@
 # HANDOVER.md: where work stands
 
-**Version 3.0, 29 November 2026.** Read this first. Rewrite **Now** at the end of every sub-task; add a log entry above the older ones. Keep it short: facts the next session needs. Status of sub-tasks lives in `PROGRESS.md`.
+**Version 5.0, 7 December 2026.** Read this first. Rewrite **Now** at the end of every part (or when a part is partly done), and add a log entry at the top of the log. Keep it short: facts the next chat needs. Status of parts lives in `PROGRESS.md`; the plan is `PLAN.md` section 24.
 
 No keys, URLs of scripts, sheet IDs or customer data in this file.
 
@@ -10,32 +10,35 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 6 December 2026, by Claude (T24: pricing section end to end, branch `task/T24-pricing-end-to-end`) |
-| Current sub-task | T24: pricing section end to end against `design/pricing.html`, on `Final-production` `fccac08`. |
-| Next action | Teja checks the preview on phone and desktop. Then the About section. |
-| Task branch | `task/T24-pricing-end-to-end` |
-| Blocked by | Nothing in code. Real-phone, Safari and screen-reader checks. Teja keeps the TGSPDCL tariff and MNRE subsidy sources on file (flags on since 6 December 2026). |
+| Last updated | 7 December 2026, by Claude (version 5 docs, branch `v5-final-docs`) |
+| Head of `Final-production` | `c38e4e6` (pull request #42 merged, Teja's merge) |
+| Current part | Version 5 docs (this pull request). Nothing else is in progress |
+| Next action | Teja merges the version 5 docs pull request into `Final-production`. Then he starts part F1 in a new chat |
+| Task branch | `v5-final-docs` (this pull request) |
+| Blocked by | Nothing in code. Teja's manual items: the About photos (F9), the sheet test address and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27) |
 
----
-
-**Start the first AI session with this message** (after T0.1)
+**Start the next chat with this message** (after the version 5 docs are merged):
 
 ```
-Follow AGENTS.md. Do sub-task T1.1.1 only.
-First tell me your plan, then wait for my OK.
+Follow AGENTS.md. Do part F1 end to end, in this chat.
+Start with your analysis and plan, then do the whole part.
 ```
 
 ---
 
 ## Things the next session must know
 
-- **T1 to T7 are being redone or repaired.** At commit `67853be` the page had almost no styles, the hero and footer did not match the approved designs, and several records were wrong. Details: `REVIEW-2026-11-28.md` and plan 4.2.
-- `design/footer.html` was overwritten by mistake in an earlier task. T0.1.1 restores the approved file. **Nobody edits `design/`.**
-- Passing `lint`, `typecheck`, unit tests and `build` does **not** show that the page works. Look at pictures (plan 25).
-- Port the hero and footer by copying (plan 7.1). `npm run compare` fails until they are rebuilt.
+- **Work is in F parts, F1 to F24.** One part per chat, with the full cycle (PLAN 24.0). The AI opens the pull request; Teja merges. The AI never merges.
+- **Frozen:** the floating buttons (Contact and WhatsApp), frozen by Teja's instruction on 7 December 2026. Do not change them. Nothing else is frozen yet.
+- **The design files are final and read only.** The site matches them exactly, except PLAN 7.3. The floating buttons are the one difference Teja chose.
+- **Calculator flags are on** since 6 December 2026: `tariffVerified` and `subsidyVerified` are `true` in `content/solar.ts`. The subsidy row and the government panel stop after `subsidyExpiryDate` (31 March 2027). The source record still needs filing (F7).
+- **Bill in ₹** is clickable for a home. In Business mode it stays disabled (approved deviation 8).
+- **The popup is not built** (F15). Work, Reviews and FAQ are built and hidden until their content is confirmed.
+- **About uses placeholder pictures** (`public/images/about-*.svg`). Teja's four photos replace them in F9 or F18.
+- **Apps Script** has been tested on a test copy only. The live script and the live sheet are not touched by any AI part.
+- **Passing lint, typecheck, unit tests and build does not show that the page works.** Look at the pictures (PLAN 25). The look checks on the last recorded head passed.
+- **Test trust:** the audit in `CHECKS.md` section 11 was made before PRs #37 to #42. Its weak points are the findings R1 to R10 in PROGRESS. F2 closes them.
 - The footer word is **Thriveni**, eight letters.
-- The popup opens **once** per browser. The floating form button **scrolls** to the form; it opens no dialog.
-- The Solar calculator and Prices now live under one `#pricing` navigation section, with an internal dashed divider. The FY 2026–27 domestic tariff and PM Surya Ghar scheme values were checked against official sources on 5 December 2026. The subsidy is residential-only; client/vendor empanelment is still unconfirmed, so the UI must not say Thriveni can secure it. Business mode must not use domestic tariff savings. Prices remain "Quote after a call" until the client confirms price and GST; no sample inclusions, exclusions or "Most asked" labels.
 - The old website and old script keep running until launch. Nobody changes them.
 - `Final-production` is staging. `main` is the live site.
 
@@ -45,18 +48,31 @@ First tell me your plan, then wait for my OK.
 
 | Question | Who | Since |
 | --- | --- | --- |
-| Which model and OpenCode version are used (T0.1.4, T0.1.5)? | Teja | 28 Nov |
-| Is Thriveni a registered PM Surya Ghar vendor? | Client | 27 Nov |
+| Is Thriveni a registered PM Surya Ghar vendor? (the subsidy line says "with a registered vendor") | Client | 27 Nov |
 | Is +91 97046 18853 on WhatsApp? | Client | 27 Nov |
 | Netlify plan type | Teja | 27 Nov |
-| Contact section: the right column is short (call, WhatsApp, email, location). Fill it with more when the client confirms hours and address, or leave it as it is? | Teja and client | 1 Dec |
-| Pricing: the right side stays empty until the client confirms prices (plan 12). Nothing to do until then | Client | 1 Dec |
+| Contact section: the right column is short (call, WhatsApp, email, location). Fill it when the client confirms hours and address, or leave it? | Teja and client | 1 Dec |
+| Pricing: the right side stays empty until the client confirms prices (PLAN 12). Nothing to do until then | Client | 1 Dec |
+| Are the tariff and subsidy source records filed (TGSPDCL tariff order, MNRE subsidy page)? | Teja | 6 Dec |
+| The popup wording (F15) | Teja and client | 7 Dec |
+| The four About photos and their alt texts (F9) | Teja | 7 Dec |
 
 Full list: "Client inputs" in `PROGRESS.md`.
 
 ---
 
 ## Log
+
+### 7 December 2026: version 5 docs (branch `v5-final-docs`)
+
+- Reviewed every Markdown file of the project: `AGENTS.md`, `README.md`, `Docs/PLAN.md`, `Docs/CHECKS.md`, `Docs/PROGRESS.md`, `Docs/HANDOVER.md`, `Docs/DEVELOPER.md`, `Docs/REVIEW-2026-11-28.md` on `Final-production` at `c38e4e6`. Compared them with the `v4-updated-final-docs` branch at `8c49a49`.
+- The version 4 branch removed about 3,700 lines of rules, history and checks. Version 5 keeps all of them: the earlier task list is now PLAN Appendix C, the full setup code stays in CHECKS, and the history stays in PROGRESS and this log. The comparison is in `Docs/DOCS-REVIEW-V5.md`.
+- Wrote version 5 of the plan: F1 to F24 with the full cycle, the freeze rule, the test review (F2, F21), the repo review (F22), the launch readiness (F23) and the launch (F24). The floating buttons are frozen.
+- Updated AGENTS (one part per chat, the AI opens the pull request), DEVELOPER (the F-part loop and Teja's steps per part), README (calculator flags on, F parts), and PROGRESS (the F table, the freeze record, the findings R1 to R12).
+- Docs only: no code changed. The last recorded results on the head of PR #42 (`5703416`) are in PROGRESS; part F1 re-runs them.
+- Not done: the test review and the repo review (F2, F21, F22) are not started.
+
+---
 
 ### 6 December 2026: T24 pricing section end to end
 
