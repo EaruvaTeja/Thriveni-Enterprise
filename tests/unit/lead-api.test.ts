@@ -190,6 +190,28 @@ describe('the script call', () => {
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
+  it('a missing script address is UPSTREAM even after the Turnstile token passes (F2 fix: the guard itself is tested)', async () => {
+    // The secret and the token check are set up and pass, so only the script-settings guard can refuse this request.
+    const fetchImpl = scriptReply({ ok: true })
+    const turnstileFetch = verifier(true)
+    const result = await handleLeadRequest(request(), config(fetchImpl, { scriptUrl: undefined, turnstileFetch }))
+    expect(result).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
+    expect(turnstileFetch).toHaveBeenCalledTimes(1)
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('accepts a body just under the 10 KB limit and refuses one just over it (F2 gap: size limit)', async () => {
+    const fetchImpl = scriptReply({ ok: true, id: 'TE-1' })
+    const base = JSON.stringify({ ...body, pad: '' })
+    const under = JSON.stringify({ ...body, pad: 'x'.repeat(MAX_BODY_BYTES - base.length - 10) })
+    const over = JSON.stringify({ ...body, pad: 'x'.repeat(MAX_BODY_BYTES - base.length + 10) })
+    expect(under.length).toBeLessThanOrEqual(MAX_BODY_BYTES)
+    expect(over.length).toBeGreaterThan(MAX_BODY_BYTES)
+    expect((await handleLeadRequest(request({}, under), config(fetchImpl))).status).toBe(200)
+    expect((await handleLeadRequest(request({}, over), config(fetchImpl))).status).toBe(400)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+  })
+
   it('no reply carries the key, the script address or internal text', async () => {
     const replies = [
       await handleLeadRequest(request(), config(scriptReply({ ok: false, code: 'SERVER' }))),

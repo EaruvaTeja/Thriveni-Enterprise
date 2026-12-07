@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest'
-import { unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown } from '../../lib/estimate'
+import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown } from '../../lib/estimate'
+
+describe('first slab and kW limits (F2 gaps)', () => {
+  it('prices the first 50 units at the first slab rate, exactly (M11)', () => {
+    // 50 units x ₹1.95 = ₹97.50. A change of one paisa in the rate moves this number.
+    expect(energy(50)).toBeCloseTo(97.5, 10)
+    expect(energy(40)).toBeCloseTo(78, 10)
+  })
+
+  it('keeps the suggested kW between 1 and 10', () => {
+    expect(suggestedKw(5)).toBe(1)
+    expect(suggestedKw(2000)).toBe(10)
+  })
+})
 
 describe('Solar Calculator pure functions (estimate.ts)', () => {
   it('calculates energy bills and units correctly', () => {
