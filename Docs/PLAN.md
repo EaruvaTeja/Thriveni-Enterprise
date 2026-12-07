@@ -1187,7 +1187,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 
 | Part | Work | Branch | Needs merged | State at v5.0 (7 December 2026) |
 | --- | --- | --- | --- | --- |
-| F1 | Baseline: run every check on `Final-production`, record the numbers, reconcile the status | `task/F1-baseline` | v5 docs | Not started |
+| F1 | Baseline: run every check on `Final-production`, record the numbers, reconcile the status | `task/F1-baseline` | v5 docs | Frozen 7 December 2026 in its pull request (waiting for Teja's merge) |
 | F2 | Test review, code by code: every test read, verdict per file, findings with IDs, mutation checks | `task/F2-test-review` | F1 | Not started |
 | F3 | Hero: review, match `design/hero.html`, compare at four widths, freeze | `task/F3-hero` | F2 | Built and merged (PRs #34, #39). Not frozen |
 | F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026** |

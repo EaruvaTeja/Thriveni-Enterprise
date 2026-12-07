@@ -10,17 +10,17 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (version 5 docs, branch `v5-final-docs`) |
-| Head of `Final-production` | `c38e4e6` (pull request #42 merged, Teja's merge) |
-| Current part | Version 5 docs (this pull request). Nothing else is in progress |
-| Next action | Teja merges the version 5 docs pull request into `Final-production`. Then he starts part F1 in a new chat |
-| Task branch | `v5-final-docs` (this pull request) |
-| Blocked by | Nothing in code. Teja's manual items: the About photos (F9), the sheet test address and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27) |
+| Last updated | 7 December 2026, by Claude (F1: baseline, branch `task/F1-baseline`) |
+| Head of `Final-production` | `c2a500a` (pull request #43, the version 5 docs, merged) |
+| Current part | F1 baseline is frozen in its pull request, waiting for Teja's merge. Nothing else is in progress |
+| Next action | Teja merges the F1 pull request. Then he confirms the two F1 manual items (PROGRESS, F1 proof) and starts F2 in a new chat |
+| Task branch | `task/F1-baseline` (F1 pull request) |
+| Blocked by | Nothing in code. Teja's F1 items: confirm branch protection (the AI cannot read it) and the Netlify test site. Later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27) |
 
-**Start the next chat with this message** (after the version 5 docs are merged):
+**Start the next chat with this message** (after F1 is merged):
 
 ```
-Follow AGENTS.md. Do part F1 end to end, in this chat.
+Follow AGENTS.md. Do part F2 end to end, in this chat.
 Start with your analysis and plan, then do the whole part.
 ```
 
@@ -62,6 +62,16 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 7 December 2026: F1 baseline (branch `task/F1-baseline`)
+
+- Branched from `c2a500a` (the version 5 docs, merged). Ran every check: lint 0 errors / 6 warnings, typecheck clean, unit 209 passed (27 files), build clean, end-to-end 270 passed, design comparison 39 passed (highest 0.19%, limit 0.3%).
+- Secrets scan of all 174 tracked files: none found (PROGRESS, F1 proof).
+- Reconciled the F table with the merge history; corrected six dates.
+- The six lint warnings: five come from local sandbox config files that are not in the repo; one is real (R13, lead form, F14).
+- Could not read branch protection (HTTP 403) or open the Netlify test site: Teja confirms both.
+
+---
 
 ### 7 December 2026: version 5 docs (branch `v5-final-docs`)
 
