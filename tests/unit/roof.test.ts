@@ -12,6 +12,11 @@ describe('solar calculator roof', () => {
     expect(roofPanelCount(10)).toBe(20)
     expect(roofPanelCount(12)).toBe(20)
     expect(roofPanelCount(0)).toBe(0)
+    // F2 gap: non-integer kW must round, not floor or ceil (1.25 x 2 = 2.5 rounds to 3)
+    expect(roofPanelCount(1.25)).toBe(3)
+    expect(roofPanelCount(0.3)).toBe(1)
+    // F2 gap: a negative size never draws panels
+    expect(roofPanelCount(-1)).toBe(0)
   })
 
   it.each([0, 2, 6, 20])('draws exactly %i panels', (count) => {

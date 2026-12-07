@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { leadFormSchema, leadSchema, normalisePhone } from '../../lib/lead-schema'
+import { leadFormSchema, leadSchema, normalisePhone, SOURCE_IDS } from '../../lib/lead-schema'
 
 // T10.1.1 (plan 15.2): unit tests for every field rule.
 const valid = {
@@ -143,6 +143,10 @@ describe('request fields (submissionId, source, trap)', () => {
 
   it('accepts only the listed sources and defaults to direct', () => {
     expect(fails({ ...fullValid, source: 'banner' }, leadSchema)).toBe(true)
+    // F2 gap: every source the site sends must be accepted (pricing was missing from the earlier check)
+    for (const source of SOURCE_IDS) {
+      expect(fails({ ...fullValid, source }, leadSchema)).toBe(false)
+    }
     const withoutSource: Record<string, unknown> = { ...fullValid }
     delete withoutSource.source
     expect(leadSchema.parse(withoutSource).source).toBe('direct')

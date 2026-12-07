@@ -54,8 +54,9 @@ describe('prices and about wording', () => {
   })
 
   it('points every about picture at a file under /images with a description', () => {
+    // Drawings now; Teja's real photos may replace them (decision D13), so any image type is allowed.
     for (const p of ABOUT_PAGE.plan) {
-      expect(p.src).toMatch(/^\/images\/about-[a-z]+\.svg$/)
+      expect(p.src).toMatch(/^\/images\/about-[a-z]+\.(svg|jpe?g|png|webp)$/)
       expect(p.alt.length).toBeGreaterThan(10)
     }
   })

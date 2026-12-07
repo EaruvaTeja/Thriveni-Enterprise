@@ -804,11 +804,11 @@ A mutation check breaks the product on purpose, runs the tests, and records whet
 | M7 | Phone number accepts any 10 digits | `lib/lead-schema.ts` | 1 unit test | **Caught** |
 | M8 | Each retry gets a new id, so duplicates would not be detected | `lib/lead-api.ts` | 2 unit tests | **Caught** |
 | M9 | Services arrow keys stop at the ends instead of wrapping | `components/sections/services.tsx` | 1 browser test | **Caught** |
-| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | none | **MISSED** |
-| M11 | First electricity slab rate 1.95 changed to 1.96 | `lib/estimate.ts` | none | **MISSED** |
+| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | 3 unit tests (added in F2) | **Caught after F2** (was MISSED) |
+| M11 | First electricity slab rate 1.95 changed to 1.96 | `lib/estimate.ts` | 1 unit test (added in F2) | **Caught after F2** (was MISSED) |
 | M12 | Apps Script duplicate guard removed | `apps-script/Code.gs` | no test reads this file | **Not testable today** |
 
-Result: 9 of 12 caught. The three misses are real gaps, each with a part (F14, F7, F13).
+Result after F2: 11 of 12 caught. M12 is not testable until F13 (no test reads `apps-script/`). Earlier result (audit of 5 December): 9 of 12.
 
 ### 11.3 How to re-run the mutation checks
 
@@ -825,10 +825,10 @@ Never leave a mutation in a commit.
 
 | # | Weak point | Why it matters | Task |
 | --- | --- | --- | --- |
-| 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 |
-| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 |
+| 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 (test fixed in F2; tariff source record still open) |
+| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 (test fixed in F2; form side still open) |
 | 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 |
-| 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 |
+| 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 (fixed in F2; file-exists check open in F9) |
 | 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F20 |
 | 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
 | 7 | 28 fixed waits (`waitForTimeout`) | Slow and sometimes flaky on slow machines | F20 |

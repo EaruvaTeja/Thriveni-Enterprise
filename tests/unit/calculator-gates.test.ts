@@ -9,6 +9,9 @@ import { solarConfig as real } from '../../content/solar'
 
 async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }) {
   vi.resetModules()
+  // F2 fix: the subsidy panel closes on 31 March 2027. Pin the clock so the tests do not change over time.
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-07T12:00:00+05:30'))
   vi.doMock('@/content/solar', async (orig) => {
     const actual = await orig<typeof import('../../content/solar')>()
     return { ...actual, solarConfig: { ...actual.solarConfig, ...flags } }
@@ -27,6 +30,7 @@ async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean
 }
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.doUnmock('@/content/solar')
   vi.doUnmock('react')
 })

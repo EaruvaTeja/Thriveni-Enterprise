@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 7 December 2026, by Claude (F2 started: branch `task/F2-test-review`) |
+| Last updated | 7 December 2026, by Claude (F2 review done: branch `task/F2-test-review`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F2 test review, in progress on `task/F2-test-review` |
-| Next action | The AI finishes F2 in this chat and opens its pull request. Teja merges it |
+| Current part | F2 test review: review done, pull request open |
+| Next action | Teja merges the F2 pull request after answering the five decisions in PROGRESS 'Part log: F2' (F2.5). Then F3 (hero) in a new chat |
 | Task branch | `task/F2-test-review` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
@@ -37,7 +37,7 @@ Start with your analysis and plan, then do the whole part.
 - **About uses placeholder pictures** (`public/images/about-*.svg`). Teja's four photos replace them in F9 or F18.
 - **Apps Script** has been tested on a test copy only. The live script and the live sheet are not touched by any AI part.
 - **Passing lint, typecheck, unit tests and build does not show that the page works.** Look at the pictures (PLAN 25). The look checks on the last recorded head passed.
-- **Test trust:** the audit in `CHECKS.md` section 11 was made before PRs #37 to #42. Its weak points are the findings R1 to R10 in PROGRESS. F2 closes them.
+- **Test trust:** the audit in `CHECKS.md` section 11 was made before PRs #37 to #42. Its weak points are the findings R1 to R10 in PROGRESS. F2 closed the test part of R1, R2, R4 and R10 and assigned the rest (F2-01 to F2-36).
 - The footer word is **Thriveni**, eight letters.
 - The old website and old script keep running until launch. Nobody changes them.
 - `Final-production` is staging. `main` is the live site.
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 7 December 2026: F2 test review (branch `task/F2-test-review`)
+
+- Five reviewers read all 67 test files line by line (read only). Verdicts and 36 findings are in PROGRESS 'Part log: F2'.
+- Fixed: calculator tests no longer depend on today's date; first slab rate, quote default source and kW clamp tested; roof rounding; lead API script guard and body size; every lead source; About pictures may be any image type.
+- Mutation table: 11 of 12 caught (M10 and M11 were missed and are now caught; M9 caught in the browser). M12 needs F13.
+- 216 unit tests pass; lint 0 errors; typecheck clean.
+- Not done here, waiting for Teja: removing the duplicate or unused tests and code (F2.5, five decisions).
 
 ### 7 December 2026: F1 baseline (branch `task/F1-baseline`)
 

@@ -18,7 +18,7 @@
 | Part | Work | Status | Frozen | Pull request | Date | Note |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Baseline: checks run, numbers recorded, status reconciled | merged, frozen | yes | #44 (merged 7 Dec 2026) | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
-| F2 | Test review, code by code | todo | | | | |
+| F2 | Test review, code by code | review done, pull request open | no | pending (see F2 pull request) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
 | F3 | Hero | merged | no | #34, #39 | 4 Dec and 6 Dec 2026 | Review in F3 |
 | F4 | Floating buttons (Contact and WhatsApp) | merged | **yes** | #37 | merged 5 Dec 2026; frozen 7 Dec 2026 | Frozen by Teja's instruction (PLAN 16.0). Verification in F4 |
 | F5 | Footer | merged | no | #18, #41 | 29 Nov and 6 Dec 2026 | Review in F5 |
@@ -37,7 +37,7 @@
 | F18 | Brand and photos | todo | | | | Files from Teja |
 | F19 | SEO and privacy | todo | | | | |
 | F20 | Quality | todo | | | | Device list for Teja |
-| F21 | Test review, final | todo | | | | |
+| F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
@@ -61,10 +61,10 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 
 | ID | Where | Finding | Owner | Status |
 | --- | --- | --- | --- | --- |
-| R1 | `lib/estimate.ts` | The first electricity slab rate is never pinned by a test: a change of 0.01 passes (mutation M11) | F7 | open |
-| R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | open |
+| R1 | `lib/estimate.ts` | The first electricity slab rate is never pinned by a test: a change of 0.01 passes (mutation M11) | F7 | test closed in F2 (M11 now caught); tariff source record still open in F7 |
+| R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | test closed in F2 (M10 now caught); form side still open in F14 |
 | R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | open |
-| R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | open |
+| R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed in F2 (any image type allowed); file-exists check still open in F9 |
 | R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | open |
 | R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
 | R7 | several e2e files | About 28 fixed waits (`waitForTimeout`) | F20 | open |
@@ -73,7 +73,7 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open |
 | R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirmed both are protected, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
 | R15 | Netlify test site | The AI cannot open the Netlify test site. Teja confirmed the test environment variables are set in Netlify and the preview link appears on the pull request, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
-| R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | open |
+| R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | closed in F2: the helpers stay and CHECKS 5 is the rule |
 | R11 | `README.md` | Shows the calculator and the government panel as hidden. Updated in the version 5 docs pull request | v5 docs | closed in version 5 docs |
 | R12 | `Docs/*.md` | Version 4 documents dropped about 3,700 lines of rules and history. Restored in version 5 (DOCS-REVIEW-V5.md) | v5 docs | closed in version 5 docs |
 
@@ -661,3 +661,89 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). **Not re-check
 | 5 December 2026 | Version 4.0 (F parts F1 to F21, freeze rule, test audit) | Teja's request for parts that end in a freeze. See `PLAN.md` section 29 |
 | 6 December 2026 | Tariff and subsidy confirmed; flags on; Bill in ₹ clickable for a home | Teja's answer in the chat. See `PLAN.md` section 29 |
 | 7 December 2026 | Version 5.0: one part per chat, F1 to F24, test review, repo review, launch part; floating buttons frozen | Teja's request for a finished, production-ready site. See `PLAN.md` section 29 |
+
+---
+
+## Part log: F2 (test review, code by code)
+
+Branch `task/F2-test-review`, from `c2f4f45` (F1 merged). Every test file was read line by line.
+
+**Sub-tasks**
+
+| Sub-task | What | Proof |
+| --- | --- | --- |
+| F2.0 | Record F1 merge (PR #44) and Teja's confirmations | commit `433a14c` |
+| F2.1 | Review of all 67 test files (`tests/unit` 27, `tests/e2e` 32, `tests/helpers` 2, `tests/visual` 5, `tests/shots` 1) in five groups, read only. Each file got KEEP, FIX, MERGE or REMOVE and file:line findings | five review reports; verdicts summarised below |
+| F2.2 | Check the findings in code, and run the mutation table (CHECKS 11.2) | table below |
+| F2.3.1 | M10 (quote link default source): unit test added in `tests/unit/quote.test.ts` | M10 CAUGHT (was MISSED) |
+| F2.3.2 | M11 (first slab rate 1.95 to 1.96): test added in `tests/unit/estimate.test.ts` | M11 CAUGHT (was MISSED) |
+| F2.3.3 | Calculator tests depended on today's date (the subsidy panel closes 31 March 2027). Clock pinned to 7 Dec 2026 | suite passes; no date dependency left |
+| F2.3.4 | Other unit gaps closed: kW clamp; roof rounding and negatives; the lead API guard that passed for the wrong reason; body size limit; every lead source accepted; About pictures may be any image type (D13) | 216 unit tests pass (was 209) |
+| F2.4 | Remaining findings: owners below, nothing dropped | table below |
+| F2.5 | Decisions for Teja: items that remove tests or code | list below |
+| F2.6 | Check: `npm run lint` 0 errors (6 warnings: the same as F1); `npm run typecheck` clean; `npx vitest run tests/unit` 216 pass | run on the branch |
+
+**Mutation table after F2** (unit: `npx vitest run tests/unit`; browser: `npx playwright test tests/e2e/services-design-parity.spec.ts -g wrap`)
+
+| # | Result after F2 |
+| --- | --- |
+| M1 to M8 | CAUGHT (re-run; 1 to 7 tests fail each) |
+| M9 | CAUGHT (browser wrap test fails when the wrap is removed) |
+| M10 | CAUGHT after F2.3.1 (was MISSED) |
+| M11 | CAUGHT after F2.3.2 (was MISSED) |
+| M12 | NOT TESTABLE until F13: no test reads `apps-script/`. Sub-task owner F13 |
+
+Result: 11 of 12 caught. M12 belongs to F13.
+
+**Findings and owners** (file: the review's line numbers. Outcome: fixed in F2, or the part that owns the fix)
+
+| ID | Where | Finding | Outcome |
+| --- | --- | --- | --- |
+| F2-01 | `tests/unit/calculator-gates.test.ts` | Clock dependency: fails after 31 March 2027 | Fixed F2.3.3 |
+| F2-02 | `tests/unit/estimate.test.ts` | First slab rate not pinned (M11) | Fixed F2.3.2 |
+| F2-03 | `tests/unit/estimate.test.ts` | kW clamp not tested | Fixed F2.3.4 |
+| F2-04 | `tests/unit/roof.test.ts` | Rounding and negatives not tested | Fixed F2.3.4 |
+| F2-05 | `tests/unit/quote.test.ts` (new) | Quote link default source not tested (M10) | Fixed F2.3.1 |
+| F2-06 | `tests/unit/lead-api.test.ts` | Script guard test passed before the guard ran | Fixed F2.3.4 |
+| F2-07 | `tests/unit/lead-api.test.ts` | Body size limit not tested at its edge | Fixed F2.3.4 |
+| F2-08 | `tests/unit/lead-schema.test.ts` | Only one source rejected; the eight accepted sources were not checked | Fixed F2.3.4 |
+| F2-09 | `tests/unit/final-content.test.ts` | About pictures must be `.svg` (contradicts D13) | Fixed F2.3.4; file-exists check to F9 |
+| F2-10 | `tests/unit/calculator-gates.test.ts` | Test pins the content flags (`tariffVerified`, `subsidyVerified`). Switching them off breaks the build | Teja decides (F2.5) |
+| F2-11 | `tests/unit/footer-year.test.ts` | Expected year uses the local clock, so it changes with the runner's time zone | F5 |
+| F2-12 | `tests/unit/contour.test.ts` | Checks only counts and substrings; spacing changes pass | F3 |
+| F2-13 | `tests/unit/iso.test.ts` | Origin compared with the code's own constants; x-scale not exercised | F6 |
+| F2-14 | `tests/unit/lead-form.test.ts` | UUID fallback never runs; the location line is not asserted | F14 |
+| F2-15 | `tests/unit/lead-schema.test.ts` | Phone: only 5 and 9 prefixes tested; the 6 prefix is not | F14 |
+| F2-16 | `tests/unit/faq.test.ts` | No case mixes a confirmed subsidy answer with the subsidy switched off | F12 |
+| F2-17 | `tests/unit/pricing-section.test.ts` | Plan cards checked against the custom card's `data-service` | F8 |
+| F2-18 | `tests/unit/pricing-style.test.ts`, `services-style.test.ts`, `hero-style.test.ts`, `contact-style.test.ts`, `footer-style.test.ts` | Keyframes are skipped by the style comparison; one-way comparison in two files | F20 |
+| F2-19 | `tests/unit/pricing-style.test.ts` | `.pc-scope-note` check is always empty (the rule is never in the CSS) | Teja decides removal (F2.5) |
+| F2-20 | `tests/unit/reviews.test.ts` | Filter and slice order not tested | F11 |
+| F2-21 | `tests/unit/services.test.ts` | Test named "unique keys" checks no uniqueness | F6 |
+| F2-22 | `tests/unit/no-secrets.test.ts` | Unreadable tracked files are skipped silently | F19 |
+| F2-23 | `tests/e2e/hero-acceptance.spec.ts`, `hero.spec.ts` | Keyboard checks use `.focus()` (no real Tab) and loose label matches (R5) | F3 |
+| F2-24 | `tests/e2e/hero-ring.spec.ts`, `hero-design-parity.spec.ts` | Reduced-motion test has no positive control; ring checked only in a 300 px crop | F3 |
+| F2-25 | `tests/e2e/header.spec.ts` | `browserName` guard can never be false (only chromium runs); tap at a fixed point | F20 |
+| F2-26 | `tests/e2e/contact-design-parity.spec.ts`, `footer*.spec.ts`, `sticky-header.spec.ts`, `pricing-design-parity.spec.ts`, `services-design-parity.spec.ts` | Fixed waits (about 30 in the e2e set) | F20 (each owner part in its sub-task) |
+| F2-27 | `tests/e2e/contact-design-parity.spec.ts` | Several tests check only design equals built, with no absolute outcome | F17 |
+| F2-28 | `tests/e2e/lead-form.spec.ts`, `quote.spec.ts` | Quote values reach the form only for the Accounts button (suspicion a) | F14 |
+| F2-29 | `tests/e2e/controls.spec.ts` | `test.skip` on a 404 reports missing `/styleguide` as skipped | F20 |
+| F2-30 | `tests/e2e/services.spec.ts` | "Pairs well with" and calculator scroll checks are weak | F6 |
+| F2-31 | `tests/e2e/calculator.spec.ts` | Bill switch check is unanchored (matches the old value) | F7 |
+| F2-32 | `tests/e2e/pricing-design-parity.spec.ts` | Comparison limit 0.3% can hide a small break in a plan card | F8 |
+| F2-33 | `tests/visual/compare.ts` | Sizes are not compared before the pixel count; 1000 ms fixed waits | F20 |
+| F2-34 | `tests/e2e/about.spec.ts`, `final-designs.spec.ts`, `footer-behaviour.spec.ts` | Same 390 px scroll check in three files; a duplicate | Teja decides removal (F2.5) |
+| F2-35 | `tests/shots/shots.spec.ts` | No `expect` in the file; it runs in every suite | Teja decides (F2.5) |
+| F2-36 | `tests/helpers/ring.ts`, `contact.ts` | `canvasSize` and `ContactSnap` are unused; four helpers are exported but used only in their file; two font helpers duplicate each other | Teja decides (F2.5); the duplicate to F20 |
+
+**Decisions for Teja (F2.5).** Nothing below is deleted yet. Reply in chat if you agree, and the AI does it in the next commit:
+1. Remove `tests/shots/shots.spec.ts` (no checks) or move it to a script outside `tests/`.
+2. Remove the duplicate scroll tests in `about.spec.ts` and `final-designs.spec.ts`.
+3. Remove the `.pc-scope-note` check in `pricing-style.test.ts` (it can never fail).
+4. Delete the unused `canvasSize` and `ContactSnap` and un-export the helpers used only in their own file.
+5. Keep or change `tests/unit/calculator-gates.test.ts` "shipped settings": it pins the three confirmed values, so switching a flag off fails the unit test as well as the build.
+
+**Weak points R1 to R10 after F2:** R1, R2, R4, R10 closed for the test part (source records and the form side stay with F7, F14, F9). R3 to F13. R5 to F3 and F20. R6, R7, R8 to F20. R13 to F14. R9 closed in F1. R11, R12 closed in version 5.
+
+**Freeze decision for F2:** not frozen yet. Open items are assigned above and in the R table, and each has a part that owns it. Freeze F2 when Teja has answered F2.5 and the pull request is merged.
+
