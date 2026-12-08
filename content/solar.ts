@@ -34,6 +34,7 @@ export const SOLAR_NOTES = {
   subsidyLine: 'Subsidy applies to eligible homes with a registered vendor.',
   estimateOnly:
     'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
+  estimateOnlyWithFixed: 'Estimate only. Based on the energy charges and the fixed charge above. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   // F8.5: Teja's decision (8 December 2026). The date comes from solarConfig.infoCheckedOn.
   infoChecked: 'Tariff and subsidy information last checked: 8 December 2026',

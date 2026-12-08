@@ -677,6 +677,17 @@ Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
 - **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
 - Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
 
+## Part log: F8.7 (8 December 2026, branch `task/F8-followups`, after PR #53 was merged)
+
+Teja's corrections after the review of the preview (the 100 units / 100 kW screenshot, the box under the panel, the cramped line).
+
+- **Cause of the screenshot value:** the field starts empty and nothing copies units or system size into it (checked in the browser: slider, size buttons, reload). The 100 in the screenshot must have been typed. The design still had the wrong shape: a box under the panel with no section of its own, which made the figure look like a unit count. Corrected by a labelled section and helper text.
+- **Real bug found:** the F8.6 line used the class `fx`, which the design already uses for a two-column grid, so the sentence wrapped in a narrow column. Also the section first used the class `fc`, which is the floating quick-links bar (position fixed). Both renamed before any commit.
+- **Input:** no characters are removed while typing, so `-2` and `1e2` are rejected rather than changed; empty, zero, negative, non-numeric, more than two decimals and over 100 kW show a message and no figure.
+- **Maths:** `billEstimate` rounds each figure down to ₹10 before it adds or subtracts; totals equal the sum of their displayed parts (checked over a grid). Gross units for "now", net units for "with solar". The fixed charge band is picked per scenario.
+- **Official basis:** Appendix A, LT-I domestic, fixed/demand charge ₹10/kW/month up to 800 units and ₹50 above; no minimum charge for domestic. Regulation 1 of 2025 clause 2.1(h): for LT, connected load and contracted load are the same. Clause 8.1.3: import and export netted; surplus settlement not priced.
+- **Open:** the footer ring test (`footer-ring.spec.ts`, 1024 px) compares the built footer with `design/footer.html`. Its sub-pixel match was accidental in F8.6; the calculator change moved the footer by 0.23 px, so one frame differs. See the status note in the PR.
+
 ## Part log: F8 follow-ups (8 December 2026, branch `task/F8-followups`)
 
 Teja's decisions after F8 was merged (`85b49ef`). F9 is paused and starts in the next chat.

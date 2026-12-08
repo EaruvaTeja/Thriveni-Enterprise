@@ -63,6 +63,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 8 December 2026: F8.7 connection load correction (branch `task/F8-followups`, PR #53 already merged)
+
+- Fixed monthly charge section with an empty "Connection load (kW)" input, the official ₹10/₹50 rule, separate from energy charges; "Bill in ₹" renamed "Energy Charges (₹)" (approved deviations 13 and 14 in CHECKS 8c).
+- Real bugs fixed: the `fx` class collided with a design grid rule (narrow wrapping); the `fc` class collided with the floating bar (fixed position).
+- Open: the footer ring test at 1024 px (see PROGRESS, F8.7).
+
 ### 8 December 2026: F8 follow-ups (branch `task/F8-followups`)
 
 - Teja's decisions: hardening of the hero, footer and sticky tests (F8.4, `a3c93a9`, test code only); checked-date note (F8.5, `9ab7f2a`, approved deviation 12); billed-load box and fixed-charge line (F8.6, approved deviation 13); "Quote after a call" kept (no change).

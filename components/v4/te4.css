@@ -530,9 +530,21 @@
 .te4 .sugg{margin:10px 0 0;color:var(--soft);font:500 .85rem/1.3 var(--m)}
 .te4 fieldset.nofs{border:0;padding:0;margin:0;min-width:0}
 
-/* F8.6: billed load box (approved deviation 13, Docs/CHECKS.md 8c). Not in the design. */
-.te4 .bl{display:grid;gap:4px;justify-items:start;margin:14px 0 0}
-.te4 .bl label{color:var(--soft);font-weight:500;font-size:.92rem;line-height:24px}
-.te4 .bl input{width:100%;max-width:180px;height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--w);color:var(--ink);font:600 1rem/1 var(--m);font-variant-numeric:tabular-nums}
-.te4 .bl input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.te4 .bl-hint,.te4 .fx{margin:0;font-size:.88rem;line-height:20px;color:var(--soft)}
+/* F8.7: Fixed monthly charge section (approved deviation 13, Docs/CHECKS.md 8c). Not in the design. Pixel line heights
+   keep the page height whole, so the footer keeps its pixel grid (see the footer ring test). */
+.te4 .fcharge{margin:18px 0 0;padding:14px 16px;border:1px dashed rgba(29,107,69,.4);border-radius:14px;background:var(--paper)}
+.te4 .fcharge h4{margin:0 0 10px;font:600 1rem/22px var(--d);letter-spacing:-.01em}
+.te4 .fcharge label{display:block;margin-bottom:6px;color:var(--soft);font-size:.92rem;line-height:20px}
+.te4 .fcharge-in{display:flex;align-items:center;gap:8px}
+.te4 .fcharge-in input{width:100%;max-width:160px;height:44px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--w);color:var(--ink);font:600 1rem/44px var(--m);font-variant-numeric:tabular-nums}
+.te4 .fcharge-in input[aria-invalid=true]{border-color:var(--err)}
+.te4 .fcharge-in input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.te4 .fcharge-in span{color:var(--soft);font-weight:500}
+.te4 .fcharge-help,.te4 .fcharge-where,.te4 .fcharge-empty,.te4 .fcharge-rate{margin:8px 0 0;color:var(--soft);font-size:.9rem;line-height:20px}
+.te4 .fcharge-help.is-error{color:var(--err)}
+.te4 .fcharge-rows{margin:12px 0 0;font:500 .96rem/22px var(--m)}
+.te4 .fcharge-rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed rgba(15,29,24,.2)}
+.te4 .fcharge-rows div:first-child{border-top:0}
+.te4 .fcharge-rows dt{color:var(--soft);min-width:0}
+.te4 .fcharge-rows dd{white-space:nowrap}
+.te4 .fcharge-rows dd{margin:0;text-align:right;font-family:var(--d);font-weight:700}

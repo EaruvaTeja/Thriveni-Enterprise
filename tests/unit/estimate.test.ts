@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid, fixedCharge, billEstimate, parseBilledLoad } from '../../lib/estimate'
+import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid, fixedCharge, fixedChargeRatePerKw, billEstimate, parseConnectionLoad } from '../../lib/estimate'
 
 describe('first slab and kW limits (F2 gaps)', () => {
   it('prices the first 50 units at the first slab rate, exactly (M11)', () => {
@@ -164,52 +164,130 @@ describe('Solar Calculator pure functions (estimate.ts)', () => {
   })
 })
 
-// F8.6 (Teja, 8 December 2026): fixed charge as a separate line. ₹10 per kW a month up to 800 units, ₹50 above 800
-// (TGERC FY 2026-27 Appendix A, LT-I domestic, page 289). The kW is the billed load, never the solar size.
-describe('fixed charge (F8.6)', () => {
-  it('is ₹10 per kW up to 800 units and ₹50 per kW above, with 800 exactly in the lower band', () => {
-    expect(fixedCharge(800, 2)).toBe(20);
-    expect(fixedCharge(801, 2)).toBe(100);
-    expect(fixedCharge(0, 2)).toBe(20);
+// F8.7: fixed (demand) charge, LT-I domestic, FY 2026-27 (Appendix A, Fixed/Demand Charge column; Regulation 1 of 2025
+// clause 2.1(h): for an LT consumer the connected load and the contracted load are the same). The connection load is an
+// input of its own: it never comes from the monthly units or the solar size.
+describe('fixed charge rate and bands (F8.7)', () => {
+  it('is Rs 10 per kW a month up to and including 800 units, Rs 50 above 800', () => {
+    for (const u of [0, 1, 50, 100, 101, 200, 201, 300, 400, 800]) {
+      expect(fixedChargeRatePerKw(u), `units ${u}`).toBe(10);
+    }
+    for (const u of [801, 802, 1000]) {
+      expect(fixedChargeRatePerKw(u), `units ${u}`).toBe(50);
+    }
   });
 
-  it('is zero with no billed load and handles fractional loads', () => {
+  it('multiplies the rate by the connection load and is zero for zero load', () => {
+    expect(fixedCharge(100, 2)).toBe(20);
+    expect(fixedCharge(800, 2)).toBe(20);
+    expect(fixedCharge(801, 2)).toBe(100);
     expect(fixedCharge(300, 0)).toBe(0);
     expect(fixedCharge(300, 2.5)).toBe(25);
   });
 
-  it('reads the billed load, never the solar size', () => {
-    const e = billEstimate(300, 3, 5);
-    expect(e.fixedNow).toBe(50);
-    expect(e.fixedWithSolar).toBe(50);
+  it('uses the connection load, never the solar size', () => {
+    const a = billEstimate(300, 1, 2);
+    const b = billEstimate(300, 5, 2);
+    expect(a.fixedNow).toBe(20);
+    expect(b.fixedNow).toBe(20);
+    expect(billEstimate(100, 1, 5).fixedNow).toBe(50);
   });
 
-  it('is kept out of the energy charges', () => {
-    const e = billEstimate(300, 2, 2);
-    expect(e.energyNow).toBe(roundDownTo10(energy(300)));
-    expect(e.energyWithSolar).toBe(roundDownTo10(energy(100)));
+  it('gives 100 units with a 2 kW load: Rs 20 before and with solar, no fixed-charge saving', () => {
+    const e = billEstimate(100, 1, 2);
+    expect(e.energyNow).toBe(250);
+    expect(e.energyWithSolar).toBe(0);
+    expect(e.fixedNow).toBe(20);
+    expect(e.fixedWithSolar).toBe(20);
+    expect(e.fixedSaving).toBe(0);
+    expect(e.totalNow).toBe(270);
+    expect(e.totalWithSolar).toBe(20);
+    expect(e.totalSaving).toBe(250);
   });
 
-  it('adds the fixed-charge difference to the saving, which moves when the units cross 800', () => {
+  it('applies the band of each scenario: 801 units before solar, 650 after a 2 kW system', () => {
     const e = billEstimate(850, 2, 2);
     expect(e.fixedNow).toBe(100);
     expect(e.fixedWithSolar).toBe(20);
-    expect(e.saving).toBe(e.energyNow - e.energyWithSolar + 80);
+    expect(e.fixedSaving).toBe(80);
+    expect(e.energySaving).toBe(e.energyNow - e.energyWithSolar);
+    expect(e.totalSaving).toBe(e.energySaving + 80);
   });
 
-  it('gives the energy-only saving when no billed load is entered', () => {
+  it('gives an equal fixed charge when both scenarios are in the same band', () => {
+    const e = billEstimate(801, 0, 2);
+    expect(e.fixedNow).toBe(100);
+    expect(e.fixedWithSolar).toBe(100);
+    expect(e.fixedSaving).toBe(0);
+  });
+
+  it('shows no fixed charge and a saving of energy charges only with no connection load', () => {
     const e = billEstimate(250, 2, null);
     expect(e.fixedNow).toBe(0);
-    expect(e.saving).toBe(e.energyNow - e.energyWithSolar);
+    expect(e.fixedWithSolar).toBe(0);
+    expect(e.totalNow).toBe(e.energyNow);
+    expect(e.totalSaving).toBe(e.energySaving);
   });
 
-  it('accepts 0.1 to 100 kW with at most two decimals and rejects everything else', () => {
-    expect(parseBilledLoad('2')).toBe(2);
-    expect(parseBilledLoad('2.55')).toBe(2.55);
-    expect(parseBilledLoad('0.1')).toBe(0.1);
-    expect(parseBilledLoad('100')).toBe(100);
-    for (const bad of ['', '0', '0.05', '101', '2.555', '-1', 'abc', '1e2']) {
-      expect(parseBilledLoad(bad)).toBeNull();
+  it('keeps the totals equal to the sum of their displayed parts over a grid of inputs', () => {
+    for (let u = 0; u <= 1200; u += 50) {
+      for (let kw = 0.5; kw <= 10; kw += 0.5) {
+        for (const load of [null, 0.5, 1, 2.5, 10]) {
+          const e = billEstimate(u, kw, load);
+          expect(e.totalNow).toBe(e.energyNow + e.fixedNow);
+          expect(e.totalWithSolar).toBe(e.energyWithSolar + e.fixedWithSolar);
+          expect(e.totalSaving).toBe(e.totalNow - e.totalWithSolar);
+          expect(e.totalSaving).toBe(e.energySaving + e.fixedSaving);
+          expect(e.energySaving).toBeGreaterThanOrEqual(0);
+          expect(e.totalSaving).toBeGreaterThanOrEqual(0);
+          expect(e.fixedWithSolar).toBeLessThanOrEqual(e.fixedNow);
+        }
+      }
     }
+  });
+
+  it('shows money in Rs 10 steps, so a 2.5 kW load at 300 units shows Rs 20 (rounded down, plan 11.4)', () => {
+    const e = billEstimate(300, 0, 2.5);
+    expect(e.fixedNow).toBe(roundDownTo10(25));
+    expect(e.fixedNow).toBe(20);
+  });
+});
+
+describe('connection load input (F8.7)', () => {
+  it('accepts whole and decimal values from 0.1 to 100 kW with at most two decimals', () => {
+    expect(parseConnectionLoad('2')).toBe(2);
+    expect(parseConnectionLoad('2.')).toBe(2);
+    expect(parseConnectionLoad('2.0')).toBe(2);
+    expect(parseConnectionLoad('2.55')).toBe(2.55);
+    expect(parseConnectionLoad('.5')).toBe(0.5);
+    expect(parseConnectionLoad('0.1')).toBe(0.1);
+    expect(parseConnectionLoad('100')).toBe(100);
+    expect(parseConnectionLoad(' 3 ')).toBe(3);
+  });
+
+  it('rejects empty, zero, negative, non-numeric, out-of-range and over-precise values', () => {
+    for (const bad of ['', '   ', '0', '0.0', '0.05', '-1', '-2.5', 'abc', '1e2', '2.555', '2.5.5', '.', '100.5', '101', '1,000']) {
+      expect(parseConnectionLoad(bad), `"${bad}"`).toBeNull();
+    }
+  });
+});
+
+describe('subsidy is independent of the connection load (F8.7)', () => {
+  it('keeps the approved PM Surya Ghar amounts: 1 kW Rs 30,000, 2 kW Rs 60,000, 3 kW and above Rs 78,000', () => {
+    expect(subsidy(1, 'home')).toBe(30000);
+    expect(subsidy(2, 'home')).toBe(60000);
+    expect(subsidy(3, 'home')).toBe(78000);
+    expect(subsidy(5, 'home')).toBe(78000);
+    expect(subsidy(3, 'business')).toBe(0);
+  });
+});
+
+describe('energy-charge conversion (F8.7)', () => {
+  it('converts an energy-charge amount to the units it buys, using the energy charges only', () => {
+    expect(unitsFromBill(0)).toBe(0);
+    expect(unitsFromBill(1790)).toBe(300);
+    expect(unitsFromBill(1800)).toBe(301);
+    expect(energy(unitsFromBill(1800))).toBeLessThanOrEqual(1800);
+    expect(energy(unitsFromBill(1800) + 1)).toBeGreaterThan(1800);
   });
 });
