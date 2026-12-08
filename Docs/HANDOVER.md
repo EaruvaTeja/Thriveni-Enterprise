@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 8 December 2026, by Claude (F7 calculator done: branch `task/F7-calculator`, pull request open) |
+| Last updated | 8 December 2026, by Claude (F8 pricing done: branch `task/F8-pricing`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F7 calculator: frozen in its pull request (open) |
-| Next action | Teja merges pull request #50 (F7) and keeps the official PDFs on file (PLAN 27). Decide whether to show "Checked <date>" on the page. Then F8 in a new chat |
-| Task branch | `task/F7-calculator` |
+| Current part | F8 pricing: frozen in its pull request (open) |
+| Next action | Teja merges the F8 pull request. Then F9 (About) in a new chat; F9 needs the four photos from Teja to be complete |
+| Task branch | `task/F8-pricing` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,20 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 8 December 2026: F8 pricing (branch `task/F8-pricing`)
+
+- F2-17 fixed (each plan card checked, F8.1). F2-32 closed by a per-card look test (F8.2). Pictures missed a few-shade change; the new test catches it.
+- Mutations: plan cards sent `other` (CAUGHT, unit); popular ring .22 to .24 (CAUGHT by the new test, MISSED by pictures).
+- Unit 240 pass; lint 0 errors; typecheck clean.
+- Frozen 8 December 2026 at `7fe61cf`. Pull request open.
+- Manual for Teja: none for F8.
+
+### 8 December 2026: F7 source correction (branch `task/F7-calculator`, same pull request)
+
+- Telangana verification report saved (`Docs/research/`). Official sources replace the Delhi page. Flags carry dates and the tariff year; savings and the bill input stop after 31 March 2027.
+- Net-metered solar pricing confirmed (already net units); pinned by a test. Visible wording unchanged (design match).
+- Official PDFs now in `Docs/official-sources/` (PR #51).
 
 ### 8 December 2026: F7 calculator (branch `task/F7-calculator`)
 

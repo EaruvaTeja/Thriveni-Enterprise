@@ -24,7 +24,7 @@
 | F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
 | F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
 | F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
-| F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
+| F8 | Pricing | merged | yes, in F8 (pull request open) | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
 | F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
 | F10 | Work | built, hidden | no | #24 | 1 Dec 2026 | Hidden until content |
 | F11 | Reviews | built, hidden | no | #24 | 1 Dec 2026 | Hidden until permission |
@@ -677,6 +677,20 @@ Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
 - **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
 - Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
 
+## Part log: F8 (pricing, 8 December 2026)
+
+Branch `task/F8-pricing`, from `2fde179` (Final-production after PR #51).
+
+- **Baseline:** the pricing unit tests pass (50), and the pricing browser tests pass (52: parity, Prices, quote sheet). The design comparisons are between 0.00% and 0.10%, under the 0.3% limit.
+- **Findings from the review:**
+  - F2-17 (F8.1): the unit test looked for `data-service="other"` anywhere on the page. It now checks each plan card. Mutation (plan cards send `other`): CAUGHT.
+  - F2-32 (F8.2): the picture limit cannot see a few-shade change. `tests/e2e/pricing-card-style.spec.ts` compares every plan card, element by element, against the design at 1440 and 390 px, for all five services. Mutation (popular card ring .22 to .24): CAUGHT by the new test, MISSED by the picture check (`Prices: heading` passed).
+  - A diagnostic first showed a 24 px list difference. It came from the diagnostic loading the design without the site's fonts. With the same font harness as the real tests, there is no difference.
+- **Checked by reading:** no rupee sign while no price is confirmed (`noFigures` in the parity test); "Quote after a call" on every plan card; every plan CTA carries "Plan: <name>"; the custom card sends `other`; the tabs and the phone picker match the design.
+- **Result:** unit 240 pass (28 files); lint 0 errors; typecheck clean. Full browser suite: see the handover entry.
+- **Frozen 8 December 2026** at the F8.2 commit `7fe61cf`. No open review items. No design file changed.
+- **Manual for Teja:** none for this part. Prices and GST stay "Quote after a call" until the client confirms them (PLAN 12, 27).
+
 ## F7 source correction (8 December 2026, from the Telangana verification report)
 
 - Report saved as `Docs/research/telangana-solar-verification-2026-12-08.md`. Official sources now in PLAN and `content/solar.ts`: TGSPDCL FY 2026-27 schedule, MNRE guidelines, and the PM Surya Ghar portal. The Delhi page is removed.
@@ -739,7 +753,7 @@ Result: 11 of 12 caught. M12 belongs to F13.
 | F2-14 | `tests/unit/lead-form.test.ts` | UUID fallback never runs; the location line is not asserted | F14 |
 | F2-15 | `tests/unit/lead-schema.test.ts` | Phone: only 5 and 9 prefixes tested; the 6 prefix is not | F14 |
 | F2-16 | `tests/unit/faq.test.ts` | No case mixes a confirmed subsidy answer with the subsidy switched off | F12 |
-| F2-17 | `tests/unit/pricing-section.test.ts` | Plan cards checked against the custom card's `data-service` | F8 |
+| F2-17 | `tests/unit/pricing-section.test.ts` | Plan cards checked against the custom card's `data-service` | Closed in F8.1: every plan card checked for its own service, message and source |
 | F2-18 | `tests/unit/pricing-style.test.ts`, `services-style.test.ts`, `hero-style.test.ts`, `contact-style.test.ts`, `footer-style.test.ts` | Keyframes are skipped by the style comparison; one-way comparison in two files | F20 |
 | F2-19 | `tests/unit/pricing-style.test.ts` | `.pc-scope-note` check is always empty (the rule is never in the CSS) | Teja decides removal (F2.5) |
 | F2-20 | `tests/unit/reviews.test.ts` | Filter and slice order not tested | F11 |
@@ -754,7 +768,7 @@ Result: 11 of 12 caught. M12 belongs to F13.
 | F2-29 | `tests/e2e/controls.spec.ts` | `test.skip` on a 404 reports missing `/styleguide` as skipped | F20 |
 | F2-30 | `tests/e2e/services.spec.ts` | "Pairs well with" and calculator scroll checks are weak | F6 |
 | F2-31 | `tests/e2e/calculator.spec.ts` | Bill switch check is unanchored (matches the old value) | Closed in F7 (anchored to digits and commas) |
-| F2-32 | `tests/e2e/pricing-design-parity.spec.ts` | Comparison limit 0.3% can hide a small break in a plan card | F8 |
+| F2-32 | `tests/e2e/pricing-design-parity.spec.ts` | Comparison limit 0.3% can hide a small break in a plan card | Closed in F8.2: `tests/e2e/pricing-card-style.spec.ts` compares each card element by element. Mutation: caught there, missed by the picture check |
 | F2-33 | `tests/visual/compare.ts` | Sizes are not compared before the pixel count; 1000 ms fixed waits | F20 |
 | F2-34 | `tests/e2e/about.spec.ts`, `final-designs.spec.ts`, `footer-behaviour.spec.ts` | Same 390 px scroll check in three files; a duplicate | Teja decides removal (F2.5) |
 | F2-35 | `tests/shots/shots.spec.ts` | No `expect` in the file; it runs in every suite | Teja decides (F2.5) |

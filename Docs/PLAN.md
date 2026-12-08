@@ -184,7 +184,7 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Footer (F5) | Merged (PRs #18, #41) | No |
 | Services (F6) | Merged (PRs #35, #39); frozen in F6 | Yes |
 | Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026. Frozen in F7 (pull request open) | **Yes, in F7** |
-| Pricing (F8) | Merged (PRs #36, #38, #42) | No |
+| Pricing (F8) | Merged (PRs #36, #38, #42). Frozen in F8 on 8 December 2026 (pull request open) | **Yes, in F8** |
 | About (F9) | Built. Placeholder pictures (`public/images/about-*.svg`) | No |
 | Work, Reviews, FAQ (F10 to F12) | Built, hidden until content | No |
 | Apps Script (F13) | On the test copy. Not tested by any automatic check | No |
@@ -661,7 +661,7 @@ Results use the leader-line style, figures in mono. The roof shows `round(kW × 
 
 These come from third-party summaries ([electricbill.in](https://electricbill.in/en/tariffs/telangana), [rajuginni.com](https://rajuginni.com/telangana/telangana-electricity-slab-rates/)), not the official order. `[CONFIRM against the current TGERC tariff order or a recent bill]` Fixed charges, customer charges and duty are left out because the sources disagree.
 
-**Source record (F7, updated 8 December 2026).** The rates are verified against the official TGSPDCL FY 2026-27 retail-supply schedule and the TGERC order record (O.P. 79 and 80 of 2025). The subsidy is verified against the MNRE guidelines and the national portal. The full report is `Docs/research/telangana-solar-verification-2026-12-08.md`. The 101 and 201 unit steps are category changes under the schedule, and the figures are energy charges only, not the complete payable bill (fixed charges, duty and taxes are not included). Teja keeps the official PDFs on file: `tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf` and the MNRE PDF.
+**Source record (F7, updated 8 December 2026).** The rates are verified against the official TGSPDCL FY 2026-27 retail-supply schedule and the TGERC order record (O.P. 79 and 80 of 2025). The subsidy is verified against the MNRE guidelines and the national portal. The full report is `Docs/research/telangana-solar-verification-2026-12-08.md`. The 101 and 201 unit steps are category changes under the schedule, and the figures are energy charges only, not the complete payable bill (fixed charges, duty and taxes are not included). The official PDFs are filed in `Docs/official-sources/` (PR #51): `TGERC_Tariff_Schedule_FY_2026-27.pdf` and `MNRE_PM_Surya_Ghar_Guidelines.pdf`. Teja keeps them current when the tariff year or the guidelines change.
 
 ### 11.4 Formulas (`lib/estimate.ts`, pure functions)
 
@@ -1197,7 +1197,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Frozen in F5 (7 December 2026, PR open); font-load redraw test open in F20 |
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Frozen in F6 (7 December 2026, PR open); fixed waits and a real Tab test open in F20 |
 | F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Frozen in F7 (pull request open) |
-| F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Not frozen |
+| F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Frozen in F8 (pull request open) |
 | F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with placeholder pictures. Not frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden. Not frozen |
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden. Not frozen |
