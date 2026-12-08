@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown } from '../../lib/estimate'
+import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid } from '../../lib/estimate'
 
 describe('first slab and kW limits (F2 gaps)', () => {
   it('prices the first 50 units at the first slab rate, exactly (M11)', () => {
@@ -11,6 +11,64 @@ describe('first slab and kW limits (F2 gaps)', () => {
   it('keeps the suggested kW between 1 and 10', () => {
     expect(suggestedKw(5)).toBe(1)
     expect(suggestedKw(2000)).toBe(10)
+  })
+})
+
+describe('each slab and boundary, pinned to plan 11.3 and design/pricing.html (F7)', () => {
+  // Plan 11.3 reads the table as bands: 101 to 200 units use the 101-200 row (first 100 at 3.40, then 4.80), and
+  // 201 to 300 units use the 201-300 row (the first 200 at 5.10, then 7.70), and so on. The rates below are checked
+  // one slab at a time, by differences, so a change to one slab cannot hide behind the others.
+  it('prices each slab alone at its own rate', () => {
+    expect(energy(1)).toBeCloseTo(1.95, 10)                  // 0-50 slab: 1 unit
+    expect(energy(50) - energy(0)).toBeCloseTo(97.5, 10)     // 0-50 slab: 50 units at 1.95
+    expect(energy(100) - energy(50)).toBeCloseTo(155, 10)    // 51-100 slab: 50 units at 3.10
+    expect(energy(101) - 4.8).toBeCloseTo(340, 10)           // 101-200 row: first 100 units at 3.40
+    expect(energy(200) - energy(101)).toBeCloseTo(475.2, 10) // 101-200 row: 99 units at 4.80
+    expect(energy(300) - energy(201)).toBeCloseTo(762.3, 10) // 201-300 row: 99 units at 7.70
+    expect(energy(400) - energy(300)).toBeCloseTo(900, 10)   // 301-400: 100 units at 9.00
+    expect(energy(800) - energy(400)).toBeCloseTo(3800, 10)  // 401-800: 400 units at 9.50
+    expect(energy(801) - energy(800)).toBeCloseTo(10, 10)    // above 800: 1 unit at 10.00
+  })
+
+  it.each([
+    [0, 0],
+    [1, 1.95],
+    [50, 97.5],
+    [51, 100.6],
+    [100, 252.5],
+    [101, 344.8],
+    [200, 820],
+    [201, 1027.7],
+    [300, 1790],
+    [301, 1799],
+    [400, 2690],
+    [401, 2699.5],
+    [800, 6490],
+    [801, 6500],
+  ])('bills %i units as ₹%s', (units, bill) => {
+    expect(energy(units)).toBeCloseTo(bill, 6)
+  })
+})
+
+describe('tariff year and net metering (Telangana verification report, 8 December 2026)', () => {
+  const from = '2026-04-01'
+  const through = '2027-03-31'
+
+  it('applies the FY 2026-27 tariff from 1 April 2026 to 31 March 2027, inclusive', () => {
+    expect(tariffStillValid(new Date(2026, 2, 31, 23, 59, 59, 999), from, through)).toBe(false)
+    expect(tariffStillValid(new Date(2026, 3, 1, 0, 0, 0, 0), from, through)).toBe(true)
+    expect(tariffStillValid(new Date(2027, 2, 31, 23, 59, 59, 999), from, through)).toBe(true)
+    expect(tariffStillValid(new Date(2027, 3, 1, 0, 0, 0, 0), from, through)).toBe(false)
+  })
+
+  it('prices the solar bill on net units: 250 units less 200 generated is 50 units, in the 0-50 slab', () => {
+    // Before solar: energy(250) = 1,405. With solar (net 50 units, first slab): energy(50) = 97.50. Saving 1,307.50.
+    expect(energy(250)).toBeCloseTo(1405, 10)
+    expect(estimate(250, 2, 'home').savingPerMonth).toBeCloseTo(1307.5, 6)
+  })
+
+  it('stops the saving at the energy charge when generation covers all units (surplus is not priced here)', () => {
+    expect(estimate(100, 3, 'home').savingPerMonth).toBeCloseTo(252.5, 6)
   })
 })
 

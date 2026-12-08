@@ -4,12 +4,20 @@ export const solarConfig = {
   roofAreaPerKwSqFt: 108,
   subsidyHomeMax: 78000,
   subsidyExpiryDate: '2027-03-31',
-  // Plan 11.3. Confirmed by Teja on 6 December 2026 (the figures in design/pricing.html, shown exactly as designed).
-  // Savings show only when tariffVerified is true; the subsidy only when subsidyVerified is true.
-  // The subsidy panel stops on its own after subsidyExpiryDate (plan 11.3).
+  // Plan 11.3 and the Telangana verification report of 8 December 2026 (Docs/research/telangana-solar-verification-2026-12-08.md).
+  // A flag means: the official source and rule were checked on its verifiedAt date, and the rule applies between its dates.
+  // Savings show only when tariffVerified is true and today is inside the tariff year.
+  // The subsidy shows only when subsidyVerified is true and today is on or before subsidyExpiryDate.
   tariffVerified: true,
+  tariffVerifiedAt: '2026-12-08',
+  tariffValidFrom: '2026-04-01',
+  tariffValidThrough: '2027-03-31',
+  tariffSource: 'https://tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf',
   subsidyVerified: true,
-  // Date the subsidy figures were last checked (shown with the subsidy line, plan 11.5).
+  subsidyVerifiedAt: '2026-12-08',
+  subsidySource: 'https://pmsuryaghar.gov.in',
+  subsidyGuidelineSource: 'https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf',
+  // Shown on the page as "Checked <date>" (plan 11.5). Kept empty: the design does not show it, and the page must match the design.
   subsidyCheckedOn: null as string | null,
 }
 

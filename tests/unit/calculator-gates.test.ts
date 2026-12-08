@@ -7,11 +7,11 @@ import { solarConfig as real } from '../../content/solar'
 // confirmed the tariff and the subsidy. Both states are rendered here from the same component; the ON state is made
 // by mocking the content module, never by changing the flags in content/solar.ts (Teja alone does that).
 
-async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }) {
+async function render(flags: { tariffVerified: boolean; subsidyVerified: boolean }, now = new Date('2026-12-07T12:00:00+05:30')) {
   vi.resetModules()
   // F2 fix: the subsidy panel closes on 31 March 2027. Pin the clock so the tests do not change over time.
   vi.useFakeTimers({ toFake: ['Date'] })
-  vi.setSystemTime(new Date('2026-12-07T12:00:00+05:30'))
+  vi.setSystemTime(now)
   vi.doMock('@/content/solar', async (orig) => {
     const actual = await orig<typeof import('../../content/solar')>()
     return { ...actual, solarConfig: { ...actual.solarConfig, ...flags } }
@@ -41,6 +41,16 @@ describe('the shipped settings', () => {
     expect(real.subsidyVerified).toBe(true)
     expect(real.subsidyCheckedOn).toBeNull()
   })
+
+  it('carry their verification dates, the tariff year and the official sources (report of 8 December 2026)', () => {
+    expect(real.tariffVerifiedAt).toBe('2026-12-08')
+    expect(real.tariffValidFrom).toBe('2026-04-01')
+    expect(real.tariffValidThrough).toBe('2027-03-31')
+    expect(real.tariffSource).toBe('https://tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf')
+    expect(real.subsidyVerifiedAt).toBe('2026-12-08')
+    expect(real.subsidySource).toBe('https://pmsuryaghar.gov.in')
+    expect(real.subsidyGuidelineSource).toMatch(/^https:\/\/mnre\.gov\.in\//)
+  })
 })
 
 describe('the shipped page (the real settings, nothing mocked)', () => {
@@ -54,6 +64,40 @@ describe('the shipped page (the real settings, nothing mocked)', () => {
     expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
     expect(html).toContain('Bill in ₹')
     expect(html).toContain('Government support')
+  })
+})
+
+describe('the subsidy stops after its expiry date (F7)', () => {
+  // Local-time dates, so the cut-off is the visitor's own midnight, as in lib/estimate.ts.
+  it('shows the subsidy row and the government panel on 31 March 2027, and hides both from 1 April 2027', async () => {
+    const lastDay = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 2, 31, 23, 0, 0))
+    expect(lastDay).toContain('Central subsidy for eligible homes')
+    expect(lastDay).toContain('id="gvh"')
+    expect(lastDay).toContain('See government support')
+
+    const after = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 3, 1, 0, 0, 0))
+    expect(after).not.toContain('Central subsidy for eligible homes')
+    expect(after).not.toContain('id="gvh"')
+    expect(after).not.toContain('See government support')
+    // The tariff year ends on the same day, so the savings go too.
+    expect(after).not.toContain('Energy charges now')
+  })
+
+  it('shows the savings and the bill input only inside the tariff year (1 April 2026 to 31 March 2027)', async () => {
+    // The opening tag of the "Bill in ₹" button: it is disabled outside the tariff year and enabled inside it.
+    const billTag = (html: string) => {
+      const at = html.indexOf('Bill in ₹')
+      return html.slice(html.lastIndexOf('<button', at), at)
+    }
+
+    const before = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2026, 2, 31, 12, 0, 0))
+    expect(before).not.toContain('Energy charges now')
+    expect(before).toContain('id="gvh"')
+    expect(billTag(before)).toContain('disabled')
+
+    const inside = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 2, 31, 12, 0, 0))
+    expect(inside).toContain('Energy charges now')
+    expect(billTag(inside)).not.toContain('disabled')
   })
 })
 

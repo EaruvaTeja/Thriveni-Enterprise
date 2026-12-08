@@ -23,7 +23,7 @@
 | F4 | Floating buttons (Contact and WhatsApp) | frozen, verified | **yes** | #37, F4 pull request (open) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
 | F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
 | F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
-| F7 | Solar calculator | merged | no | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab tests and source record in F7 |
+| F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
 | F8 | Pricing | merged | no | #36, #38, #42 | 6 Dec 2026 | Review in F8 |
 | F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
 | F10 | Work | built, hidden | no | #24 | 1 Dec 2026 | Hidden until content |
@@ -620,7 +620,7 @@ Rows changed on 7 December 2026 (the wording before the change is in git history
 | Privacy policy | Client | |
 | Pricing and calculator frozen (T19.3) | Teja | **not given**. Both are merged (PRs #36, #38, #42). Freezing now comes from the F8 review (PLAN 24.0) |
 | Pricing section end to end (T24) | Teja | 6 December 2026 (chat: "exactly like the html file … go ahead"). Merged in PR #42 (`c38e4e6`) |
-| Tariff and subsidy figures (flags on) | Teja | 6 December 2026 (chat). The source record still needs filing (F7) |
+| Tariff and subsidy figures (flags on) | Teja | 6 December 2026 (chat). Record in PLAN 27 (F7); Teja files the official copies |
 | Floating buttons (Contact and WhatsApp), frozen | Teja | 7 December 2026 (chat: frozen as they are) |
 | Version 5 docs (this pull request) | Teja | Waiting for Teja's merge |
 | Launch | Teja and client | |
@@ -663,6 +663,30 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). **Not re-check
 | 7 December 2026 | Version 5.0: one part per chat, F1 to F24, test review, repo review, launch part; floating buttons frozen | Teja's request for a finished, production-ready site. See `PLAN.md` section 29 |
 
 ---
+
+## Part log: F7 (calculator, 8 December 2026)
+
+Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
+
+- **Slabs and boundaries (sub-task F7.1):** `tests/unit/estimate.test.ts` now pins each slab alone by difference (0 to 50 at 1.95, 51 to 100 at 3.10, 101 to 200 at 3.40 then 4.80, 201 to 300 at 7.70, 301 to 400 at 9.00, 401 to 800 at 9.50, above 800 at 10.00) and 14 bill values at 0, 1, 50, 51, 100, 101, 200, 201, 300, 301, 400, 401, 800 and 801 units.
+- **Expiry (F7.2):** `tests/unit/calculator-gates.test.ts` renders the calculator on 31 March 2027 (subsidy row and government panel shown) and on 1 April 2027 (both hidden; savings stay). The clock uses local dates.
+- **Bill box check (F2-31, F7.3):** the e2e check in `tests/e2e/calculator.spec.ts` is anchored to digits and commas.
+- **Mutations (F7.4):** first-slab rate 1.95 changed to 1.96: 4 tests fail (CAUGHT). Expiry moved one day later: 2 tests fail (CAUGHT). Both files restored; `git status` shows only the three test files.
+- **Review (F7.5):** the calculator matches `design/pricing.html` in the gate tests (exact wording and the 300 unit, 3 kW figures). Built screenshots at 1280 and 390 px show the panels, the stepper and the messages in place. The header and floating buttons overlap the element screenshot only because of fixed positioning.
+- **Source record (F7.6):** PLAN section 27. Rates come from third-party summaries, not the official order. The subsidy row links a Delhi page, which is not a Telangana source. Teja to file both official copies.
+- **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
+- Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
+
+## F7 source correction (8 December 2026, from the Telangana verification report)
+
+- Report saved as `Docs/research/telangana-solar-verification-2026-12-08.md`. Official sources now in PLAN and `content/solar.ts`: TGSPDCL FY 2026-27 schedule, MNRE guidelines, and the PM Surya Ghar portal. The Delhi page is removed.
+- Flags are dated: `tariffVerifiedAt`, `tariffValidFrom`, `tariffValidThrough` (1 April 2026 to 31 March 2027), `subsidyVerifiedAt`. The savings and the bill input stop outside the tariff year, from the visitor's own calendar.
+- Net-metered rooftop solar: the with-solar bill already uses net units for the slab (`energy(units - generated)`). Pinned by a unit test (250 units, 2 kW: saving 1,307.50).
+- Not changed, on purpose: the visible wording (the design must match exactly), so no "Checked" date shows on the page. `subsidyCheckedOn` stays empty. Teja decides whether to show it.
+- Not changed: surplus export is not priced (a surplus is shown as the energy charge saved, with no payment). Fixed charges, duty and taxes are not included, as the report says.
+- Flags-off behaviour is unchanged: with the flags off, a home can still type a bill (pinned test).
+- Mutations: tariff end date ignored: CAUGHT (2 tests). With-solar bill on gross units: CAUGHT (11 tests). Both restored.
+- Unit 239 pass; calculator and services browser tests pass; lint 0 errors; typecheck clean.
 
 ## Part log: F2 (test review, code by code)
 
@@ -729,7 +753,7 @@ Result: 11 of 12 caught. M12 belongs to F13.
 | F2-28 | `tests/e2e/lead-form.spec.ts`, `quote.spec.ts` | Quote values reach the form only for the Accounts button (suspicion a) | F14 |
 | F2-29 | `tests/e2e/controls.spec.ts` | `test.skip` on a 404 reports missing `/styleguide` as skipped | F20 |
 | F2-30 | `tests/e2e/services.spec.ts` | "Pairs well with" and calculator scroll checks are weak | F6 |
-| F2-31 | `tests/e2e/calculator.spec.ts` | Bill switch check is unanchored (matches the old value) | F7 |
+| F2-31 | `tests/e2e/calculator.spec.ts` | Bill switch check is unanchored (matches the old value) | Closed in F7 (anchored to digits and commas) |
 | F2-32 | `tests/e2e/pricing-design-parity.spec.ts` | Comparison limit 0.3% can hide a small break in a plan card | F8 |
 | F2-33 | `tests/visual/compare.ts` | Sizes are not compared before the pixel count; 1000 ms fixed waits | F20 |
 | F2-34 | `tests/e2e/about.spec.ts`, `final-designs.spec.ts`, `footer-behaviour.spec.ts` | Same 390 px scroll check in three files; a duplicate | Teja decides removal (F2.5) |

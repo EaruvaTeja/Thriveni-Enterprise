@@ -144,7 +144,7 @@ test('a home can switch to Bill in ₹ and type a bill, as in the design', async
   await bill.click()
   await expect(bill).toHaveAttribute('aria-pressed', 'true')
   await expect(section.getByText('Monthly electricity bill')).toBeVisible()
-  await expect(section.locator('#units-input')).toHaveValue(/₹?[\d,]+/)
+  await expect(section.locator('#units-input')).toHaveValue(/^[\d,]+$/)
   await expect(section.getByText(/That is about [\d,]+ units a month\./)).toBeVisible()
   await section.getByRole('button', { name: 'Units', exact: true }).click()
   await expect(section.getByText('Monthly electricity used')).toBeVisible()
