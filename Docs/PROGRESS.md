@@ -677,6 +677,17 @@ Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
 - **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
 - Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
 
+## F7 source correction (8 December 2026, from the Telangana verification report)
+
+- Report saved as `Docs/research/telangana-solar-verification-2026-12-08.md`. Official sources now in PLAN and `content/solar.ts`: TGSPDCL FY 2026-27 schedule, MNRE guidelines, and the PM Surya Ghar portal. The Delhi page is removed.
+- Flags are dated: `tariffVerifiedAt`, `tariffValidFrom`, `tariffValidThrough` (1 April 2026 to 31 March 2027), `subsidyVerifiedAt`. The savings and the bill input stop outside the tariff year, from the visitor's own calendar.
+- Net-metered rooftop solar: the with-solar bill already uses net units for the slab (`energy(units - generated)`). Pinned by a unit test (250 units, 2 kW: saving 1,307.50).
+- Not changed, on purpose: the visible wording (the design must match exactly), so no "Checked" date shows on the page. `subsidyCheckedOn` stays empty. Teja decides whether to show it.
+- Not changed: surplus export is not priced (a surplus is shown as the energy charge saved, with no payment). Fixed charges, duty and taxes are not included, as the report says.
+- Flags-off behaviour is unchanged: with the flags off, a home can still type a bill (pinned test).
+- Mutations: tariff end date ignored: CAUGHT (2 tests). With-solar bill on gross units: CAUGHT (11 tests). Both restored.
+- Unit 239 pass; calculator and services browser tests pass; lint 0 errors; typecheck clean.
+
 ## Part log: F2 (test review, code by code)
 
 Branch `task/F2-test-review`, from `c2f4f45` (F1 merged). Every test file was read line by line.

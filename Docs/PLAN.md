@@ -647,9 +647,9 @@ Results use the leader-line style, figures in mono. The roof shows `round(kW × 
 | enabled | true | Set false to hide the calculator inside Pricing | |
 | Units per kW per month | 100 | TGSPDCL gives [about 1,000 to 1,200 a year](https://tgsouthernpower.org/solarfaqs) for south-facing panels | `[CONFIRM with client's installs]` |
 | Roof area per kW | 108 sq ft (10 m²) | [TGSPDCL](https://tgsouthernpower.org/solarfaqs) | |
-| Subsidy (homes) | ₹30,000 per kW up to 2 kW, ₹18,000 for the third, cap ₹78,000 | [Government figures](https://solar.delhi.gov.in/page/central-subsidy) | `[CONFIRM on pmsuryaghar.gov.in before launch]` |
+| Subsidy (homes) | ₹30,000 per kW up to 2 kW, ₹18,000 for the third, cap ₹78,000 (general-category CFA) | [PM Surya Ghar portal](https://pmsuryaghar.gov.in) and [MNRE operational guidelines (July 2025 amendment)](https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf). Verified 8 December 2026 (report in `Docs/research/`) | Official sources replaced the Delhi page on 8 December 2026. Re-check when MNRE or the portal changes |
 | Subsidy shown until | `2027-03-31` | The scheme's stated goal runs to FY 2026-27 | After this date hide it unless an extension is confirmed. Check the date in the visitor's browser, not only at build time (calculator and FAQ); test with a faked date |
-| `tariffVerified`, `subsidyVerified` | `true` | Teja's answer, 6 December 2026 | Savings and subsidy show only when `true`. While `tariffVerified` is `false`, also hide the bill input. The subsidy also stops after `subsidyExpiryDate` (31 March 2027) |
+| `tariffVerified`, `subsidyVerified`, `tariffVerifiedAt`, `tariffValidFrom`, `tariffValidThrough`, `subsidyVerifiedAt`, sources | `true`, with dates `2026-12-08`; tariff year 1 April 2026 to 31 March 2027 | Telangana verification report, 8 December 2026: TGSPDCL FY 2026-27 schedule (O.P. 79 and 80 of 2025) and MNRE guidelines | Savings show only when `tariffVerified` is true and today is in the tariff year. The bill input is off outside the tariff year. The subsidy shows only when `subsidyVerified` is true and today is on or before `subsidyExpiryDate`. Net-metered rooftop solar uses net units for the slab (report section 1) |
 
 **Domestic energy rates, ₹ per unit.** The whole bill uses one group, chosen by the month's units:
 
@@ -661,7 +661,7 @@ Results use the leader-line style, figures in mono. The roof shows `round(kW × 
 
 These come from third-party summaries ([electricbill.in](https://electricbill.in/en/tariffs/telangana), [rajuginni.com](https://rajuginni.com/telangana/telangana-electricity-slab-rates/)), not the official order. `[CONFIRM against the current TGERC tariff order or a recent bill]` Fixed charges, customer charges and duty are left out because the sources disagree.
 
-**Source record (F7, 8 December 2026).** The code is `lib/estimate.ts` (`energy`), and `design/pricing.html` uses the same formula. The whole bill uses one group, so the bill steps up at 101 units (₹252.50 to ₹344.80) and at 201 units (₹820 to ₹1,027.70). That is the plan's rule, and it is pinned in `tests/unit/estimate.test.ts`. Teja to file: (1) a copy of the official TGSPDCL tariff order and confirm every rate above; (2) a dated copy of the subsidy figures and vendor rule from pmsuryaghar.gov.in. The Delhi link in the subsidy row is not a source for Telangana and should be replaced by the official page when filed.
+**Source record (F7, updated 8 December 2026).** The rates are verified against the official TGSPDCL FY 2026-27 retail-supply schedule and the TGERC order record (O.P. 79 and 80 of 2025). The subsidy is verified against the MNRE guidelines and the national portal. The full report is `Docs/research/telangana-solar-verification-2026-12-08.md`. The 101 and 201 unit steps are category changes under the schedule, and the figures are energy charges only, not the complete payable bill (fixed charges, duty and taxes are not included). Teja keeps the official PDFs on file: `tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf` and the MNRE PDF.
 
 ### 11.4 Formulas (`lib/estimate.ts`, pure functions)
 
@@ -1491,7 +1491,7 @@ Checked 26 and 27 November 2026. Check again before launch.
 | Node release status | https://nodejs.org/en/about/releases/ |
 | Netlify Next.js, functions, credits | Links in sections 18.2 and 22 |
 | Apps Script quotas and triggers | Links in section 18.4 |
-| Subsidy | https://solar.delhi.gov.in/page/central-subsidy |
+| Subsidy | https://pmsuryaghar.gov.in and the MNRE guidelines (replaces the Delhi page, 8 December 2026) |
 | Solar output, roof area, net metering | https://tgsouthernpower.org/solarfaqs |
 | Tariff slabs (third party, to verify) | Links in section 11.3 |
 | Popup guidance | https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials |

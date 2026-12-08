@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown } from '../../lib/estimate'
+import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid } from '../../lib/estimate'
 
 describe('first slab and kW limits (F2 gaps)', () => {
   it('prices the first 50 units at the first slab rate, exactly (M11)', () => {
@@ -47,6 +47,28 @@ describe('each slab and boundary, pinned to plan 11.3 and design/pricing.html (F
     [801, 6500],
   ])('bills %i units as ₹%s', (units, bill) => {
     expect(energy(units)).toBeCloseTo(bill, 6)
+  })
+})
+
+describe('tariff year and net metering (Telangana verification report, 8 December 2026)', () => {
+  const from = '2026-04-01'
+  const through = '2027-03-31'
+
+  it('applies the FY 2026-27 tariff from 1 April 2026 to 31 March 2027, inclusive', () => {
+    expect(tariffStillValid(new Date(2026, 2, 31, 23, 59, 59, 999), from, through)).toBe(false)
+    expect(tariffStillValid(new Date(2026, 3, 1, 0, 0, 0, 0), from, through)).toBe(true)
+    expect(tariffStillValid(new Date(2027, 2, 31, 23, 59, 59, 999), from, through)).toBe(true)
+    expect(tariffStillValid(new Date(2027, 3, 1, 0, 0, 0, 0), from, through)).toBe(false)
+  })
+
+  it('prices the solar bill on net units: 250 units less 200 generated is 50 units, in the 0-50 slab', () => {
+    // Before solar: energy(250) = 1,405. With solar (net 50 units, first slab): energy(50) = 97.50. Saving 1,307.50.
+    expect(energy(250)).toBeCloseTo(1405, 10)
+    expect(estimate(250, 2, 'home').savingPerMonth).toBeCloseTo(1307.5, 6)
+  })
+
+  it('stops the saving at the energy charge when generation covers all units (surplus is not priced here)', () => {
+    expect(estimate(100, 3, 'home').savingPerMonth).toBeCloseTo(252.5, 6)
   })
 })
 

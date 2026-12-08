@@ -113,3 +113,13 @@ export function subsidyStillShown(now: Date, expiryDate: string): boolean {
   const dayAfterExpiry = new Date(year, month - 1, day + 1);
   return now.getTime() < dayAfterExpiry.getTime();
 }
+
+// Telangana verification report (8 December 2026), section 4: the tariff applies only for its tariff year.
+// From the first day to the last day, inclusive, on the visitor's own calendar.
+export function tariffStillValid(now: Date, validFrom: string, validThrough: string): boolean {
+  const [fy, fm, fd] = validFrom.split('-').map(Number);
+  const [ty, tm, td] = validThrough.split('-').map(Number);
+  const start = new Date(fy, fm - 1, fd);
+  const dayAfterEnd = new Date(ty, tm - 1, td + 1);
+  return now.getTime() >= start.getTime() && now.getTime() < dayAfterEnd.getTime();
+}

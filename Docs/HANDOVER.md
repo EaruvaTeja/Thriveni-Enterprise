@@ -13,7 +13,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | Last updated | 8 December 2026, by Claude (F7 calculator done: branch `task/F7-calculator`, pull request open) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
 | Current part | F7 calculator: frozen in its pull request (open) |
-| Next action | Teja merges the F7 pull request and files the official tariff and subsidy copies (PLAN 27). Then F8 (pricing) in a new chat |
+| Next action | Teja merges pull request #50 (F7) and keeps the official PDFs on file (PLAN 27). Decide whether to show "Checked <date>" on the page. Then F8 in a new chat |
 | Task branch | `task/F7-calculator` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 

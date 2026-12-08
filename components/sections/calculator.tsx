@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef, useState, useSyncExternalStore } from 'react'
-import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown } from '@/lib/estimate'
+import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown, tariffStillValid } from '@/lib/estimate'
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
@@ -53,14 +53,21 @@ export const CalculatorSection: React.FC = () => {
     // The server cannot know the visitor's date: it shows the panel (as the design does) and the browser decides after load.
     () => true,
   )
-  const showSavings = solarConfig.tariffVerified
+  // The tariff applies only in its tariff year (report section 4). Same rule as the subsidy: the browser decides after load.
+  const tariffOpen = useSyncExternalStore(
+    noSubscribe,
+    () => tariffStillValid(new Date(), solarConfig.tariffValidFrom, solarConfig.tariffValidThrough),
+    () => true,
+  )
+  const showSavings = solarConfig.tariffVerified && tariffOpen
   const showSubsidy = solarConfig.subsidyVerified && subsidyOpen
 
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
   // A home can enter its bill, as in the design. Business stays on units (approved deviation 8): a business roof must not be sized from the home tariff.
-  const allowBillInput = home
+  // The bill input works with the tariff year's rates: it is off once that year has ended. The flag itself does not turn it off (unit test: flags off).
+  const allowBillInput = home && tariffOpen
   const effectiveBy = allowBillInput ? by : 'units'
   const u = effectiveBy === 'units' ? units : unitsFromBill(bill)
   const sKw = suggestedKw(u)

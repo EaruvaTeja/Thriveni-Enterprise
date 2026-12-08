@@ -41,6 +41,16 @@ describe('the shipped settings', () => {
     expect(real.subsidyVerified).toBe(true)
     expect(real.subsidyCheckedOn).toBeNull()
   })
+
+  it('carry their verification dates, the tariff year and the official sources (report of 8 December 2026)', () => {
+    expect(real.tariffVerifiedAt).toBe('2026-12-08')
+    expect(real.tariffValidFrom).toBe('2026-04-01')
+    expect(real.tariffValidThrough).toBe('2027-03-31')
+    expect(real.tariffSource).toBe('https://tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf')
+    expect(real.subsidyVerifiedAt).toBe('2026-12-08')
+    expect(real.subsidySource).toBe('https://pmsuryaghar.gov.in')
+    expect(real.subsidyGuidelineSource).toMatch(/^https:\/\/mnre\.gov\.in\//)
+  })
 })
 
 describe('the shipped page (the real settings, nothing mocked)', () => {
@@ -69,8 +79,25 @@ describe('the subsidy stops after its expiry date (F7)', () => {
     expect(after).not.toContain('Central subsidy for eligible homes')
     expect(after).not.toContain('id="gvh"')
     expect(after).not.toContain('See government support')
-    // The savings are a separate flag and stay on.
-    expect(after).toContain('Energy charges now')
+    // The tariff year ends on the same day, so the savings go too.
+    expect(after).not.toContain('Energy charges now')
+  })
+
+  it('shows the savings and the bill input only inside the tariff year (1 April 2026 to 31 March 2027)', async () => {
+    // The opening tag of the "Bill in ₹" button: it is disabled outside the tariff year and enabled inside it.
+    const billTag = (html: string) => {
+      const at = html.indexOf('Bill in ₹')
+      return html.slice(html.lastIndexOf('<button', at), at)
+    }
+
+    const before = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2026, 2, 31, 12, 0, 0))
+    expect(before).not.toContain('Energy charges now')
+    expect(before).toContain('id="gvh"')
+    expect(billTag(before)).toContain('disabled')
+
+    const inside = await render({ tariffVerified: true, subsidyVerified: true }, new Date(2027, 2, 31, 12, 0, 0))
+    expect(inside).toContain('Energy charges now')
+    expect(billTag(inside)).not.toContain('disabled')
   })
 })
 

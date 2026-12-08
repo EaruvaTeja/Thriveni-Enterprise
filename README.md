@@ -13,8 +13,8 @@ Some parts stay hidden until the owner confirms the facts behind them. Nothing i
 | Part | Shows when |
 | --- | --- |
 | A price on a plan | The plan is confirmed and has a price and a GST value. Otherwise: "Quote after a call" |
-| Calculator savings, and the bill input for a home | `solarConfig.tariffVerified` is true. It is true since 6 December 2026 (`content/solar.ts`) |
-| Government support panel and subsidy row | `solarConfig.subsidyVerified` is true and the subsidy date has not passed. It is true since 6 December 2026; the date is 31 March 2027 |
+| Calculator savings, and the bill input for a home | `solarConfig.tariffVerified` is true and today is inside the tariff year (1 April 2026 to 31 March 2027). Verified 8 December 2026 (`content/solar.ts`) |
+| Government support panel and subsidy row | `solarConfig.subsidyVerified` is true and the subsidy date has not passed. Verified 8 December 2026; the date is 31 March 2027 |
 | Work, Reviews, FAQ | Work and Reviews: real content with permission. FAQ: at least four answers have `confirmed: true` (`content/faq.ts`) |
 
 ## Stack
