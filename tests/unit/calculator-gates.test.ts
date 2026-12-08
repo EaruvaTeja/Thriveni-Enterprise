@@ -189,3 +189,18 @@ describe('the checked-date note (F8.5, Teja decision 8 December 2026)', () => {
   })
 })
 
+// F8.6: the billed load box is part of the savings panel. It shows for a home when the savings show (shipped state),
+// and not in Business mode or while the tariff is unconfirmed. It is empty at first, so no fixed-charge line shows.
+describe('billed load box (F8.6)', () => {
+  it('shows for a home in the shipped state, empty, with no fixed-charge line', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('data-deviation="billed-load"')
+    expect(html).toContain('Billed load (kW)')
+    expect(html).not.toContain('Fixed charge for')
+  })
+
+  it('is not shown while the tariff is unconfirmed', async () => {
+    const html = await render({ tariffVerified: false, subsidyVerified: false })
+    expect(html).not.toContain('data-deviation="billed-load"')
+  })
+})

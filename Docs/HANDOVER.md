@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 8 December 2026, by Claude (F8 pricing done: branch `task/F8-pricing`, pull request open) |
+| Last updated | 8 December 2026, by Claude (F8 follow-ups done on `task/F8-followups`, pull request open after the checks) |
 | Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F8 pricing: frozen in its pull request (open) |
-| Next action | Teja merges the F8 pull request. Then F9 (About) in a new chat; F9 needs the four photos from Teja to be complete |
-| Task branch | `task/F8-pricing` |
+| Current part | F8 follow-ups (F8.4 to F8.6) on `task/F8-followups`, on top of F8 (`85b49ef`) |
+| Next action | Teja merges the F8 follow-up pull request. Then F9 (About) in a new chat; F9 needs the four photos from Teja to be complete |
+| Task branch | `task/F8-followups` |
 | Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
 
 **Start the next chat with this message** (after F1 is merged):
@@ -62,6 +62,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 8 December 2026: F8 follow-ups (branch `task/F8-followups`)
+
+- Teja's decisions: hardening of the hero, footer and sticky tests (F8.4, `a3c93a9`, test code only); checked-date note (F8.5, `9ab7f2a`, approved deviation 12); billed-load box and fixed-charge line (F8.6, approved deviation 13); "Quote after a call" kept (no change).
+- Fixed charge: ₹10 per kW a month up to 800 units, ₹50 above (TGERC FY 2026-27 Appendix A, page 289). Billed load is typed by the visitor, never the solar size. Limitation: "Bill in ₹" converts with energy charges only.
+- Mutations caught: solar kW used as billed load; band edge at 800; fixed charge left out of the saving.
+- Manual for Teja: confirm the billed-load wording on the page; merge the pull request with a merge commit.
 
 ### 8 December 2026: F8 pricing (branch `task/F8-pricing`)
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid } from '../../lib/estimate'
+import { energy, unitsFromBill, suggestedKw, subsidy, estimate, roundDownTo10, subsidyStillShown, tariffStillValid, fixedCharge, billEstimate, parseBilledLoad } from '../../lib/estimate'
 
 describe('first slab and kW limits (F2 gaps)', () => {
   it('prices the first 50 units at the first slab rate, exactly (M11)', () => {
@@ -163,3 +163,53 @@ describe('Solar Calculator pure functions (estimate.ts)', () => {
     expect(subsidyStillShown(new Date(2027, 3, 1, 0, 0, 0, 1), expiry)).toBe(false)
   })
 })
+
+// F8.6 (Teja, 8 December 2026): fixed charge as a separate line. ₹10 per kW a month up to 800 units, ₹50 above 800
+// (TGERC FY 2026-27 Appendix A, LT-I domestic, page 289). The kW is the billed load, never the solar size.
+describe('fixed charge (F8.6)', () => {
+  it('is ₹10 per kW up to 800 units and ₹50 per kW above, with 800 exactly in the lower band', () => {
+    expect(fixedCharge(800, 2)).toBe(20);
+    expect(fixedCharge(801, 2)).toBe(100);
+    expect(fixedCharge(0, 2)).toBe(20);
+  });
+
+  it('is zero with no billed load and handles fractional loads', () => {
+    expect(fixedCharge(300, 0)).toBe(0);
+    expect(fixedCharge(300, 2.5)).toBe(25);
+  });
+
+  it('reads the billed load, never the solar size', () => {
+    const e = billEstimate(300, 3, 5);
+    expect(e.fixedNow).toBe(50);
+    expect(e.fixedWithSolar).toBe(50);
+  });
+
+  it('is kept out of the energy charges', () => {
+    const e = billEstimate(300, 2, 2);
+    expect(e.energyNow).toBe(roundDownTo10(energy(300)));
+    expect(e.energyWithSolar).toBe(roundDownTo10(energy(100)));
+  });
+
+  it('adds the fixed-charge difference to the saving, which moves when the units cross 800', () => {
+    const e = billEstimate(850, 2, 2);
+    expect(e.fixedNow).toBe(100);
+    expect(e.fixedWithSolar).toBe(20);
+    expect(e.saving).toBe(e.energyNow - e.energyWithSolar + 80);
+  });
+
+  it('gives the energy-only saving when no billed load is entered', () => {
+    const e = billEstimate(250, 2, null);
+    expect(e.fixedNow).toBe(0);
+    expect(e.saving).toBe(e.energyNow - e.energyWithSolar);
+  });
+
+  it('accepts 0.1 to 100 kW with at most two decimals and rejects everything else', () => {
+    expect(parseBilledLoad('2')).toBe(2);
+    expect(parseBilledLoad('2.55')).toBe(2.55);
+    expect(parseBilledLoad('0.1')).toBe(0.1);
+    expect(parseBilledLoad('100')).toBe(100);
+    for (const bad of ['', '0', '0.05', '101', '2.555', '-1', 'abc', '1e2']) {
+      expect(parseBilledLoad(bad)).toBeNull();
+    }
+  });
+});

@@ -5,7 +5,7 @@ import { expectSameLook, openBoth } from '../visual/compare'
 //
 // The design page is opened exactly as it is on disk. Nothing from the built page is copied into it and no style is
 // added to it. On the built page only [data-added], [data-sticky], .fc (parts that later tasks add on purpose) and the
-// one approved-deviation line [data-deviation="checked-date"] (CHECKS 8c, row 12) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
+// approved-deviation parts [data-deviation="checked-date"] (CHECKS 8c, row 12) and [data-deviation="billed-load"] (row 13) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
 // (the same trick as tests/visual/compare.ts). Limit 0.3% for every picture.
 //
 // Pixel-compared: only the regions that are the same on both pages. Everything else is compared by its words, numbers
@@ -38,7 +38,7 @@ async function pair(context: BrowserContext, width: number) {
   const built = await context.newPage()
   await openBoth(design, built, 'design/pricing.html', width)
   await built.addStyleTag({
-    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"]{display:none!important}',
+    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"],[data-deviation="billed-load"]{display:none!important}',
   })
   return { design, built }
 }

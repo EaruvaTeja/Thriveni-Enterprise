@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef, useState, useSyncExternalStore } from 'react'
-import { suggestedKw, estimate, energy, unitsFromBill, roundDownTo10, subsidyStillShown, tariffStillValid } from '@/lib/estimate'
+import { suggestedKw, estimate, energy, unitsFromBill, subsidyStillShown, tariffStillValid, billEstimate, parseBilledLoad } from '@/lib/estimate'
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
@@ -42,6 +42,8 @@ export const CalculatorSection: React.FC = () => {
   const [units, setUnits] = useState(300)
   const [bill, setBill] = useState(1800)
   const [customKw, setCustomKw] = useState<number | null>(null)
+  // F8.6: the billed load the visitor types in (kW). Not the solar size. Empty means no fixed-charge line.
+  const [loadText, setLoadText] = useState('')
   // Typed text is a draft until the box is left or Enter is pressed (T6.1.2): "3" on the way to "300" is not clamped to 50.
   const [draft, setDraft] = useState<string | null>(null)
   const [flash, setFlash] = useState(false)
@@ -74,9 +76,11 @@ export const CalculatorSection: React.FC = () => {
   const kw = customKw ?? sKw
   const res = estimate(u, kw, who)
   const panels = Math.round(kw * 2)
-  const before = roundDownTo10(energy(u))
-  const after = roundDownTo10(energy(Math.max(0, u - kw * 100)))
-  const month = Math.max(0, before - after)
+  const loadKw = parseBilledLoad(loadText)
+  const be = billEstimate(u, kw, home ? loadKw : null)
+  const before = be.energyNow
+  const after = be.energyWithSolar
+  const month = be.saving
 
   const r = RANGE[effectiveBy]
   const value = effectiveBy === 'units' ? units : bill
@@ -301,6 +305,23 @@ export const CalculatorSection: React.FC = () => {
             ))}
           </div>
           {showSavings && home && (
+            <div className="bl" data-deviation="billed-load">
+              <label htmlFor="load-input">Billed load (kW)</label>
+              <input
+                id="load-input"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder="For example 2"
+                value={loadText}
+                onChange={(e) => setLoadText(e.target.value.replace(/[^\d.]/g, '').slice(0, 6))}
+              />
+              <span className="bl-hint">
+                {loadText && loadKw === null ? 'Enter a load from 0.1 to 100 kW.' : 'Read it from your bill. It is not your solar size.'}
+              </span>
+            </div>
+          )}
+          {showSavings && home && (
             <div className="df">
               <div className="m">
                 <span>Energy charges now</span>
@@ -311,6 +332,11 @@ export const CalculatorSection: React.FC = () => {
                 <b>about ₹{IN(after)}</b>
               </div>
             </div>
+          )}
+          {showSavings && home && loadKw !== null && (
+            <p className="fx">
+              {`Fixed charge for ${loadKw} kW: about ₹${IN(be.fixedNow)} a month now and about ₹${IN(be.fixedWithSolar)} with solar. It is not part of the energy charges above.`}
+            </p>
           )}
           {(showSavings || !home) && (
             <p className="sv">
