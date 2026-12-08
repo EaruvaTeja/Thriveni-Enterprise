@@ -359,6 +359,7 @@ export const CalculatorSection: React.FC = () => {
             Get an exact quote
           </a>
           <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
+          <p className="fine" data-deviation="checked-date">{NOTES.infoChecked}</p>
         </div>
       </div>
     </div>

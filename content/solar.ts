@@ -19,6 +19,9 @@ export const solarConfig = {
   subsidyGuidelineSource: 'https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf',
   // Shown on the page as "Checked <date>" (plan 11.5). Kept empty: the design does not show it, and the page must match the design.
   subsidyCheckedOn: null as string | null,
+  // F8.5: the day the tariff and subsidy information was last checked against the official sources. Change it only
+  // after an actual check. Its text is SOLAR_NOTES.infoChecked (a unit test keeps the two in step).
+  infoCheckedOn: '2026-12-08',
 }
 
 // ---- T16: wording of the calculator that makes a claim (final design, design/pricing.html). ----
@@ -32,6 +35,8 @@ export const SOLAR_NOTES = {
   estimateOnly:
     'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
+  // F8.5: Teja's decision (8 December 2026). The date comes from solarConfig.infoCheckedOn.
+  infoChecked: 'Tariff and subsidy information last checked: 8 December 2026',
 } as const
 
 export const SOLAR_GOV = {

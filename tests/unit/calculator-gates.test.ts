@@ -163,3 +163,29 @@ describe('calculator with both confirmed (made by mocking the content module)', 
     expect(subsidyOnly).toContain('id="gvh"')
   })
 })
+
+describe('the checked-date note (F8.5, Teja decision 8 December 2026)', () => {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+  it('is shown under the calculator whatever the flags say', async () => {
+    const { SOLAR_NOTES, solarConfig: config } = await import('../../content/solar')
+    const [y, m, d] = config.infoCheckedOn.split('-').map(Number)
+    const note = `Tariff and subsidy information last checked: ${d} ${MONTHS[m - 1]} ${y}`
+    expect(SOLAR_NOTES.infoChecked).toBe(note)
+    for (const flags of [
+      { tariffVerified: true, subsidyVerified: true },
+      { tariffVerified: false, subsidyVerified: false },
+    ]) {
+      expect(await render(flags)).toContain(note)
+    }
+  })
+
+  it('the check date is a real calendar day in the form YYYY-MM-DD', async () => {
+    const { solarConfig: config } = await import('../../content/solar')
+    expect(config.infoCheckedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const [y, m, d] = config.infoCheckedOn.split('-').map(Number)
+    const back = new Date(y, m - 1, d)
+    expect([back.getFullYear(), back.getMonth() + 1, back.getDate()]).toEqual([y, m, d])
+  })
+})
+
