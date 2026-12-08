@@ -101,10 +101,24 @@ describe('Prices section with confirmed plans', () => {
     expect(html).not.toContain('Scope is confirmed')
   })
 
-  it('sends each plan to the form with its service and a message', async () => {
+  // F2-17: check every card, not the page. A page-wide match would still pass if one plan card sent the wrong service.
+  it('sends each plan card to the form with its own service, message and source', async () => {
     const html = await render(four, null)
-    expect(html).toContain('data-message="Plan: Alpha"')
-    expect(html).toContain('data-source="pricing"')
-    expect(html).toContain('data-service="other"')
+    const chunks = html.split('<article ').slice(1)
+    const planCards = chunks.filter((c) => c.startsWith('class="pc"') || c.startsWith('class="pc pop"'))
+    expect(planCards).toHaveLength(four.length)
+    for (const [i, card] of planCards.entries()) {
+      expect(card, four[i].name).toContain(`data-message="Plan: ${four[i].name}"`)
+      expect(card, four[i].name).toContain('data-service="solar"')
+      expect(card, four[i].name).toContain('data-source="pricing"')
+    }
+  })
+
+  it('sends the "Something else?" card to the form as "other", not as a plan', async () => {
+    const html = await render(four, null)
+    const custom = html.split('<article ').find((c) => c.startsWith('class="pc cu"'))
+    expect(custom).toBeDefined()
+    expect(custom).toContain('data-service="other"')
+    expect(custom).not.toContain('data-message="Plan:')
   })
 })
