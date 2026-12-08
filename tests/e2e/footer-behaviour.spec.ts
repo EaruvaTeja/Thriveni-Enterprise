@@ -34,6 +34,24 @@ const INSTRUMENT = `(() => {
 
 const pending = (page: Page) => page.evaluate(() => (window as unknown as { __pending: () => number }).__pending())
 const step = (page: Page) => page.evaluate(() => (window as unknown as { __step: () => void }).__step())
+// F8.4: the footer's listeners and observers are counted once four reads in a row agree.
+async function stableLive(page: Page) {
+  let last = ''
+  let same = 0
+  await expect
+    .poll(
+      async () => {
+        const now = JSON.stringify(await live(page))
+        same = now === last ? same + 1 : 1
+        last = now
+        return same >= 4
+      },
+      { timeout: 15_000, intervals: [200] },
+    )
+    .toBe(true)
+  return JSON.parse(last) as { resize: number; observers: number }
+}
+
 const live = (page: Page) => page.evaluate(() => (window as unknown as { __live: { resize: number; observers: number } }).__live)
 
 async function drain(page: Page) {
@@ -194,8 +212,8 @@ test('resizing across every breakpoint again and again adds no listener, no obse
   page.on('pageerror', (e) => problems.push(e.message))
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(500)
-  const first = await live(page)
+  // F8.4: take the baseline once the footer has finished its own first layout. Under load that can come after a fixed wait.
+  const first = await stableLive(page)
   for (let round = 0; round < 3; round++) {
     for (const width of [1440, 1100, 861, 860, 700, 601, 600, 521, 520, 390, 320, 1024, 1440]) {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
@@ -204,7 +222,10 @@ test('resizing across every breakpoint again and again adds no listener, no obse
   }
   await page.waitForTimeout(500)
   await drain(page)
-  expect(await live(page), 'the same number of resize listeners and observers as after the first load').toEqual(first)
+  // F8.4: poll, so a count that is still settling passes, but a listener or observer that is never removed still fails.
+  await expect
+    .poll(() => live(page), { message: 'the same number of resize listeners and observers as after the first load', timeout: 15_000 })
+    .toEqual(first)
   expect(await pending(page), 'nothing queued once the resizing stops').toBe(0)
   expect(problems).toEqual([])
   // the word is still drawn at the end

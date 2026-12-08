@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { canvasInked, openRingPair, pendingFrames, runRingToEnd, stepFrame, canvasHash } from '../helpers/ring'
+import { pauseHeroMotion } from '../helpers/hero'
 
 // Final footer task (T21), hero side. The click ring is one shared component (components/effects/click-ring.tsx)
 // used by the hero and the footer. design/hero.html and design/footer.html carry the same ring code, so the hero
@@ -35,6 +36,8 @@ async function commonPoint(design: Page, built: Page, which: number) {
 for (const [width, height] of [[1440, 900], [390, 844]] as const) {
   test(`hero at ${width}px: a press draws the same ring on all 25 frames as design/hero.html`, async ({ context }) => {
     const { design, built } = await openRingPair(context, 'design/hero.html', width, height)
+    // F8.4: the hero's own drawing shares the ring canvas and runs on a timer; pause it on both pages so only the ring changes.
+    await pauseHeroMotion(design, built)
     for (const page of [design, built]) {
       await page.evaluate(() => window.scrollTo(0, 0))
       for (let i = 0; i < 5 && (await pendingFrames(page)) > 0; i++) await stepFrame(page)
@@ -61,6 +64,7 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 
 test('hero: a second press while the ring grows moves it and restarts it, with no picture of its own', async ({ context }) => {
   const { design, built } = await openRingPair(context, 'design/hero.html', 1440, 900)
+  await pauseHeroMotion(design, built)
   for (const page of [design, built]) {
     await page.evaluate(() => window.scrollTo(0, 0))
     for (let i = 0; i < 5 && (await pendingFrames(page)) > 0; i++) await stepFrame(page)

@@ -163,3 +163,44 @@ describe('calculator with both confirmed (made by mocking the content module)', 
     expect(subsidyOnly).toContain('id="gvh"')
   })
 })
+
+describe('the checked-date note (F8.5, Teja decision 8 December 2026)', () => {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+  it('is shown under the calculator whatever the flags say', async () => {
+    const { SOLAR_NOTES, solarConfig: config } = await import('../../content/solar')
+    const [y, m, d] = config.infoCheckedOn.split('-').map(Number)
+    const note = `Tariff and subsidy information last checked: ${d} ${MONTHS[m - 1]} ${y}`
+    expect(SOLAR_NOTES.infoChecked).toBe(note)
+    for (const flags of [
+      { tariffVerified: true, subsidyVerified: true },
+      { tariffVerified: false, subsidyVerified: false },
+    ]) {
+      expect(await render(flags)).toContain(note)
+    }
+  })
+
+  it('the check date is a real calendar day in the form YYYY-MM-DD', async () => {
+    const { solarConfig: config } = await import('../../content/solar')
+    expect(config.infoCheckedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const [y, m, d] = config.infoCheckedOn.split('-').map(Number)
+    const back = new Date(y, m - 1, d)
+    expect([back.getFullYear(), back.getMonth() + 1, back.getDate()]).toEqual([y, m, d])
+  })
+})
+
+// F8.6: the billed load box is part of the savings panel. It shows for a home when the savings show (shipped state),
+// and not in Business mode or while the tariff is unconfirmed. It is empty at first, so no fixed-charge line shows.
+describe('billed load box (F8.6)', () => {
+  it('shows for a home in the shipped state, empty, with no fixed-charge line', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('data-deviation="billed-load"')
+    expect(html).toContain('Billed load (kW)')
+    expect(html).not.toContain('Fixed charge for')
+  })
+
+  it('is not shown while the tariff is unconfirmed', async () => {
+    const html = await render({ tariffVerified: false, subsidyVerified: false })
+    expect(html).not.toContain('data-deviation="billed-load"')
+  })
+})

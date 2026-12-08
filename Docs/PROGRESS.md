@@ -677,6 +677,17 @@ Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
 - **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
 - Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
 
+## Part log: F8 follow-ups (8 December 2026, branch `task/F8-followups`)
+
+Teja's decisions after F8 was merged (`85b49ef`). F9 is paused and starts in the next chat.
+
+- F8.4 (`a3c93a9`): the hero, footer and sticky header browser tests no longer depend on timing under load. Reproduction before the fix: 6 of 18 failed with two busy processes. Shared helper `tests/helpers/hero.ts` pauses the hero layer cycle on both pages; the ring tests read the frame clock; the sticky and footer tests wait for the bar and for the listeners to settle. No UI, CSS or animation changed. Final: 18/18 in two loaded runs; 54/54 on the changed files.
+- F8.5 (`9ab7f2a`): "Tariff and subsidy information last checked: 8 December 2026" under the estimate (approved deviation 12). The date changes only after a real re-check. The picture hides only that line, by `data-deviation="checked-date"`.
+- F8.6: "Billed load (kW)" box (approved deviation 13) and a separate fixed-charge line: ₹10 per kW a month up to 800 units, ₹50 above (TGERC FY 2026-27, Appendix A, page 289). Saving includes the fixed-charge difference. Mutations caught: solar kW used as billed load; band edge at 800; fixed charge left out of the saving.
+- Prices and GST: unchanged ("Quote after a call").
+- Limitation kept: "Bill in ₹" converts a bill to units with the energy charges only.
+- Found in the full browser run: the footer ring at 1440 px changed one frame after F8.6 (deterministic, not timing). Cause: the billed-load box had fractional line heights, which moved the footer by part of a pixel. Fixed by whole-pixel line heights in `components/v4/te4.css` (`.te4 .bl label` 24 px, hint and fixed-charge line 20 px). No test was loosened. Full `tests/e2e`: 278 passed.
+
 ## Part log: F8 (pricing, 8 December 2026)
 
 Branch `task/F8-pricing`, from `2fde179` (Final-production after PR #51).

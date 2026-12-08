@@ -149,3 +149,23 @@ test('a home can switch to Bill in ₹ and type a bill, as in the design', async
   await section.getByRole('button', { name: 'Units', exact: true }).click()
   await expect(section.getByText('Monthly electricity used')).toBeVisible()
 })
+
+// F8.6 (Teja, 8 December 2026): the billed load box and the fixed-charge line. The fixed charge is shown on its own
+// line, and the energy figures and the saving are unchanged at 300 units with 2 kW (the fixed charge is the same
+// before and with solar in that band, so the saving does not move).
+test('a billed load adds a separate fixed-charge line; the energy charges do not change', async ({ page }) => {
+  await page.goto('/')
+  const section = page.locator('#calculator')
+  const load = section.locator('#load-input')
+  await expect(load).toHaveValue('')
+  await load.fill('2')
+  await expect(
+    section.getByText(
+      'Fixed charge for 2 kW: about ₹20 a month now and about ₹20 with solar. It is not part of the energy charges above.',
+    ),
+  ).toBeVisible()
+  await expect(section.getByText('That saves about ₹1,790 a month, or ₹21,480 a year.')).toBeVisible()
+  await load.fill('0')
+  await expect(section.getByText('Enter a load from 0.1 to 100 kW.')).toBeVisible()
+  await expect(section.getByText(/Fixed charge for/)).toHaveCount(0)
+})

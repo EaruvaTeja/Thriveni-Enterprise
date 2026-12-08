@@ -2,6 +2,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { openBoth, settle } from '../visual/compare'
+import { pauseHeroMotion } from '../helpers/hero'
 
 // Final hero (T17): opens design/hero.html and the built page side by side and does the same
 // things on both, then compares what a visitor would notice: which layer is lifted, which tab is
@@ -131,30 +132,7 @@ async function openMotionPair(design: Page, built: Page, width: number) {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(1000)
   }
-  // F5 CI fix: the hero cycles its layers every 5.2 s, and each layer has a different height. The two pages cycle
-  // on their own clocks, so under load they can be on different layers when the press comes. Pause both and select
-  // the same layer, so both pages are in one state.
-  for (const page of [design, built]) {
-    await page.locator('#motion').click()
-    await page.locator('#home').getByRole('button', { name: 'Solar', exact: true }).click()
-  }
-  // F5 CI fix: under load the hero can still change height after the fixed wait (CI run 47836193635 had
-  // canvas heights 21 and 62 device px apart). Wait until both pages report the same height four reads in a row.
-  for (const page of [design, built]) {
-    await expect
-      .poll(
-        async () => {
-          const samples: number[] = []
-          for (let i = 0; i < 4; i++) {
-            samples.push(await page.evaluate(() => document.documentElement.scrollHeight))
-            await page.waitForTimeout(150)
-          }
-          return samples.every((value) => value === samples[0]) ? 'still' : 'moving'
-        },
-        { timeout: 15_000, intervals: [200] },
-      )
-      .toBe('still')
-  }
+  await pauseHeroMotion(design, built)
 }
 
 for (const width of [1440, 390]) {
@@ -163,6 +141,9 @@ for (const width of [1440, 390]) {
 
     test('starts in the same state as the design', async ({ context }) => {
       const { design, built } = await openPair(context, width, height)
+      // F8.4: the layers cycle on each page's own clock, so a loaded page can have moved on by now. Pause both on the
+      // start layer (Construction), so the comparison is of the start state and not of the timer.
+      await pauseHeroMotion(design, built, 'Construction')
       await same(design, built, 'after the start')
       expect((await state(built)).pressed).toEqual(['false', 'true', 'false', 'false', 'false'])
     })
@@ -238,6 +219,8 @@ test.describe('at 1440px, with a mouse', () => {
 test.describe('at 390px, the menu', () => {
   test('opens, closes on a link, Escape and a tap outside, the same as the design', async ({ context }) => {
     const { design, built } = await openPair(context, 390, 844)
+    // F8.4: the layer cycles on each page's own clock, so the layer is compared only after both pages are paused on the same layer.
+    await pauseHeroMotion(design, built)
     const open = async () => {
       await design.locator('#burger').click()
       await built.locator('#burger').click()

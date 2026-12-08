@@ -100,6 +100,42 @@ export function estimate(
   };
 }
 
+// F8.6 (Teja's decision, 8 December 2026): the fixed (demand) charge is a separate line, never part of the energy
+// charges. TGERC tariff order FY 2026-27, Appendix A (LT-I domestic), page 289: Rs 10 per kW per month up to 800
+// units, Rs 50 per kW per month above 800 units. The kW is the billed load the visitor types in, not the solar size.
+export function fixedCharge(units: number, billedLoadKw: number): number {
+  if (billedLoadKw <= 0) return 0;
+  return billedLoadKw * (units > 800 ? 50 : 10);
+}
+
+// Accepts 0.1 to 100 kW with at most two decimals. Anything else (empty, zero, too large) is null, so no fixed line.
+export function parseBilledLoad(text: string): number | null {
+  const t = text.trim();
+  if (!/^\d{1,3}(\.\d{1,2})?$/.test(t)) return null;
+  const n = Number(t);
+  return n >= 0.1 && n <= 100 ? n : null;
+}
+
+export interface BillEstimate {
+  energyNow: number;
+  energyWithSolar: number;
+  fixedNow: number;
+  fixedWithSolar: number;
+  saving: number;
+}
+
+// Money in ₹10 steps. Saving = the energy saving plus the fixed-charge difference (the fixed charge moves when the
+// units cross 800). With no billed load the fixed charge is 0 and the saving is the energy saving only.
+export function billEstimate(units: number, kw: number, billedLoadKw: number | null): BillEstimate {
+  const remaining = Math.max(0, units - kw * 100);
+  const energyNow = roundDownTo10(energy(units));
+  const energyWithSolar = roundDownTo10(energy(remaining));
+  const fixedNow = billedLoadKw ? roundDownTo10(fixedCharge(units, billedLoadKw)) : 0;
+  const fixedWithSolar = billedLoadKw ? roundDownTo10(fixedCharge(remaining, billedLoadKw)) : 0;
+  const saving = Math.max(0, energyNow + fixedNow - energyWithSolar - fixedWithSolar);
+  return { energyNow, energyWithSolar, fixedNow, fixedWithSolar, saving };
+}
+
 // Plan 11.4: money is shown rounded down to the nearest ₹10. The epsilon stops
 // float noise such as 1789.9999999 from dropping a whole ten.
 export function roundDownTo10(amount: number): number {
