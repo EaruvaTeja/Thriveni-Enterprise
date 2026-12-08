@@ -686,6 +686,7 @@ Teja's decisions after F8 was merged (`85b49ef`). F9 is paused and starts in the
 - F8.6: "Billed load (kW)" box (approved deviation 13) and a separate fixed-charge line: ₹10 per kW a month up to 800 units, ₹50 above (TGERC FY 2026-27, Appendix A, page 289). Saving includes the fixed-charge difference. Mutations caught: solar kW used as billed load; band edge at 800; fixed charge left out of the saving.
 - Prices and GST: unchanged ("Quote after a call").
 - Limitation kept: "Bill in ₹" converts a bill to units with the energy charges only.
+- Found in the full browser run: the footer ring at 1440 px changed one frame after F8.6 (deterministic, not timing). Cause: the billed-load box had fractional line heights, which moved the footer by part of a pixel. Fixed by whole-pixel line heights in `components/v4/te4.css` (`.te4 .bl label` 24 px, hint and fixed-charge line 20 px). No test was loosened. Full `tests/e2e`: 278 passed.
 
 ## Part log: F8 (pricing, 8 December 2026)
 

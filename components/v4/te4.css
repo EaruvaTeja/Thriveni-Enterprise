@@ -532,7 +532,7 @@
 
 /* F8.6: billed load box (approved deviation 13, Docs/CHECKS.md 8c). Not in the design. */
 .te4 .bl{display:grid;gap:4px;justify-items:start;margin:14px 0 0}
-.te4 .bl label{color:var(--soft);font-weight:500;font-size:.92rem}
+.te4 .bl label{color:var(--soft);font-weight:500;font-size:.92rem;line-height:24px}
 .te4 .bl input{width:100%;max-width:180px;height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--w);color:var(--ink);font:600 1rem/1 var(--m);font-variant-numeric:tabular-nums}
 .te4 .bl input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.te4 .bl-hint,.te4 .fx{margin:0;font-size:.88rem;color:var(--soft)}
+.te4 .bl-hint,.te4 .fx{margin:0;font-size:.88rem;line-height:20px;color:var(--soft)}
