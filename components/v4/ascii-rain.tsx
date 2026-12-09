@@ -54,7 +54,7 @@ export function AsciiRain() {
       draw()
     }
     const frame = (t: number) => {
-      const dt = Math.min(0.05, (t - last) / 1000 || 0)
+      const dt = Math.min(0.05, Math.max(0, (t - last) / 1000 || 0))
       last = t
       tick++
       cols.forEach((d) => {
@@ -67,7 +67,10 @@ export function AsciiRain() {
       draw()
       raf = requestAnimationFrame(frame)
     }
-    const watcher = new IntersectionObserver(([e]) => {
+    const watcher = new IntersectionObserver((entries) => {
+      // act on the newest notice (the last entry), not the first one that came in
+      const e = entries[entries.length - 1]
+      if (!e) return
       if (e.isIntersecting && !reduced) {
         if (!raf) {
           last = performance.now()
