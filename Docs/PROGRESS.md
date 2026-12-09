@@ -25,7 +25,7 @@
 | F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
 | F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
 | F8 | Pricing | merged | yes, in F8 (pull request open) | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
-| F9 | About | built | no | | | Placeholder pictures. Pictures needed from Teja |
+| F9 | About | done, pending merge | yes, PR 58 (combines PR 56 and PR 57) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
 | F10 | Work | built, hidden | no | #24 | 1 Dec 2026 | Hidden until content |
 | F11 | Reviews | built, hidden | no | #24 | 1 Dec 2026 | Hidden until permission |
 | F12 | FAQ | built, hidden | no | #24 | 1 Dec 2026 | Hidden until four confirmed answers |
@@ -986,4 +986,24 @@ Branch `task/F6-services`, from `e010685` (F5 merged as PR #48; that merge is th
 **Freeze decision:** frozen. Every F6 item is fixed, or owned by F20 as above. The freeze takes effect when the pull request is merged.
 
 **Manual for Teja:** look at the services on a real phone (the list, the open service, Pairs well with).
+
+## Part log: F9 About (9 December 2026, branch task/F9-about)
+
+- **Picture test (done).** `tests/unit/final-content.test.ts` no longer requires `.svg`. It requires an allowed picture type under `/images` and that the file exists in `public/`. The svg placeholders pass it today.
+- **Rain (done, defensive).** `components/v4/ascii-rain.tsx` acts on the newest observer entry (the last one), not the first, and never takes a negative time step. Teja's audit saw the rain stop on 3 of 40 page loads; 30 fresh loads of the new test (`tests/e2e/about-rain.spec.ts`) all show movement, before and after the change, so the stop could not be reproduced here. The test stays as a regression check.
+- **Design match (done).** `tests/visual/about.spec.ts` compares the design's About page (its header to the closing band) with the built `#about` at 1440, 1024, 390 and 320 px: 0.05 to 0.10% different, limit 0.3%. Pictures and the rain are hidden on both pages for this compare only (the design has no pictures and an animated rain). Added to the CI check.
+- **Pictures (done, PR 57).** The four JPG pictures are in. `content/about.ts` points at them.
+- **Hero without card (done, Teja).** The hero picture has no frame, radius, shadow or background; it sits on the page. Plan cards keep their card (`cardx`).
+- **Pictures cannot be dragged (done).** Every About picture has `draggable=false`, `user-select:none`, and shows the not-allowed cursor on drag.
+
+**Photo files (were needed; now in via PR 57):**
+
+| File | Where it shows | Alt text | Suggested size |
+|---|---|---|---|
+| `about-hero.jpg` | Intro picture, 560 × 440 px | A Hyderabad home with solar panels on its roof | 1,120 px wide or more |
+| `about-plans.jpg` | "01 / Plan" card, 400 × 300 px | Architectural floor plans on a drawing sheet | 800 px wide or more |
+| `about-build.jpg` | "02 / Build" card | A house under construction, floor by floor | 800 px wide or more |
+| `about-accounts.jpg` | "03 / Books" card | An accounts ledger and laptop on a desk | 800 px wide or more |
+
+Place them in `public/images/`, then in `content/about.ts` point the four `src` values at the new files (the test checks each file exists).
 

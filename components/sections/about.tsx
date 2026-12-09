@@ -53,7 +53,7 @@ export const AboutSection: React.FC = () => {
           </div>
           <figure className="photo hero-art">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/about-hero.svg" alt={P.heroAlt} width={560} height={440} fetchPriority="high" decoding="async" />
+            <img src="/images/about-hero.jpg" alt={P.heroAlt} width={1152} height={864} fetchPriority="high" decoding="async" draggable={false} />
           </figure>
         </div>
       </section>
@@ -94,7 +94,7 @@ export const AboutSection: React.FC = () => {
             <figure className="cardx" key={c.kick}>
               <div className="photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.src} alt={c.alt} width={400} height={300} loading="lazy" decoding="async" />
+                <img src={c.src} alt={c.alt} width={1152} height={864} loading="lazy" decoding="async" draggable={false} />
               </div>
               <figcaption>
                 <small className="kick">{c.kick}</small>

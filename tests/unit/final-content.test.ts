@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { SERVICES, SERVICE_ITEM_NOTES, SERVICE_FIT, START_LINES, SERVICES_COPY } from '../../content/services'
 import { PRICE_COPY } from '../../content/pricing'
 import { ABOUT_PAGE } from '../../content/about'
@@ -53,10 +55,11 @@ describe('prices and about wording', () => {
     expect(JSON.stringify(plain)).not.toMatch(/₹|\d/)
   })
 
-  it('points every about picture at a file under /images with a description', () => {
-    // Drawings now; Teja's real photos may replace them (decision D13), so any image type is allowed.
+  it('points every about picture at a picture file that exists under public/images, with a description', () => {
+    // Drawings now; Teja's real photos may replace them (decision D13), so any picture type is allowed.
     for (const p of ABOUT_PAGE.plan) {
-      expect(p.src).toMatch(/^\/images\/about-[a-z]+\.(svg|jpe?g|png|webp)$/)
+      expect(p.src).toMatch(/^\/images\/about-[a-z]+\.(jpe?g|png|webp|svg)$/)
+      expect(existsSync(join(process.cwd(), 'public', p.src)), `${p.src} is missing`).toBe(true)
       expect(p.alt.length).toBeGreaterThan(10)
     }
   })

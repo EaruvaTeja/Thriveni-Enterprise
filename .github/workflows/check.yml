@@ -22,6 +22,7 @@ jobs:
       - run: npx playwright test tests/visual/hero.spec.ts
       - run: npx playwright test tests/visual/services.spec.ts
       - run: npx playwright test tests/visual/footer.spec.ts
+      - run: npx playwright test tests/visual/about.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
