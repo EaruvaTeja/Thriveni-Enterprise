@@ -4,6 +4,7 @@ import { Sections } from '@/components/sections/sections'
 import { SiteFooter } from '@/components/footer/site-footer'
 import { FloatingButtons } from '@/components/floating/floating-buttons'
 import { QuoteListener } from '@/components/effects/quote-listener'
+import { FooterSnap } from '@/components/effects/footer-snap'
 
 export default function Page() {
   return (
@@ -15,6 +16,7 @@ export default function Page() {
         <Hero />
         <Sections />
       </main>
+      <FooterSnap />
       <SiteFooter />
       <FloatingButtons />
       <QuoteListener />

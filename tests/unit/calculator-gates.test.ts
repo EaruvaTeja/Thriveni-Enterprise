@@ -62,7 +62,7 @@ describe('the shipped page (the real settings, nothing mocked)', () => {
     const html = render2(createElement(CalculatorSection))
     expect(html).toContain('Energy charges now')
     expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
-    expect(html).toContain('Bill in ₹')
+    expect(html).toContain('Charges (₹)')
     expect(html).toContain('Government support')
   })
 })
@@ -84,9 +84,9 @@ describe('the subsidy stops after its expiry date (F7)', () => {
   })
 
   it('shows the savings and the bill input only inside the tariff year (1 April 2026 to 31 March 2027)', async () => {
-    // The opening tag of the "Bill in ₹" button: it is disabled outside the tariff year and enabled inside it.
+    // The opening tag of the "Charges (₹)" button: it is disabled outside the tariff year and enabled inside it.
     const billTag = (html: string) => {
-      const at = html.indexOf('Bill in ₹')
+      const at = html.indexOf('Charges (₹)')
       return html.slice(html.lastIndexOf('<button', at), at)
     }
 
@@ -111,7 +111,7 @@ describe('calculator with the tariff and the subsidy unverified (what the page s
     expect(html).toContain('sq ft of roof')
     expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
     // The switch is shown as in the design, and a home can enter its bill (no money figure is shown while unverified).
-    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Bill in ₹<\/button>/)
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Charges \(₹\)<\/button>/)
     expect(html).toContain('>Units<')
     expect(html).not.toContain('id="gvh"')
     expect(html).not.toContain('Government support')
@@ -122,7 +122,7 @@ describe('calculator with the tariff and the subsidy unverified (what the page s
 describe('calculator with both confirmed (made by mocking the content module)', () => {
   it("shows the savings sentence, the bill toggle and the government panel, with the design's wording", async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).toContain('Bill in ₹')
+    expect(html).toContain('Charges (₹)')
     expect(html).toContain('Energy charges now')
     expect(html).toMatch(/That saves about ₹[\d,]+ a month, or ₹[\d,]+ a year\./)
     expect(html).toContain('id="gvh"')
@@ -189,18 +189,52 @@ describe('the checked-date note (F8.5, Teja decision 8 December 2026)', () => {
   })
 })
 
-// F8.6: the billed load box is part of the savings panel. It shows for a home when the savings show (shipped state),
-// and not in Business mode or while the tariff is unconfirmed. It is empty at first, so no fixed-charge line shows.
-describe('billed load box (F8.6)', () => {
-  it('shows for a home in the shipped state, empty, with no fixed-charge line', async () => {
+// F8.7 (Teja's corrections, 8 December 2026): the connection load is an optional input, empty at first, and only for a
+// home when the savings show. It is a separate section ("Fixed monthly charge"), not part of the solar sizing.
+describe('connection load section (F8.7)', () => {
+  it('shows for a home in the shipped state, with an empty input and no invented amount', async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).toContain('data-deviation="billed-load"')
-    expect(html).toContain('Billed load (kW)')
+    expect(html).toContain('data-deviation="fixed-charge"')
+    expect(html).toContain('Fixed monthly charge')
+    expect(html).toContain('Connection load (kW)')
+    expect(html).toContain('placeholder="e.g. 2.0"')
+    expect(html).toMatch(/<input[^>]*id="load-input"[^>]*value=""/)
+    expect(html).toContain('Enter your connection load to estimate the fixed charge')
+    expect(html).not.toContain('Fixed charge before solar')
+    expect(html).not.toContain('Fixed charge with solar')
+    expect(html).not.toContain('Billed load')
     expect(html).not.toContain('Fixed charge for')
   })
 
-  it('is not shown while the tariff is unconfirmed', async () => {
-    const html = await render({ tariffVerified: false, subsidyVerified: false })
-    expect(html).not.toContain('data-deviation="billed-load"')
+  it('states that the load is contracted load from the bill and not the solar size', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('connected/contracted load shown on your electricity bill')
+    expect(html).toContain('This is different from your monthly electricity units and solar system size.')
+    expect(html).toContain('Contracted load')
+  })
+
+  it('states the official Rs 10 and Rs 50 rates for LT-I domestic', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('₹10 per kW a month up to 800 units')
+    expect(html).toContain('₹50 per kW a month')
+  })
+
+  it('does not reuse the class of the floating quick-links bar (the section must not be fixed to the screen)', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).not.toMatch(/class="fc"/)
+    expect(html).not.toMatch(/class="[^"]*\bfc\b[^"]*"/)
+  })
+
+  it('is not shown in Business mode, and not while the tariff is unconfirmed', async () => {
+    const unconfirmed = await render({ tariffVerified: false, subsidyVerified: false })
+    expect(unconfirmed).not.toContain('data-deviation="fixed-charge"')
+    expect(unconfirmed).not.toContain('Connection load (kW)')
+  })
+
+  it('labels the bill mode as energy charges, not a full bill', async () => {
+    const html = await render({ tariffVerified: true, subsidyVerified: true })
+    expect(html).toContain('Charges (₹)')
+    expect(html).not.toContain('Bill in ₹')
+    expect(html).toContain('Monthly electricity used')
   })
 })

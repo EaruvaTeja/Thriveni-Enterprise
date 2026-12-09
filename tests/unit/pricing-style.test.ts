@@ -47,7 +47,16 @@ function collect(css: string): Rules {
 
 // Rules the page takes from somewhere else on purpose: the site's own base styles and colour tokens (app/globals.css).
 const SHARED_BASE = new Set([' | :root', ' | html', ' | body', '@media (prefers-reduced-motion:reduce) | html', ' | *', ' | *::before', ' | *::after'])
-const INTENDED: Record<string, string> = {}
+// F8.8, approved deviation 15 (CHECKS 8c): from 561 to 1260 px "For" and "Enter by" stay in one row, and the buttons
+// use 12 px side padding (not 18) so "Charges (₹)" fits. Phones keep the design's stacked layout (PR 53).
+const SWITCH_ROW = 'F8.8 deviation 15: For and Enter by share one row from 561 px, with smaller side padding there'
+// F8.9, approved deviation 16 (CHECKS): the government card keeps its own height. The design stretches it to the height of
+// the column, which left empty space inside the card once the key-line blocks were added; the card now ends with its content.
+const GOV_CARD = 'F8.9 deviation 16: the government card keeps its own height (no stretch, so no empty space inside it)'
+const INTENDED: Record<string, string> = {
+  ' | .row2|flex-wrap': SWITCH_ROW,
+  ' | .lc .gv|flex': GOV_CARD,
+}
 const globals = readFileSync('app/globals.css', 'utf8')
 
 describe('Pricing styles (calculator and Prices) against design/pricing.html', () => {

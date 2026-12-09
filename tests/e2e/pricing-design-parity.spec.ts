@@ -5,7 +5,7 @@ import { expectSameLook, openBoth } from '../visual/compare'
 //
 // The design page is opened exactly as it is on disk. Nothing from the built page is copied into it and no style is
 // added to it. On the built page only [data-added], [data-sticky], .fc (parts that later tasks add on purpose) and the
-// approved-deviation parts [data-deviation="checked-date"] (CHECKS 8c, row 12) and [data-deviation="billed-load"] (row 13) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
+// approved-deviation parts [data-deviation="checked-date"] (CHECKS 8c, row 12) and [data-deviation="fixed-charge"] (rows 13 and 14) and [data-deviation="gov-pdfs"] (row 16) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
 // (the same trick as tests/visual/compare.ts). Limit 0.3% for every picture.
 //
 // Pixel-compared: only the regions that are the same on both pages. Everything else is compared by its words, numbers
@@ -38,7 +38,7 @@ async function pair(context: BrowserContext, width: number) {
   const built = await context.newPage()
   await openBoth(design, built, 'design/pricing.html', width)
   await built.addStyleTag({
-    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"],[data-deviation="billed-load"]{display:none!important}',
+    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"],[data-deviation="fixed-charge"],[data-deviation="gov-pdfs"]{display:none!important}',
   })
   return { design, built }
 }
@@ -308,9 +308,10 @@ const calcFacts = (page: Page) =>
     const box = section.querySelector<HTMLInputElement>('.big input')!
     const quote = section.querySelector<HTMLAnchorElement>('a[data-quote]')!
     return {
+      // Approved deviation 14 (CHECKS 8c): "Bill in ₹" is now "Charges (₹)". Compared here under the design's name.
       who: [...section.querySelectorAll('.row2 .seg')]
         .slice(0, 1)
-        .map((seg) => [...seg.querySelectorAll('button')].map((b) => [text(b), b.getAttribute('aria-pressed')])),
+        .map((seg) => [...seg.querySelectorAll('button')].map((b) => [text(b).replace('Charges (₹)', 'Bill in ₹'), b.getAttribute('aria-pressed')])),
       label: text(section.querySelector('.in label.lbl')),
       unit: text(section.querySelector('.big span')),
       typed: box.value,
@@ -427,7 +428,22 @@ for (const width of WIDTHS) {
       ['how', '.how-sz'],
       ['quote-button', '#cq, a[data-quote][data-source="calculator"]'],
     ]
+    // Approved deviation 14: the built page's switch label is longer. Its picture is taken with the design's words on the
+    // built page only, so the layout of the switch is still compared. The new words are checked by the browser tests.
+    const swapModeWords = (from: string, to: string) =>
+      built.evaluate(([a, b]) => {
+        for (const btn of document.querySelectorAll('#calculator .row2 .seg button')) {
+          const node = btn.firstChild
+          if (node && node.nodeType === Node.TEXT_NODE && node.nodeValue === a) node.nodeValue = b
+        }
+      }, [from, to] as const)
     for (const [name, selector] of parts) {
+      // Approved deviation 15 (CHECKS 8c): from 561 to 1260 px the built page keeps "For" and "Enter by" side by side, with
+      // less button padding so "Charges (₹)" fits (the design's padding is 18 px). The words, numbers and pressed states of
+      // the switch are still compared (the "who" part of the facts), and tests/e2e/calculator-connection-load.spec.ts checks
+      // the layout at every width.
+      if (name === 'for-and-enter-as' && width >= 561 && width <= 1260) continue
+      if (name === 'for-and-enter-as') await swapModeWords('Charges (₹)', 'Bill in ₹')
       await r.same(
         design,
         built,
@@ -435,6 +451,7 @@ for (const width of WIDTHS) {
         built.locator('#calculator').locator(selector).first(),
         `calculator-${name}-${width}`,
       )
+      if (name === 'for-and-enter-as') await swapModeWords('Bill in ₹', 'Charges (₹)')
     }
     // the slider track and thumb, from the input itself
     await r.same(

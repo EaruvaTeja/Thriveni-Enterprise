@@ -126,6 +126,10 @@ for (const width of [1440, 390]) {
       }
       // the prefill lands a moment after the click on both pages
       for (const page of [design, built]) await expect(field(page, 'message')).toHaveValue('Pricing: Drawings, Test plan')
+      // the service pill is set a moment after the message on the built page, so wait for it too
+      for (const page of [design, built]) {
+        await expect(page.locator('#contact .tl', { hasText: 'Drawings' }).locator('input')).toBeChecked()
+      }
       await same(design, built, 'after the quote link')
       await expect(field(built, 'message')).toHaveValue('Pricing: Drawings, Test plan')
       // a second press of the same link must not repeat the message

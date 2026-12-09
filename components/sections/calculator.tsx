@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef, useState, useSyncExternalStore } from 'react'
-import { suggestedKw, estimate, energy, unitsFromBill, subsidyStillShown, tariffStillValid, billEstimate, parseBilledLoad } from '@/lib/estimate'
+import { suggestedKw, estimate, energy, unitsFromBill, subsidyStillShown, tariffStillValid, billEstimate, parseConnectionLoad, fixedChargeRatePerKw } from '@/lib/estimate'
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
 // T11 (design/pricing.html, top half). The rules are the same as before: lib/estimate.ts does every sum.
@@ -42,7 +42,8 @@ export const CalculatorSection: React.FC = () => {
   const [units, setUnits] = useState(300)
   const [bill, setBill] = useState(1800)
   const [customKw, setCustomKw] = useState<number | null>(null)
-  // F8.6: the billed load the visitor types in (kW). Not the solar size. Empty means no fixed-charge line.
+  // F8.7: the connection (contracted) load the visitor types in, in kW. Independent of units, solar size and subsidy.
+  // Starts empty. Empty or invalid means no fixed-charge figure is shown.
   const [loadText, setLoadText] = useState('')
   // Typed text is a draft until the box is left or Enter is pressed (T6.1.2): "3" on the way to "300" is not clamped to 50.
   const [draft, setDraft] = useState<string | null>(null)
@@ -76,11 +77,12 @@ export const CalculatorSection: React.FC = () => {
   const kw = customKw ?? sKw
   const res = estimate(u, kw, who)
   const panels = Math.round(kw * 2)
-  const loadKw = parseBilledLoad(loadText)
+  const loadKw = parseConnectionLoad(loadText)
+  const loadInvalid = loadText.trim() !== '' && loadKw === null
   const be = billEstimate(u, kw, home ? loadKw : null)
   const before = be.energyNow
   const after = be.energyWithSolar
-  const month = be.saving
+  const month = be.totalSaving
 
   const r = RANGE[effectiveBy]
   const value = effectiveBy === 'units' ? units : bill
@@ -166,13 +168,13 @@ export const CalculatorSection: React.FC = () => {
                     disabled={!allowBillInput}
                     onClick={() => switchBy('bill')}
                   >
-                    Bill in ₹
+                    Charges (₹)
                   </button>
                 </div>
               </div>
             </div>
             <label className="lbl" htmlFor="units-input" id="ll">
-              {effectiveBy === 'units' ? 'Monthly electricity used' : 'Monthly electricity bill'}
+              {effectiveBy === 'units' ? 'Monthly electricity used' : 'Monthly energy charges'}
             </label>
             <div className="big">
               <input
@@ -198,7 +200,15 @@ export const CalculatorSection: React.FC = () => {
               />
               <span>{effectiveBy === 'units' ? 'units' : '₹ a month'}</span>
             </div>
-            {effectiveBy === 'bill' && <p className="ub">That is about {IN(u)} units a month.</p>}
+            {effectiveBy === 'bill' && (
+              <>
+                <p className="ub">That is about {IN(u)} units a month.</p>
+                <p className="ub">
+                  Enter the energy charges shown on your bill. Exclude fixed charges, customer charges, electricity duty,
+                  FSA/FCA and other additional charges.
+                </p>
+              </>
+            )}
             <input
               id="rg"
               type="range"
@@ -277,6 +287,22 @@ export const CalculatorSection: React.FC = () => {
                 </a>
                 .{solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''} {GOV.farmers}
               </p>
+              {/* F8.8: key lines from the two official PDFs, each with its own link (the labels are in content/solar.ts). Not in the design (approved deviation 16). */}
+              <div className="gvd" data-deviation="gov-pdfs">
+                {GOV.documents.map((doc) => (
+                  <div key={doc.file} className="gvd-doc">
+                    <h4>{doc.heading}</h4>
+                    <ul>
+                      {doc.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <a href={`/documents/${doc.file}`} target="_blank" rel="noopener noreferrer">
+                      {doc.linkLabel}
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
           {showSubsidy && !home && (
@@ -305,23 +331,6 @@ export const CalculatorSection: React.FC = () => {
             ))}
           </div>
           {showSavings && home && (
-            <div className="bl" data-deviation="billed-load">
-              <label htmlFor="load-input">Billed load (kW)</label>
-              <input
-                id="load-input"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                placeholder="For example 2"
-                value={loadText}
-                onChange={(e) => setLoadText(e.target.value.replace(/[^\d.]/g, '').slice(0, 6))}
-              />
-              <span className="bl-hint">
-                {loadText && loadKw === null ? 'Enter a load from 0.1 to 100 kW.' : 'Read it from your bill. It is not your solar size.'}
-              </span>
-            </div>
-          )}
-          {showSavings && home && (
             <div className="df">
               <div className="m">
                 <span>Energy charges now</span>
@@ -333,10 +342,58 @@ export const CalculatorSection: React.FC = () => {
               </div>
             </div>
           )}
-          {showSavings && home && loadKw !== null && (
-            <p className="fx">
-              {`Fixed charge for ${loadKw} kW: about ₹${IN(be.fixedNow)} a month now and about ₹${IN(be.fixedWithSolar)} with solar. It is not part of the energy charges above.`}
-            </p>
+          {showSavings && home && (
+            <section className="fcharge" data-deviation="fixed-charge" aria-labelledby="fc-t">
+              <h4 id="fc-t">Fixed monthly charge</h4>
+              <label htmlFor="load-input">Connection load (kW)</label>
+              <div className="fcharge-in">
+                <input
+                  id="load-input"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  placeholder="e.g. 2.0"
+                  value={loadText}
+                  aria-describedby="load-help"
+                  aria-invalid={loadInvalid}
+                  onChange={(e) => setLoadText(e.target.value.slice(0, 12))}
+                />
+                <span>kW</span>
+              </div>
+              <p id="load-help" className={loadInvalid ? 'fcharge-help is-error' : 'fcharge-help'} aria-live="polite">
+                {loadInvalid
+                  ? 'Enter a load from 0.1 to 100 kW, with up to two decimals.'
+                  : 'Enter the connected/contracted load shown on your electricity bill or connection agreement. This is different from your monthly electricity units and solar system size.'}
+              </p>
+              <p className="fcharge-where">On your bill, look for “Contracted load” in kW.</p>
+              {loadKw === null ? (
+                <p className="fcharge-empty">
+                  Enter your connection load to estimate the fixed charge on your electricity bill. Until then, the saving
+                  below is for energy charges only.
+                </p>
+              ) : (
+                <>
+                  <dl className="fcharge-rows">
+                    <div>
+                      <dt>Fixed charge before solar</dt>
+                      <dd>about ₹{IN(be.fixedNow)}</dd>
+                    </div>
+                    <div>
+                      <dt>Fixed charge with solar</dt>
+                      <dd>about ₹{IN(be.fixedWithSolar)}</dd>
+                    </div>
+                    <div>
+                      <dt>Fixed-charge saving</dt>
+                      <dd>about ₹{IN(be.fixedSaving)}</dd>
+                    </div>
+                  </dl>
+                </>
+              )}
+              <p className="fcharge-rate">
+                The rate is ₹{fixedChargeRatePerKw(1)} per kW a month up to 800 units and ₹{fixedChargeRatePerKw(801)} per kW a month
+                above 800 units (LT-I domestic, FY 2026–27).
+              </p>
+            </section>
           )}
           {(showSavings || !home) && (
             <p className="sv">
@@ -384,7 +441,7 @@ export const CalculatorSection: React.FC = () => {
           >
             Get an exact quote
           </a>
-          <p className="fine">{showSavings ? NOTES.estimateOnly : NOTES.estimateOnlySize}</p>
+          <p className="fine">{showSavings ? (loadKw === null ? NOTES.estimateOnly : NOTES.estimateOnlyWithFixed) : NOTES.estimateOnlySize}</p>
           <p className="fine" data-deviation="checked-date">{NOTES.infoChecked}</p>
         </div>
       </div>

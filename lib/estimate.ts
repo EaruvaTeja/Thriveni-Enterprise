@@ -100,18 +100,27 @@ export function estimate(
   };
 }
 
-// F8.6 (Teja's decision, 8 December 2026): the fixed (demand) charge is a separate line, never part of the energy
-// charges. TGERC tariff order FY 2026-27, Appendix A (LT-I domestic), page 289: Rs 10 per kW per month up to 800
-// units, Rs 50 per kW per month above 800 units. The kW is the billed load the visitor types in, not the solar size.
-export function fixedCharge(units: number, billedLoadKw: number): number {
-  if (billedLoadKw <= 0) return 0;
-  return billedLoadKw * (units > 800 ? 50 : 10);
+// Fixed (demand) charge, LT-I domestic, Telangana FY 2026-27 (TGERC Retail Supply Tariff, Appendix A, Abstract of the
+// Tariff, LT-I Domestic, "Fixed/Demand Charge" column): Rs 10 per kW per month for each slab up to and including
+// 800 units a month; Rs 50 per kW per month above 800 units. It is charged on the contracted load (for an LT consumer
+// the connected load and the contracted load are the same, Regulation 1 of 2025, clause 2.1(h), Explanation A).
+// It is a separate charge from the energy charges. No minimum charge applies to LT-I domestic (Appendix A, "Minimum
+// Charges": "-"). Non-domestic categories have other rates and are not modelled here.
+export function fixedChargeRatePerKw(units: number): number {
+  return units > 800 ? 50 : 10;
 }
 
-// Accepts 0.1 to 100 kW with at most two decimals. Anything else (empty, zero, too large) is null, so no fixed line.
-export function parseBilledLoad(text: string): number | null {
+// Rs per month for a contracted load of `connectionLoadKw` kW at `units` monthly units. The solar size does not enter.
+export function fixedCharge(units: number, connectionLoadKw: number): number {
+  if (connectionLoadKw <= 0) return 0;
+  return connectionLoadKw * fixedChargeRatePerKw(units);
+}
+
+// Optional input. Accepts 0.1 to 100 kW, whole or decimal with at most two decimals ("2", "2.5", ".5", "2."). Empty,
+// zero, negative, non-numeric, too many decimals or too large is null: no fixed-charge figure is shown for it.
+export function parseConnectionLoad(text: string): number | null {
   const t = text.trim();
-  if (!/^\d{1,3}(\.\d{1,2})?$/.test(t)) return null;
+  if (!/^(\d{1,3}(\.\d{0,2})?|\.\d{1,2})$/.test(t)) return null;
   const n = Number(t);
   return n >= 0.1 && n <= 100 ? n : null;
 }
@@ -119,21 +128,39 @@ export function parseBilledLoad(text: string): number | null {
 export interface BillEstimate {
   energyNow: number;
   energyWithSolar: number;
+  energySaving: number;
   fixedNow: number;
   fixedWithSolar: number;
-  saving: number;
+  fixedSaving: number;
+  totalNow: number;
+  totalWithSolar: number;
+  totalSaving: number;
 }
 
-// Money in ₹10 steps. Saving = the energy saving plus the fixed-charge difference (the fixed charge moves when the
-// units cross 800). With no billed load the fixed charge is 0 and the saving is the energy saving only.
-export function billEstimate(units: number, kw: number, billedLoadKw: number | null): BillEstimate {
-  const remaining = Math.max(0, units - kw * 100);
+// Every money figure is rounded down to Rs 10 (plan 11.4) before it is added or subtracted, so the figures the visitor
+// sees add up exactly: totalNow = energyNow + fixedNow, totalSaving = energySaving + fixedSaving.
+// Scenario "now": gross monthly units. Scenario "with solar": units left after the solar energy of the suggested size
+// (net consumption, Regulation 1 of 2025 clause 8.1.3; export is not priced here). Each scenario picks its own band.
+// With no connection load, the fixed-charge figures are 0 and the total is the energy charges only.
+export function billEstimate(units: number, solarKw: number, connectionLoadKw: number | null): BillEstimate {
+  const remaining = Math.max(0, units - solarKw * 100);
   const energyNow = roundDownTo10(energy(units));
   const energyWithSolar = roundDownTo10(energy(remaining));
-  const fixedNow = billedLoadKw ? roundDownTo10(fixedCharge(units, billedLoadKw)) : 0;
-  const fixedWithSolar = billedLoadKw ? roundDownTo10(fixedCharge(remaining, billedLoadKw)) : 0;
-  const saving = Math.max(0, energyNow + fixedNow - energyWithSolar - fixedWithSolar);
-  return { energyNow, energyWithSolar, fixedNow, fixedWithSolar, saving };
+  const fixedNow = connectionLoadKw ? roundDownTo10(fixedCharge(units, connectionLoadKw)) : 0;
+  const fixedWithSolar = connectionLoadKw ? roundDownTo10(fixedCharge(remaining, connectionLoadKw)) : 0;
+  const totalNow = energyNow + fixedNow;
+  const totalWithSolar = energyWithSolar + fixedWithSolar;
+  return {
+    energyNow,
+    energyWithSolar,
+    energySaving: energyNow - energyWithSolar,
+    fixedNow,
+    fixedWithSolar,
+    fixedSaving: fixedNow - fixedWithSolar,
+    totalNow,
+    totalWithSolar,
+    totalSaving: totalNow - totalWithSolar,
+  };
 }
 
 // Plan 11.4: money is shown rounded down to the nearest ₹10. The epsilon stops
