@@ -40,9 +40,13 @@ export const FaqList: React.FC<{ items: FaqItem[] }> = ({ items }) => {
   )
 }
 
-export const FaqSection: React.FC = () => {
-  const subsidyOk = subsidyShown(new Date())
-  if (!faqVisible(FAQ_ITEMS, subsidyOk)) return null
+// The answers come from content/faq.ts and the subsidy state from the solar config and today's date. The props let a
+// test render both states; the page uses the defaults.
+export const FaqSection: React.FC<{ items?: FaqItem[]; subsidyOk?: boolean }> = ({
+  items = FAQ_ITEMS,
+  subsidyOk = subsidyShown(new Date()),
+}) => {
+  if (!faqVisible(items, subsidyOk)) return null
 
   return (
     <>
@@ -53,7 +57,7 @@ export const FaqSection: React.FC = () => {
             <h2>Common questions</h2>
             <p className="lead">Short answers. For anything else, call or WhatsApp us.</p>
           </div>
-          <FaqList items={shownFaq(FAQ_ITEMS, subsidyOk)} />
+          <FaqList items={shownFaq(items, subsidyOk)} />
         </div>
       </section>
     </>
