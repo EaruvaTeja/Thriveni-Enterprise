@@ -25,8 +25,8 @@
 | F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
 | F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
 | F8 | Pricing | merged | yes, in F8 (pull request open) | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
-| F9 | About | done, pending merge | yes, PR 58 (combines PR 56 and PR 57) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
-| F10 | Work | built, hidden | no | #24 | 1 Dec 2026 | Hidden until content |
+| F9 | About | done, merged | yes (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
+| F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
 | F11 | Reviews | built, hidden | no | #24 | 1 Dec 2026 | Hidden until permission |
 | F12 | FAQ | built, hidden | no | #24 | 1 Dec 2026 | Hidden until four confirmed answers |
 | F13 | Apps Script | partly done | no | #25, #27 | 1 Dec 2026 | On the test copy. Not tested by an automatic check |
@@ -1006,4 +1006,12 @@ Branch `task/F6-services`, from `e010685` (F5 merged as PR #48; that merge is th
 | `about-accounts.jpg` | "03 / Books" card | An accounts ledger and laptop on a desk | 800 px wide or more |
 
 Place them in `public/images/`, then in `content/about.ts` point the four `src` values at the new files (the test checks each file exists).
+
+## Part log: F10 Work (10 December 2026, branch task/F10-work)
+
+- **Rule.** The section shows only when three confirmed photos with a file exist (`lib/work.ts`, `WORK_MIN_PHOTOS = 3`). The plan's F10 line said "at least one project"; section 13.1 and T8.1.1 say three, and the code, unit tests and styleguide already use three. The F10 line in `Docs/PLAN.md` now says three to match.
+- **Shown state tested.** `tests/unit/work-section.test.ts` renders the section with made-up test records: hidden with none, two, an unconfirmed photo or a missing file; shown with three (heading, the first photo large on desktop, captions, unconfirmed photos never rendered); filter pills only with two services.
+- **Each test proven.** The threshold was set to 2: two hidden-state tests failed. The filter pills were set to show with one service: one test failed. Both restored.
+- **Live site.** Still hidden: no `#work`, no heading, no nav link (`tests/e2e/work.spec.ts`).
+- **Freeze.** Frozen in the hidden state, as the plan says. Real project photos and written permission are needed from Teja before the section can show; nothing unconfirmed is published.
 
