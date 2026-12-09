@@ -438,10 +438,11 @@ for (const width of WIDTHS) {
         }
       }, [from, to] as const)
     for (const [name, selector] of parts) {
-      // Approved deviation 15 (CHECKS 8c): up to 1260 px the built page keeps "For" and "Enter by" side by side (on phones
-      // the design stacks them), with less button padding so "Charges (₹)" fits; the design uses "Bill in ₹". The words, numbers and pressed states of the switch are still compared (the
-      // "who" part of the facts), and tests/e2e/calculator-connection-load.spec.ts checks the layout at every width.
-      if (name === 'for-and-enter-as' && width <= 1260) continue
+      // Approved deviation 15 (CHECKS 8c): from 561 to 1260 px the built page keeps "For" and "Enter by" side by side, with
+      // less button padding so "Charges (₹)" fits (the design's padding is 18 px). The words, numbers and pressed states of
+      // the switch are still compared (the "who" part of the facts), and tests/e2e/calculator-connection-load.spec.ts checks
+      // the layout at every width.
+      if (name === 'for-and-enter-as' && width >= 561 && width <= 1260) continue
       if (name === 'for-and-enter-as') await swapModeWords('Charges (₹)', 'Bill in ₹')
       await r.same(
         design,

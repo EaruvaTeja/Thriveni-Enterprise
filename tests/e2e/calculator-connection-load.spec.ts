@@ -180,10 +180,11 @@ for (const width of WIDTHS) {
   })
 }
 
-// F8.8: "For" (Home / Business) and "Enter by" (Units / Charges (₹)) sit side by side at every width, including the
-// phone widths where the design stacks them. Each group keeps its text on one line and its buttons are 44 px tall.
-for (const width of [320, 375, 768, 1024, 1280, 1440]) {
-  test(`at ${width}px the For and Enter by groups sit side by side, with text on one line`, async ({ page }) => {
+// "For" (Home / Business) and "Enter by" (Units / Charges (₹)). Phones (560 px and below): stacked with captions, as
+// the design and PR 53. Wider screens: side by side in one row. Every button fits its text on one line and is a
+// touch target of at least 44 px.
+for (const width of [320, 375, 390, 560, 561, 768, 1024, 1280, 1440]) {
+  test(`at ${width}px the For and Enter by groups are ${width <= 560 ? 'stacked' : 'side by side'}, with text on one line`, async ({ page }) => {
     await open(page, width)
     const groups = await page.evaluate(() => {
       const segs = [...document.querySelectorAll<HTMLElement>('#calculator .row2 .seg')]
@@ -192,6 +193,7 @@ for (const width of [320, 375, 768, 1024, 1280, 1440]) {
         return {
           label: seg.getAttribute('aria-label'),
           t: r.top,
+          b: r.bottom,
           l: r.left,
           r: r.right,
           inside: r.left >= 0 && r.right <= window.innerWidth,
@@ -212,14 +214,20 @@ for (const width of [320, 375, 768, 1024, 1280, 1440]) {
     })
     expect(groups.map((g) => g.label)).toEqual(['For', 'Enter by'])
     const [forGroup, enterBy] = groups
-    expect(Math.abs(forGroup.t - enterBy.t), 'the two groups share one row').toBeLessThanOrEqual(1)
-    expect(forGroup.r <= enterBy.l, 'the For group ends before the Enter by group starts').toBe(true)
+    if (width <= 560) {
+      expect(forGroup.b <= enterBy.t + 1, 'the For group is above the Enter by group').toBe(true)
+      expect(Math.abs(forGroup.l - enterBy.l), 'both groups start at the same left edge').toBeLessThanOrEqual(1)
+      await expect(page.locator('#calculator .row2 .sgc').first()).toBeVisible()
+    } else {
+      expect(Math.abs(forGroup.t - enterBy.t), 'the two groups share one row').toBeLessThanOrEqual(1)
+      expect(forGroup.r <= enterBy.l, 'the For group ends before the Enter by group starts').toBe(true)
+    }
     for (const g of groups) {
       expect(g.inside, `${g.label} is inside the screen`).toBe(true)
       for (const b of g.buttons) {
         expect(b.overflow, `${g.label}: "${b.text}" fits`).toBeLessThanOrEqual(0)
         expect(b.lines, `${g.label}: "${b.text}" is on one line`).toBe(1)
-        expect(b.h, `${g.label}: "${b.text}" is a 44 px target`).toBeGreaterThanOrEqual(44)
+        expect(b.h, `${g.label}: "${b.text}" is a touch target`).toBeGreaterThanOrEqual(44)
       }
     }
     expect(enterBy.buttons.map((b) => b.text)).toEqual(['Units', 'Charges (₹)'])

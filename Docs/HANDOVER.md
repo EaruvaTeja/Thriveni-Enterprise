@@ -63,11 +63,17 @@ Full list: "Client inputs" in `PROGRESS.md`.
 
 ## Log
 
+### 9 December 2026: F8.9 (PR #55)
+
+- Calculations checked against the official TGERC table with an independent oracle (`tests/unit/tariff-oracle.test.ts`): the arithmetic matches. Freeze the arithmetic; decide the rule readings first (see PROGRESS, F8.9): slab by slab inside the group, the 10 kW cap, part-kW subsidy, the planning constants.
+- Phones back to the PR 53 stacked switch, label "Charges (₹)". Side by side from 561 px.
+- Government card: no empty space (the `section` padding and the stretch removed); link labels "Read the MNRE guideline (PDF)" and "Read the TGERC tariff (PDF)".
+
 ### 9 December 2026: F8.8 follow-ups (branch `task/F8-followups`, PR #54)
 
 - Footer click ring matches the design at 1024 px too (spacer `components/effects/footer-snap.tsx`; footer deviation 12). The ring tests pass at 1440, 1024, 390 and 320 px.
 - "For" and "Enter by" sit side by side at every width. "Energy Charges (₹)" renamed "Charges (₹)" (deviations 14 and 15).
-- Government card: key lines from the MNRE guideline and the TGERC schedule, each with a "Click me for pdf" link served by `app/documents/[file]/route.ts` (deviation 16).
+- Government card: key lines from the MNRE guideline and the TGERC schedule, each with a PDF link (renamed in F8.9) served by `app/documents/[file]/route.ts` (deviation 16).
 - Open for Teja: the fixed-charge saving drops to ₹0 above about 1800 units because the suggested solar size stops at 10 kW (see PROGRESS, F8.8). Decide whether to raise the cap or keep it with the "larger system" note.
 
 ### 8 December 2026: F8.7 connection load correction (branch `task/F8-followups`, PR #53 already merged)
