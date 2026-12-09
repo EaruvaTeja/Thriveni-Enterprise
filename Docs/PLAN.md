@@ -1198,8 +1198,8 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Frozen in F6 (7 December 2026, PR open); fixed waits and a real Tab test open in F20 |
 | F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Frozen in F7 (pull request open) |
 | F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Frozen in F8 (pull request open) |
-| F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with placeholder pictures. Not frozen |
-| F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden. Not frozen |
+| F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with real pictures (PR 58, merged). Frozen |
+| F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden. Not frozen |
 | F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Built, hidden. Not frozen |
 | F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-apps-script` | F12 | Built on the test copy. Not tested by any automatic check |
@@ -1252,7 +1252,7 @@ Every part also runs the full cycle in 24.0. The lines below say what is **added
 
 **F9 About.** (a) Replace the test in `tests/unit/final-content.test.ts` that requires `.svg` picture paths (CHECKS 11.4, weak point 4). The new test requires a picture file of an allowed type and a description. (b) Fix the rain animation: the visibility observer must act on the latest notice, not the first. The audit saw the rain stop for good in 3 of 40 page loads. (c) Match the About section to `design/about.html` at four widths. (d) Pictures: if the four photos are in `public/images/`, put them into `content/about.ts` and remove the SVG placeholders. If not, report the four files needed (name, size, place, alt text) and leave the placeholders showing. **Freeze only when the pictures are in.** Until then the part is "partly done". **Manual for Teja:** the four photos and their alt texts, and approval of the About wording.
 
-**F10 Work.** The Work section is built from the design's pattern with content in `content/work.ts`. It stays hidden until at least one project has a picture, a caption, and `confirmed: true`. Tests for the hidden state and the shown state. Freeze with the hidden state. **Manual for Teja:** project photos and written permission.
+**F10 Work.** The Work section is built from the design's pattern with content in `content/work.ts`. It stays hidden until three projects each have a picture, a caption, and `confirmed: true` (section 13.1 and T8.1.1; `WORK_MIN_PHOTOS` in `lib/work.ts`). Tests for the hidden state and the shown state. Freeze with the hidden state. **Manual for Teja:** project photos and written permission.
 
 **F11 Reviews.** The same pattern for reviews in `content/reviews.ts`. Hidden until a review has written permission. Never invent a review. Tests for hidden and shown. Freeze with the hidden state. **Manual for Teja:** reviews with permission.
 
