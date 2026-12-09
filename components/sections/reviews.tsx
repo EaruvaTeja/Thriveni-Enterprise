@@ -22,9 +22,10 @@ export const ReviewList: React.FC<{ reviews: Review[] }> = ({ reviews }) => (
   </ul>
 )
 
-export const ReviewsSection: React.FC = () => {
-  const reviews = publishedReviews(REVIEWS)
-  if (!reviewsVisible(REVIEWS)) return null
+// The reviews come from content/reviews.ts; the prop lets a test render the shown state.
+export const ReviewsSection: React.FC<{ reviews?: Review[] }> = ({ reviews: source = REVIEWS }) => {
+  if (!reviewsVisible(source)) return null
+  const reviews = publishedReviews(source)
 
   return (
     <section id="reviews" className="relative py-24 border-b border-[var(--line)] bg-[var(--paper)]">
