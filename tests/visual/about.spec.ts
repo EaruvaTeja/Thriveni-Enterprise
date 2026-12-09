@@ -1,10 +1,11 @@
 import { test } from '@playwright/test'
 import { WIDTHS, expectSameLook, openBoth, settle } from './compare'
 
-// F9 About: the built "About" section against design/about.html, at four widths. The four pictures are
-// not final (Teja's photos are not in yet, so the design has no pictures and the built page shows drawings)
-// and the closing band's rain is animated in both, so pictures and rain are hidden on both pages for this
-// compare only. Layout, words, spacing and colours are compared. Limit 0.3%, as for the other sections.
+// F9 About: the built "About" section against design/about.html, at four widths. The pictures differ (the
+// design has none, the built page shows the new illustrations), the hero is drawn as a card in the design but
+// sits on the page in the built site, and the closing band's rain is animated. So the pictures, the hero's
+// picture box and the rain are hidden on both pages for this compare only. Layout, words, spacing and colours
+// are compared. Limit 0.3%, as for the other sections.
 
 for (const width of WIDTHS) {
   test(`about matches the design at ${width}px`, async ({ context }, info) => {
@@ -13,8 +14,9 @@ for (const width of WIDTHS) {
     await openBoth(design, built, 'design/about.html', width)
     // hide what later tasks add on purpose: the sticky header and the floating pill
     await built.addStyleTag({ content: '[data-added],[data-sticky]{display:none!important}' })
-    // pictures and rain: hidden on both pages for this compare (see the note above)
-    const hideArt = '#about img,#about canvas{visibility:hidden!important}'
+    // pictures, the hero's picture box and rain: hidden on both pages for this compare (see the note above).
+    // The design draws the hero as a card; the built page shows it with no card (approved deviation 17).
+    const hideArt = '#about img,#about canvas,#about .hero-art{visibility:hidden!important}'
     await design.addStyleTag({ content: hideArt })
     await built.addStyleTag({ content: hideArt })
     await settle(design, built)

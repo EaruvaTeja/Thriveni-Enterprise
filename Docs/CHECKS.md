@@ -869,3 +869,10 @@ Strong parts, for balance: the design fingerprint guard, the style checks (each 
 ### 11.6 What "perfect" means here
 
 No test suite proves a website is perfect. These tests prove the rules the docs state, and they catch the breaks in 11.2. The trust level above is what you can rely on today. Before a launch, the items marked Low or None must be closed or accepted by Teja in writing.
+
+## Approved deviation 17 (F9 About hero)
+
+- The About hero picture (`.hero-art`) has no card look: no frame, radius, shadow or background. The design draws it as a card. Teja's decision, 9 December 2026. Covered by `tests/e2e/about-pictures.spec.ts`.
+- The About visual compare (`tests/visual/about.spec.ts`) hides the hero box on both pages, along with the pictures and the rain.
+- Every About picture is not draggable or selectable and shows the not-allowed cursor (Teja's request, 9 December 2026).
+
