@@ -126,7 +126,7 @@
 .te4 .lc{display:flex;flex-direction:column;gap:20px;min-width:0}
 .te4 .lc .gv{flex:1;margin:0}
 .te4 .in{padding:clamp(22px,3vw,34px)}
-.te4 .row2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.te4 .row2{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:10px;margin-bottom:28px}
 .te4 .lbl{display:block;margin-bottom:6px;color:var(--soft);font-size:.95rem}
 .te4 .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:6px;border-bottom:2px solid var(--ln);transition:border-color .2s}
 .te4 .big:focus-within{border-color:var(--g)}
@@ -232,7 +232,6 @@
 .te4 .in,.te4 .rs{padding:20px 18px}
 .te4 .row2{flex-wrap:nowrap;gap:8px;margin-bottom:20px}
 .te4 .row2 .seg{flex:1 1 0;min-width:0}
-.te4 .row2 .seg button{flex:1;padding:0 6px;font-size:.95rem}
 .te4 .big input{font-size:2.5rem}
 .te4 .big span{font-size:.9rem}
 .te4 .step{margin-top:20px;padding:10px 12px 10px 16px}
@@ -246,7 +245,6 @@
 .te4 .tk{font-size:.75rem}
 }
 @media (max-width:360px){
-.te4 .row2 .seg button{font-size:.85rem;padding:0 4px}
 .te4 .step{flex-wrap:wrap}
 .te4 .step>span{flex:1 1 100%}
 }
@@ -267,14 +265,25 @@
 @keyframes gvf{0%{box-shadow:0 0 0 5px rgba(98,206,143,.55)}100%{box-shadow:0 0 0 0 rgba(98,206,143,0)}}
 .te4 .px{display:none}
 @media (max-width:560px){
-.te4 .row2{flex-direction:column;flex-wrap:nowrap;gap:14px;margin-bottom:22px}
-.te4 .sgw{display:grid;gap:6px}
-.te4 .sgc{display:block;font:500 .78rem var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.te4 .row2 .seg{display:flex;width:100%;gap:0;padding:4px;border-radius:999px;background:var(--paper)}
-.te4 .row2 .seg button{position:relative;flex:1 1 0;min-width:0;height:46px;padding:0 8px;border-radius:999px;font-size:.97rem}
+/* F8.8, approved deviation 15: the two groups share one row. Phones: no captions (the groups keep their names for
+   screen readers), the groups take the width their text needs, and the buttons are smaller. */
+.te4 .row2{gap:8px;margin-bottom:22px}
+.te4 .sgw{display:block;flex:1 1 auto;min-width:0}
+.te4 .sgc{display:none}
+.te4 .row2 .seg{display:flex;flex:1 1 auto;width:auto;min-width:0;gap:0;padding:4px;border-radius:999px;background:var(--paper)}
+.te4 .row2 .seg button{position:relative;flex:0 0 auto;min-width:0;height:46px;padding:0 6px;border-radius:999px;font-size:.9rem;white-space:nowrap}
 .te4 .row2 .seg button+button::before{content:"";position:absolute;left:0;top:25%;bottom:25%;border-left:1px dashed rgba(15,29,24,.38)}
 .te4 .row2 .seg button[aria-pressed=true]{box-shadow:0 1px 3px rgba(15,29,24,.2)}
 .te4 .row2 .seg button[aria-pressed=true]::before,.te4 .row2 .seg button[aria-pressed=true]+button::before{display:none}
+}
+@media (max-width:360px){
+.te4 .row2 .seg{padding:3px}
+.te4 .row2 .seg button{font-size:.8rem;padding:0 4px}
+}
+/* Narrow desktop and tablet: "Charges (₹)" is longer than the design's "Bill in ₹", so the buttons use less side padding
+   and both groups stay in one row. */
+@media (min-width:561px) and (max-width:1260px){
+.te4 .row2 .seg button{padding:0 12px}
 }
 .te4 .lf,.te4 .sf{font-style:normal}
 .te4 .sf{display:none}
@@ -548,3 +557,12 @@
 .te4 .fcharge-rows dt{color:var(--soft);min-width:0}
 .te4 .fcharge-rows dd{white-space:nowrap}
 .te4 .fcharge-rows dd{margin:0;text-align:right;font-family:var(--d);font-weight:700}
+
+/* F8.8: key lines from the two official PDFs, under the government card (approved deviation 16). */
+.te4 .gvd{display:grid;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--ln)}
+.te4 .gvd-doc{display:grid;gap:0;justify-items:start}
+.te4 .gvd-doc h4{margin:0;font:600 .98rem/1.3 var(--b);color:var(--ink)}
+.te4 .gvd-doc ul{margin:8px 0 2px}
+.te4 .gvd-doc li{font-size:.92rem;line-height:1.45}
+.te4 .gvd-doc a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--gd);font-weight:600;font-size:.94rem;text-underline-offset:3px}
+.te4 .gvd-doc a:focus-visible{outline:2px solid var(--gd);outline-offset:2px;border-radius:4px}

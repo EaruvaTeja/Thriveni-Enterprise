@@ -168,7 +168,7 @@ export const CalculatorSection: React.FC = () => {
                     disabled={!allowBillInput}
                     onClick={() => switchBy('bill')}
                   >
-                    Energy Charges (₹)
+                    Charges (₹)
                   </button>
                 </div>
               </div>
@@ -287,6 +287,22 @@ export const CalculatorSection: React.FC = () => {
                 </a>
                 .{solarConfig.subsidyCheckedOn ? ` Checked ${solarConfig.subsidyCheckedOn}.` : ''} {GOV.farmers}
               </p>
+              {/* F8.8: key lines from the two official PDFs, each with its own link. Not in the design (approved deviation 16). */}
+              <div className="gvd" data-deviation="gov-pdfs">
+                {GOV.documents.map((doc) => (
+                  <section key={doc.file} className="gvd-doc">
+                    <h4>{doc.heading}</h4>
+                    <ul>
+                      {doc.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <a href={`/documents/${doc.file}`} target="_blank" rel="noopener noreferrer">
+                      Click me for pdf
+                    </a>
+                  </section>
+                ))}
+              </div>
             </div>
           )}
           {showSubsidy && !home && (

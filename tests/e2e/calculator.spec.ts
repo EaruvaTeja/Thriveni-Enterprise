@@ -32,7 +32,7 @@ test('business: no savings and no home subsidy; the business panel shows; bill o
   await expect(section.getByText('Energy charges now')).toHaveCount(0)
   await expect(section.getByText('Business tariffs differ. We will work out your saving with you.')).toBeVisible()
   // the switch is shown as in the design; a business roof keeps the units option only (approved deviation 8)
-  await expect(section.getByRole('button', { name: 'Energy Charges (₹)' })).toBeDisabled()
+  await expect(section.getByRole('button', { name: 'Charges (₹)' })).toBeDisabled()
   await expect(section.getByText('Suggested system', { exact: true })).toBeVisible()
 })
 
@@ -136,10 +136,10 @@ test('the panel tiles show round(kW × 2) panels and follow the size', async ({ 
   await expect(page.locator('#calculator .pn.on')).toHaveCount(7)
 })
 
-test('a home can switch to Energy Charges (₹) and type the energy charges, as in the design', async ({ page }) => {
+test('a home can switch to Charges (₹) and type the energy charges, as in the design', async ({ page }) => {
   await page.goto('/')
   const section = page.locator('#calculator')
-  const bill = section.getByRole('button', { name: 'Energy Charges (₹)' })
+  const bill = section.getByRole('button', { name: 'Charges (₹)' })
   await expect(bill).toBeEnabled()
   await bill.click()
   await expect(bill).toHaveAttribute('aria-pressed', 'true')

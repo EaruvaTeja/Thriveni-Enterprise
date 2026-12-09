@@ -58,6 +58,28 @@ export const SOLAR_GOV = {
   sourceUrl: 'https://pmsuryaghar.gov.in',
   sourceLabel: 'pmsuryaghar.gov.in',
   farmers: 'Farmers can look at PM-KUSUM for solar pumps.',
+  // F8.8: key lines from the two official PDFs, each with a "Click me for pdf" link to the served copy
+  // (app/documents/[file]/route.ts). The lines are copied from the documents: the MNRE guideline, section 1(h), the
+  // general-category column (not the special category states); the TGERC FY 2026-27 schedule, LT-I domestic,
+  // Appendix A (its fixed/demand charge column). Checked 9 December 2026.
+  documents: [
+    {
+      file: 'pm-surya-ghar-guidelines.pdf',
+      heading: 'The subsidy, from the MNRE guidelines',
+      lines: [
+        '₹30,000 per kWp for the first 2 kWp, and ₹18,000 per kWp for each further kWp, up to 3 kWp.',
+        'No extra subsidy for solar capacity above 3 kWp.',
+      ],
+    },
+    {
+      file: 'tgerc-tariff-fy-2026-27.pdf',
+      heading: 'The fixed charge, from the TGERC tariff',
+      lines: [
+        'Homes (LT-I): ₹10 per kW a month up to 800 units, and ₹50 per kW a month above 800 units.',
+        'It is worked out on your connection load in kW. The energy charges are separate.',
+      ],
+    },
+  ],
   businessBadge: 'For businesses',
   businessTitle: 'The home subsidy does not cover business roofs',
   businessPoints: [

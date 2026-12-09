@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 // F8.7 (Teja's corrections, 8 December 2026). The connection (contracted) load is its own optional input. It starts
 // empty and is independent of the monthly units, the solar size and the subsidy. The fixed charge is Rs 10 per kW a
 // month up to 800 units and Rs 50 above, on the contracted load (TGERC FY 2026-27, Appendix A; Regulation 1 of 2025,
-// clause 2.1(h)). The "Energy Charges (₹)" mode takes the energy-charge component of the bill only.
+// clause 2.1(h)). The "Charges (₹)" mode takes the energy-charge component of the bill only.
 
 const WIDTHS = [320, 375, 768, 1024, 1280, 1440]
 const SHOTS = process.env.F87_SHOTS ?? '/tmp/claude-0/-home-claude/108596b7-b7a8-55e7-b152-6bf6b705eb7e/scratchpad/shots'
@@ -115,10 +115,10 @@ test('editing and clearing the value returns to the empty prompt', async ({ page
   await expect(section(page).getByText('Enter your connection load to estimate the fixed charge')).toBeVisible()
 })
 
-test('the Energy Charges (₹) mode explains what to enter and keeps the connection load', async ({ page }) => {
+test('the Charges (₹) mode explains what to enter and keeps the connection load', async ({ page }) => {
   await open(page)
   await load(page).fill('2')
-  const energy = section(page).getByRole('button', { name: 'Energy Charges (₹)' })
+  const energy = section(page).getByRole('button', { name: 'Charges (₹)' })
   await energy.click()
   await expect(energy).toHaveAttribute('aria-pressed', 'true')
   await expect(section(page).getByText('Monthly energy charges')).toBeVisible()
@@ -180,6 +180,54 @@ for (const width of WIDTHS) {
   })
 }
 
+// F8.8: "For" (Home / Business) and "Enter by" (Units / Charges (₹)) sit side by side at every width, including the
+// phone widths where the design stacks them. Each group keeps its text on one line and its buttons are 44 px tall.
+for (const width of [320, 375, 768, 1024, 1280, 1440]) {
+  test(`at ${width}px the For and Enter by groups sit side by side, with text on one line`, async ({ page }) => {
+    await open(page, width)
+    const groups = await page.evaluate(() => {
+      const segs = [...document.querySelectorAll<HTMLElement>('#calculator .row2 .seg')]
+      return segs.map((seg) => {
+        const r = seg.getBoundingClientRect()
+        return {
+          label: seg.getAttribute('aria-label'),
+          t: r.top,
+          l: r.left,
+          r: r.right,
+          inside: r.left >= 0 && r.right <= window.innerWidth,
+          buttons: [...seg.querySelectorAll<HTMLElement>('button')].map((b) => {
+            const box = b.getBoundingClientRect()
+            const range = document.createRange()
+            range.selectNodeContents(b)
+            const lineTops = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)))
+            return {
+              text: (b.textContent ?? '').trim(),
+              h: box.height,
+              lines: lineTops.size,
+              overflow: b.scrollWidth - b.clientWidth,
+            }
+          }),
+        }
+      })
+    })
+    expect(groups.map((g) => g.label)).toEqual(['For', 'Enter by'])
+    const [forGroup, enterBy] = groups
+    expect(Math.abs(forGroup.t - enterBy.t), 'the two groups share one row').toBeLessThanOrEqual(1)
+    expect(forGroup.r <= enterBy.l, 'the For group ends before the Enter by group starts').toBe(true)
+    for (const g of groups) {
+      expect(g.inside, `${g.label} is inside the screen`).toBe(true)
+      for (const b of g.buttons) {
+        expect(b.overflow, `${g.label}: "${b.text}" fits`).toBeLessThanOrEqual(0)
+        expect(b.lines, `${g.label}: "${b.text}" is on one line`).toBe(1)
+        expect(b.h, `${g.label}: "${b.text}" is a 44 px target`).toBeGreaterThanOrEqual(44)
+      }
+    }
+    expect(enterBy.buttons.map((b) => b.text)).toEqual(['Units', 'Charges (₹)'])
+    mkdirSync(SHOTS, { recursive: true })
+    await page.locator('#calculator .row2').screenshot({ path: `${SHOTS}/switches-${width}.png` })
+  })
+}
+
 test('the screenshot of the corrected calculator at desktop and phone widths', async ({ page }) => {
   for (const width of [1440, 390]) {
     await open(page, width)
@@ -187,5 +235,28 @@ test('the screenshot of the corrected calculator at desktop and phone widths', a
     await expect(fixedRows(page)).toBeVisible()
     mkdirSync(SHOTS, { recursive: true })
     await section(page).screenshot({ path: `${SHOTS}/calculator-${width}.png` })
+  }
+})
+
+// F8.8: Teja's question. With a 3 kW connection load the fixed-charge figures follow the monthly units (the rate band),
+// and with solar the band is set by the net units (the solar size is suggestedKw(units), capped at 10 kW). Checked on
+// the page: the rows shown for each units value, as the visitor reads them. Before solar, the rate is Rs 50 per kW
+// above 800 units; with solar, the net units decide it.
+test('the fixed-charge rows follow the monthly units for a 3 kW load, as the rate band says', async ({ page }) => {
+  await open(page, 1440)
+  await load(page).fill('3')
+  const expected: [string, string[]][] = [
+    ['800', ['₹30', '₹30', '₹0']],
+    ['810', ['₹150', '₹30', '₹120']],
+    ['1800', ['₹150', '₹30', '₹120']],
+    ['1810', ['₹150', '₹150', '₹0']],
+  ]
+  for (const [units, figures] of expected) {
+    await section(page).locator('#units-input').fill(units)
+    await expect(section(page).locator('#units-input')).toHaveValue(units)
+    const rows = await fixedRows(page).locator('div').allTextContents()
+    for (const figure of figures) {
+      expect(rows.join(' | '), `${units} units`).toContain(figure)
+    }
   }
 })

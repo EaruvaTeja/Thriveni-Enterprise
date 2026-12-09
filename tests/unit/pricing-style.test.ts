@@ -47,7 +47,29 @@ function collect(css: string): Rules {
 
 // Rules the page takes from somewhere else on purpose: the site's own base styles and colour tokens (app/globals.css).
 const SHARED_BASE = new Set([' | :root', ' | html', ' | body', '@media (prefers-reduced-motion:reduce) | html', ' | *', ' | *::before', ' | *::after'])
-const INTENDED: Record<string, string> = {}
+// F8.8, approved deviation 15 (CHECKS 8c): "For" and "Enter by" sit side by side at every width. On phones the design
+// stacks them; the built page keeps them in one row, with the captions above, smaller button text and no wrapping, so
+// "Charges (₹)" fits on one line. Checked by tests/e2e/calculator-connection-load.spec.ts at 320 to 1440 px.
+const SWITCH_ROW = 'F8.8 deviation 15: the For and Enter by groups stay side by side on phones too'
+const INTENDED: Record<string, string> = {
+  ' | .row2|flex-wrap': SWITCH_ROW,
+  '@media (max-width:560px) | .row2|flex-direction': SWITCH_ROW,
+  '@media (max-width:560px) | .row2|gap': SWITCH_ROW,
+  '@media (max-width:560px) | .row2 .seg button|padding': SWITCH_ROW,
+  '@media (max-width:560px) | .row2 .seg button|font-size': SWITCH_ROW,
+  '@media (max-width:360px) | .row2 .seg button|padding': SWITCH_ROW,
+  '@media (max-width:360px) | .row2 .seg button|font-size': SWITCH_ROW,
+  '@media (max-width:560px) | .row2 .seg|flex': SWITCH_ROW,
+  '@media (max-width:560px) | .row2 .seg|width': SWITCH_ROW,
+  '@media (max-width:560px) | .row2 .seg button|flex': SWITCH_ROW,
+  '@media (max-width:560px) | .sgw|display': SWITCH_ROW,
+  '@media (max-width:560px) | .sgw|gap': SWITCH_ROW,
+  '@media (max-width:560px) | .sgc|display': SWITCH_ROW,
+  '@media (max-width:560px) | .sgc|font': SWITCH_ROW,
+  '@media (max-width:560px) | .sgc|letter-spacing': SWITCH_ROW,
+  '@media (max-width:560px) | .sgc|text-transform': SWITCH_ROW,
+  '@media (max-width:560px) | .sgc|color': SWITCH_ROW,
+}
 const globals = readFileSync('app/globals.css', 'utf8')
 
 describe('Pricing styles (calculator and Prices) against design/pricing.html', () => {

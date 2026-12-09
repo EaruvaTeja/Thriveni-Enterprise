@@ -62,7 +62,7 @@ describe('the shipped page (the real settings, nothing mocked)', () => {
     const html = render2(createElement(CalculatorSection))
     expect(html).toContain('Energy charges now')
     expect(html).toContain('That saves about ₹1,790 a month, or ₹21,480 a year.')
-    expect(html).toContain('Energy Charges (₹)')
+    expect(html).toContain('Charges (₹)')
     expect(html).toContain('Government support')
   })
 })
@@ -84,9 +84,9 @@ describe('the subsidy stops after its expiry date (F7)', () => {
   })
 
   it('shows the savings and the bill input only inside the tariff year (1 April 2026 to 31 March 2027)', async () => {
-    // The opening tag of the "Energy Charges (₹)" button: it is disabled outside the tariff year and enabled inside it.
+    // The opening tag of the "Charges (₹)" button: it is disabled outside the tariff year and enabled inside it.
     const billTag = (html: string) => {
-      const at = html.indexOf('Energy Charges (₹)')
+      const at = html.indexOf('Charges (₹)')
       return html.slice(html.lastIndexOf('<button', at), at)
     }
 
@@ -111,7 +111,7 @@ describe('calculator with the tariff and the subsidy unverified (what the page s
     expect(html).toContain('sq ft of roof')
     expect(html).not.toMatch(/saves about|Energy charges now|With solar/)
     // The switch is shown as in the design, and a home can enter its bill (no money figure is shown while unverified).
-    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Energy Charges (₹)<\/button>/)
+    expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Charges \(₹\)<\/button>/)
     expect(html).toContain('>Units<')
     expect(html).not.toContain('id="gvh"')
     expect(html).not.toContain('Government support')
@@ -122,7 +122,7 @@ describe('calculator with the tariff and the subsidy unverified (what the page s
 describe('calculator with both confirmed (made by mocking the content module)', () => {
   it("shows the savings sentence, the bill toggle and the government panel, with the design's wording", async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).toContain('Energy Charges (₹)')
+    expect(html).toContain('Charges (₹)')
     expect(html).toContain('Energy charges now')
     expect(html).toMatch(/That saves about ₹[\d,]+ a month, or ₹[\d,]+ a year\./)
     expect(html).toContain('id="gvh"')
@@ -233,7 +233,7 @@ describe('connection load section (F8.7)', () => {
 
   it('labels the bill mode as energy charges, not a full bill', async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).toContain('Energy Charges (₹)')
+    expect(html).toContain('Charges (₹)')
     expect(html).not.toContain('Bill in ₹')
     expect(html).toContain('Monthly electricity used')
   })

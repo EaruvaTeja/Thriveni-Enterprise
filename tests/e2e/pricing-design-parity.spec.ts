@@ -5,7 +5,7 @@ import { expectSameLook, openBoth } from '../visual/compare'
 //
 // The design page is opened exactly as it is on disk. Nothing from the built page is copied into it and no style is
 // added to it. On the built page only [data-added], [data-sticky], .fc (parts that later tasks add on purpose) and the
-// approved-deviation parts [data-deviation="checked-date"] (CHECKS 8c, row 12) and [data-deviation="fixed-charge"] (rows 13 and 14) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
+// approved-deviation parts [data-deviation="checked-date"] (CHECKS 8c, row 12) and [data-deviation="fixed-charge"] (rows 13 and 14) and [data-deviation="gov-pdfs"] (row 16) are hidden, and each region's top edge is moved by a fraction of a pixel so both pages paint on the same pixel grid
 // (the same trick as tests/visual/compare.ts). Limit 0.3% for every picture.
 //
 // Pixel-compared: only the regions that are the same on both pages. Everything else is compared by its words, numbers
@@ -38,7 +38,7 @@ async function pair(context: BrowserContext, width: number) {
   const built = await context.newPage()
   await openBoth(design, built, 'design/pricing.html', width)
   await built.addStyleTag({
-    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"],[data-deviation="fixed-charge"]{display:none!important}',
+    content: '[data-added],[data-sticky],.fc,[data-deviation="checked-date"],[data-deviation="fixed-charge"],[data-deviation="gov-pdfs"]{display:none!important}',
   })
   return { design, built }
 }
@@ -308,10 +308,10 @@ const calcFacts = (page: Page) =>
     const box = section.querySelector<HTMLInputElement>('.big input')!
     const quote = section.querySelector<HTMLAnchorElement>('a[data-quote]')!
     return {
-      // Approved deviation 14 (CHECKS 8c): "Bill in ₹" is now "Energy Charges (₹)". Compared here under the design's name.
+      // Approved deviation 14 (CHECKS 8c): "Bill in ₹" is now "Charges (₹)". Compared here under the design's name.
       who: [...section.querySelectorAll('.row2 .seg')]
         .slice(0, 1)
-        .map((seg) => [...seg.querySelectorAll('button')].map((b) => [text(b).replace('Energy Charges (₹)', 'Bill in ₹'), b.getAttribute('aria-pressed')])),
+        .map((seg) => [...seg.querySelectorAll('button')].map((b) => [text(b).replace('Charges (₹)', 'Bill in ₹'), b.getAttribute('aria-pressed')])),
       label: text(section.querySelector('.in label.lbl')),
       unit: text(section.querySelector('.big span')),
       typed: box.value,
@@ -438,7 +438,11 @@ for (const width of WIDTHS) {
         }
       }, [from, to] as const)
     for (const [name, selector] of parts) {
-      if (name === 'for-and-enter-as') await swapModeWords('Energy Charges (₹)', 'Bill in ₹')
+      // Approved deviation 15 (CHECKS 8c): up to 1260 px the built page keeps "For" and "Enter by" side by side (on phones
+      // the design stacks them), with less button padding so "Charges (₹)" fits; the design uses "Bill in ₹". The words, numbers and pressed states of the switch are still compared (the
+      // "who" part of the facts), and tests/e2e/calculator-connection-load.spec.ts checks the layout at every width.
+      if (name === 'for-and-enter-as' && width <= 1260) continue
+      if (name === 'for-and-enter-as') await swapModeWords('Charges (₹)', 'Bill in ₹')
       await r.same(
         design,
         built,
@@ -446,7 +450,7 @@ for (const width of WIDTHS) {
         built.locator('#calculator').locator(selector).first(),
         `calculator-${name}-${width}`,
       )
-      if (name === 'for-and-enter-as') await swapModeWords('Bill in ₹', 'Energy Charges (₹)')
+      if (name === 'for-and-enter-as') await swapModeWords('Bill in ₹', 'Charges (₹)')
     }
     // the slider track and thumb, from the input itself
     await r.same(

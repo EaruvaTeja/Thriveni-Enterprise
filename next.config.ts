@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // F8.8: the PDF route reads content/documents/*.pdf at run time; this makes sure the hosting build ships them with it.
+  outputFileTracingIncludes: {
+    "/documents/[file]": ["./content/documents/*.pdf"],
+  },
   async headers() {
     const headersList = [
       {
