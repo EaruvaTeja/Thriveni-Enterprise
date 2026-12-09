@@ -1,13 +1,25 @@
 import { expect, test } from '@playwright/test'
 
-// T8.1.4 (plan 14), updated in T16: the live site has no FAQ until four answers are confirmed. /styleguide shows
-// the list with sample text: one tab for each topic (a dropdown on phones) and native details and summary.
+// T8.1.4 (plan 14), F12: the live site shows the FAQ, with the confirmed answers (the subsidy answer while the
+// subsidy is shown). Answers stay closed until opened. /styleguide shows the layout with sample text: one tab for
+// each topic (a dropdown on phones) and native details and summary.
 
 test.use({ viewport: { width: 1440, height: 900 } })
 
-test('the live site has no FAQ section yet', async ({ page }) => {
+test('the live site shows the FAQ, Solar first, with every answer closed', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('#faq')).toHaveCount(0)
+  const faq = page.locator('#faq')
+  await expect(faq).toBeVisible()
+  await expect(faq.getByRole('heading', { name: 'Common questions' })).toBeVisible()
+  await expect(faq.getByRole('button', { name: 'Solar', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(faq.locator('details').first().locator('summary')).toContainText('Is there a subsidy for solar?')
+  await expect(faq.locator('details[open]')).toHaveCount(0)
+})
+
+test('the live site shows the Work and Reviews sections hidden until they have real content', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#work')).toHaveCount(0)
+  await expect(page.locator('#reviews')).toHaveCount(0)
 })
 
 test('the FAQ opens one answer at a time from the summary, with a tab for each topic', async ({ page }) => {
@@ -32,3 +44,13 @@ test('the FAQ answers are no wider than 760 px', async ({ page }) => {
   const width = await answer.locator('p').evaluate((el) => el.getBoundingClientRect().width)
   expect(width).toBeLessThanOrEqual(760)
 })
+
+test('on a phone the FAQ topic dropdown replaces the tab row, so only one topic control shows', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const faq = page.locator('#faq')
+  await expect(faq.locator('.tsel')).toBeVisible()
+  await expect(faq.locator('.seg')).toBeHidden()
+  await expect(faq.locator('.tsel-btn')).toContainText('Solar')
+})
+
