@@ -1200,7 +1200,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Frozen in F8 (pull request open) |
 | F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with real pictures (PR 58, merged). Frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |
-| F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden. Not frozen |
+| F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden until a permitted review exists. Frozen hidden |
 | F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Built, hidden. Not frozen |
 | F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-apps-script` | F12 | Built on the test copy. Not tested by any automatic check |
 | F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form` | F13 | Built and merged (PRs #26, #28 to #31). Not frozen |

@@ -27,7 +27,7 @@
 | F8 | Pricing | merged | yes, in F8 (pull request open) | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
 | F9 | About | done, merged | yes (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
 | F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
-| F11 | Reviews | built, hidden | no | #24 | 1 Dec 2026 | Hidden until permission |
+| F11 | Reviews | done, frozen while hidden | yes, in F11 (pull request open) | | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
 | F12 | FAQ | built, hidden | no | #24 | 1 Dec 2026 | Hidden until four confirmed answers |
 | F13 | Apps Script | partly done | no | #25, #27 | 1 Dec 2026 | On the test copy. Not tested by an automatic check |
 | F14 | Lead form and API | merged | no | #26, #28 to #31 | 1 Dec 2026 | Quote-link test and Turnstile wiring in F14 |
@@ -1021,4 +1021,19 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
   3. Once three confirmed photos with files exist, the section shows. Filter pills appear once two services have photos.
   4. Check the shown state at 1440, 1024, 390 and 320 px, and run `npm run test` and `npm run e2e`. The test `tests/e2e/work.spec.ts` checks the live site is still hidden until then; update it when the section goes live.
 - **Real photos and permission** are needed from Teja before any photo is shown. Never add AI pictures (plan 13.1).
+
+## Part log: F11 Reviews (10 December 2026, branch task/F11-reviews)
+
+- **Analysis.** The rules were in place (`lib/reviews.ts`: written permission, non-blank quote, name and area, at most three, hidden when none). Missing: a render test of the shown and hidden states. The `service` field is stored but not shown; the plan does not ask for it, so the design is unchanged.
+- **F11.1 (`ba86e1d`).** `ReviewsSection` takes its reviews as a prop, default `content/reviews.ts`. `tests/unit/reviews-section.test.ts` (8 tests): hidden with none, unpermitted, or blank fields; shown with permitted reviews; unpermitted never rendered; at most three in order; ruled layout with no image, button or carousel.
+- **Mutation checks (CHECKS 11).** Each rule broken on purpose, then restored: permission check removed (CAUGHT, 3 failed); blank name check removed (CAUGHT); blank quote check removed (CAUGHT); limit of three removed (CAUGHT); hidden check counts unpermitted reviews (CAUGHT); section does not hide when empty (CAUGHT, 3 failed).
+- **Live site.** Still hidden: no `#reviews`, no heading (`tests/e2e/reviews.spec.ts`). The styleguide layout uses plain sample text, not reviews.
+- **Freeze.** Frozen in the hidden state, with zero open items in the review. Real reviews with written permission are needed from Teja before the section can show.
+
+**How to add reviews later (for Teja or the developer):**
+
+1. Get written permission from the customer for the quote, their name and their area.
+2. In `content/reviews.ts`, add one entry to `REVIEWS` with the quote, name, area, the service (`solar`, `construction`, `drawings`, `accounts` or `websites`), a unique `id`, and `permissionOnFile: true`. Never invent a review or a name.
+3. The section shows once one permitted review exists, and shows up to three, in list order.
+4. Check the shown state at 1440, 1024, 390 and 320 px, and run `npm run test` and `npm run e2e`. `tests/e2e/reviews.spec.ts` checks the live site is hidden; update it when reviews go live.
 
