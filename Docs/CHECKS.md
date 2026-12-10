@@ -518,6 +518,20 @@ The hero check always saves the pictures, even when shapes or links differ, so y
 
 ---
 
+**F16 look checks (all six design files, plus the calculator for information).** Each row is the highest share of differing pixels in that group; the limit is 0.3%. 105 checks pass.
+
+| File | States compared | Widths | Highest |
+| --- | --- | --- | --- |
+| Hero | Five tabs (Solar, Construction, Drawings, Accounts, Websites) | 1440, 1024, 390, 320 | 0.11% (320 px) |
+| Footer | Default; three fractional page shifts at 1440, 390 and 320 px | 1440, 1024, 390, 320 | 0.19% (320 px) |
+| Services | Start, and each of the five services open, in both sections | 1440, 1024, 390, 320 | 0.13% (390 px) |
+| Pricing | Each service's plan cards, controls, "Something else?" and steps; heading | 1440, 1024, 768, 640, 390, 320 | 0.10% (768 px) |
+| Contact | Empty; every error shown; service dropdown open (phones only) | 1440, 1024, 390, 320 | 0.05% (390 px) |
+| About | Default (the design has no other states) | 1440, 1024, 390, 320 | 0.11% (1024 px) |
+| Calculator (not one of the six) | Each result panel and control | 1440 to 320 | 0.13% |
+
+Commands: `npx playwright test tests/visual tests/e2e/pricing-design-parity.spec.ts tests/e2e/pricing-card-style.spec.ts tests/e2e/pricing-final.spec.ts --project=chromium`. The pictures go to `proof/compare/` (not committed).
+
 ## 8. Link, button and id tests
 
 Each file goes in only at the sub-task shown, because it fails before that.

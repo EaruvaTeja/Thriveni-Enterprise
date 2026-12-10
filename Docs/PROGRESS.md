@@ -31,8 +31,8 @@
 | F12 | FAQ | done, frozen | yes, in F12 (pull request open) | | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
 | F13 | Apps Script | done, pending PR review | no | PR #68 (`f13-squash`, not merged) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
-| F15 | Popup | built, frozen on the pull request | yes, in F15 (pull request open) | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
-| F16 | Final designs check | partly done | no | #33 | 4 Dec 2026 | Look checks exist for four files; About has none |
+| F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
+| F16 | Final designs check | built, pull request open | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
 | F17 | Contact | merged | no | #40 | 5 Dec 2026 | Sheet address and Cloudflare keys: Teja |
 | F18 | Brand and photos | todo | | | | Files from Teja |
 | F19 | SEO and privacy | todo | | | | |
@@ -1109,3 +1109,15 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Manual for Teja.** (1) Read the popup wording on the preview (`components/lead/popup.tsx`: "Tell us what you need", "We will call you back.", "Add more details") and approve it. (2) Turn it on: set `NEXT_PUBLIC_POPUP_ENABLED` to `true` in Netlify (preview first), or after approval on the live site. (3) On a real phone: the bottom sheet, the swipe down, and the keyboard opening when a field is tapped.
 - **Not checked here.** Real phones; the keyboard on a real device; Google's guidance on popups is a judgement, recorded in plan 16.1.
 - **Freeze.** F15 is frozen when the pull request is merged.
+
+## Part log: F16 Final designs (10 December 2026, branch task/F16-final-designs)
+
+- **Plan.** F16 from PLAN: look check and behaviour check for all six design files, at 1440, 1024, 390 and 320 px, including every state; fix any difference section 7.3 does not allow; report every percentage; limit 0.3%, never raised.
+- **Baseline.** Look checks on the merged head (d60cda7): 43 passed. Gaps found: the hero check covered only the default tab; the contact check did not cover the service dropdown.
+- **F16.1 Hero tab states (`tests/visual/hero.spec.ts`).** Each of the five tabs is now compared at every width (20 comparisons). The tab is clicked with a DOM click on both pages. A mouse click scrolled the built page and showed the sticky header in the picture only; that was a test artefact, not a design difference.
+- **F16.2 Contact dropdown state (`tests/visual/contact.spec.ts`).** The open service dropdown is compared on the two phone widths (390 and 320 px), where it is the visible control. The design's control is `#spb`. At 768 px and up the service pills show and the dropdown is hidden on both pages, so the state does not apply there.
+- **Result.** No design difference was found. Nothing in the six files was changed. The two new checks passed on the first correct run.
+- **Checks.** Look checks: 105 passed (tests/visual plus pricing pixel checks in tests/e2e). Highest difference by file: hero 0.11% (320 px), footer 0.19% (320 px), services 0.13% (390 px), about 0.11% (1024 px), contact 0.05% (390 px), pricing 0.10% (768 px). Calculator (not one of the six) 0.13% for information. Unit: 397 passed. Full browser suite: 343 passed.
+- **Not checked here.** Hover, touch, timing and keyboard behaviour are checked by the behaviour tests in tests/e2e, not by the look checks. Real devices are not checked (device list in F20).
+- **Freeze.** F16 is frozen when the pull request is merged.
+
