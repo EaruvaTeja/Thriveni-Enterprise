@@ -29,7 +29,7 @@
 | F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
 | F11 | Reviews | done, frozen while hidden | yes, in F11 (pull request open) | | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
 | F12 | FAQ | done, frozen | yes, in F12 (pull request open) | | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
-| F13 | Apps Script | partly done | no | #25, #27 | 1 Dec 2026 | On the test copy. Not tested by an automatic check |
+| F13 | Apps Script | done, pending PR review | no | PR 62 (open, not merged) | 10 Dec 2026 | Script's decisions tested by 25 unit tests. One real bug fixed (hand-typed row with no Received date now sends). Test copy still needs Teja's manual check |
 | F14 | Lead form and API | merged | no | #26, #28 to #31 | 1 Dec 2026 | Quote-link test and Turnstile wiring in F14 |
 | F15 | Popup | todo | | | | Not built |
 | F16 | Final designs check | partly done | no | #33 | 4 Dec 2026 | Look checks exist for four files; About has none |
@@ -63,7 +63,7 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | --- | --- | --- | --- | --- |
 | R1 | `lib/estimate.ts` | The first electricity slab rate is never pinned by a test: a change of 0.01 passes (mutation M11) | F7 | test closed in F2 (M11 now caught); tariff source record still open in F7 |
 | R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | test closed in F2 (M10 now caught); form side still open in F14 |
-| R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | open |
+| R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | closed in F13: 25 tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught |
 | R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed in F2 (any image type allowed); file-exists check still open in F9 |
 | R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | labels fixed in F3 (exact match); the rest of the quality list stays in F20 |
 | R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
@@ -775,9 +775,9 @@ Branch `task/F2-test-review`, from `c2f4f45` (F1 merged). Every test file was re
 | M9 | CAUGHT (browser wrap test fails when the wrap is removed) |
 | M10 | CAUGHT after F2.3.1 (was MISSED) |
 | M11 | CAUGHT after F2.3.2 (was MISSED) |
-| M12 | NOT TESTABLE until F13: no test reads `apps-script/`. Sub-task owner F13 |
+| M12 | CAUGHT after F13 (duplicate guard removed: the repeat-submission test fails). Was not testable |
 
-Result: 11 of 12 caught. M12 belongs to F13.
+Result: 12 of 12 caught after F13.
 
 **Findings and owners** (file: the review's line numbers. Outcome: fixed in F2, or the part that owns the fix)
 
@@ -1048,3 +1048,19 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Live site.** `tests/e2e/faq.spec.ts`: the FAQ shows with Solar selected and every answer closed; Work and Reviews stay hidden.
 - **Freeze.** Frozen with zero open items in the review. Teja to check the wording once: the factual answers (for example "around 25 years" for panel warranties, the Gruha Jyothi line and the 108 sq ft figure) are the design's text. If any is wrong, set its `confirmed` to false in `content/faq.ts`.
 
+## Part log: F13 Apps Script (10 December 2026, branch task/F13-apps-script)
+
+- **Plan.** The script's decisions were already in `apps-script/Code.gs` and `Email.gs`. F13 tests them as they are, by running the real files in a Node sandbox with fake Google services. Behaviour of the script was not changed except for the one bug below.
+- **F13.1 test loader.** `tests/helpers/apps-script.ts` loads the three `.gs` files into a `vm` context with fakes for SpreadsheetApp (an in-memory sheet), LockService (a lock that can be busy), PropertiesService, MailApp (quota and failure can be set), Utilities, ContentService and ScriptApp. A fake Date check uses shape, not `instanceof`, because the script's Dates come from the sandbox.
+- **F13.2 tests.** `tests/unit/apps-script.test.ts` (25 tests): a new row gets a `TE-` ID, PENDING, New and a normalised phone; a repeated `submissionId` adds no row and gets the same ID; a bad UUID, a wrong or missing key, a filled trap field, a body over 10 KB, malformed JSON, an invalid phone, email or service are refused; a busy lock answers BUSY; a missing Leads tab answers SERVER; the email subject, Reply-To only with an email, HTML escaping; no quota or a mail failure leaves the row PENDING with the right attempts; the timer sends PENDING and hand-typed rows, skips SENT rows, retries stale SENDING rows but not fresh ones, and marks a row FAILED after five attempts with one developer alert.
+- **Bug found and fixed (F13.3).** A hand-typed row with no Received date made `buildLeadEmail_` throw (`Utilities.formatDate` on an invalid date). The email was never sent and the row failed all five attempts. Plan 18.4 step 5 says such rows must send. The test "sends a hand-typed row ... even with no Received date" failed before the fix. Fix: the email says "Time not recorded" when the date is invalid.
+- **Mutation checks (CHECKS 11).** 18 guards broken one at a time, each restored from a saved copy: all 18 CAUGHT (see CHECKS 11.2). Two first runs were MISSED and the tests were strengthened (body size, SENT skip).
+- **Email layout review.** The lead email was rendered from a sample enquiry and screenshotted at 390 px and 900 px. No sideways scroll at either width. Buttons stack on the phone; details and message read well. Not changed: the "Came from" line shows the raw source ID (for example `hero`). It can be shown with a label later if Teja wants.
+- **Checks.** `npx tsc --noEmit` exit 0. `npx vitest run` 364 passed (35 files), including the 25 new tests. ESLint: the new files have no errors; one warning is the existing one in a file this part does not touch.
+- **Manual for Teja (not run by the AI).** Deploy the test copy of the script (Apps Script editor > Deploy > Manage deployments, new version of the web app, same URL as the test site's `/api/lead`). Then:
+  1. Run `setupSheet` once by hand if the Leads tab is new, and `installTrigger` once.
+  2. Send one enquiry from the preview site with a real phone number and a real email you control.
+  3. Check the row: a `TE-` Lead ID, the phone as 10 digits, Email status SENT, Attempts 1, Follow-up New.
+  4. Check the email: subject `New enquiry: <Service> | <Name> | <Area>`, the buttons work, Reply-To is the customer's email.
+  5. Send the same enquiry again (same page, reload the request if possible): only one row should exist.
+- **Not done here.** The live Google Sheet and mail were not touched. The manual steps above are Teja's.

@@ -119,7 +119,11 @@ function buildLeadEmail_(lead) {
   var serviceLabel = SERVICE_LABELS[lead.service] || 'Other';
   var location = lead.location ? String(lead.location) : 'Location not given';
   var subject = 'New enquiry: ' + serviceLabel + ' | ' + String(lead.name) + ' | ' + location;
-  var received = Utilities.formatDate(new Date(lead.received), 'Asia/Kolkata', 'dd MMM yyyy, HH:mm') + ' IST';
+  // A hand-typed row can have no Received date (plan 18.4 step 5). Send it anyway, with a plain note instead.
+  var when = new Date(lead.received);
+  var received = isNaN(when.getTime())
+    ? 'Time not recorded'
+    : Utilities.formatDate(when, 'Asia/Kolkata', 'dd MMM yyyy, HH:mm') + ' IST';
   var sheetLink = 'https://docs.google.com/spreadsheets/d/' + props.getProperty('SHEET_ID') + '/edit';
   var phone = String(lead.phone);
   var shownPhone = '+91 ' + phone.slice(0, 5) + ' ' + phone.slice(5);
