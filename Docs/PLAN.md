@@ -990,6 +990,7 @@ A rare crash between sending and marking may send one email twice. That is bette
 - Subject: `New enquiry: <Service> | <Name> | <Location or "Location not given">`
 - Body (HTML and plain text, all user text escaped): heading "New website enquiry", Lead ID, date and time; table of Name, Phone, Email, Service, Location, Message, Came from; buttons Call, WhatsApp the customer, Open sheet.
 - Reply-To is the customer's email when given.
+- Customer thank-you email (sent only when the customer gave an email, after the team email is marked SENT): subject `Thank you for your enquiry, <first name> | Thriveni Enterprise`; reference box (Reference, Service, Area, Received); three steps (we call you, we explain what it takes, you get a written quote); Call and WhatsApp buttons; signature with the business name, Hyderabad, Telangana, phone, email and website. Replies go to the team's inbox (`NOTIFY_TO`). A failure here is alerted to the developer by Lead ID only and never resends the team email. No sheet column is added.
 
 Why not only watch for new rows: [script writes do not fire edit triggers](https://developers.google.com/apps-script/guides/triggers). Free accounts allow [100 email recipients a day, 90 minutes of trigger time a day and 6 minutes per run](https://developers.google.com/apps-script/guides/services/quotas).
 
@@ -1203,7 +1204,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden until a permitted review exists. Frozen hidden |
 | F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Shown with 17 confirmed answers. Frozen |
-| F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-apps-script` | F12 | Built on the test copy. Not tested by any automatic check |
+| F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-template` | F12 | Tested by 31 unit tests (`tests/unit/apps-script.test.ts`). Both lead emails match the final template (team and customer). Icons and corner art attached inline (`apps-script/Art.gs`). Guard mutations caught. Teja's manual check of the live copy |
 | F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form` | F13 | Built and merged (PRs #26, #28 to #31). Not frozen |
 | F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | **Not built** |
 | F16 | Final designs: all six files, all states, four widths, every percentage reported | `task/F16-final-designs` | F15 | Partly done. Picture checks exist for hero, footer, services, contact (`tests/visual`) and pricing (`tests/e2e`). About has no picture check; the state list is not complete |
