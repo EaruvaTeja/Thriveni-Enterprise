@@ -12,6 +12,7 @@ export type FakeSheetState = {
   lockFree: boolean
   quota: number
   mailFails: boolean
+  failTo: string | null
   sent: Array<Record<string, unknown>>
   logs: string[]
 }
@@ -46,6 +47,7 @@ export function loadScript(overrides: Partial<FakeSheetState> = {}): ScriptHarne
     lockFree: true,
     quota: 100,
     mailFails: false,
+    failTo: null,
     sent: [],
     logs: [],
     ...overrides,
@@ -136,6 +138,7 @@ export function loadScript(overrides: Partial<FakeSheetState> = {}): ScriptHarne
       sendEmail: (mail: Record<string, unknown>) => {
         // the failure applies to lead emails only, so the developer alert can still be checked
         if (state.mailFails && mail.to !== state.props.ALERT_TO) throw new Error('mail service down')
+        if (state.failTo && mail.to === state.failTo) throw new Error('mail to ' + state.failTo + ' refused')
         state.sent.push(mail)
       },
     },
