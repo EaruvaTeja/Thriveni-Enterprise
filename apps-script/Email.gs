@@ -123,22 +123,27 @@ function retryPendingEmails() {
 }
 
 // Colours are the site's own tokens (components/v4/te4.css).
-// Green and very light lavender, on a warm off-white page. Text pairs are checked to read clearly.
+// Five colours only: white, lavender (#E6E6FA), thistle (#D8BFD8), plum (#DDA0DD) and the website's
+// background (#EBEEE8). Text uses the website's ink (#0F1D18): without a dark colour the text cannot be read.
 var MAIL_COLOURS = {
-  bg: '#FBF9F6',       // page
-  white: '#FFFFFF',    // content
-  paper: '#F1F7F2',    // light green panel
-  ink: '#1F2A23',      // body text
-  soft: '#5B6A60',     // labels and small print
-  deep: '#2E7A4E',     // green: numbers, section titles, outline buttons, text links
-  rule: '#E8E4EE',     // dividing lines, with a hint of lavender
-  head: '#DDEFE2',     // light green header
-  headInk: '#17462E', // header title (dark green, 9:1 on the header)
-  headSoft: '#3F6B53',// header subtitle
-  lavender: '#CDBDF4', // very light violet: accent rule under the header
-  action: '#2E7A4E',   // primary buttons: green with white text (5.6:1)
-  tint: '#EEE8FC',     // very light lavender: highlight behind key values
-  tintInk: '#4A2D8A'   // deep violet: highlight text (9:1 on the tint)
+  bg: '#EBEEE8',       // page: the website background
+  white: '#FFFFFF',    // content and the logo mark
+  lavender: '#E6E6FA', // header band, highlight tint, the light panel
+  thistle: '#D8BFD8', // rules, outline buttons and the accent line under the header
+  plum: '#DDA0DD',     // primary buttons and the logo mark
+  ink: '#0F1D18',      // all text (the website's own text colour)
+  // Aliases used by the layout code, mapped to the five colours above.
+  paper: '#E6E6FA',
+  soft: '#0F1D18',
+  deep: '#0F1D18',
+  rule: '#D8BFD8',
+  head: '#E6E6FA',
+  headInk: '#0F1D18',
+  headSoft: '#0F1D18',
+  lavenderRule: '#D8BFD8',
+  action: '#DDA0DD',
+  tint: '#E6E6FA',
+  tintInk: '#0F1D18'
 };
 var MAIL_FONT = 'Arial, Helvetica, sans-serif';
 
@@ -185,10 +190,10 @@ function buildLeadEmail_(lead) {
     ['Received', escapeHtml_(received)]
   ];
 
-  var buttons = actionButton_('Call ' + shownPhone, 'tel:+91' + phone, MAIL_COLOURS.action, MAIL_COLOURS.white, null) +
-    actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.white, MAIL_COLOURS.deep, MAIL_COLOURS.deep);
+  var buttons = actionButton_('Call ' + shownPhone, 'tel:+91' + phone, MAIL_COLOURS.action, MAIL_COLOURS.ink, null) +
+    actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.thistle);
   if (lead.email) {
-    buttons += actionButton_('Email the customer', 'mailto:' + lead.email + '?subject=' + encodeURIComponent('Your enquiry at Thriveni Enterprise'), MAIL_COLOURS.white, MAIL_COLOURS.deep, MAIL_COLOURS.deep);
+    buttons += actionButton_('Email the customer', 'mailto:' + lead.email + '?subject=' + encodeURIComponent('Your enquiry at Thriveni Enterprise'), MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.thistle);
   }
 
   var rows =
@@ -277,8 +282,8 @@ function buildCustomerEmail_(lead) {
 
     row_(sectionTitle_('What happens next') + stepList_(steps), '16px 40px 8px') +
 
-    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.action, MAIL_COLOURS.white, null) +
-      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.white, MAIL_COLOURS.deep, MAIL_COLOURS.deep), '20px 40px 8px') +
+    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.action, MAIL_COLOURS.ink, null) +
+      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.thistle), '20px 40px 8px') +
 
     row_('<div style="font-size:16px;line-height:1.7;color:' + MAIL_COLOURS.ink + ';">You do not need to do anything else. If you would rather write, reply to this email.</div>' +
       '<div style="font-size:18px;font-weight:bold;line-height:1.4;color:' + MAIL_COLOURS.ink + ';margin-top:24px;">' + escapeHtml_(BUSINESS.name) + '</div>' +
@@ -345,9 +350,9 @@ function mailFrame_(title, preheader, rows) {
 
 // The green header band: brand mark and name, then the title and a line under it.
 function brandHeader_(title, subtitle) {
-  return '<tr><td class="pad" style="background:' + MAIL_COLOURS.head + ';padding:30px 40px 30px;border-bottom:4px solid ' + MAIL_COLOURS.lavender + ';">' +
+  return '<tr><td class="pad" style="background:' + MAIL_COLOURS.head + ';padding:30px 40px 30px;border-bottom:4px solid ' + MAIL_COLOURS.thistle + ';">' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
-    '<td style="width:30px;height:30px;background:' + MAIL_COLOURS.action + ';border-radius:6px;text-align:center;font-family:' + MAIL_FONT + ';font-size:16px;font-weight:bold;color:' + MAIL_COLOURS.white + ';line-height:30px;">T</td>' +
+    '<td style="width:30px;height:30px;background:' + MAIL_COLOURS.action + ';border-radius:6px;text-align:center;font-family:' + MAIL_FONT + ';font-size:16px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';line-height:30px;">T</td>' +
     '<td style="padding-left:12px;font-family:' + MAIL_FONT + ';font-size:15px;font-weight:bold;color:' + MAIL_COLOURS.headInk + ';">Thriveni Enterprise</td>' +
     '</tr></table>' +
     '<div class="name" style="font-family:' + MAIL_FONT + ';font-size:32px;font-weight:bold;line-height:1.2;color:' + MAIL_COLOURS.headInk + ';margin-top:28px;">' + title + '</div>' +
