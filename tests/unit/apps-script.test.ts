@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { loadScript, type ScriptHarness } from '../helpers/apps-script'
@@ -140,19 +140,87 @@ describe('the lead email on save (plan 18.4)', () => {
     expect(statusOf(2)).toBe('SENT')
   })
 
-  it('sends the customer a thank-you email after the team email, replying to the team', () => {
+  it('sends the customer a thank-you email after the team email, replying to the public business address', () => {
     h.post(valid())
     expect(customer()).toHaveLength(1)
     const mail = customer()[0]
     expect(mail.subject).toBe('Thank you for your enquiry, Ravi | Thriveni Enterprise')
     expect(mail.name).toBe('Thriveni Enterprise')
-    expect(mail.replyTo).toBe('owner@example.test')
-    expect(mail.htmlBody).toContain('Thank you, Ravi.')
-    expect(mail.htmlBody).toContain('TE-')
-    expect(mail.htmlBody).toContain('+91 97046 18853')
-    expect(mail.htmlBody).toContain('thrivenienterprise@gmail.com')
-    expect(mail.htmlBody).toContain('Every item and price is listed before any work starts.')
+    expect(mail.replyTo).toBe('thrivenienterprise@gmail.com')
     expect(h.state.sent.indexOf(team()[0] as never)).toBeLessThan(h.state.sent.indexOf(customer()[0] as never))
+  })
+
+  it('matches the final customer template: wording, reference, steps and buttons', () => {
+    h.post(valid())
+    const html = customer()[0].htmlBody
+    for (const text of [
+      'Dear Ravi,',
+      'Thank you for contacting Thriveni Enterprise about Solar. Our team has your details and will call you on',
+      '+91 98765 43210',
+      'to understand what you need.',
+      'Your reference is',
+      'Please quote it if you write to us about this enquiry.',
+      'Reference', 'Service', 'Area', 'Received', 'Solar', 'Gachibowli',
+      'What happens next',
+      'We call you on the number you gave, to understand what you need.',
+      'We explain what it takes. Plain answers, with no obligation.',
+      'You get a written quote. Every item and price is listed before any work starts.',
+      'Call +91 97046 18853',
+      'Message us on WhatsApp',
+      'Sustainable power solutions',
+    ]) {
+      expect(html).toContain(text)
+    }
+    expect(html).toContain('TE-')
+    expect(html).toContain('https://wa.me/919704618853')
+    expect(html).toContain('tel:+919704618853')
+  })
+
+  it('never shows the team inbox to the customer, in any part of the customer email', () => {
+    h.post(valid())
+    const mail = customer()[0]
+    expect(mail.replyTo).not.toBe('owner@example.test')
+    expect(mail.htmlBody).not.toContain('owner@example.test')
+    expect(mail.body).not.toContain('owner@example.test')
+  })
+
+  it('matches the final team template: heading, greeting, facts, actions and the quoted message', () => {
+    h.post(valid())
+    const html = team()[0].htmlBody
+    for (const text of [
+      'New website enquiry',
+      'Ravi Kumar wants Solar.',
+      'Hello team,',
+      'A new enquiry has come in from the website. The key details are below.',
+      'Reference', 'Phone', 'Email', 'Service', 'Area', 'Enquiry Time',
+      'Call +91 98765 43210',
+      'WhatsApp the customer',
+      'Email the customer',
+      'Message',
+      '\u201CPlease call me.\u201D',
+    ]) {
+      expect(html).toContain(text)
+    }
+    expect(html).toContain('https://wa.me/919876543210')
+  })
+
+  it('hides the email action and shows "Not given" on the team email when no email was given', () => {
+    h.post(valid({ email: '' }))
+    const html = team()[0].htmlBody
+    expect(html).not.toContain('Email the customer')
+    expect(html).toContain('Not given')
+  })
+
+  it('shows the business website icons and art from the site, and the files exist in the repo', () => {
+    h.post(valid())
+    const html = customer()[0].htmlBody
+    expect(html).toContain('https://thrivenienterprise.com/email/header.png')
+    expect(html).toContain('https://thrivenienterprise.com/email/footer.png')
+    expect(html).toContain('https://thrivenienterprise.com/email/icon-doc.png')
+    for (const f of ['header.png', 'footer.png', 'icon-doc.png', 'icon-sun.png', 'icon-pin.png', 'icon-calendar.png',
+      'icon-clock.png', 'icon-phone.png', 'icon-mail.png', 'icon-whatsapp.png', 'icon-phone-white.png', 'icon-whatsapp-white.png']) {
+      expect(existsSync(resolve(__dirname, '../../public/email', f))).toBe(true)
+    }
   })
 
   it('sends no customer email when the enquiry has no email address', () => {
@@ -185,8 +253,8 @@ describe('the lead email on save (plan 18.4)', () => {
   it('escapes what the customer typed in the customer email too', () => {
     h.post(valid({ name: '<img src=x onerror=alert(1)> Ravi' }))
     const html = customer()[0].htmlBody
-    expect(html).not.toContain('<img')
-    expect(html).toContain('Thank you, &lt;img.')
+    expect(html).not.toContain('<img src=x')
+    expect(html).toContain('Dear &lt;img,')
   })
 
   it('pins the business details in the script to the website values', () => {

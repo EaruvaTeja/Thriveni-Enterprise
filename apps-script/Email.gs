@@ -122,211 +122,140 @@ function retryPendingEmails() {
   }
 }
 
-// Colours are the site's own tokens (components/v4/te4.css).
-var MAIL_COLOURS = { bg: '#EBEEE8', paper: '#F7F9F5', white: '#FDFEFB', ink: '#0F1D18', soft: '#47564F', deep: '#1D6B45', rule: '#D9DED5', dark: '#0F1D18', muted: '#B9C5BD' };
+// Visual parts of the final template. Images live on the website (public/email/), so mail apps load them
+// from the site. Icons are line icons in the brand green; the header and footer are corner art.
+var ART_BASE = 'https://thrivenienterprise.com/email/';
+
+// Colours from the final template (brand greens, dark ink, soft text, light rules).
+var MAIL_COLOURS = {
+  page: '#EEF6F0',
+  card: '#FFFFFF',
+  green: '#1D6B45',
+  ink: '#1F2D27',
+  soft: '#55655D',
+  rule: '#CFE6D7',
+  tint: '#DDF2E4',
+  bar: '#9ED3B1'
+};
 var MAIL_FONT = 'Arial, Helvetica, sans-serif';
 
 // Business details shown to customers (plan 18.4). The same values as content/site.ts;
 // tests/unit/apps-script.test.ts fails if they drift apart.
 var BUSINESS = {
   name: 'Thriveni Enterprise',
-  place: 'Hyderabad, Telangana',
+  tagline: 'Sustainable power solutions',
   phoneDisplay: '+91 97046 18853',
   phoneTel: '+919704618853',
   whatsapp: '919704618853',
-  email: 'thrivenienterprise@gmail.com',
-  website: 'https://www.thrivenienterprise.com',
-  websiteText: 'www.thrivenienterprise.com',
-  services: 'Solar, construction, drawings, accounts and websites, from one team.'
+  email: 'thrivenienterprise@gmail.com'
 };
 
-// Plan 18.4 step 5: the team's lead email. Built to read well on a phone and on a laptop.
-// Colours are the site's own tokens. Buttons are table rows, so Outlook shows them too.
+// Plan 18.4 step 5: the team's lead email, matching the final template.
 function buildLeadEmail_(lead) {
   var props = PropertiesService.getScriptProperties();
   var serviceLabel = SERVICE_LABELS[lead.service] || 'Other';
   var location = lead.location ? String(lead.location) : 'Location not given';
   var subject = 'New enquiry: ' + serviceLabel + ' | ' + String(lead.name) + ' | ' + location;
   var received = receivedText_(lead.received);
-  var sheetLink = 'https://docs.google.com/spreadsheets/d/' + props.getProperty('SHEET_ID') + '/edit';
-  var phone = String(lead.phone);
-  var shownPhone = formatPhone_(phone);
-  var waLink = 'https://wa.me/91' + phone;
-  var message = lead.message ? escapeHtml_(lead.message).replace(/\n/g, '<br>') : 'No message was written.';
-  var confirmation = lead.email
-    ? 'The customer gets a thank-you email automatically.'
-    : 'No email was given, so no thank-you email is sent. Call or WhatsApp them.';
+  var phone = formatPhone_(String(lead.phone));
+  var waLink = 'https://wa.me/91' + String(lead.phone);
+  var message = lead.message ? '“' + escapeHtml_(lead.message).replace(/\n/g, '<br>') + '”' : 'No message was written.';
 
-  var details = [
-    ['Phone', shownPhone],
-    ['Email', lead.email || 'Not given'],
-    ['Area', lead.location || 'Not given'],
-    ['Came from', lead.source]
+  var facts = [
+    { icon: 'doc', label: 'Reference', value: pill_(lead.leadId) },
+    { icon: 'phone', label: 'Phone', value: bold_(phone) },
+    { icon: 'mail', label: 'Email', value: lead.email ? bold_(lead.email) : escapeHtml_('Not given') },
+    { icon: 'sun', label: 'Service', value: escapeHtml_(serviceLabel) }
   ];
-  var detailRows = details.map(function (row) {
-    return '<tr>' +
-      '<td style="padding:12px 0;border-bottom:1px solid ' + MAIL_COLOURS.rule + ';font-family:' + MAIL_FONT + ';font-size:14px;color:' + MAIL_COLOURS.soft + ';width:34%;vertical-align:top;">' + escapeHtml_(row[0]) + '</td>' +
-      '<td style="padding:12px 0;border-bottom:1px solid ' + MAIL_COLOURS.rule + ';font-family:' + MAIL_FONT + ';font-size:16px;color:' + MAIL_COLOURS.ink + ';vertical-align:top;word-break:break-word;">' + escapeHtml_(row[1]) + '</td>' +
-      '</tr>';
-  }).join('');
+  if (lead.location) facts.push({ icon: 'pin', label: 'Area', value: escapeHtml_(lead.location) });
+  facts.push({ icon: 'clock', label: 'Enquiry Time', value: escapeHtml_(received) });
+
+  var buttons = actionButton_('Call ' + phone, 'tel:+91' + lead.phone, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white.png') +
+    actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp.png') +
+    (lead.email ? actionButton_('Email the customer', 'mailto:' + lead.email, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-mail.png') : '');
 
   var rows =
-    // Header band
-    '<tr><td class="pad" style="background:' + MAIL_COLOURS.dark + ';padding:26px 32px;border-radius:16px 16px 0 0;">' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.muted + ';">Thriveni Enterprise</div>' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:24px;font-weight:bold;color:' + MAIL_COLOURS.paper + ';margin-top:6px;">New website enquiry</div>' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.muted + ';margin-top:8px;">Reference ' + escapeHtml_(lead.leadId) + ' · ' + escapeHtml_(received) + '</div>' +
-    '</td></tr>' +
-
-    // Name and service
-    row_('<div class="name" style="font-family:' + MAIL_FONT + ';font-size:28px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(lead.name) + '</div>' +
-      '<div style="margin-top:10px;">' + pill_(serviceLabel) + '</div>', '28px 32px 8px') +
-
-    // Action buttons, one per row so they stack on a phone
-    row_(actionButton_('Call ' + shownPhone, 'tel:+91' + phone, MAIL_COLOURS.deep, MAIL_COLOURS.white, null) +
-      actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.ink) +
-      actionButton_('Open the sheet', sheetLink, MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.ink), '20px 32px 8px') +
-
-    // Details in a soft card
-    row_('<div style="background:' + MAIL_COLOURS.paper + ';border:1px solid ' + MAIL_COLOURS.rule + ';border-radius:12px;padding:4px 18px;">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
-      '<tr><td colspan="2" style="padding:14px 0 8px;font-family:' + MAIL_FONT + ';font-size:14px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';">Details</td></tr>' +
-      detailRows +
-      '</table></div>', '20px 32px 4px') +
-
-    // Message
-    row_('<div style="font-family:' + MAIL_FONT + ';font-size:14px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';margin-bottom:10px;">Message</div>' +
-      '<div style="background:' + MAIL_COLOURS.paper + ';border-left:3px solid ' + MAIL_COLOURS.deep + ';border-radius:8px;padding:16px 18px;font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.5;color:' + MAIL_COLOURS.ink + ';word-break:break-word;">' + message + '</div>', '20px 32px 8px') +
-
-    // Next step
-    row_('<div style="border-top:1px solid ' + MAIL_COLOURS.rule + ';padding-top:18px;font-family:' + MAIL_FONT + ';font-size:14px;line-height:1.6;color:' + MAIL_COLOURS.soft + ';">' +
-      '<div style="font-weight:bold;color:' + MAIL_COLOURS.ink + ';">Next step</div>' +
-      'Call the customer, then set Follow-up in the sheet to Contacted, Quoted, Won or Lost.<br>' +
-      escapeHtml_(confirmation) + '</div>', '20px 32px 28px');
+    headerRow_() +
+    row_('<div style="font-family:' + MAIL_FONT + ';font-size:32px;line-height:1.2;font-weight:bold;color:' + MAIL_COLOURS.green + ';">New website enquiry</div>' +
+      '<div style="font-family:' + MAIL_FONT + ';font-size:16px;color:' + MAIL_COLOURS.soft + ';margin-top:10px;">' + escapeHtml_(lead.name) + ' wants ' + escapeHtml_(serviceLabel) + '.</div>', '28px 36px 12px') +
+    row_('<div style="font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.6;color:' + MAIL_COLOURS.ink + ';">Hello team,</div>' +
+      '<div style="font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.6;color:' + MAIL_COLOURS.ink + ';margin-top:8px;">A new enquiry has come in from the website. The key details are below.</div>', '8px 36px 16px') +
+    row_(factCard_(facts), '4px 36px 16px') +
+    row_(buttons, '4px 36px 12px') +
+    row_('<div style="font-family:' + MAIL_FONT + ';font-size:15px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">Message</div>' +
+      '<div style="margin-top:10px;border-left:3px solid ' + MAIL_COLOURS.green + ';padding:4px 0 4px 16px;font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.6;color:' + MAIL_COLOURS.ink + ';font-style:italic;word-break:break-word;">' + message + '</div>', '12px 36px 36px') +
+    footerRow_();
 
   var html = mailFrame_('New enquiry: ' + serviceLabel, 'New enquiry from ' + lead.name + ' for ' + serviceLabel, rows);
 
   var text = 'New website enquiry\n' +
-    'Reference: ' + lead.leadId + '\n' + received + '\n\n' +
-    'Name: ' + lead.name + '\n' +
-    'Service: ' + serviceLabel + '\n' +
-    'Phone: ' + shownPhone + '\n' +
+    lead.name + ' wants ' + serviceLabel + '.\n\n' +
+    'Hello team,\nA new enquiry has come in from the website. The key details are below.\n\n' +
+    'Reference: ' + lead.leadId + '\n' +
+    'Phone: ' + phone + '\n' +
     'Email: ' + (lead.email || 'Not given') + '\n' +
-    'Area: ' + (lead.location || 'Not given') + '\n' +
-    'Came from: ' + lead.source + '\n\n' +
-    'Message:\n' + (lead.message || 'No message was written.') + '\n\n' +
-    'Call: ' + shownPhone + '\nWhatsApp: ' + waLink + '\nSheet: ' + sheetLink + '\n\n' +
-    'Next step: call the customer, then set Follow-up in the sheet.\n' + confirmation + '\n';
+    'Service: ' + serviceLabel + '\n' +
+    (lead.location ? 'Area: ' + lead.location + '\n' : '') +
+    'Enquiry Time: ' + received + '\n\n' +
+    'Message: ' + (lead.message || 'No message was written.') + '\n\n' +
+    BUSINESS.tagline + '\n';
 
-  var mail = { to: props.getProperty('NOTIFY_TO'), subject: subject, body: text, htmlBody: html };
+  var mail = { to: props.getProperty('NOTIFY_TO'), subject: subject, body: text, htmlBody: html, name: BUSINESS.name };
   if (lead.email) mail.replyTo = lead.email;
   return mail;
 }
 
-// The thank-you email to the customer. Replies go to the team's inbox, not to a no-reply address.
+// The thank-you email to the customer, matching the final template. Replies go to the public business
+// address, never to the team's own inbox.
 function buildCustomerEmail_(lead) {
-  var props = PropertiesService.getScriptProperties();
   var serviceLabel = SERVICE_LABELS[lead.service] || 'Other';
   var first = firstName_(lead.name);
   var received = receivedText_(lead.received);
   var phone = formatPhone_(String(lead.phone));
   var waLink = 'https://wa.me/' + BUSINESS.whatsapp;
+  var about = lead.service === 'other' ? 'your enquiry' : serviceLabel;
   var subject = 'Thank you for your enquiry, ' + first + ' | ' + BUSINESS.name;
 
-  var reference = [['Reference', lead.leadId], ['Service', serviceLabel]];
-  if (lead.location) reference.push(['Area', lead.location]);
-  reference.push(['Received', received]);
-  var referenceRows = reference.map(function (row) {
-    return '<tr>' +
-      '<td style="padding:10px 0;border-bottom:1px solid ' + MAIL_COLOURS.rule + ';font-family:' + MAIL_FONT + ';font-size:14px;color:' + MAIL_COLOURS.soft + ';width:34%;">' + escapeHtml_(row[0]) + '</td>' +
-      '<td style="padding:10px 0;border-bottom:1px solid ' + MAIL_COLOURS.rule + ';font-family:' + MAIL_FONT + ';font-size:15px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';word-break:break-word;">' + escapeHtml_(row[1]) + '</td>' +
-      '</tr>';
-  }).join('');
+  var facts = [{ icon: 'doc', label: 'Reference', value: pill_(lead.leadId) }, { icon: 'sun', label: 'Service', value: escapeHtml_(serviceLabel) }];
+  if (lead.location) facts.push({ icon: 'pin', label: 'Area', value: escapeHtml_(lead.location) });
+  facts.push({ icon: 'calendar', label: 'Received', value: escapeHtml_(received) });
 
   var steps = [
-    ['We call you', 'On the number you gave, to understand what you need.'],
-    ['We explain what it takes', 'Plain answers, with no obligation.'],
-    ['You get a written quote', 'Every item and price is listed before any work starts.']
+    'We call you on the number you gave, to understand what you need.',
+    'We explain what it takes. Plain answers, with no obligation.',
+    'You get a written quote. Every item and price is listed before any work starts.'
   ];
-  var stepRows = steps.map(function (step, i) {
-    return '<tr>' +
-      '<td valign="top" style="width:40px;padding:0 14px 16px 0;">' +
-      '<div style="width:28px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:' + MAIL_COLOURS.deep + ';color:' + MAIL_COLOURS.white + ';font-family:' + MAIL_FONT + ';font-size:14px;font-weight:bold;">' + (i + 1) + '</div></td>' +
-      '<td valign="top" style="padding:3px 0 16px;font-family:' + MAIL_FONT + ';">' +
-      '<div style="font-size:16px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(step[0]) + '</div>' +
-      '<div style="font-size:14px;line-height:1.5;color:' + MAIL_COLOURS.soft + ';margin-top:2px;">' + escapeHtml_(step[1]) + '</div>' +
-      '</td></tr>';
-  }).join('');
-
-  var contact = [
-    ['Phone', '<a href="tel:' + BUSINESS.phoneTel + '" style="color:' + MAIL_COLOURS.ink + ';text-decoration:none;">' + escapeHtml_(BUSINESS.phoneDisplay) + '</a>'],
-    ['Email', '<a href="mailto:' + BUSINESS.email + '" style="color:' + MAIL_COLOURS.ink + ';text-decoration:none;">' + escapeHtml_(BUSINESS.email) + '</a>'],
-    ['Website', '<a href="' + BUSINESS.website + '" style="color:' + MAIL_COLOURS.ink + ';text-decoration:none;">' + escapeHtml_(BUSINESS.websiteText) + '</a>']
-  ];
-  var contactRows = contact.map(function (row) {
-    return '<div style="font-family:' + MAIL_FONT + ';font-size:14px;line-height:1.8;color:' + MAIL_COLOURS.soft + ';">' +
-      '<span style="display:inline-block;width:72px;">' + escapeHtml_(row[0]) + '</span>' + row[1] + '</div>';
-  }).join('');
 
   var rows =
-    // Header band
-    '<tr><td class="pad" style="background:' + MAIL_COLOURS.dark + ';padding:30px 32px 28px;border-radius:16px 16px 0 0;">' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.muted + ';letter-spacing:0.2px;">' + escapeHtml_(BUSINESS.name) + '</div>' +
-    '<div class="name" style="font-family:' + MAIL_FONT + ';font-size:30px;font-weight:bold;color:' + MAIL_COLOURS.paper + ';margin-top:8px;">Thank you, ' + escapeHtml_(first) + '.</div>' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:15px;line-height:1.5;color:' + MAIL_COLOURS.muted + ';margin-top:10px;">We have your enquiry and it is in good hands.</div>' +
-    '</td></tr>' +
-
-    // Intro
-    row_('<div style="font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.6;color:' + MAIL_COLOURS.ink + ';">' +
-      'Our team has your details and will call you on <strong>' + escapeHtml_(phone) + '</strong> to understand what you need. You do not need to do anything else.</div>', '28px 32px 8px') +
-
-    // Reference card
-    row_('<div style="background:' + MAIL_COLOURS.paper + ';border:1px solid ' + MAIL_COLOURS.rule + ';border-radius:12px;padding:4px 18px;">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + referenceRows + '</table></div>', '20px 32px 8px') +
-
-    // What happens next
-    row_('<div style="font-family:' + MAIL_FONT + ';font-size:14px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';margin-bottom:14px;">What happens next</div>' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + stepRows + '</table>', '20px 32px 8px') +
-
-    // Buttons
-    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.deep, MAIL_COLOURS.white, null) +
-      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.white, MAIL_COLOURS.ink, MAIL_COLOURS.ink), '20px 32px 8px') +
-
-    // Sign-off
-    row_('<div style="border-top:1px solid ' + MAIL_COLOURS.rule + ';padding-top:22px;font-family:' + MAIL_FONT + ';">' +
-      '<div style="font-size:15px;color:' + MAIL_COLOURS.soft + ';">Warm regards,</div>' +
-      '<div style="font-size:18px;font-weight:bold;color:' + MAIL_COLOURS.ink + ';margin-top:4px;">' + escapeHtml_(BUSINESS.name) + '</div>' +
-      '<div style="font-size:14px;color:' + MAIL_COLOURS.soft + ';margin-top:2px;">' + escapeHtml_(BUSINESS.place) + '</div>' +
-      '<div style="margin-top:12px;">' + contactRows + '</div>' +
-      '<div style="font-size:13px;line-height:1.5;color:' + MAIL_COLOURS.soft + ';margin-top:12px;">' + escapeHtml_(BUSINESS.services) + '</div>' +
-      '</div>', '20px 32px 28px') +
-
-    // Footer
-    '<tr><td class="pad" style="background:' + MAIL_COLOURS.paper + ';padding:16px 32px;border-radius:0 0 16px 16px;font-family:' + MAIL_FONT + ';font-size:12px;line-height:1.5;color:' + MAIL_COLOURS.soft + ';">' +
-    'You are receiving this because you sent an enquiry through ' + escapeHtml_(BUSINESS.websiteText) + '. Reply to this email to reach our team.</td></tr>';
+    headerRow_() +
+    row_('<div style="font-family:' + MAIL_FONT + ';font-size:20px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">Dear ' + escapeHtml_(first) + ',</div>', '28px 36px 12px') +
+    row_('<div style="font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.7;color:' + MAIL_COLOURS.ink + ';">' +
+      'Thank you for contacting ' + escapeHtml_(BUSINESS.name) + ' about ' + escapeHtml_(about) + '. Our team has your details and will call you on ' + pill_(phone, 'phone') +
+      ' to understand what you need.</div>' +
+      '<div style="font-family:' + MAIL_FONT + ';font-size:16px;line-height:1.7;color:' + MAIL_COLOURS.ink + ';margin-top:14px;">' +
+      'Your reference is ' + pill_(lead.leadId) + '. Please quote it if you write to us about this enquiry.</div>', '0 36px 16px') +
+    row_(factCard_(facts), '4px 36px 22px') +
+    row_(sectionTitle_('What happens next') + stepList_(steps), '4px 36px 22px') +
+    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white.png') +
+      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp.png'), '4px 36px 36px') +
+    footerRow_();
 
   var html = mailFrame_(BUSINESS.name + ': thank you for your enquiry', 'We have your enquiry, ' + first + '. Reference ' + lead.leadId + '.', rows);
 
-  var text = 'Thank you, ' + first + '.\n\n' +
-    'We have your enquiry and it is in good hands. Our team has your details and will call you on ' + phone + ' to understand what you need. You do not need to do anything else.\n\n' +
-    'Reference: ' + lead.leadId + '\n' +
-    'Service: ' + serviceLabel + '\n' +
+  var text = 'Dear ' + first + ',\n\n' +
+    'Thank you for contacting ' + BUSINESS.name + ' about ' + about + '. Our team has your details and will call you on ' + phone + ' to understand what you need.\n\n' +
+    'Your reference is ' + lead.leadId + '. Please quote it if you write to us about this enquiry.\n\n' +
+    'Reference: ' + lead.leadId + '\nService: ' + serviceLabel + '\n' +
     (lead.location ? 'Area: ' + lead.location + '\n' : '') +
     'Received: ' + received + '\n\n' +
     'What happens next\n' +
-    '1. We call you on the number you gave, to understand what you need.\n' +
-    '2. We explain what it takes. Plain answers, with no obligation.\n' +
-    '3. You get a written quote. Every item and price is listed before any work starts.\n\n' +
-    'Call us: ' + BUSINESS.phoneDisplay + '\n' +
-    'WhatsApp: ' + waLink + '\n\n' +
-    'Warm regards,\n' + BUSINESS.name + '\n' + BUSINESS.place + '\n' +
-    'Phone: ' + BUSINESS.phoneDisplay + '\nEmail: ' + BUSINESS.email + '\nWebsite: ' + BUSINESS.website + '\n' +
-    BUSINESS.services + '\n\n' +
-    'You are receiving this because you sent an enquiry through ' + BUSINESS.websiteText + '. Reply to this email to reach our team.\n';
+    '1. ' + steps[0] + '\n2. ' + steps[1] + '\n3. ' + steps[2] + '\n\n' +
+    'Call us: ' + BUSINESS.phoneDisplay + '\nWhatsApp: ' + waLink + '\n\n' +
+    BUSINESS.name + ' | ' + BUSINESS.tagline + '\n';
 
   return {
     to: lead.email,
-    replyTo: props.getProperty('NOTIFY_TO'),
+    replyTo: BUSINESS.email,
     name: BUSINESS.name,
     subject: subject,
     body: text,
@@ -334,7 +263,7 @@ function buildCustomerEmail_(lead) {
   };
 }
 
-// The outer card every email shares: a 600 px card on the site's paper colour, full width on phones.
+// The page every email shares: a 600 px card on the page colour, full width on phones.
 function mailFrame_(title, preheader, rows) {
   return '<!doctype html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -342,24 +271,86 @@ function mailFrame_(title, preheader, rows) {
     '<style>@media only screen and (max-width:480px){' +
     '.wrap{width:100% !important;border-radius:0 !important;}' +
     '.pad{padding-left:20px !important;padding-right:20px !important;}' +
-    '.name{font-size:24px !important;}' +
     '}</style></head>' +
-    '<body style="margin:0;padding:0;background:' + MAIL_COLOURS.bg + ';">' +
-    '<div style="display:none;max-height:0;overflow:hidden;color:' + MAIL_COLOURS.bg + ';">' + escapeHtml_(preheader) + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + MAIL_COLOURS.bg + ';">' +
+    '<body style="margin:0;padding:0;background:' + MAIL_COLOURS.page + ';">' +
+    '<div style="display:none;max-height:0;overflow:hidden;color:' + MAIL_COLOURS.page + ';">' + escapeHtml_(preheader) + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + MAIL_COLOURS.page + ';">' +
     '<tr><td align="center" style="padding:24px 12px;">' +
-    '<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:' + MAIL_COLOURS.white + ';border-radius:16px;">' +
+    '<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:' + MAIL_COLOURS.card + ';border-radius:16px;overflow:hidden;">' +
     rows +
     '</table></td></tr></table></body></html>';
 }
 
-// One full-width content row with the shared side padding.
-function row_(inner, padding) {
-  return '<tr><td class="pad" style="padding:' + (padding || '20px 32px') + ';">' + inner + '</td></tr>';
+// The header: brand name and tagline on the corner art, with a short green bar under them.
+function headerRow_() {
+  return '<tr><td class="pad" background="' + ART_BASE + 'header.png" bgcolor="#F4FAF6" style="background-color:#F4FAF6;background-image:url(' + ART_BASE + 'header.png);background-repeat:no-repeat;background-size:600px 150px;padding:30px 36px 56px;">' +
+    '<div style="font-family:' + MAIL_FONT + ';font-size:24px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">' + escapeHtml_(BUSINESS.name) + '</div>' +
+    '<div style="font-family:' + MAIL_FONT + ';font-size:14px;color:' + MAIL_COLOURS.soft + ';margin-top:4px;">' + escapeHtml_(BUSINESS.tagline) + '</div>' +
+    '<div style="width:64px;height:3px;background:' + MAIL_COLOURS.bar + ';margin-top:14px;font-size:0;line-height:0;">&nbsp;</div>' +
+    '</td></tr>';
 }
 
-function pill_(text) {
-  return '<span style="display:inline-block;padding:5px 12px;border-radius:999px;background:' + MAIL_COLOURS.paper + ';border:1px solid ' + MAIL_COLOURS.rule + ';font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.soft + ';">' + escapeHtml_(text) + '</span>';
+// The footer: a rule, the brand line and a rule, on the corner art.
+function footerRow_() {
+  var line = '<td style="width:30%;"><div style="height:1px;background:' + MAIL_COLOURS.rule + ';font-size:0;line-height:0;">&nbsp;</div></td>';
+  return '<tr><td class="pad" background="' + ART_BASE + 'footer.png" bgcolor="#FFFFFF" style="background-color:#FFFFFF;background-image:url(' + ART_BASE + 'footer.png);background-repeat:no-repeat;background-size:600px 120px;padding:56px 36px 30px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + line +
+    '<td align="center" style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.soft + ';white-space:nowrap;padding:0 12px;">' +
+    '<strong style="color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(BUSINESS.name) + '</strong> | ' + escapeHtml_(BUSINESS.tagline) + '</td>' +
+    line + '</tr></table></td></tr>';
+}
+
+// One full-width content row with the shared side padding.
+function row_(inner, padding) {
+  return '<tr><td class="pad" style="padding:' + (padding || '20px 36px') + ';">' + inner + '</td></tr>';
+}
+
+// A line icon, from the website's email folder.
+function icon_(name, size) {
+  var px = size || 20;
+  return '<img src="' + ART_BASE + 'icon-' + name + '.png" width="' + px + '" height="' + px + '" alt="" style="display:block;border:0;width:' + px + 'px;height:' + px + 'px;">';
+}
+
+// A tinted pill for the reference and phone numbers. An optional icon sits in front.
+function pill_(text, icon) {
+  var iconHtml = icon ? '<img src="' + ART_BASE + 'icon-' + icon + '.png" width="14" height="14" alt="" style="display:inline-block;vertical-align:-2px;border:0;width:14px;height:14px;margin-right:6px;">' : '';
+  return '<span style="display:inline-block;background:' + MAIL_COLOURS.tint + ';color:' + MAIL_COLOURS.green + ';border-radius:999px;padding:3px 12px;font-family:' + MAIL_FONT + ';font-weight:bold;white-space:nowrap;">' +
+    iconHtml + escapeHtml_(text) + '</span>';
+}
+
+function bold_(text) {
+  return '<strong style="color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(text) + '</strong>';
+}
+
+// The card of facts: icon, label and value per row, with a thin rule between rows.
+function factCard_(facts) {
+  var rows = facts.map(function (f, i) {
+    var last = i === facts.length - 1;
+    var rule = last ? '' : 'border-bottom:1px solid ' + MAIL_COLOURS.rule + ';';
+    return '<tr>' +
+      '<td valign="middle" style="width:36px;padding:12px 0;' + rule + '">' + icon_(f.icon, 20) + '</td>' +
+      '<td valign="middle" style="width:130px;padding:12px 0;font-family:' + MAIL_FONT + ';font-size:15px;color:' + MAIL_COLOURS.soft + ';' + rule + '">' + escapeHtml_(f.label) + '</td>' +
+      '<td valign="middle" style="padding:12px 0;font-family:' + MAIL_FONT + ';font-size:15px;color:' + MAIL_COLOURS.ink + ';word-break:break-word;' + rule + '">' + f.value + '</td>' +
+      '</tr>';
+  }).join('');
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ' + MAIL_COLOURS.rule + ';border-radius:14px;padding:4px 18px;">' + rows + '</table>';
+}
+
+// A heading in the brand green, with a short bar under it.
+function sectionTitle_(text) {
+  return '<div style="font-family:' + MAIL_FONT + ';font-size:18px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">' + escapeHtml_(text) + '</div>' +
+    '<div style="width:48px;height:3px;background:' + MAIL_COLOURS.bar + ';margin:8px 0 14px;font-size:0;line-height:0;">&nbsp;</div>';
+}
+
+// Numbered steps as a table, so the numbers line up in every mail app.
+function stepList_(lines) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + lines.map(function (line, i) {
+    return '<tr>' +
+      '<td valign="top" style="width:40px;padding:0 0 12px;">' +
+      '<div style="width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;background:' + MAIL_COLOURS.tint + ';color:' + MAIL_COLOURS.green + ';font-family:' + MAIL_FONT + ';font-size:13px;font-weight:bold;">' + (i + 1) + '</div></td>' +
+      '<td valign="top" style="padding:3px 0 12px;font-family:' + MAIL_FONT + ';font-size:15px;line-height:1.5;color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(line) + '</td>' +
+      '</tr>';
+  }).join('') + '</table>';
 }
 
 function firstName_(name) {
@@ -379,14 +370,14 @@ function receivedText_(value) {
     : Utilities.formatDate(when, 'Asia/Kolkata', 'dd MMM yyyy, HH:mm') + ' IST';
 }
 
-
-// A full-width button row. Filled when bg is set, outlined otherwise (border colour in the last argument).
-function actionButton_(label, href, bg, textColour, border) {
+// A full-width button, filled or outlined. The icon sits in front of the label.
+function actionButton_(label, href, bg, textColour, border, iconFile) {
   var outline = border ? 'border:2px solid ' + border + ';' : '';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">' +
+  var iconHtml = iconFile ? '<img src="' + ART_BASE + iconFile + '" width="20" height="20" alt="" style="display:inline-block;vertical-align:-5px;border:0;width:20px;height:20px;margin-right:10px;">' : '';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">' +
     '<tr><td align="center" bgcolor="' + bg + '" style="background:' + bg + ';border-radius:12px;' + outline + '">' +
     '<a href="' + escapeHtml_(href) + '" style="display:block;padding:15px 20px;font-family:' + MAIL_FONT + ';font-size:17px;font-weight:bold;color:' + textColour + ';text-decoration:none;">' +
-    escapeHtml_(label) + '</a></td></tr></table>';
+    iconHtml + escapeHtml_(label) + '</a></td></tr></table>';
 }
 
 function escapeHtml_(value) {
