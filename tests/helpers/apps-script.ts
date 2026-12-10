@@ -32,7 +32,7 @@ export type ScriptHarness = {
   date: (iso: string) => Date
 }
 
-const FILES = ['Code.gs', 'Email.gs', 'Setup.gs']
+const FILES = ['Code.gs', 'Email.gs', 'Setup.gs', 'Art.gs']
 const DIR = join(process.cwd(), 'apps-script')
 
 export function loadScript(overrides: Partial<FakeSheetState> = {}): ScriptHarness {
@@ -144,6 +144,8 @@ export function loadScript(overrides: Partial<FakeSheetState> = {}): ScriptHarne
     },
     Utilities: {
       getUuid: () => randomUUID(),
+      base64Decode: (text: string) => Array.from(Buffer.from(text, 'base64')),
+      newBlob: (bytes: number[], mime: string, name: string) => ({ bytes, mime, name, getName: () => name }),
       formatDate: (date: Date, tz: string, fmt: string) => {
         // checked by shape, not instanceof: the script's Dates come from the sandbox's own Date
         if (!date || typeof date.getTime !== 'function' || isNaN(date.getTime())) throw new Error('Invalid Date')

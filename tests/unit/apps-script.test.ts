@@ -46,7 +46,7 @@ function seed(values: Partial<Record<'leadId' | 'received' | 'name' | 'phone' | 
 
 const statusOf = (row: number) => h.getCell(row, 11)
 
-type Mail = { to: string; subject: string; replyTo?: string; name?: string; body: string; htmlBody: string }
+type Mail = { to: string; subject: string; replyTo?: string; name?: string; body: string; htmlBody: string; inlineImages?: Record<string, { bytes: number[]; mime: string }> }
 // The team's email goes to NOTIFY_TO (the client); the customer's goes to the address they gave.
 const team = (): Mail[] => h.state.sent.filter((m) => (m as Mail).to === 'owner@example.test') as Mail[]
 const customer = (): Mail[] => h.state.sent.filter((m) => (m as Mail).to === 'ravi@example.test') as Mail[]
@@ -211,16 +211,30 @@ describe('the lead email on save (plan 18.4)', () => {
     expect(html).toContain('Not given')
   })
 
-  it('shows the business website icons and art from the site, and the files exist in the repo', () => {
+  it('attaches every image the email uses inline, so no website request is needed', () => {
     h.post(valid())
-    const html = customer()[0].htmlBody
-    expect(html).toContain('https://thrivenienterprise.com/email/header.png')
-    expect(html).toContain('https://thrivenienterprise.com/email/footer.png')
-    expect(html).toContain('https://thrivenienterprise.com/email/icon-doc.png')
-    for (const f of ['header.png', 'footer.png', 'icon-doc.png', 'icon-sun.png', 'icon-pin.png', 'icon-calendar.png',
-      'icon-clock.png', 'icon-phone.png', 'icon-mail.png', 'icon-whatsapp.png', 'icon-phone-white.png', 'icon-whatsapp-white.png']) {
-      expect(existsSync(resolve(__dirname, '../../public/email', f))).toBe(true)
+    for (const mail of [customer()[0], team()[0]]) {
+      const used = Array.from(new Set(Array.from(mail.htmlBody.matchAll(/cid:([a-z-]+)/g), (m) => m[1])))
+      expect(used.length).toBeGreaterThan(0)
+      const attached = Object.keys(mail.inlineImages ?? {})
+      expect(attached.sort()).toEqual(used.sort())
+      expect(mail.htmlBody).not.toContain('thrivenienterprise.com/email')
+      for (const name of attached) {
+        const blob = (mail.inlineImages as Record<string, { bytes: number[]; mime: string }>)[name]
+        expect(blob.mime).toBe('image/png')
+        // PNG file signature
+        expect(blob.bytes.slice(0, 4)).toEqual([137, 80, 78, 71])
+      }
     }
+  })
+
+  it('has every image the templates use, and the source file for them in the repo', () => {
+    const art = readFileSync(resolve(__dirname, '../../apps-script/Art.gs'), 'utf8')
+    for (const name of ['header-right', 'footer-left', 'footer-right', 'icon-doc', 'icon-sun', 'icon-pin', 'icon-calendar',
+      'icon-clock', 'icon-phone', 'icon-mail', 'icon-whatsapp', 'icon-phone-white']) {
+      expect(art).toContain("'" + name + "': '")
+    }
+    expect(existsSync(resolve(__dirname, '../../apps-script/email-art/art.html'))).toBe(true)
   })
 
   it('sends no customer email when the enquiry has no email address', () => {
