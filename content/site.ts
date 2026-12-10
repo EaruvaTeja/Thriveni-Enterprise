@@ -26,3 +26,9 @@ export const SECTIONS = {
   faq: true, // the section hides itself until four answers are confirmed (plan 14)
   contact: true,
 } as const
+
+// F15 (plan 16.1). The enquiry popup is off until Teja approves its wording (plan 27, "[CONFIRM]"). Turn it on by
+// setting the Netlify variable NEXT_PUBLIC_POPUP_ENABLED to true (no code change), or set `enabled` here.
+export const POPUP = {
+  enabled: process.env.NEXT_PUBLIC_POPUP_ENABLED === 'true',
+}

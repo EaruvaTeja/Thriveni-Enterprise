@@ -90,9 +90,16 @@ export function readDraft(): Partial<FormValues> | null {
   }
 }
 
-export function saveDraft(values: FormValues) {
+// The fields kept in the draft. The popup keeps only the fields it shows, so it never blanks the others.
+export const DRAFT_KEYS = ['name', 'phone', 'service', 'location', 'email', 'message'] as const
+// Fired when the popup hands over to the contact form, so the contact form shows what was typed (plan 16.1).
+export const DRAFT_EVENT = 'te:draft'
+
+export function saveDraft(values: FormValues, keys: readonly string[] = DRAFT_KEYS) {
   try {
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ...values, company_website: '' }))
+    const picked: Record<string, string> = {}
+    for (const key of keys) picked[key] = String(values[key as keyof FormValues] ?? '')
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ...(readDraft() ?? {}), ...picked }))
   } catch {
     // ignored on purpose
   }
