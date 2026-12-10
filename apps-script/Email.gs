@@ -122,9 +122,9 @@ function retryPendingEmails() {
   }
 }
 
-// Visual parts of the final template. Images live on the website (public/email/), so mail apps load them
-// from the site. Icons are line icons in the brand green; the header and footer are corner art.
-// Images are attached inline (Art.gs) and referenced as cid:<name>, so no website request is needed.
+// Visual parts of the final template. The header is one small PNG (brand name, tagline, bar and corner art).
+// Footer corners and line icons are PNGs too. All are stored in Art.gs and attached inline as cid:<name>,
+// so no website request is needed and mail apps show them without loading anything.
 
 // Colours from the final template (brand greens, dark ink, soft text, light rules).
 var MAIL_COLOURS = {
@@ -286,16 +286,10 @@ function mailFrame_(title, preheader, rows) {
 
 // The header: brand name and tagline on the corner art, with a short green bar under them.
 function headerRow_() {
+  // The whole header (brand name, tagline and corner art) is one image, so it looks the same in every mail app.
   return '<tr><td colspan="3" style="padding:0;background:#F4FAF6;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4FAF6;"><tr>' +
-    '<td class="pad hd" width="360" valign="top" style="width:360px;padding:30px 0 30px 36px;">' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:24px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">' + escapeHtml_(BUSINESS.name) + '</div>' +
-    '<div style="font-family:' + MAIL_FONT + ';font-size:14px;color:' + MAIL_COLOURS.soft + ';margin-top:4px;">' + escapeHtml_(BUSINESS.tagline) + '</div>' +
-    '<div style="width:64px;height:3px;background:' + MAIL_COLOURS.bar + ';margin-top:14px;font-size:0;line-height:0;">&nbsp;</div>' +
-    '</td>' +
-    '<td class="art" width="240" valign="top" style="width:240px;padding:0;">' +
-    '<img src="cid:header-right" width="240" height="150" alt="" style="display:block;border:0;width:240px;height:150px;"></td>' +
-    '</tr></table></td></tr>';
+    '<img src="cid:header" width="600" height="150" alt="Thriveni Enterprise. Sustainable power solutions." style="display:block;border:0;width:100%;max-width:600px;height:auto;">' +
+    '</td></tr>';
 }
 
 // The footer: corner art on each side, the brand line between them.

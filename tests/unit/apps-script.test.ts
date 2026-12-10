@@ -230,7 +230,7 @@ describe('the lead email on save (plan 18.4)', () => {
 
   it('has every image the templates use, and the source file for them in the repo', () => {
     const art = readFileSync(resolve(__dirname, '../../apps-script/Art.gs'), 'utf8')
-    for (const name of ['header-right', 'footer-left', 'footer-right', 'icon-doc', 'icon-sun', 'icon-pin', 'icon-calendar',
+    for (const name of ['header', 'footer-left', 'footer-right', 'icon-doc', 'icon-sun', 'icon-pin', 'icon-calendar',
       'icon-clock', 'icon-phone', 'icon-mail', 'icon-whatsapp', 'icon-phone-white']) {
       expect(art).toContain("'" + name + "': '")
     }
