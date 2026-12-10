@@ -858,7 +858,7 @@ Never leave a mutation in a commit.
 | --- | --- | --- | --- |
 | 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 (test fixed in F2; tariff source record still open) |
 | 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 (test fixed in F2; form side still open) |
-| 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 (closed: `tests/unit/apps-script.test.ts`, 25 tests) |
+| 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 (closed: `tests/unit/apps-script.test.ts`, 37 tests) |
 | 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 (fixed in F2; file-exists check open in F9) |
 | 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F3 (fixed: a real Tab press and exact labels) |
 | 6 | Only the hero look check runs in GitHub's workflow. The footer, services, contact and about look checks run only where `compare` is run | A visual break in those sections can merge without a red check | F20 (proposal in the report; Teja applies `check.yml`) |
@@ -881,7 +881,7 @@ Strong parts, for balance: the design fingerprint guard, the style checks (each 
 | FAQ rules | High | M4 caught |
 | Calculator: rounding and kW | Medium | M5, M6 caught; **M11 missed** |
 | Quote links | Medium | Values tested; **M10 missed** |
-| Apps Script (save once, retries) | **Low** | No automated test |
+| Apps Script (save once, retries) | Medium | 37 unit tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught (F13). Live deploy still checked by hand |
 | Browser: hero, services, contact behaviour | Medium-high | M9 caught; parity tests cover many actions |
 | Look (pixels) | Medium | Passing in the last recorded runs; not re-run in this audit; only hero in CI |
 | Keyboard and accessibility | Low-medium | Weak keyboard test; no automatic scanner |
