@@ -124,7 +124,7 @@ function retryPendingEmails() {
 
 // Visual parts of the final template. Images live on the website (public/email/), so mail apps load them
 // from the site. Icons are line icons in the brand green; the header and footer are corner art.
-var ART_BASE = 'https://thrivenienterprise.com/email/';
+// Images are attached inline (Art.gs) and referenced as cid:<name>, so no website request is needed.
 
 // Colours from the final template (brand greens, dark ink, soft text, light rules).
 var MAIL_COLOURS = {
@@ -170,9 +170,9 @@ function buildLeadEmail_(lead) {
   if (lead.location) facts.push({ icon: 'pin', label: 'Area', value: escapeHtml_(lead.location) });
   facts.push({ icon: 'clock', label: 'Enquiry Time', value: escapeHtml_(received) });
 
-  var buttons = actionButton_('Call ' + phone, 'tel:+91' + lead.phone, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white.png') +
-    actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp.png') +
-    (lead.email ? actionButton_('Email the customer', 'mailto:' + lead.email, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-mail.png') : '');
+  var buttons = actionButton_('Call ' + phone, 'tel:+91' + lead.phone, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white') +
+    actionButton_('WhatsApp the customer', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp') +
+    (lead.email ? actionButton_('Email the customer', 'mailto:' + lead.email, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-mail') : '');
 
   var rows =
     headerRow_() +
@@ -200,7 +200,7 @@ function buildLeadEmail_(lead) {
     'Message: ' + (lead.message || 'No message was written.') + '\n\n' +
     BUSINESS.tagline + '\n';
 
-  var mail = { to: props.getProperty('NOTIFY_TO'), subject: subject, body: text, htmlBody: html, name: BUSINESS.name };
+  var mail = { to: props.getProperty('NOTIFY_TO'), subject: subject, body: text, htmlBody: html, name: BUSINESS.name, inlineImages: artInline_(html) };
   if (lead.email) mail.replyTo = lead.email;
   return mail;
 }
@@ -236,8 +236,8 @@ function buildCustomerEmail_(lead) {
       'Your reference is ' + pill_(lead.leadId) + '. Please quote it if you write to us about this enquiry.</div>', '0 36px 16px') +
     row_(factCard_(facts), '4px 36px 22px') +
     row_(sectionTitle_('What happens next') + stepList_(steps), '4px 36px 22px') +
-    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white.png') +
-      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp.png'), '4px 36px 36px') +
+    row_(actionButton_('Call ' + BUSINESS.phoneDisplay, 'tel:' + BUSINESS.phoneTel, MAIL_COLOURS.green, MAIL_COLOURS.card, null, 'icon-phone-white') +
+      actionButton_('Message us on WhatsApp', waLink, MAIL_COLOURS.card, MAIL_COLOURS.green, MAIL_COLOURS.green, 'icon-whatsapp'), '4px 36px 36px') +
     footerRow_();
 
   var html = mailFrame_(BUSINESS.name + ': thank you for your enquiry', 'We have your enquiry, ' + first + '. Reference ' + lead.leadId + '.', rows);
@@ -259,7 +259,8 @@ function buildCustomerEmail_(lead) {
     name: BUSINESS.name,
     subject: subject,
     body: text,
-    htmlBody: html
+    htmlBody: html,
+    inlineImages: artInline_(html)
   };
 }
 
@@ -271,6 +272,8 @@ function mailFrame_(title, preheader, rows) {
     '<style>@media only screen and (max-width:480px){' +
     '.wrap{width:100% !important;border-radius:0 !important;}' +
     '.pad{padding-left:20px !important;padding-right:20px !important;}' +
+    '.art{display:none !important;width:0 !important;}' +
+    '.hd{width:auto !important;}' +
     '}</style></head>' +
     '<body style="margin:0;padding:0;background:' + MAIL_COLOURS.page + ';">' +
     '<div style="display:none;max-height:0;overflow:hidden;color:' + MAIL_COLOURS.page + ';">' + escapeHtml_(preheader) + '</div>' +
@@ -283,37 +286,43 @@ function mailFrame_(title, preheader, rows) {
 
 // The header: brand name and tagline on the corner art, with a short green bar under them.
 function headerRow_() {
-  return '<tr><td class="pad" background="' + ART_BASE + 'header.png" bgcolor="#F4FAF6" style="background-color:#F4FAF6;background-image:url(' + ART_BASE + 'header.png);background-repeat:no-repeat;background-size:600px 150px;padding:30px 36px 56px;">' +
+  return '<tr><td colspan="3" style="padding:0;background:#F4FAF6;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4FAF6;"><tr>' +
+    '<td class="pad hd" width="360" valign="top" style="width:360px;padding:30px 0 30px 36px;">' +
     '<div style="font-family:' + MAIL_FONT + ';font-size:24px;font-weight:bold;color:' + MAIL_COLOURS.green + ';">' + escapeHtml_(BUSINESS.name) + '</div>' +
     '<div style="font-family:' + MAIL_FONT + ';font-size:14px;color:' + MAIL_COLOURS.soft + ';margin-top:4px;">' + escapeHtml_(BUSINESS.tagline) + '</div>' +
     '<div style="width:64px;height:3px;background:' + MAIL_COLOURS.bar + ';margin-top:14px;font-size:0;line-height:0;">&nbsp;</div>' +
-    '</td></tr>';
+    '</td>' +
+    '<td class="art" width="240" valign="top" style="width:240px;padding:0;">' +
+    '<img src="cid:header-right" width="240" height="150" alt="" style="display:block;border:0;width:240px;height:150px;"></td>' +
+    '</tr></table></td></tr>';
 }
 
-// The footer: a rule, the brand line and a rule, on the corner art.
+// The footer: corner art on each side, the brand line between them.
 function footerRow_() {
-  var line = '<td style="width:30%;"><div style="height:1px;background:' + MAIL_COLOURS.rule + ';font-size:0;line-height:0;">&nbsp;</div></td>';
-  return '<tr><td class="pad" background="' + ART_BASE + 'footer.png" bgcolor="#FFFFFF" style="background-color:#FFFFFF;background-image:url(' + ART_BASE + 'footer.png);background-repeat:no-repeat;background-size:600px 120px;padding:56px 36px 30px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + line +
-    '<td align="center" style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.soft + ';white-space:nowrap;padding:0 12px;">' +
+  return '<tr><td colspan="3" style="padding:0;background:#FFFFFF;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+    '<td class="art" width="150" valign="bottom" style="width:150px;padding:0;"><img src="cid:footer-left" width="150" height="80" alt="" style="display:block;border:0;width:150px;height:80px;"></td>' +
+    '<td class="hd" align="center" valign="middle" style="font-family:' + MAIL_FONT + ';font-size:13px;color:' + MAIL_COLOURS.soft + ';padding:24px 12px;">' +
     '<strong style="color:' + MAIL_COLOURS.ink + ';">' + escapeHtml_(BUSINESS.name) + '</strong> | ' + escapeHtml_(BUSINESS.tagline) + '</td>' +
-    line + '</tr></table></td></tr>';
+    '<td class="art" width="150" valign="bottom" style="width:150px;padding:0;"><img src="cid:footer-right" width="150" height="80" alt="" style="display:block;border:0;width:150px;height:80px;margin-left:auto;"></td>' +
+    '</tr></table></td></tr>';
 }
 
 // One full-width content row with the shared side padding.
 function row_(inner, padding) {
-  return '<tr><td class="pad" style="padding:' + (padding || '20px 36px') + ';">' + inner + '</td></tr>';
+  return '<tr><td colspan="3" class="pad" style="padding:' + (padding || '20px 36px') + ';">' + inner + '</td></tr>';
 }
 
 // A line icon, from the website's email folder.
 function icon_(name, size) {
   var px = size || 20;
-  return '<img src="' + ART_BASE + 'icon-' + name + '.png" width="' + px + '" height="' + px + '" alt="" style="display:block;border:0;width:' + px + 'px;height:' + px + 'px;">';
+  return '<img src="cid:icon-' + name + '" width="' + px + '" height="' + px + '" alt="" style="display:block;border:0;width:' + px + 'px;height:' + px + 'px;">';
 }
 
 // A tinted pill for the reference and phone numbers. An optional icon sits in front.
 function pill_(text, icon) {
-  var iconHtml = icon ? '<img src="' + ART_BASE + 'icon-' + icon + '.png" width="14" height="14" alt="" style="display:inline-block;vertical-align:-2px;border:0;width:14px;height:14px;margin-right:6px;">' : '';
+  var iconHtml = icon ? '<img src="cid:icon-' + icon + '" width="14" height="14" alt="" style="display:inline-block;vertical-align:-2px;border:0;width:14px;height:14px;margin-right:6px;">' : '';
   return '<span style="display:inline-block;background:' + MAIL_COLOURS.tint + ';color:' + MAIL_COLOURS.green + ';border-radius:999px;padding:3px 12px;font-family:' + MAIL_FONT + ';font-weight:bold;white-space:nowrap;">' +
     iconHtml + escapeHtml_(text) + '</span>';
 }
@@ -373,7 +382,7 @@ function receivedText_(value) {
 // A full-width button, filled or outlined. The icon sits in front of the label.
 function actionButton_(label, href, bg, textColour, border, iconFile) {
   var outline = border ? 'border:2px solid ' + border + ';' : '';
-  var iconHtml = iconFile ? '<img src="' + ART_BASE + iconFile + '" width="20" height="20" alt="" style="display:inline-block;vertical-align:-5px;border:0;width:20px;height:20px;margin-right:10px;">' : '';
+  var iconHtml = iconFile ? '<img src="cid:' + iconFile + '" width="20" height="20" alt="" style="display:inline-block;vertical-align:-5px;border:0;width:20px;height:20px;margin-right:10px;">' : '';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">' +
     '<tr><td align="center" bgcolor="' + bg + '" style="background:' + bg + ';border-radius:12px;' + outline + '">' +
     '<a href="' + escapeHtml_(href) + '" style="display:block;padding:15px 20px;font-family:' + MAIL_FONT + ';font-size:17px;font-weight:bold;color:' + textColour + ';text-decoration:none;">' +
