@@ -32,8 +32,8 @@
 | F13 | Apps Script | done, pending PR review | no | PR #68 (`f13-squash`, not merged) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
 | F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
-| F16 | Final designs check | built, pull request open | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
-| F17 | Contact | merged | no | #40 | 5 Dec 2026 | Sheet address and Cloudflare keys: Teja |
+| F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
+| F17 | Contact | review passed; waiting for Teja's manual steps, then freeze | no | `task/F17-contact` | 10 Dec 2026 | Sheet test address and Cloudflare test values in the Netlify preview: Teja. Then a preview check of the thank-you and failure screens |
 | F18 | Brand and photos | todo | | | | Files from Teja |
 | F19 | SEO and privacy | todo | | | | |
 | F20 | Quality | todo | | | | Device list for Teja |
@@ -1121,3 +1121,10 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Not checked here.** Hover, touch, timing and keyboard behaviour are checked by the behaviour tests in tests/e2e, not by the look checks. Real devices are not checked (device list in F20).
 - **Freeze.** F16 is frozen when the pull request is merged.
 
+## Part log: F17 Contact (10 December 2026, branch task/F17-contact)
+
+- **Plan.** F17 from PLAN: review the contact section once more against `design/contact.html`; connect the sheet test address and the Cloudflare test values in Netlify (no key value written by the AI); check the thank-you and failure screens on the preview; freeze when the review passes.
+- **F17.1 Review (no code change).** The contact section matches the design: look checks at 1440, 1024, 390 and 320 px pass at 0.00% to 0.05% (empty, errors and the phone dropdown). The thank-you and failure screens are compared against the design in `tests/e2e/contact-design-parity.spec.ts` and pass. The lead form tests (`tests/e2e/lead-form.spec.ts`) pass.
+- **F17.2 Environment names.** `.env.example` holds the six names with nothing after `=`. The code reads `APPS_SCRIPT_URL`, `APPS_SCRIPT_KEY`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (names only; no value is in the repo).
+- **Manual for Teja (not done by the AI).** Follow DEVELOPER.md section 8b, F17 row. (1) In Netlify, Deploy Previews context: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` set to the test script and test key. (2) Confirm the Cloudflare test values in the same context (`TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`). (3) Send one test enquiry from the preview: one sheet row, one email. (4) Check the thank-you screen. (5) Check the failure screen. Report the names only, never the values.
+- **Freeze.** F17 is frozen after the manual steps are confirmed in the chat and recorded here.

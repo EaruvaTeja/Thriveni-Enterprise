@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 10 December 2026, by Claude (F16 final designs on `task/F16-final-designs`, pull request open) |
+| Last updated | 10 December 2026, by Claude (F17 contact review on task/F17-contact, waiting for Teja's manual steps) |
 | Head of `Final-production` | `130c6ed` (pull request #69, F14, merged by Teja) |
-| Current part | F16 final designs: built and checked, frozen on the pull request. 105 look checks pass at 0.3% (highest 0.19%) |
-| Next action | Teja merges the F16 pull request. Then F17 (contact: review, sheet test address and Cloudflare test keys in Netlify, freeze). The AI writes no key values |
-| Task branch | `task/F16-final-designs` |
+| Current part | F17 contact: review passed. Waiting for Teja's manual steps in Netlify and the preview check. Not frozen yet |
+| Next action | Teja does the manual steps in PROGRESS (F17) and reports back in the chat. Then the AI freezes F17 and starts F18 (brand and photos; waits for Teja's files) |
+| Task branch | `task/F17-contact` |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
 **Start the next chat with this message** (after F15 is merged):
