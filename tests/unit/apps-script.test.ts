@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { loadScript, type ScriptHarness } from '../helpers/apps-script'
 
@@ -43,6 +45,11 @@ function seed(values: Partial<Record<'leadId' | 'received' | 'name' | 'phone' | 
 }
 
 const statusOf = (row: number) => h.getCell(row, 11)
+
+type Mail = { to: string; subject: string; replyTo?: string; name?: string; body: string; htmlBody: string }
+// The team's email goes to NOTIFY_TO (the client); the customer's goes to the address they gave.
+const team = (): Mail[] => h.state.sent.filter((m) => (m as Mail).to === 'owner@example.test') as Mail[]
+const customer = (): Mail[] => h.state.sent.filter((m) => (m as Mail).to === 'ravi@example.test') as Mail[]
 
 describe('saving a lead (plan 18.3)', () => {
   it('saves one row with a TE- lead ID, PENDING status, New follow-up and a normalised phone', () => {
@@ -124,26 +131,81 @@ describe('saving a lead (plan 18.3)', () => {
 })
 
 describe('the lead email on save (plan 18.4)', () => {
-  it('sends one email with the service, name and area in the subject, and marks the row SENT', () => {
+  it('sends the team one email with the service, name and area in the subject, and marks the row SENT', () => {
     h.post(valid())
-    expect(h.state.sent).toHaveLength(1)
-    const mail = h.state.sent[0] as { subject: string; replyTo?: string; to: string }
+    expect(team()).toHaveLength(1)
+    const mail = team()[0]
     expect(mail.subject).toBe('New enquiry: Solar | Ravi Kumar | Gachibowli')
-    expect(mail.to).toBe('owner@example.test')
     expect(mail.replyTo).toBe('ravi@example.test')
     expect(statusOf(2)).toBe('SENT')
   })
 
+  it('sends the customer a thank-you email after the team email, replying to the team', () => {
+    h.post(valid())
+    expect(customer()).toHaveLength(1)
+    const mail = customer()[0]
+    expect(mail.subject).toBe('Thank you for your enquiry, Ravi | Thriveni Enterprise')
+    expect(mail.name).toBe('Thriveni Enterprise')
+    expect(mail.replyTo).toBe('owner@example.test')
+    expect(mail.htmlBody).toContain('Thank you, Ravi.')
+    expect(mail.htmlBody).toContain('TE-')
+    expect(mail.htmlBody).toContain('+91 97046 18853')
+    expect(mail.htmlBody).toContain('thrivenienterprise@gmail.com')
+    expect(mail.htmlBody).toContain('Every item and price is listed before any work starts.')
+    expect(h.state.sent.indexOf(team()[0] as never)).toBeLessThan(h.state.sent.indexOf(customer()[0] as never))
+  })
+
+  it('sends no customer email when the enquiry has no email address', () => {
+    h.post(valid({ email: '' }))
+    expect(team()).toHaveLength(1)
+    expect(h.state.sent).toHaveLength(1)
+  })
+
+  it('still marks the row SENT and alerts the developer, without resending the team email, when the customer email fails', () => {
+    h.state.failTo = 'ravi@example.test'
+    const r = h.post(valid())
+    expect(r.ok).toBe(true)
+    expect(statusOf(2)).toBe('SENT')
+    expect(team()).toHaveLength(1)
+    const alerts = h.state.sent.filter((m) => (m as Mail).to === 'dev@example.test') as Mail[]
+    expect(alerts).toHaveLength(1)
+    expect(alerts[0].subject).toBe('[Thriveni leads] Customer confirmation failed')
+    expect(alerts[0].body).toContain(h.getCell(2, 1) as string)
+    h.state.failTo = null
+    h.retryPendingEmails()
+    expect(team()).toHaveLength(1)
+  })
+
+  it('keeps the customer email as text: no HTML in the plain-text version', () => {
+    h.post(valid())
+    expect(customer()[0].body).not.toMatch(/<[a-z]/i)
+    expect(customer()[0].body).toContain('Reference: TE-')
+  })
+
+  it('escapes what the customer typed in the customer email too', () => {
+    h.post(valid({ name: '<img src=x onerror=alert(1)> Ravi' }))
+    const html = customer()[0].htmlBody
+    expect(html).not.toContain('<img')
+    expect(html).toContain('Thank you, &lt;img.')
+  })
+
+  it('pins the business details in the script to the website values', () => {
+    const site = readFileSync(resolve(__dirname, '../../content/site.ts'), 'utf8')
+    expect(site).toContain("PHONE_DISPLAY = '" + h.BUSINESS.phoneDisplay + "'")
+    expect(site).toContain("EMAIL_ADDRESS = '" + h.BUSINESS.email + "'")
+    expect(site).toContain("WHATSAPP_NUMBER = '" + h.BUSINESS.whatsapp + "'")
+  })
+
   it('sets no Reply-To and says the location was not given when the enquiry has neither', () => {
     h.post(valid({ email: '', location: '' }))
-    const mail = h.state.sent[0] as { subject: string; replyTo?: string; htmlBody: string }
+    const mail = team()[0]
     expect(mail.subject).toBe('New enquiry: Solar | Ravi Kumar | Location not given')
     expect(mail.replyTo).toBeUndefined()
   })
 
   it('escapes what the customer typed in the HTML body', () => {
     h.post(valid({ name: 'Ravi <script>alert(1)</script>', message: '<b>bold</b> & more' }))
-    const html = (h.state.sent[0] as { htmlBody: string }).htmlBody
+    const html = team()[0].htmlBody
     expect(html).not.toContain('<script>alert')
     expect(html).toContain('Ravi &lt;script&gt;alert(1)&lt;/script&gt;')
     expect(html).toContain('&lt;b&gt;bold&lt;/b&gt; &amp; more')
@@ -172,22 +234,24 @@ describe('the retry timer (plan 18.4)', () => {
     h.post(valid())
     h.state.mailFails = false
     h.retryPendingEmails()
-    expect(h.state.sent).toHaveLength(1)
+    expect(team()).toHaveLength(1)
+    expect(customer()).toHaveLength(1)
     expect(statusOf(2)).toBe('SENT')
   })
 
   it('does not send a SENT row again', () => {
     h.post(valid())
     h.retryPendingEmails()
-    expect(h.state.sent).toHaveLength(1)
+    expect(team()).toHaveLength(1)
+    expect(customer()).toHaveLength(1)
   })
 
   it('sends a hand-typed row with a name and phone and a blank status, even with no Received date', () => {
     const row = seed({ status: '', received: '', name: 'Hand Typed', phone: '9123456789' })
     h.retryPendingEmails()
-    expect(h.state.sent).toHaveLength(1)
+    expect(team()).toHaveLength(1)
     expect(statusOf(row)).toBe('SENT')
-    expect((h.state.sent[0] as { htmlBody: string }).htmlBody).toContain('Time not recorded')
+    expect(team()[0].htmlBody).toContain('Time not recorded')
   })
 
   it('retries a SENDING row that is stale, but not a fresh one', () => {

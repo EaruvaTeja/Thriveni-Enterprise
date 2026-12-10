@@ -1064,3 +1064,13 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
   4. Check the email: subject `New enquiry: <Service> | <Name> | <Area>`, the buttons work, Reply-To is the customer's email.
   5. Send the same enquiry again (same page, reload the request if possible): only one row should exist.
 - **Not done here.** The live Google Sheet and mail were not touched. The manual steps above are Teja's.
+
+## Part log: F13 customer email (10 December 2026, branch task/F13-customer-email)
+
+- **What changed.** `apps-script/Email.gs` only. The team email keeps PR 62's structure and palette and gets a "Next step" box. A new customer thank-you email is sent after the team email, only when the customer gave an email address. Business details come from one constant, pinned by a test to `content/site.ts`.
+- **Order and safety.** The team email is sent and marked SENT first. The customer email follows in its own step. If it fails, the row stays SENT, the team email is never resent, and the developer gets an alert with the Lead ID only. No sheet column was added, so the live `Leads` tab still matches.
+- **Tests.** `tests/unit/apps-script.test.ts`: 31 tests pass, including the customer email content, Reply-To, no customer email without an address, customer failure handling, escaping, plain-text version, and the business-details pin.
+- **Mutation checks (CHECKS 11).** Customer sent with no address: CAUGHT. Customer failure not caught: CAUGHT. Customer name not escaped: CAUGHT. Customer Reply-To removed: CAUGHT. Customer sent before the team email: CAUGHT. All restored from a saved copy.
+- **Layout.** Both emails rendered and screenshotted at 390 px and 900 px. No sideways scroll.
+- **Open.** Full postal address is not on the site, so the customer email shows city and state only. Teja to supply the address if wanted. Confirm the signature email (`thrivenienterprise@gmail.com`) and the reply inbox (`NOTIFY_TO`) are the right mailboxes.
+- **Deploy.** Paste `Email.gs` into the live script, then Deploy → Manage deployments → Edit → New version. The URL stays the same. Test with one enquiry from the live site.
