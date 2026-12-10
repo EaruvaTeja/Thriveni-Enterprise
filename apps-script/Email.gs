@@ -123,22 +123,22 @@ function retryPendingEmails() {
 }
 
 // Colours are the site's own tokens (components/v4/te4.css).
-// Light green and light orange, on a warm page. Text pairs are checked to read clearly.
+// Green and very light lavender, on a warm off-white page. Text pairs are checked to read clearly.
 var MAIL_COLOURS = {
-  bg: '#FBF7F1',       // page
+  bg: '#FBF9F6',       // page
   white: '#FFFFFF',    // content
   paper: '#F1F7F2',    // light green panel
   ink: '#1F2A23',      // body text
   soft: '#5B6A60',     // labels and small print
-  deep: '#2E7A4E',     // green: numbers, section titles, outline buttons
-  rule: '#E7E2D9',     // warm dividing lines
+  deep: '#2E7A4E',     // green: numbers, section titles, outline buttons, text links
+  rule: '#E8E4EE',     // dividing lines, with a hint of lavender
   head: '#DDEFE2',     // light green header
-  headInk: '#17462E', // header title
+  headInk: '#17462E', // header title (dark green, 9:1 on the header)
   headSoft: '#3F6B53',// header subtitle
-  orange: '#F0A36B',   // light orange accent under the header
-  action: '#C2551C',   // burnt orange: primary buttons (white text, 4.9:1)
-  tint: '#FCE9DA',     // highlight behind key values
-  tintInk: '#8E3F14'   // highlight text
+  lavender: '#CDBDF4', // very light violet: accent rule under the header
+  action: '#2E7A4E',   // primary buttons: green with white text (5.6:1)
+  tint: '#EEE8FC',     // very light lavender: highlight behind key values
+  tintInk: '#4A2D8A'   // deep violet: highlight text (9:1 on the tint)
 };
 var MAIL_FONT = 'Arial, Helvetica, sans-serif';
 
@@ -345,7 +345,7 @@ function mailFrame_(title, preheader, rows) {
 
 // The green header band: brand mark and name, then the title and a line under it.
 function brandHeader_(title, subtitle) {
-  return '<tr><td class="pad" style="background:' + MAIL_COLOURS.head + ';padding:30px 40px 30px;border-bottom:4px solid ' + MAIL_COLOURS.orange + ';">' +
+  return '<tr><td class="pad" style="background:' + MAIL_COLOURS.head + ';padding:30px 40px 30px;border-bottom:4px solid ' + MAIL_COLOURS.lavender + ';">' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
     '<td style="width:30px;height:30px;background:' + MAIL_COLOURS.action + ';border-radius:6px;text-align:center;font-family:' + MAIL_FONT + ';font-size:16px;font-weight:bold;color:' + MAIL_COLOURS.white + ';line-height:30px;">T</td>' +
     '<td style="padding-left:12px;font-family:' + MAIL_FONT + ';font-size:15px;font-weight:bold;color:' + MAIL_COLOURS.headInk + ';">Thriveni Enterprise</td>' +
