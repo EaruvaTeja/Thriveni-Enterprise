@@ -5,8 +5,8 @@ import { useForm, type Resolver } from 'react-hook-form'
 import { SERVICE_IDS } from '@/lib/lead-schema'
 import { ServiceIcon } from '@/components/v4/icons'
 import {
-  EMPTY_FORM, SERVICE_LABELS, applyQuote, clearDraft, leadResolver, newSubmissionId, readDraft, saveDraft,
-  whatsappUrl, type FormPayload, type FormValues,
+  DRAFT_EVENT, DRAFT_KEYS, EMPTY_FORM, SERVICE_LABELS, applyQuote, clearDraft, leadResolver, newSubmissionId, readDraft,
+  saveDraft, whatsappUrl, type FormPayload, type FormValues,
 } from '@/lib/lead-form'
 import { readQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/content/site'
@@ -14,18 +14,31 @@ import { Turnstile, type TurnstileHandle } from '@/components/lead/turnstile'
 
 type Status = 'idle' | 'sending' | 'success' | 'failure'
 
+// The popup keeps only the fields it shows (plan 16.1).
+const SHORT_DRAFT_KEYS = ['name', 'phone', 'service'] as const
+
+export interface LeadFormProps {
+  // "full": the contact section (every field). "short": the popup (name, mobile and service only; plan 16.1).
+  variant?: 'full' | 'short'
+  // Prefix for element IDs, so two forms can be on one page. The contact form keeps "lead".
+  idPrefix?: string
+  // The source sent with the enquiry when no quote link sets one (plan 15.2).
+  source?: string
+}
 
 // Plan 15.3: Idle, Checking, Sending, Success and Failure, with the server's ok:true as the only success.
-export const LeadForm: React.FC = () => {
+export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix = 'lead', source = 'direct' }) => {
   const [status, setStatus] = useState<Status>('idle')
   const [doneName, setDoneName] = useState('')
   const [donePhone, setDonePhone] = useState('')
   const okRef = useRef<HTMLDivElement>(null)
   const sendRef = useRef<HTMLButtonElement>(null)
-  const sourceRef = useRef<string>('direct')
+  const formRef = useRef<HTMLFormElement>(null)
+  const sourceRef = useRef<string>(source)
   const submissionRef = useRef<string | null>(null)
   const sendingRef = useRef(false)
   const turnstile = useRef<TurnstileHandle>(null)
+  const short = variant === 'short'
 
   const {
     register, handleSubmit, setValue, getValues, watch, formState: { errors, isSubmitted },
@@ -36,14 +49,17 @@ export const LeadForm: React.FC = () => {
     reValidateMode: 'onChange',
   })
 
-  // Restore the typed values, then apply a quote link's values (plan 15.4).
+  // Restore the typed values, then apply a quote link's values (plan 15.4). The draft is read again when the popup
+  // hands over to the contact form (DRAFT_EVENT), so the typed values are kept (plan 16.1).
   useEffect(() => {
-    const draft = readDraft()
-    if (draft) {
-      for (const key of ['name', 'phone', 'service', 'location', 'email', 'message'] as const) {
+    const restoreDraft = () => {
+      const draft = readDraft()
+      if (!draft) return
+      for (const key of DRAFT_KEYS) {
         if (typeof draft[key] === 'string') setValue(key, draft[key] as string)
       }
     }
+    restoreDraft()
     const apply = (quote: QuoteValues) => {
       sourceRef.current = quote.source || 'direct'
       const next = applyQuote(getValues(), quote)
@@ -55,16 +71,20 @@ export const LeadForm: React.FC = () => {
 
     const onPrefill = (event: Event) => apply((event as CustomEvent<QuoteValues>).detail)
     window.addEventListener(PREFILL_EVENT, onPrefill)
-    return () => window.removeEventListener(PREFILL_EVENT, onPrefill)
+    window.addEventListener(DRAFT_EVENT, restoreDraft)
+    return () => {
+      window.removeEventListener(PREFILL_EVENT, onPrefill)
+      window.removeEventListener(DRAFT_EVENT, restoreDraft)
+    }
   }, [getValues, setValue])
 
   // Keep the typed values for this tab (values are not sent until the visitor submits).
   useEffect(() => {
     const sub = watch((values) => {
-      if (status === 'idle' || status === 'failure') saveDraft(values as FormValues)
+      if (status === 'idle' || status === 'failure') saveDraft(values as FormValues, short ? SHORT_DRAFT_KEYS : DRAFT_KEYS)
     })
     return () => sub.unsubscribe()
-  }, [watch, status])
+  }, [watch, status, short])
 
   const send = async (data: FormPayload) => {
     if (sendingRef.current) return
@@ -119,10 +139,10 @@ export const LeadForm: React.FC = () => {
   const onInvalid = (bad: Record<string, unknown>) => {
     const first = (['service', 'name', 'phone', 'location', 'email', 'message'] as const).find((key) => bad[key])
     if (first === 'service') {
-      const dropdown = document.querySelector<HTMLElement>('#contact .sp-btn')
+      const dropdown = formRef.current?.querySelector<HTMLElement>('.sp-btn')
       if (dropdown && dropdown.offsetParent) dropdown.focus()
-      else document.querySelector<HTMLElement>('#contact input[name="svc"]')?.focus()
-    } else if (first) document.getElementById(`lead-${first}`)?.focus()
+      else formRef.current?.querySelector<HTMLElement>('input[name="svc"]')?.focus()
+    } else if (first) document.getElementById(`${idPrefix}-${first}`)?.focus()
   }
 
   useEffect(() => {
@@ -138,7 +158,7 @@ export const LeadForm: React.FC = () => {
   if (status === 'success') {
     const first = doneName.trim().split(/\s+/)[0]
     const label = (SERVICE_LABELS[service as keyof typeof SERVICE_LABELS] ?? 'your enquiry').toLowerCase()
-    const shown = `+91\u00a0${donePhone.slice(0, 5)}\u00a0${donePhone.slice(5)}`
+    const shown = `+91 ${donePhone.slice(0, 5)} ${donePhone.slice(5)}`
     return (
       <div className="ok" role="status" tabIndex={-1} ref={okRef}>
         <div className="chk">
@@ -152,7 +172,7 @@ export const LeadForm: React.FC = () => {
         </p>
         <div className="acts">
           <a className="btn btn-p" href={PHONE_TEL}>
-            Call {PHONE_DISPLAY.replace(/ /g, '\u00a0')}
+            Call {PHONE_DISPLAY.replace(/ /g, ' ')}
           </a>
           <a className="btn btn-s" href={whatsappUrl({ ...EMPTY_FORM, name: doneName, service: service || '' })} target="_blank" rel="noopener noreferrer" data-service-label={label}>
             WhatsApp
@@ -163,75 +183,82 @@ export const LeadForm: React.FC = () => {
   }
 
   const sending = status === 'sending'
+  const id = (name: string) => `${idPrefix}-${name}`
   // The service, name, mobile and email lines are always in the page (the design has them, and a live region
   // that is already there is announced reliably). Location and message have none in the design, so theirs
   // is added only when there is something to say; an empty one would add 5 px of height.
-  const err = (id: string, message?: string, always = true) =>
+  const err = (name: string, message?: string, always = true) =>
     always || message ? (
-      <p className="er" id={id} role="alert">
+      <p className="er" id={id(`${name}-error`)} role="alert">
         {message}
       </p>
     ) : null
 
   return (
-    <form noValidate onSubmit={handleSubmit(onValid, onInvalid)} aria-busy={sending}>
-      <fieldset className="f" id="g-s" data-bad={errors.service ? '' : undefined} disabled={sending}>
+    <form ref={formRef} noValidate onSubmit={handleSubmit(onValid, onInvalid)} aria-busy={sending} className={short ? 'pop-form' : undefined}>
+      <fieldset className="f" id={variant === 'full' ? 'g-s' : id('g-s')} data-bad={errors.service ? '' : undefined} disabled={sending}>
         <legend>What do you need?</legend>
-        <div className="tg" role="radiogroup" aria-label="Service">
-          {SERVICE_IDS.map((id) => (
-            <label className="tl" key={id}>
-              <input type="radio" name="svc" value={id} checked={service === id} onChange={() => pickService(id)} />
-              <span className="tc">
-                <ServiceIcon k={id} />
-                {SERVICE_LABELS[id]}
-              </span>
-            </label>
-          ))}
-        </div>
-        <ServiceDropdown value={service} onPick={pickService} />
-        <input type="hidden" id="lead-service" {...register('service')} />
-        {err('lead-service-error', errors.service?.message)}
+        {!short && (
+          <div className="tg" role="radiogroup" aria-label="Service">
+            {SERVICE_IDS.map((serviceId) => (
+              <label className="tl" key={serviceId}>
+                <input type="radio" name="svc" value={serviceId} checked={service === serviceId} onChange={() => pickService(serviceId)} />
+                <span className="tc">
+                  <ServiceIcon k={serviceId} />
+                  {SERVICE_LABELS[serviceId]}
+                </span>
+              </label>
+            ))}
+          </div>
+        )}
+        <ServiceDropdown value={service} onPick={pickService} listId={variant === 'full' ? 'spl' : id('spl')} />
+        <input type="hidden" id={id('service')} {...register('service')} />
+        {err('service', errors.service?.message)}
       </fieldset>
 
       <fieldset className="nofs" disabled={sending}>
         <div className="fr">
           <div className="f" data-bad={errors.name ? '' : undefined}>
-            <label htmlFor="lead-name">Your name</label>
-            <input id="lead-name" className="in" type="text" autoComplete="name" maxLength={80} aria-invalid={!!errors.name} aria-describedby="lead-name-error" {...register('name')} />
-            {err('lead-name-error', errors.name?.message)}
+            <label htmlFor={id('name')}>Your name</label>
+            <input id={id('name')} className="in" type="text" autoComplete="name" maxLength={80} aria-invalid={!!errors.name} aria-describedby={id('name-error')} {...register('name')} />
+            {err('name', errors.name?.message)}
           </div>
           <div className="f" data-bad={errors.phone ? '' : undefined}>
-            <label htmlFor="lead-phone">Mobile number</label>
+            <label htmlFor={id('phone')}>Mobile number</label>
             <div className="ph">
               <em>+91</em>
-              <input id="lead-phone" className="in" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby="lead-phone-error" {...register('phone')} />
+              <input id={id('phone')} className="in" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errors.phone} aria-describedby={id('phone-error')} {...register('phone')} />
             </div>
-            {err('lead-phone-error', errors.phone?.message)}
+            {err('phone', errors.phone?.message)}
           </div>
         </div>
-        <div className="fr">
-          <div className="f" data-bad={errors.location ? '' : undefined}>
-            <label htmlFor="lead-location">
-              Location <small>(optional)</small>
-            </label>
-            <input id="lead-location" className="in" type="text" autoComplete="address-level2" maxLength={100} placeholder="e.g. Kukatpally" aria-invalid={!!errors.location} aria-describedby={errors.location ? 'lead-location-error' : undefined} {...register('location')} />
-            {err('lead-location-error', errors.location?.message, false)}
-          </div>
-          <div className="f" data-bad={errors.email ? '' : undefined}>
-            <label htmlFor="lead-email">
-              Email <small>(optional)</small>
-            </label>
-            <input id="lead-email" className="in" type="email" inputMode="email" autoComplete="email" maxLength={120} aria-invalid={!!errors.email} aria-describedby="lead-email-error" {...register('email')} />
-            {err('lead-email-error', errors.email?.message)}
-          </div>
-        </div>
-        <div className="f" data-bad={errors.message ? '' : undefined}>
-          <label htmlFor="lead-message">
-            Anything else? <small>(optional)</small>
-          </label>
-          <textarea id="lead-message" maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'lead-message-error' : undefined} {...register('message')} />
-          {err('lead-message-error', errors.message?.message, false)}
-        </div>
+        {!short && (
+          <>
+            <div className="fr">
+              <div className="f" data-bad={errors.location ? '' : undefined}>
+                <label htmlFor={id('location')}>
+                  Location <small>(optional)</small>
+                </label>
+                <input id={id('location')} className="in" type="text" autoComplete="address-level2" maxLength={100} placeholder="e.g. Kukatpally" aria-invalid={!!errors.location} aria-describedby={errors.location ? id('location-error') : undefined} {...register('location')} />
+                {err('location', errors.location?.message, false)}
+              </div>
+              <div className="f" data-bad={errors.email ? '' : undefined}>
+                <label htmlFor={id('email')}>
+                  Email <small>(optional)</small>
+                </label>
+                <input id={id('email')} className="in" type="email" inputMode="email" autoComplete="email" maxLength={120} aria-invalid={!!errors.email} aria-describedby={id('email-error')} {...register('email')} />
+                {err('email', errors.email?.message)}
+              </div>
+            </div>
+            <div className="f" data-bad={errors.message ? '' : undefined}>
+              <label htmlFor={id('message')}>
+                Anything else? <small>(optional)</small>
+              </label>
+              <textarea id={id('message')} maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? id('message-error') : undefined} {...register('message')} />
+              {err('message', errors.message?.message, false)}
+            </div>
+          </>
+        )}
 
         <Turnstile ref={turnstile} />
 
@@ -249,7 +276,7 @@ export const LeadForm: React.FC = () => {
             <a href={whatsappUrl(getValues())} target="_blank" rel="noopener noreferrer">
               Send it on WhatsApp
             </a>{' '}
-            or call <a href={PHONE_TEL}>{PHONE_DISPLAY.replace(/ /g, '\u00a0')}</a>.
+            or call <a href={PHONE_TEL}>{PHONE_DISPLAY.replace(/ /g, ' ')}</a>.
           </div>
         )}
 
@@ -264,7 +291,7 @@ export const LeadForm: React.FC = () => {
 }
 
 // Phones: one button that shows the chosen service; desktop keeps the pills above. Both write the same value.
-function ServiceDropdown({ value, onPick }: { value: string; onPick: (id: string) => void }) {
+function ServiceDropdown({ value, onPick, listId }: { value: string; onPick: (id: string) => void; listId: string }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const btn = useRef<HTMLButtonElement>(null)
@@ -303,7 +330,7 @@ function ServiceDropdown({ value, onPick }: { value: string; onPick: (id: string
 
   return (
     <div className="sp" ref={root}>
-      <button type="button" className="sp-btn" ref={btn} aria-haspopup="listbox" aria-expanded={open} aria-controls="spl" onClick={() => setOpen((v) => !v)}>
+      <button type="button" className="sp-btn" ref={btn} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)}>
         {chosen ? (
           <span className={`sp-val${SERVICE_LABELS[chosen].length > 9 ? ' long' : ''}`}>
             <span className="ic">
@@ -320,7 +347,7 @@ function ServiceDropdown({ value, onPick }: { value: string; onPick: (id: string
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
-      <div className="spl" id="spl" role="listbox" aria-label="Services" ref={list} hidden={!open} onKeyDown={onKey}>
+      <div className="spl" id={listId} role="listbox" aria-label="Services" ref={list} hidden={!open} onKeyDown={onKey}>
         {SERVICE_IDS.map((id) => (
           <button
             key={id}

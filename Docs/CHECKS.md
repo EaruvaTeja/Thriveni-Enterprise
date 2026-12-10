@@ -598,6 +598,17 @@ for (const width of [1440, 390]) {
 | M10: default source removed (`lib/quote.ts`, `direct` becomes empty) | CAUGHT (2 unit tests) |
 | M10b: one quote link's `data-source` removed (`components/sections/about.tsx`) | CAUGHT (source scan: "has no data-source") |
 
+**F15 mutation results (`lib/popup.ts`, `tests/unit/popup.test.ts`).** Each rule broken on purpose, then the file restored from a saved copy and checked again (10 of 10 pass). 4 of 4 caught:
+
+| Change | Result |
+| --- | --- |
+| M1: once-only check removed (`shown` no longer stops) | CAUGHT (1 unit test) |
+| M2: cancel rule removed (`cancelled` no longer stops) | CAUGHT (1 unit test) |
+| M3: hold rule removed (a field, menu or dialog no longer holds the popup) | CAUGHT (3 unit tests) |
+| M4: page-load memory removed (blocked storage opens again on the same load) | CAUGHT (1 unit test) |
+
+Found by the full browser run, not by a mutation: the popup's `pop` class collided with the Prices "Most asked" card (9 browser tests failed; fixed by renaming the panel to `enq`), and two contact-section ids had changed (`spl`, `g-s`; fixed, the dropdown test passes again). Full browser run after the fixes: 343 passed, 0 failed.
+
 ## 8b. Tests added for the final designs (T16)
 
 These tests already exist in the repo. Do not loosen them.

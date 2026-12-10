@@ -1,0 +1,37 @@
+/* F15 (plan 16.1): the enquiry popup. Scoped under .te4 so the form styles and tokens apply. */
+
+/* The host has no size, so the .te4 background does not paint over the page. */
+.te4.pop-host{position:fixed;left:0;top:0;width:0;height:0;margin:0;background:none;z-index:80}
+
+.te4 .enq{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
+  width:min(380px,calc(100vw - 40px));max-height:calc(100svh - 40px);overflow:auto;box-sizing:border-box;
+  padding:24px 22px 18px;border:1px solid var(--ln);border-radius:20px;background:var(--w);
+  box-shadow:0 30px 60px -28px rgba(15,29,24,.55);animation:pop-in .35s var(--e)}
+@keyframes pop-in{from{opacity:0;transform:translateY(16px)}}
+.te4 .enq h2{margin:0 44px 6px 0;font:700 1.5rem/1.12 var(--d);letter-spacing:-.03em}
+.te4 .enq .lead{margin:0 0 14px;color:var(--soft);font-size:.98rem;line-height:1.45}
+/* The popup shows the service as the dropdown at every width (the pills are for the contact section). */
+.te4 .enq .tg{display:none}
+.te4 .enq .sp{display:block}
+.te4 .enq .fr{grid-template-columns:1fr;gap:0}
+.te4 .enq .pop-form .btn{width:100%}
+.te4 .enq .pop-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.te4 .enq .pop-x:hover{background:var(--gl)}
+.te4 .enq .pop-more{display:block;min-height:44px;margin:6px auto 0;padding:0 8px;border:0;background:none;color:var(--gd);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.te4 .enq .pop-grip{display:none}
+
+/* While the popup is open the floating buttons are hidden (plan 16.2), so the popup never covers them. */
+html[data-popup-open] .fc{visibility:hidden}
+
+/* The floating form button says "Form is here" for a few seconds after the popup closes (plan 16.1). */
+.fc-tip[data-show]{opacity:1;transform:translate(0,-50%)}
+
+/* Phones: a bottom sheet, at most 60% of the screen, with a grip to swipe it away. */
+@media (max-width:767px){
+  .te4 .enq{left:0;right:0;bottom:0;width:100%;max-width:none;max-height:60vh;max-height:60svh;
+    padding:0 18px calc(18px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:24px 24px 0 0;
+    box-shadow:0 -20px 40px -26px rgba(15,29,24,.5);touch-action:pan-y}
+  .te4 .enq .pop-grip{display:block;position:sticky;top:0;z-index:1;width:44px;height:5px;margin:10px auto 14px;border-radius:999px;background:var(--ln)}
+  .te4 .enq h2{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.te4 .enq{animation:none}}

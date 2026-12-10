@@ -8,7 +8,9 @@ export default defineConfig({
   // shorten the end-to-end step; locally it stays at one, so a single run still reads in order.
   workers: process.env.CI ? 2 : 1,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://localhost:3100' },
+  // F15: the test build turns the enquiry popup on (NEXT_PUBLIC_POPUP_ENABLED). Every test starts with the popup
+  // marked as already shown, so it never interrupts the other tests; tests/e2e/popup.spec.ts clears that mark.
+  use: { baseURL: 'http://localhost:3100', storageState: 'tests/helpers/popup-shown-storage.json' },
   projects: [
     {
       name: 'chromium',
@@ -23,7 +25,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npx next start -p 3100',
+    command: 'NEXT_PUBLIC_POPUP_ENABLED=true npm run build && npx next start -p 3100',
     url: 'http://localhost:3100',
     reuseExistingServer: false,
     timeout: 240_000,

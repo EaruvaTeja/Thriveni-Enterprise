@@ -1,8 +1,9 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { WHATSAPP_NUMBER } from '@/content/site'
+import { POPUP_CLOSED_EVENT, POPUP_HINT_MS } from '@/lib/popup'
 import './floating.css'
 
 // Contact/chat sits above WhatsApp in a vertical floating stack at the bottom right (T11).
@@ -13,6 +14,22 @@ const RIPPLE_MS = 650
 
 export function FloatingButtons() {
   const timers = useRef<number[]>([])
+  // Plan 16.1: after the popup closes, the form button says "Form is here" for a few seconds.
+  const [formHint, setFormHint] = useState(false)
+
+  useEffect(() => {
+    let hide: number | undefined
+    const onClosed = () => {
+      setFormHint(true)
+      window.clearTimeout(hide)
+      hide = window.setTimeout(() => setFormHint(false), POPUP_HINT_MS)
+    }
+    window.addEventListener(POPUP_CLOSED_EVENT, onClosed)
+    return () => {
+      window.removeEventListener(POPUP_CLOSED_EVENT, onClosed)
+      window.clearTimeout(hide)
+    }
+  }, [])
 
   const ripple = (e: PointerEvent<HTMLAnchorElement>) => {
     if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return
@@ -42,8 +59,8 @@ export function FloatingButtons() {
             <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" />
           </svg>
         </a>
-        <span className="fc-tip" aria-hidden="true">
-          Contact us
+        <span className="fc-tip" aria-hidden="true" data-show={formHint || undefined}>
+          {formHint ? 'Form is here' : 'Contact us'}
         </span>
       </div>
       <div className="fc-item">

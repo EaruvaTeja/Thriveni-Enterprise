@@ -10,20 +10,19 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 10 December 2026, by Claude (F14 and two fixes on `task/F14-lead-form-v2`, pull request open) |
-| Head of `Final-production` | `e98bc49` (pull request #68, F13, merged by Teja) |
-| Current part | F14 lead form: frozen on the pull request, with the About cursor and the phone services fixes |
-| Next action | Teja merges the F14 pull request, sets the Turnstile test keys in Netlify for the preview and sends one enquiry. Then F15 (popup) |
-| Task branch | `task/F14-lead-form-v2` |
-| Blocked by | Nothing in code. Teja: the Turnstile test keys in Netlify (names in `DEVELOPER.md`); the Apps Script deploy from PR #68 if not done; the About photos (F9); the R13 decision (lint warning, see PROGRESS F14) |
+| Last updated | 10 December 2026, by Claude (F15 popup on `task/F15-popup`, pull request open) |
+| Head of `Final-production` | `130c6ed` (pull request #69, F14, merged by Teja) |
+| Current part | F15 popup: built and tested, frozen on the pull request. Off on the live site until the wording is approved |
+| Next action | Teja merges the F15 pull request, reads the popup wording on the preview, and sets `NEXT_PUBLIC_POPUP_ENABLED` to `true` in Netlify when approved. Then F16 (final designs look and behaviour checks) |
+| Task branch | `task/F15-popup` |
+| Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
-**Start the next chat with this message** (after F14 is merged):
+**Start the next chat with this message** (after F15 is merged):
 
 ```
-Follow AGENTS.md. Do part F15 end to end, in this chat.
+Follow AGENTS.md. Do part F16 end to end, in this chat.
 Start with your analysis and plan, then do the whole part.
 ```
-
 ---
 
 ## Things the next session must know
@@ -33,7 +32,7 @@ Start with your analysis and plan, then do the whole part.
 - **The design files are final and read only.** The site matches them exactly, except PLAN 7.3. The floating buttons are the one difference Teja chose.
 - **Calculator flags are on** since 6 December 2026: `tariffVerified` and `subsidyVerified` are `true` in `content/solar.ts`. The subsidy row and the government panel stop after `subsidyExpiryDate` (31 March 2027). The source record still needs filing (F7).
 - **Bill in ₹** is clickable for a home. In Business mode it stays disabled (approved deviation 8).
-- **The popup is not built** (F15). Work, Reviews and FAQ are built and hidden until their content is confirmed.
+- **The popup is built (F15) and off until its wording is approved.** Work, Reviews and FAQ are built and hidden until their content is confirmed.
 - **About uses placeholder pictures** (`public/images/about-*.svg`). Teja's four photos replace them in F9 or F18.
 - **Apps Script** has been tested on a test copy only. The live script and the live sheet are not touched by any AI part.
 - **Passing lint, typecheck, unit tests and build does not show that the page works.** Look at the pictures (PLAN 25). The look checks on the last recorded head passed.
@@ -62,6 +61,13 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 10 December 2026: F15 popup (branch `task/F15-popup`)
+
+- Popup built on the one enquiry form (short variant). Full browser run: 343 passed. Rules in `lib/popup.ts` (unit tests); component in `components/lead/popup.tsx`; 14 browser tests with Playwright's clock.
+- Off on the live site: `NEXT_PUBLIC_POPUP_ENABLED` must be `true` (Netlify) once the wording is approved. Test build turns it on; other tests start with the popup marked as shown.
+- Floating buttons hidden while the popup is open; "Form is here" hint for 4 s after a close (look unchanged).
+- Frozen on the pull request. Teja's manual steps: approve the wording on the preview; a real phone check.
 
 ### 10 December 2026: F14 lead form and two fixes (branch `task/F14-lead-form-v2`)
 

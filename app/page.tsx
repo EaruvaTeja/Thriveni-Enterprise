@@ -4,6 +4,8 @@ import { Sections } from '@/components/sections/sections'
 import { SiteFooter } from '@/components/footer/site-footer'
 import { FloatingButtons } from '@/components/floating/floating-buttons'
 import { QuoteListener } from '@/components/effects/quote-listener'
+import { PopupHost } from '@/components/lead/popup'
+import { POPUP } from '@/content/site'
 import { FooterSnap } from '@/components/effects/footer-snap'
 
 export default function Page() {
@@ -19,6 +21,7 @@ export default function Page() {
       <FooterSnap />
       <SiteFooter />
       <FloatingButtons />
+      <PopupHost enabled={POPUP.enabled} />
       <QuoteListener />
     </>
   )

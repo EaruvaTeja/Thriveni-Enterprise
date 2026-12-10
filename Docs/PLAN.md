@@ -1205,8 +1205,8 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden until a permitted review exists. Frozen hidden |
 | F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Shown with 17 confirmed answers. Frozen |
 | F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `f13-squash` (PR #68, base `Final-production`) | F12 | Tested by 37 unit tests (`tests/unit/apps-script.test.ts`). Both lead emails match the final template (team and customer). Header is one PNG; icons and footer corners attached inline (`apps-script/Art.gs`). 18 of 18 guard mutations caught. Teja's manual check of the live copy after deploy |
-| F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form-v2` (PR open, not merged) | F13 | Frozen on the pull request. Every visible quote link tested in the browser at 1440 and 390 px; source scan of all quote links; focus after failure, refused token, success and an empty name; Turnstile names match `Docs/DEVELOPER.md`. Fixes: About picture cursor, phone services list can be closed. Teja's manual step: the Turnstile test keys in Netlify for the preview |
-| F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | **Not built** |
+| F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form-v2` (PR #69) | F13 | Merged and frozen. Every visible quote link tested in the browser at 1440 and 390 px; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list can be closed |
+| F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | Built and tested, frozen on the pull request. Off on the live site until Teja approves the wording: set the Netlify variable `NEXT_PUBLIC_POPUP_ENABLED` to `true`. Tests: `tests/unit/popup.test.ts`, `tests/unit/popup-config.test.ts`, `tests/e2e/popup.spec.ts` (13 browser tests) |
 | F16 | Final designs: all six files, all states, four widths, every percentage reported | `task/F16-final-designs` | F15 | Partly done. Picture checks exist for hero, footer, services, contact (`tests/visual`) and pricing (`tests/e2e`). About has no picture check; the state list is not complete |
 | F17 | Contact: review, sheet link and Cloudflare test values in Netlify, freeze | `task/F17-contact` | F16 | Built and merged (PR #40). Waiting for Teja's sheet and Cloudflare |
 | F18 | Brand and photos: logo, favicon, the About photos, any further pictures | `task/F18-brand` | F17 | Not started. Waiting for Teja's files |
@@ -1398,7 +1398,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
 | English only | English only | T5.1 |
 | About pictures (four photos) and their alt texts | Placeholder frames show | F9, F18 |
-| Popup wording | No popup until approved | F15 |
+| Popup wording | No popup until approved. Built in F15; off until Teja sets `NEXT_PUBLIC_POPUP_ENABLED` to `true` in Netlify | F15 |
 | Sheet test address and Cloudflare test keys | Not set in Netlify; the form is not live | F17 |
 | Client's privacy approval, retention period, contact person | Privacy page keeps its `[CONFIRM]` lines; launch waits | F19, F23 |
 | Real phones, Safari, screen reader | Listed for Teja in the F20 report | F20 |

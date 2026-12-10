@@ -6,6 +6,17 @@ import { expect, test, type Browser, type Page, type Route } from '@playwright/t
 const SERVICES = ['solar', 'construction', 'drawings', 'accounts', 'websites', 'other']
 const ok = (route: Route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })
 
+// The popup (F15) is marked as shown, so it cannot open in these short pages (see playwright.config.ts).
+async function suppressPopup(page: Page) {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('te.popup.v1', '1')
+    } catch {
+      // storage blocked: nothing to suppress
+    }
+  })
+}
+
 async function mockTurnstile(page: Page) {
   await page.route('**/challenges.cloudflare.com/**', (route) =>
     route.fulfill({
@@ -37,6 +48,7 @@ for (const width of [1440, 390]) {
         // A new browser context per link: no saved values or typed draft can carry over from the link before.
         const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
         const page = await context.newPage()
+        await suppressPopup(page)
         await mockTurnstile(page)
         const bodies: Array<Record<string, string>> = []
         await page.route('**/api/lead', async (route) => {
@@ -76,6 +88,7 @@ for (const width of [1440, 390]) {
 async function visibleQuoteLinks(browser: Browser, width: number): Promise<QuoteLink[]> {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
   const page = await context.newPage()
+  await suppressPopup(page)
   await mockTurnstile(page)
   await page.goto('/', { waitUntil: 'networkidle' })
   const links = await page.locator('a[data-quote]:visible').evaluateAll((els) =>
