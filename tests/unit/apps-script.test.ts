@@ -146,13 +146,22 @@ describe('the lead email on save (plan 18.4)', () => {
     const mail = customer()[0]
     expect(mail.subject).toBe('Thank you for your enquiry, Ravi | Thriveni Enterprise')
     expect(mail.name).toBe('Thriveni Enterprise')
-    expect(mail.replyTo).toBe('owner@example.test')
+    expect(mail.replyTo).toBe('thrivenienterprise@gmail.com')
     expect(mail.htmlBody).toContain('Thank you, Ravi.')
     expect(mail.htmlBody).toContain('TE-')
     expect(mail.htmlBody).toContain('+91 97046 18853')
     expect(mail.htmlBody).toContain('thrivenienterprise@gmail.com')
     expect(mail.htmlBody).toContain('Every item and price is listed before any work starts.')
     expect(h.state.sent.indexOf(team()[0] as never)).toBeLessThan(h.state.sent.indexOf(customer()[0] as never))
+  })
+
+  it('never shows the team inbox to the customer: not in Reply-To, the HTML or the text', () => {
+    h.post(valid())
+    const mail = customer()[0]
+    expect(mail.replyTo).not.toBe('owner@example.test')
+    expect(mail.htmlBody).not.toContain('owner@example.test')
+    expect(mail.body).not.toContain('owner@example.test')
+    expect(JSON.stringify(mail)).not.toContain('owner@example.test')
   })
 
   it('sends no customer email when the enquiry has no email address', () => {

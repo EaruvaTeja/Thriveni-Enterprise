@@ -1074,3 +1074,13 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Layout.** Both emails rendered and screenshotted at 390 px and 900 px. No sideways scroll.
 - **Open.** Full postal address is not on the site, so the customer email shows city and state only. Teja to supply the address if wanted. Confirm the signature email (`thrivenienterprise@gmail.com`) and the reply inbox (`NOTIFY_TO`) are the right mailboxes.
 - **Deploy.** Paste `Email.gs` into the live script, then Deploy → Manage deployments → Edit → New version. The URL stays the same. Test with one enquiry from the live site.
+
+## Part log: F13 email v3 (10 December 2026, branch task/F13-email-v3)
+
+- **Bug fixed.** The customer's thank-you email had the team inbox (`NOTIFY_TO`) as Reply-To, so the customer could see the client's address. Reply-To is now the public business address already on the website. A test fails if the team inbox appears anywhere in the customer email (Reply-To, HTML or text). Mutation check: team inbox put back in Reply-To: CAUGHT.
+- **Signature.** Rebuilt as a table with a label column and a green rule (the earlier inline layout ran labels into values in some mail apps).
+- **Team email.** New layout: name header with service and follow-up chips, quick actions (Call, WhatsApp, Email the customer), a 2 by 2 tile grid that stacks on phones, the message, numbered next steps, and a footer with the sheet link.
+- **Customer email.** Same structure as v2 with the rebuilt signature.
+- **Tests.** 32 pass. `tsc` and ESLint clean on the changed files.
+- **Layout.** Phone render checked (390 px): no sideways scroll.
+- **Open.** The From address is the account that owns the script, which MailApp cannot change. The customer sees the sender name "Thriveni Enterprise" with that account address. Hiding it needs a dedicated sending account. Full postal address still not on the site.

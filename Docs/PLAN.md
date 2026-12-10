@@ -989,8 +989,8 @@ A rare crash between sending and marking may send one email twice. That is bette
 
 - Subject: `New enquiry: <Service> | <Name> | <Location or "Location not given">`
 - Body (HTML and plain text, all user text escaped): heading "New website enquiry", Lead ID, date and time; table of Name, Phone, Email, Service, Location, Message, Came from; buttons Call, WhatsApp the customer, Open sheet.
-- Reply-To is the customer's email when given.
-- Customer thank-you email (sent only when the customer gave an email, after the team email is marked SENT): subject `Thank you for your enquiry, <first name> | Thriveni Enterprise`; reference box (Reference, Service, Area, Received); three steps (we call you, we explain what it takes, you get a written quote); Call and WhatsApp buttons; signature with the business name, Hyderabad, Telangana, phone, email and website. Replies go to the team's inbox (`NOTIFY_TO`). A failure here is alerted to the developer by Lead ID only and never resends the team email. No sheet column is added.
+- Reply-To is the customer's email when given. The team email's name is "Thriveni leads".
+- Customer thank-you email (sent only when the customer gave an email, after the team email is marked SENT): subject `Thank you for your enquiry, <first name> | Thriveni Enterprise`; reference box (Reference, Service, Area, Received); three steps (we call you, we explain what it takes, you get a written quote); Call and WhatsApp buttons; signature with the business name, Hyderabad, Telangana, phone, email and website. Replies go to the public business address (`thrivenienterprise@gmail.com`, as on the website), never to the team inbox (`NOTIFY_TO`), which the customer must not see. A failure here is alerted to the developer by Lead ID only and never resends the team email. No sheet column is added.
 
 Why not only watch for new rows: [script writes do not fire edit triggers](https://developers.google.com/apps-script/guides/triggers). Free accounts allow [100 email recipients a day, 90 minutes of trigger time a day and 6 minutes per run](https://developers.google.com/apps-script/guides/services/quotas).
 
