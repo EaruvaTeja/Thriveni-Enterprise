@@ -10,17 +10,17 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 8 December 2026, by Claude (F8 follow-ups done on `task/F8-followups`, pull request open after the checks) |
-| Head of `Final-production` | `c2f4f45` (pull request #44, F1 baseline, merged by Teja) |
-| Current part | F8 follow-ups (F8.4 to F8.6) on `task/F8-followups`, on top of F8 (`85b49ef`) |
-| Next action | Teja merges the F8 follow-up pull request. Then F9 (About) in a new chat; F9 needs the four photos from Teja to be complete |
-| Task branch | `task/F8-followups` |
-| Blocked by | Nothing in code. Teja's items, later: the About photos (F9), the sheet and Cloudflare test values (F17), real-phone checks (F20), the client's confirmations (PLAN section 27). F1's manual items are done. Branches are kept: nothing is deleted until Teja says so |
+| Last updated | 10 December 2026, by Claude (F14 and two fixes on `task/F14-lead-form-v2`, pull request open) |
+| Head of `Final-production` | `e98bc49` (pull request #68, F13, merged by Teja) |
+| Current part | F14 lead form: frozen on the pull request, with the About cursor and the phone services fixes |
+| Next action | Teja merges the F14 pull request, sets the Turnstile test keys in Netlify for the preview and sends one enquiry. Then F15 (popup) |
+| Task branch | `task/F14-lead-form-v2` |
+| Blocked by | Nothing in code. Teja: the Turnstile test keys in Netlify (names in `DEVELOPER.md`); the Apps Script deploy from PR #68 if not done; the About photos (F9); the R13 decision (lint warning, see PROGRESS F14) |
 
-**Start the next chat with this message** (after F1 is merged):
+**Start the next chat with this message** (after F14 is merged):
 
 ```
-Follow AGENTS.md. Do part F2 end to end, in this chat.
+Follow AGENTS.md. Do part F15 end to end, in this chat.
 Start with your analysis and plan, then do the whole part.
 ```
 
@@ -62,6 +62,14 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 10 December 2026: F14 lead form and two fixes (branch `task/F14-lead-form-v2`)
+
+- Quote links: every visible link tested in the browser at 1440 and 390 px; a source scan covers every `data-quote` link. M10 caught (2 unit tests and the scan).
+- Focus and failure states tested (four new browser tests). Turnstile names checked against `DEVELOPER.md`.
+- Fixed: About pictures show the normal cursor on hover and the not-allowed cursor only while pressed. Phone services list closes when its open row is tapped (a deliberate difference from `design/services.html`).
+- R13 (lint warning in the lead form) kept open on purpose; decision for Teja in PROGRESS F14.
+- Frozen on the pull request. Teja's manual steps: Turnstile test keys in Netlify, one enquiry from the preview.
 
 ### 9 December 2026: F8.9 (PR #55)
 

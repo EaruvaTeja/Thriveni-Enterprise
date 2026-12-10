@@ -125,3 +125,38 @@ test('every "Pairs well with" button opens its own service, and Solar closes', a
     await expect(page.locator('#t-solar'), 'Solar closes').toHaveAttribute('data-on', 'false')
   }
 })
+
+// Phones: the open service closes when its row is tapped again, and opens again on the next tap.
+// Opening stays optional: a closed list is a valid state, and another row opens the one tapped.
+test('phone: an open service closes when its row is tapped again, and opens again', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.locator('#services #t-solar').scrollIntoViewIfNeeded()
+  await expect(page.locator('#t-solar')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#dp')).toHaveCount(1)
+
+  await page.locator('#t-solar').click()
+  await expect(page.locator('#t-solar'), 'tapping the open row closes it').toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#dp'), 'the detail panel is removed').toHaveCount(0)
+
+  await page.locator('#t-solar').click()
+  await expect(page.locator('#t-solar'), 'tapping the closed row opens it').toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#dp')).toHaveCount(1)
+
+  await page.locator('#t-accounts').click()
+  await expect(page.locator('#t-accounts')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#t-solar'), 'another row closes Solar').toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#dp')).toHaveCount(1)
+})
+
+test('phone: an About card still opens its service after the list was closed', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.locator('#t-solar').scrollIntoViewIfNeeded()
+  await page.locator('#t-solar').click()
+  await expect(page.locator('#dp')).toHaveCount(0)
+  await page.locator('#help a[data-go="construction"]').scrollIntoViewIfNeeded()
+  await page.locator('#help a[data-go="construction"]').click()
+  await expect(page.locator('#t-construction')).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('#dp')).toHaveCount(1)
+})

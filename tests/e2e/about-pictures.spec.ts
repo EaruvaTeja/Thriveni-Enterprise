@@ -28,7 +28,7 @@ for (const width of [1440, 390]) {
       expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)')
     })
 
-    test('every About picture is not draggable and shows the not-allowed cursor', async ({ page }) => {
+    test('every About picture is not draggable; the cursor is normal on hover and not-allowed only while pressed', async ({ page }) => {
       await page.goto('/')
       const pictures = page.locator('#about img')
       const count = await pictures.count()
@@ -42,8 +42,18 @@ for (const width of [1440, 390]) {
           return { userSelect: s.userSelect, cursor: s.cursor, userDrag: s.getPropertyValue('-webkit-user-drag') }
         })
         expect(style.userSelect, `picture ${i} user-select`).toBe('none')
-        expect(style.cursor, `picture ${i} cursor`).toBe('not-allowed')
+        expect(style.cursor, `picture ${i} cursor on hover`).toBe('default')
         expect(style.userDrag, `picture ${i} user-drag`).toBe('none')
+        // a press (and a drag) shows the not-allowed cursor; releasing brings the normal one back
+        const box = await img.boundingBox()
+        if (!box) throw new Error(`picture ${i} has no box`)
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+        await page.mouse.down()
+        expect(await img.evaluate((el) => getComputedStyle(el).cursor), `picture ${i} cursor while pressed`).toBe('not-allowed')
+        await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 20, { steps: 4 })
+        expect(await img.evaluate((el) => getComputedStyle(el).cursor), `picture ${i} cursor while dragged`).toBe('not-allowed')
+        await page.mouse.up()
+        expect(await img.evaluate((el) => getComputedStyle(el).cursor), `picture ${i} cursor after release`).toBe('default')
       }
     })
   })

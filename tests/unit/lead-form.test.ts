@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { vi } from 'vitest'
 import { applyQuote, EMPTY_FORM, leadResolver, newSubmissionId, whatsappUrl, type FormValues } from '../../lib/lead-form'
 
 // T10.1.2 (plan 15.3 and 15.4): helpers used by the form.
@@ -53,6 +54,14 @@ describe('whatsappUrl (plan 15.3)', () => {
     expect(text).toContain('Service: Solar')
     expect(text).toContain('Message: Roof 40 ft')
   })
+
+  // F2-14: the location line was never asserted. It is in the text only when a location was typed.
+  it('adds the location line only when a location was typed (F2-14)', () => {
+    const withLocation = decodeURIComponent(whatsappUrl({ ...filled, location: 'Kukatpally' }).split('?text=')[1])
+    expect(withLocation).toContain('Location: Kukatpally')
+    const withoutLocation = decodeURIComponent(whatsappUrl({ ...filled, location: '' }).split('?text=')[1])
+    expect(withoutLocation).not.toContain('Location:')
+  })
 })
 
 describe('newSubmissionId', () => {
@@ -60,5 +69,18 @@ describe('newSubmissionId', () => {
     const id = newSubmissionId()
     expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
     expect(newSubmissionId()).not.toBe(id)
+  })
+
+  // F2-14: the fallback runs only when the browser has no randomUUID. It must still make a version 4 UUID, each time new.
+  it('falls back when randomUUID is missing, and still makes a version 4 UUID (F2-14)', () => {
+    const real = globalThis.crypto
+    vi.stubGlobal('crypto', { getRandomValues: (bytes: Uint8Array) => real.getRandomValues(bytes) })
+    try {
+      const first = newSubmissionId()
+      expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+      expect(newSubmissionId()).not.toBe(first)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

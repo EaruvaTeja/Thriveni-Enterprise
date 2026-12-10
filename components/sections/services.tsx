@@ -24,12 +24,15 @@ const nameOf = (id: ServiceId) => SERVICES.find((s) => s.id === id)?.name ?? id
 
 export const ServicesSection: React.FC = () => {
   const [active, setActive] = useState<ServiceId>('solar')
+  // Phones only: the open row can be closed by tapping it again. Opening is optional, so it may start closed.
+  const [folded, setFolded] = useState(false)
   const narrow = useMedia('(max-width:900px)')
   const wwd = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
 
   const open = useCallback(
     (id: ServiceId) => {
+      setFolded(false)
       setActive(id)
       // wait for the panel to move under the row (narrow) before scrolling to it
       requestAnimationFrame(() => {
@@ -193,10 +196,15 @@ export const ServicesSection: React.FC = () => {
                     type="button"
                     role={narrow ? undefined : 'tab'}
                     aria-selected={narrow ? undefined : on}
-                    aria-expanded={narrow ? on : undefined}
+                    aria-expanded={narrow ? on && !folded : undefined}
                     aria-controls="dp"
                     tabIndex={narrow || on ? 0 : -1}
                     onClick={() => {
+                      if (narrow && on && !folded) {
+                        setFolded(true)
+                        return
+                      }
+                      setFolded(false)
                       setActive(s.id)
                       if (narrow) requestAnimationFrame(() => scrollToTop(rail.current?.querySelector(`[data-k="${s.id}"]`)))
                     }}
@@ -212,7 +220,7 @@ export const ServicesSection: React.FC = () => {
                       <path d="M6 9l6 6 6-6" />
                     </svg>
                   </button>
-                  {narrow && on && panel}
+                  {narrow && on && !folded && panel}
                 </React.Fragment>
               )
             })}

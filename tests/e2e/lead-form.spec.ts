@@ -225,3 +225,42 @@ test('the contact section fits a 320 px phone with no horizontal scroll', async 
   expect(overflow).toBe(false)
   await expect(page.locator('#contact form #lead-name')).toBeVisible()
 })
+
+// F14: keyboard focus after each state change. A keyboard or screen reader user must land on the next useful control.
+test('focus: after a failure, focus goes to "Try again" so the user does not start again from the top', async ({ page }) => {
+  await mockApi(page, fail)
+  await page.goto('/')
+  const form = await fillValid(page)
+  await form.getByRole('button', { name: 'Request a callback' }).click()
+  await expect(form.getByRole('button', { name: 'Try again' })).toBeFocused()
+})
+
+test('focus: after a refused Turnstile token, focus goes to "Try again"', async ({ page }) => {
+  await page.unroute('**/challenges.cloudflare.com/**')
+  await mockTurnstile(page, 'refuse')
+  await mockApi(page, ok)
+  await page.goto('/')
+  const form = await fillValid(page)
+  await form.getByRole('button', { name: 'Request a callback' }).click()
+  await expect(page.locator('#contact .ferr')).toBeVisible()
+  await expect(form.getByRole('button', { name: 'Try again' })).toBeFocused()
+})
+
+test('focus: after success, focus goes to the thank-you message', async ({ page }) => {
+  await mockApi(page, ok)
+  await page.goto('/')
+  const form = await fillValid(page)
+  await form.getByRole('button', { name: 'Request a callback' }).click()
+  await expect(page.locator('#contact .ok')).toBeFocused()
+})
+
+test('focus: with a service chosen and the name empty, focus goes to the name field', async ({ page }) => {
+  await page.goto('/')
+  await readyForm(page)
+  const form = page.locator('#contact form')
+  await form.locator('.tl', { hasText: 'Solar' }).click()
+  await form.locator('#lead-phone').fill('9000000000')
+  await form.getByRole('button', { name: 'Request a callback' }).click()
+  await expect(form.locator('#lead-name')).toBeFocused()
+  await expect(form.locator('#lead-name-error')).toBeVisible()
+})
