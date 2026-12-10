@@ -481,6 +481,8 @@
 .te4 .fq details[open] summary::after{transform:rotate(45deg)}
 .te4 .fq p{margin:0 0 20px;max-width:42em;color:var(--soft)}
 .te4 .fq .seg{margin-bottom:18px;max-width:100%}
+/* on phones the topic dropdown (.tsel) replaces the tab row, as for the pricing tabs */
+@media (max-width:640px){.te4 .fq .seg{display:none}}
 @media (max-width:900px){
 .te4 .fx{grid-template-columns:minmax(0,1fr)}
 .te4 .ct{grid-template-columns:minmax(0,1fr);grid-template-areas:'ch' 'fm' 'info';grid-template-rows:none}

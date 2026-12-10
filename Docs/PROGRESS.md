@@ -28,7 +28,7 @@
 | F9 | About | done, merged | yes (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
 | F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
 | F11 | Reviews | done, frozen while hidden | yes, in F11 (pull request open) | | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
-| F12 | FAQ | built, hidden | no | #24 | 1 Dec 2026 | Hidden until four confirmed answers |
+| F12 | FAQ | done, frozen | yes, in F12 (pull request open) | | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
 | F13 | Apps Script | partly done | no | #25, #27 | 1 Dec 2026 | On the test copy. Not tested by an automatic check |
 | F14 | Lead form and API | merged | no | #26, #28 to #31 | 1 Dec 2026 | Quote-link test and Turnstile wiring in F14 |
 | F15 | Popup | todo | | | | Not built |
@@ -798,7 +798,7 @@ Result: 11 of 12 caught. M12 belongs to F13.
 | F2-13 | `tests/unit/iso.test.ts` | Origin compared with the code's own constants; x-scale not exercised | F6 |
 | F2-14 | `tests/unit/lead-form.test.ts` | UUID fallback never runs; the location line is not asserted | F14 |
 | F2-15 | `tests/unit/lead-schema.test.ts` | Phone: only 5 and 9 prefixes tested; the 6 prefix is not | F14 |
-| F2-16 | `tests/unit/faq.test.ts` | No case mixes a confirmed subsidy answer with the subsidy switched off | F12 |
+| F2-16 | `tests/unit/faq.test.ts` | No case mixes a confirmed subsidy answer with the subsidy switched off | Closed in F12.3: `tests/unit/faq-section.test.ts` renders a confirmed subsidy answer with the subsidy off and on |
 | F2-17 | `tests/unit/pricing-section.test.ts` | Plan cards checked against the custom card's `data-service` | Closed in F8.1: every plan card checked for its own service, message and source |
 | F2-18 | `tests/unit/pricing-style.test.ts`, `services-style.test.ts`, `hero-style.test.ts`, `contact-style.test.ts`, `footer-style.test.ts` | Keyframes are skipped by the style comparison; one-way comparison in two files | F20 |
 | F2-19 | `tests/unit/pricing-style.test.ts` | `.pc-scope-note` check is always empty (the rule is never in the CSS) | Teja decides removal (F2.5) |
@@ -1036,4 +1036,15 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 2. In `content/reviews.ts`, add one entry to `REVIEWS` with the quote, name, area, the service (`solar`, `construction`, `drawings`, `accounts` or `websites`), a unique `id`, and `permissionOnFile: true`. Never invent a review or a name.
 3. The section shows once one permitted review exists, and shows up to three, in list order.
 4. Check the shown state at 1440, 1024, 390 and 320 px, and run `npm run test` and `npm run e2e`. `tests/e2e/reviews.spec.ts` checks the live site is hidden; update it when reviews go live.
+
+## Part log: F12 FAQ (10 December 2026, branch task/F12-faq)
+
+- **Decision.** Teja asked on 10 December 2026 for the FAQ to show, not stay hidden. The 17 answers are the design's wording (`design/contact.html`). They are confirmed in `content/faq.ts` (F12.1). The subsidy answer still shows only while `solarConfig.subsidyVerified` is true and today is on or before its expiry (2027-03-31). Any answer can be set back to `confirmed: false` to take it off the live site.
+- **Subsidy "Checked" line.** The plan's section 14 asks for "Checked <date>" on the subsidy answer. The design does not show it, and the design wins (`solar.ts` keeps `subsidyCheckedOn` empty), so the answer shows without it.
+- **Groups.** The plan's older table names two groups (Solar, General). The design and the code use four: Solar, Building and drawings, Pricing, Working with us. The design is the reference.
+- **F12.1 (`d74d647`).** The 17 answers confirmed. **F12.2 (`234b879`).** `FaqSection` takes its items and subsidy state as props. **F12.3 (`19c5219`).** `tests/unit/faq-section.test.ts` (9 tests): hidden with none, three, an unconfirmed fourth, or the subsidy answer while the subsidy is off; shown with every confirmed answer (closed), no unconfirmed answer, the subsidy answer only while shown, and topic tabs for groups with answers. It also pins the real content.
+- **Mutation checks (CHECKS 11).** Each rule broken on purpose, then restored: threshold 4 to 3 (CAUGHT, 4 failed); confirmed filter removed (CAUGHT, 4 failed); subsidy gate removed (CAUGHT, 4 failed); visibility counts unconfirmed answers (CAUGHT, 2 failed); section does not hide when empty (CAUGHT, 4 failed).
+- **F12.5 (`94a3a1c`).** Found in a look check at 390 px: the phone showed the topic dropdown and the tab row together. The tab row is now hidden at 640 px and below. The new phone e2e test fails without the rule (CAUGHT).
+- **Live site.** `tests/e2e/faq.spec.ts`: the FAQ shows with Solar selected and every answer closed; Work and Reviews stay hidden.
+- **Freeze.** Frozen with zero open items in the review. Teja to check the wording once: the factual answers (for example "around 25 years" for panel warranties, the Gruha Jyothi line and the 108 sq ft figure) are the design's text. If any is wrong, set its `confirmed` to false in `content/faq.ts`.
 

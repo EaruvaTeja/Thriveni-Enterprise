@@ -186,7 +186,8 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026. Frozen in F7 (pull request open) | **Yes, in F7** |
 | Pricing (F8) | Merged (PRs #36, #38, #42). Frozen in F8 on 8 December 2026 (pull request open) | **Yes, in F8** |
 | About (F9) | Built. Placeholder pictures (`public/images/about-*.svg`) | No |
-| Work, Reviews, FAQ (F10 to F12) | Built, hidden until content | No |
+| Work, Reviews (F10, F11) | Built, hidden until content | No |
+| FAQ (F12) | Shown on the live site with 17 confirmed answers (Teja, 10 December 2026) | Yes, F12 |
 | Apps Script (F13) | On the test copy. Not tested by any automatic check | No |
 | Lead form and API (F14) | Merged (PRs #26, #28 to #31) | No |
 | Popup (F15) | **Not built** | No |
@@ -1201,7 +1202,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with real pictures (PR 58, merged). Frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden until a permitted review exists. Frozen hidden |
-| F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Built, hidden. Not frozen |
+| F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Shown with 17 confirmed answers. Frozen |
 | F13 | Apps Script: testable logic, duplicate and UUID tests, email check | `task/F13-apps-script` | F12 | Built on the test copy. Not tested by any automatic check |
 | F14 | Lead form and API: quote-link default test, failure states, Turnstile wiring | `task/F14-lead-form` | F13 | Built and merged (PRs #26, #28 to #31). Not frozen |
 | F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | **Not built** |

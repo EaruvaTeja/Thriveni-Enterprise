@@ -1,5 +1,6 @@
-// Plan 14: FAQ drafts. Every answer is a draft until the client confirms it ([CONFIRM]).
-// Only confirmed answers show. The subsidy answer also needs solarConfig.subsidyVerified and the date.
+// Plan 14: FAQ answers. Only confirmed answers show. The subsidy answer also needs solarConfig.subsidyVerified and the date.
+// Teja asked on 10 December 2026 for the FAQ to show, so the answers are confirmed here (the wording is the design's, in
+// design/contact.html). Set confirmed to false on any answer that must come off the live site.
 export type FaqGroup = 'solar' | 'building' | 'pricing' | 'working'
 
 // Topic order and names on the site (final design, T11).
@@ -20,10 +21,9 @@ export interface FaqItem {
   subsidy?: boolean
 }
 
-// The questions and answers are Teja's finalised wording (design/contact.html). They stay hidden until the client
-// confirms them: set confirmed to true on each answer that is correct. The section appears with four confirmed answers.
+// The questions and answers are Teja's finalised wording (design/contact.html), confirmed for the live site.
 const q = (id: string, group: FaqGroup, question: string, answer: string, subsidy = false): FaqItem => ({
-  id, group, question, answer, confirmed: false, ...(subsidy ? { subsidy: true } : {}),
+  id, group, question, answer, confirmed: true, ...(subsidy ? { subsidy: true } : {}),
 })
 
 export const FAQ_ITEMS: FaqItem[] = [
