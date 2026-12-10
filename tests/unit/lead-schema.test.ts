@@ -63,6 +63,14 @@ describe('phone', () => {
     expect(fails({ ...valid, phone: '' })).toBe(true)
   })
 
+  // F2-15: the 6 prefix was not tested. Mobile numbers start with 6, 7, 8 or 9 (plan 15.2).
+  it('accepts 6, 7 and 8 prefixes as well as 9 (F2-15)', () => {
+    for (const number of ['6000000000', '7000000000', '8000000000', '9000000000']) {
+      expect(leadFormSchema.parse({ ...valid, phone: number }).phone).toBe(number)
+    }
+    expect(fails({ ...valid, phone: '5999999999' })).toBe(true)
+  })
+
   it('normalisePhone removes spaces and the country code', () => {
     expect(normalisePhone(' +91 98765 43210 ')).toBe('9876543210')
   })

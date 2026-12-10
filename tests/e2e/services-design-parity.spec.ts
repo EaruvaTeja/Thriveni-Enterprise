@@ -102,8 +102,16 @@ for (const width of [1440, 390]) {
     test('every service row opens the same detail', async ({ context }) => {
       const { design, built } = await pair(context, width)
       for (const id of [...SERVICES, 'solar']) {
+        // Phones (F14): tapping the open row closes it. The design keeps an open row open, so on phones the built page
+        // is checked to close, then it is opened again so both pages show the same detail.
+        const openOnPhone = width <= 900 && (await built.locator(`#rail .rb[data-k="${id}"]`).getAttribute('aria-expanded')) === 'true'
         await design.locator(`#rail .rb[data-k="${id}"]`).click()
         await built.locator(`#rail .rb[data-k="${id}"]`).click()
+        if (openOnPhone) {
+          await expect(built.locator(`#rail .rb[data-k="${id}"]`)).toHaveAttribute('aria-expanded', 'false')
+          await built.locator(`#rail .rb[data-k="${id}"]`).click()
+          await expect(built.locator(`#rail .rb[data-k="${id}"]`)).toHaveAttribute('aria-expanded', 'true')
+        }
         await design.waitForTimeout(150)
         await same(design, built, `after pressing ${id}`)
       }

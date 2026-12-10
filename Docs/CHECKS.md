@@ -591,6 +591,13 @@ for (const width of [1440, 390]) {
 
 ---
 
+**F14 mutation results (`tests/unit/quote.test.ts`, `tests/e2e/quote-links.spec.ts`).** Each change made on purpose, then the file restored from a saved copy. 2 of 2 caught:
+
+| Change | Result |
+| --- | --- |
+| M10: default source removed (`lib/quote.ts`, `direct` becomes empty) | CAUGHT (2 unit tests) |
+| M10b: one quote link's `data-source` removed (`components/sections/about.tsx`) | CAUGHT (source scan: "has no data-source") |
+
 ## 8b. Tests added for the final designs (T16)
 
 These tests already exist in the repo. Do not loosen them.
@@ -812,7 +819,7 @@ A mutation check breaks the product on purpose, runs the tests, and records whet
 | M7 | Phone number accepts any 10 digits | `lib/lead-schema.ts` | 1 unit test | **Caught** |
 | M8 | Each retry gets a new id, so duplicates would not be detected | `lib/lead-api.ts` | 2 unit tests | **Caught** |
 | M9 | Services arrow keys stop at the ends instead of wrapping | `components/sections/services.tsx` | 1 browser test | **Caught** |
-| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | 3 unit tests (added in F2) | **Caught after F2** (was MISSED) |
+| M10 | Quote link with no source sends a wrong default | `lib/quote.ts` | 3 unit tests (added in F2) and a source scan of every quote link (F14) | **Caught after F2** (was MISSED); caught again in F14 |
 | M11 | First electricity slab rate 1.95 changed to 1.96 | `lib/estimate.ts` | 1 unit test (added in F2) | **Caught after F2** (was MISSED) |
 | M12 | Apps Script duplicate guard removed | `apps-script/Code.gs` | 1 unit test (`tests/unit/apps-script.test.ts`, added in F13) | **Caught after F13** (was not testable) |
 
@@ -857,7 +864,7 @@ Never leave a mutation in a commit.
 | # | Weak point | Why it matters | Task |
 | --- | --- | --- | --- |
 | 1 | The first electricity slab (up to 50 units) is never tested on its own. A change of 1 paisa in that rate passes | Wrong savings shown to a visitor | F7 (test fixed in F2; tariff source record still open) |
-| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14 (test fixed in F2; form side still open) |
+| 2 | The quote-link default source is not tested | Lead source data can be wrong | F14: closed (default test, source scan, browser test of every visible link) |
 | 3 | No test reads `apps-script/`. The duplicate guard and the UUID check that decide whether a lead is saved once are untested on the script side | Duplicate or lost leads; this is the core promise (plan 1) | F13 (closed: `tests/unit/apps-script.test.ts`, 37 tests) |
 | 4 | `tests/unit/final-content.test.ts` requires every About picture to be an `.svg` file | It contradicts decision D13 and will fail, correctly, when Teja's photos arrive | F9 (fixed in F2; file-exists check open in F9) |
 | 5 | The keyboard test in `hero-acceptance.spec.ts` presses Tab 60 times and checks that some label contains "motion" or "copy". Substring matches are loose | It can pass while a control is unreachable | F3 (fixed: a real Tab press and exact labels) |
@@ -880,7 +887,7 @@ Strong parts, for balance: the design fingerprint guard, the style checks (each 
 | Pricing and About rules | High | M1, M2, M3 caught |
 | FAQ rules | High | M4 caught |
 | Calculator: rounding and kW | Medium | M5, M6 caught; **M11 missed** |
-| Quote links | Medium | Values tested; **M10 missed** |
+| Quote links | Medium-high | Values tested; source scan of every quote link and a browser test of every visible link at 1440 and 390 px (F14); M10 caught |
 | Apps Script (save once, retries) | Medium | 37 unit tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught (F13). Live deploy still checked by hand |
 | Browser: hero, services, contact behaviour | Medium-high | M9 caught; parity tests cover many actions |
 | Look (pixels) | Medium | Passing in the last recorded runs; not re-run in this audit; only hero in CI |
