@@ -37,6 +37,7 @@ test('the rain moves again after the band leaves the screen and comes back', asy
 
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.waitForTimeout(400)
+  expect(await band(page).evaluate((el) => { const r = el.getBoundingClientRect(); return r.bottom <= 0 || r.top >= window.innerHeight }), 'the band has left the screen').toBe(true) // F21 E-B22
   await band(page).scrollIntoViewIfNeeded()
   await page.waitForTimeout(300)
   expect(await movesWithin(page, 600)).toBe(true)

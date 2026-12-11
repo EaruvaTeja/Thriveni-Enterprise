@@ -184,7 +184,7 @@ describe('the script call', () => {
     expect(submissions).toEqual([SUBMISSION, SUBMISSION])
   })
 
-  it('missing settings are UPSTREAM and nothing is called', async () => {
+  it('a missing script address and Turnstile secret are UPSTREAM and nothing is called', async () => {
     const fetchImpl = scriptReply({ ok: true })
     expect(await handleLeadRequest(request(), { fetchImpl, scriptUrl: undefined, scriptKey: KEY })).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
     expect(fetchImpl).not.toHaveBeenCalled()
@@ -197,6 +197,14 @@ describe('the script call', () => {
     const result = await handleLeadRequest(request(), config(fetchImpl, { scriptUrl: undefined, turnstileFetch }))
     expect(result).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
     expect(turnstileFetch).toHaveBeenCalledTimes(1)
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('a missing script key is UPSTREAM even after the Turnstile token passes (F21 U-A04)', async () => {
+    const fetchImpl = scriptReply({ ok: true })
+    const turnstileFetch = verifier(true)
+    const result = await handleLeadRequest(request(), config(fetchImpl, { scriptKey: undefined, turnstileFetch }))
+    expect(result).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 

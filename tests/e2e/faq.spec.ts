@@ -22,7 +22,7 @@ test('the live site shows the Work and Reviews sections hidden until they have r
   await expect(page.locator('#reviews')).toHaveCount(0)
 })
 
-test('the FAQ opens one answer at a time from the summary, with a tab for each topic', async ({ page }) => {
+test('the FAQ answers open from their summary, and each topic tab shows its own questions', async ({ page }) => {
   await page.goto('/styleguide')
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'FAQ layout (sample)' }) })
   await expect(section.locator('details')).toHaveCount(2)

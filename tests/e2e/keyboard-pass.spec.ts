@@ -59,7 +59,7 @@ test.describe('keyboard pass (F20)', () => {
     await expect(burger).toBeFocused()
   })
 
-  test('every footer link can be reached and has a name', async ({ page }) => {
+  test('every footer link can take keyboard focus and has a name', async ({ page }) => {
     await page.goto('/privacy', { waitUntil: 'networkidle' })
     const links = page.locator('footer a[href]')
     const count = await links.count()
@@ -76,7 +76,9 @@ test.describe('keyboard pass (F20)', () => {
 
   test('every visible field in the contact form has a label', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
-    const unlabelled = await page.locator('#contact input:visible, #contact select:visible, #contact textarea:visible').evaluateAll((els) =>
+    const fields = page.locator('#contact input:visible, #contact select:visible, #contact textarea:visible')
+    expect(await fields.count(), 'visible contact fields to check').toBeGreaterThan(0)
+    const unlabelled = await fields.evaluateAll((els) =>
       els
         .filter((el) => {
           const input = el as HTMLInputElement

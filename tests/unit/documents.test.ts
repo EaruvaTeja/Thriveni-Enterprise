@@ -38,14 +38,14 @@ describe('official PDFs (F8.8)', () => {
     }
   })
 
-  it('the key subsidy line matches the MNRE table for the general category (₹30,000 and ₹18,000 per kWp)', () => {
+  it('the key subsidy line has the MNRE general-category figures as written in the document data', () => {
     const text = SOLAR_GOV.documents[0].lines.join(' ')
     expect(text).toContain('₹30,000 per kWp for the first 2 kWp')
     expect(text).toContain('₹18,000 per kWp')
     expect(text).toContain('3 kWp')
   })
 
-  it('the key fixed-charge line matches the TGERC rule (₹10 up to 800 units, ₹50 above)', () => {
+  it('the key fixed-charge line has the TGERC figures (₹10 up to 800 units, ₹50 above) as written in the document data', () => {
     const text = SOLAR_GOV.documents[1].lines.join(' ')
     expect(text).toContain('₹10 per kW a month up to 800 units')
     expect(text).toContain('₹50 per kW a month above 800 units')

@@ -370,10 +370,18 @@ test('after a resize the drawn word is the same picture as a fresh page at that 
     const picture = (page: typeof resized) =>
       page.locator('#fcv').evaluate((el) => {
         const canvas = el as HTMLCanvasElement
-        return { width: canvas.width, height: canvas.height, data: canvas.toDataURL() }
+        const ctx = canvas.getContext('2d')
+        const px = ctx ? ctx.getImageData(0, 0, canvas.width, canvas.height).data : new Uint8ClampedArray()
+        let drawn = false
+        for (let i = 3; i < px.length; i += 4) {
+          if (px[i] > 0) { drawn = true; break }
+        }
+        return { width: canvas.width, height: canvas.height, data: canvas.toDataURL(), drawn }
       })
     const a = await picture(resized)
     const b = await picture(fresh)
+    expect(a.drawn, 'the resized page has drawn pixels, not a blank canvas').toBe(true)
+    expect(b.drawn, 'the fresh page has drawn pixels, not a blank canvas').toBe(true)
     expect(a.width, 'the same backing width after the resize').toBe(b.width)
     expect(a.height, 'the same backing height after the resize').toBe(b.height)
     expect(a.data === b.data, 'the resized word is drawn exactly as a fresh page draws it').toBe(true)

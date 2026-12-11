@@ -20,6 +20,7 @@ test('the menu links on a narrow screen point to sections that exist', async ({ 
   const hrefs = await page.locator('.sheet a[href^="#"], .navbar a[href^="#"]').evaluateAll((links) =>
     links.map((a) => a.getAttribute('href') ?? ''),
   )
+  expect(hrefs.length, 'menu links found on a narrow screen').toBeGreaterThan(0)
   for (const href of new Set(hrefs)) {
     expect(await page.locator(`[id="${href.slice(1)}"]`).count(), `section ${href} exists`).toBeGreaterThan(0)
   }

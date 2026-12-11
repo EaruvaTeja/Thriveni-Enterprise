@@ -32,6 +32,7 @@ test('the placeholder grid opens a lightbox, moves with arrows and closes with E
 test('the filter pills narrow the grid to one service', async ({ page }) => {
   await page.goto('/styleguide', { waitUntil: 'networkidle' })
   const solarPill = page.locator('section', { has: page.getByRole('button', { name: /Open photo/ }) }).getByRole('button', { name: 'Solar', exact: true }).first()
+  await expect(page.getByRole('button', { name: /Open photo: Placeholder 2/ }).first()).toBeAttached() // F21 E-B23
   await solarPill.click()
   await expect(solarPill).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: /Open photo: Placeholder 2/ })).toHaveCount(0)
