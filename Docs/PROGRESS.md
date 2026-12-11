@@ -34,7 +34,7 @@
 | F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
 | F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
 | F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
-| F18 | Brand and photos | done for icons and social images; photos hidden until Teja's real photos | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Final icon, favicon and social images from Teja; About and work photos hidden; Teja sends real photos to switch them on |
+| F18 | Brand and photos | done for icons and social images (earlier set kept); About, work and reviews hidden for the first deploy | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
 | F19 | SEO and privacy | todo | | | | |
 | F20 | Quality | todo | | | | Device list for Teja |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
@@ -1147,4 +1147,10 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Copy check (for Teja).** The text inside the uploaded social images reads "Sustainable Power Solutions", "Innovative Energy Storage", "Clean Power Infrastructure" and "Global Energy Innovation". The site's services are solar, construction, drawings, accounts and websites, and there is no storage or global service in the copy. Used as sent; Teja to confirm.
 - **Photos hidden.** `ABOUT_PHOTOS_SHOWN = false` in `content/about.ts`: the About hero and the three plan pictures are not rendered. Their frames stay, so the approved layout is kept. The work section stays hidden (`WORK_PHOTOS` is empty).
 - **Checks.** About look check passes at 0.06% to 0.11% (limit 0.3%). Brand browser test: 8 passed (includes a check that no About picture or work section reaches the page). Unit: 401 passed.
+
+## Part log: F18 final decision (11 December 2026, task/F18-brand, pull request #73)
+
+- **Images.** Teja decided to keep the earlier images, not the newer uploads. The app now has `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png`, `app/opengraph-image.png` and `app/twitter-image.png` as in the earlier kit (the earlier icon was the kit's `icon.svg`, so the 192 px `icon.png` made from the newer upload is removed). Alt text for the social images is the earlier wording.
+- **First deploy: hidden sections.** The work section, the reviews section and the About pictures are hidden on this deploy. They have no real photos or reviews yet. Each stays hidden until real content exists: `WORK_PHOTOS` (empty), `REVIEWS` (empty), `ABOUT_PHOTOS_SHOWN` (false). Teja does not need to be asked again about these.
+- **Checks.** Brand browser test: 8 passed (now also checks that `#reviews` is absent). The earlier full browser suite (348 passed, plus the three test updates that pass) was run before this image change; only icon files and docs changed since.
 
