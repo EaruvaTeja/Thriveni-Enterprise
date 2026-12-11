@@ -66,8 +66,9 @@ for (const width of [1440, 390]) {
 
         const form = page.locator('#contact form')
         const expectedService = link.service && SERVICES.includes(link.service) ? link.service : ''
-        if (expectedService) await expect(form.locator('#lead-service'), `${link.label}: service`).toHaveValue(expectedService)
-        if (link.message) await expect(form.locator('#lead-message'), `${link.label}: message`).toHaveValue(link.message)
+        // F21 E-B01: no 'if' here. A link with no service or message must leave that field empty, and this says so.
+        await expect(form.locator('#lead-service'), `${link.label}: service`).toHaveValue(expectedService)
+        await expect(form.locator('#lead-message'), `${link.label}: message`).toHaveValue(link.message ?? '')
 
         await form.locator('#lead-name').fill('Test Person')
         await form.locator('#lead-phone').fill('9000000000')
@@ -76,8 +77,8 @@ for (const width of [1440, 390]) {
 
         const sent = bodies[0]
         expect(sent.source, `${link.label}: source`).toBe(link.source ?? 'direct')
-        if (expectedService) expect(sent.service, `${link.label}: sent service`).toBe(expectedService)
-        if (link.message) expect(sent.message, `${link.label}: sent message`).toBe(link.message)
+        expect(sent.service ?? '', `${link.label}: sent service`).toBe(expectedService)
+        expect(sent.message ?? '', `${link.label}: sent message`).toBe(link.message ?? '')
         await context.close()
       }
     })

@@ -107,7 +107,15 @@ test('an enquiry from the popup is sent with source popup, and the thank-you sho
   expect(bodies[0]).toMatchObject({ name: 'Popup Person', phone: '9000000001', service: 'solar', source: 'popup' })
 })
 
-test('a quote button pressed before 15 s stops the popup for this visit', async ({ page }) => {
+test('a quote button pressed before 15 s stops the popup for this visit', async ({ page, browser }) => {
+  // F21 E-A05: a control page in its own browser context, with no click, must show the popup at the same time.
+  // Then the empty result below is caused by the click, not by a popup that never opens.
+  const other = await browser.newContext()
+  const control = await other.newPage()
+  await start(control)
+  await passTime(control, DELAY_MS + 500)
+  await expect(control.locator(POPUP)).toBeVisible()
+  await other.close()
   await start(page)
   await page.locator('a[data-quote]:visible').first().click()
   await passTime(page, DELAY_MS + 10_000)

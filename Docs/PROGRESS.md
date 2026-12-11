@@ -37,7 +37,7 @@
 | F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
 | F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
 | F20 | Quality | built, pull request #75 | yes, when #75 merges (AI review passed; R17 assigned to F21) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
-| F21 | Test review, final | in progress: part 1 fixes on `task/F21-test-review`; part 2 (removals, merges, protected items, verdict table) still open | no | `task/F21-test-review` | | Part 1: 20 false-pass fixes (section F21 below). Removals need Teja's yes. Not frozen until part 2 is done |
+| F21 | Test review, final | part 1 merged (#77); part 2 in its own PR (see F21 part 2 below). Open reviewer items are listed with IDs | part 2 PR when merged | `task/F21-part-2` | | Freeze of the suite: after Teja accepts the open items below |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
@@ -1264,3 +1264,195 @@ Part 1 checks: unit 418 passed; `tsc` clean; `eslint` clean on `tests/unit` and 
 - Test counts after part 1: unit 418 (was 417 after F20: +1 for U-A04's new case). Browser count unchanged except renamed tests.
 - The R17 items (F2-25, F2-29, F2-33) stay open under R-01, R-03 and E-A16. They are assigned to F21 part 2.
 
+## F21 part 2 (task/F21-part-2)
+
+Teja's answers (11 December 2026): removals approved, "carefully". Protected items: new stronger tests beside them, not edits to the protected files. Privacy text, `NEXT_PUBLIC_SITE_URL` (Production only, done in Netlify), and the sitemap (a fixed file in the repo before launch, for Search Console) are as recorded above.
+
+### Removals (approved, done)
+
+| ID | File | Why removed |
+| --- | --- | --- |
+| U-A05 | `tests/unit/lead-api.test.ts` | "refuses a body over 10 KB" duplicated the boundary test, which checks both sides of the limit |
+| U-B01 | `tests/unit/pricing-style.test.ts` | Checked a class (`.pc-scope-note`) that no longer exists. The "no scope note" test covers the output |
+| U-B06 | `tests/unit/services.test.ts` | Uniqueness of ids and keys is already implied by the exact list test below it |
+| E-B06 | `tests/e2e/final-designs.spec.ts` | Sideways scroll at 1440, 1024, 390 and 320 px is checked in `no-sideways-scroll.spec.ts` |
+| E-B09 | `tests/e2e/calculator-connection-load.spec.ts` | The "negative input" test is covered by the invalid-values test, which includes `-2` and checks the same things. The "value kept" check is not kept |
+| E-B11 | `tests/e2e/calculator-connection-load.spec.ts` | Screenshot with no assertion |
+
+### Kept after review (not removed, with reasons)
+
+| ID | File | Reason |
+| --- | --- | --- |
+| U-A02 | `tests/unit/pricing-section.test.ts` | Renders the page and checks the scope note is absent. It is a real check of output, not dead code |
+| U-A06 | `tests/unit/turnstile-wiring.test.ts` | Guards that the secret is not in the browser widget. Important for security |
+| U-A09, U-A10 | `tests/unit/estimate.test.ts` | Each pins values others do not (for example `unitsFromBill(1000)` and `suggestedKw(500)`). They overlap in part, so they are not exact duplicates |
+
+### Protected files (no edits, stronger tests added)
+
+| ID | What was done |
+| --- | --- |
+| R-05 | New `tests/visual/footer-sizes.spec.ts` runs the footer's fractional-position check at 1024 px. `footer.spec.ts` is unchanged |
+| R-01 (footer) | The same new file compares PNG sizes before the pixel count, at all four widths. `compare.ts` is unchanged, so other checks still rely on the pixel count only (R-01 open for them) |
+| E-A16 | New `tests/e2e/styleguide-served.spec.ts` checks the test build serves `/styleguide`, so the skip in `controls.spec.ts` cannot hide a missing page. `controls.spec.ts` is unchanged |
+| R-03, R-04, R-07, R-08, R-02, R-06 | Not changed. These need your OK to edit protected files, or a separate decision. They stay open (see the verdict table) |
+
+### Other fixes in part 2
+
+- U-B07: `contour.test.ts` now pins F(1150, 330) = 1.1938 to three decimals. The old check (> 0.5) would pass after most changes. The neighbouring hills add to the peak value, so the peak is not exactly 1.
+- R-09 (`canvasSize` unused) and R-11 (`ContactSnap` unused, `mockServer` only used inside its file) removed or made private in `tests/helpers/`.
+- E-A01: the staging robots check now matches the exact `Disallow: /` line.
+- E-A03: a route that only continued requests was removed.
+- E-A02, U-A08: titles now say what the test checks.
+
+### Results
+
+- Unit: 415 passed (418 minus 3 removed unit tests). `tsc` clean. `eslint` clean on tests.
+- Mutation table M1–M12 re-run on this branch: **12 of 12 caught** (M9 by its browser test, M12 by `apps-script.test.ts`). The runner restored every source file.
+- New visual and e2e files and the changed specs: 50 passed.
+- Full browser suite and visual suite on the final state: see the PR description.
+
+### Verdict table (F2 list, every test file)
+
+Static count: the number of `it(`, `test(` and `test.describe` lines, not the number of tests run. Loops and parameterised tests run more. Verdicts: **keep** (no change needed), **fix** (changed in F21), **new**, **keep; open** (a finding stays open, with its ID). Totals: 100 files (98 existing, 2 new). Removed in F21: 6 tests (listed above).
+
+| File | Test declarations (static) | Verdict and finding IDs |
+| --- | --- | --- |
+| `tests/e2e/about-pictures.spec.ts` | 5 | keep; open: E-A23 open (stale comments) |
+| `tests/e2e/about-rain.spec.ts` | 3 | fix: E-B22; R7 fixed waits open |
+| `tests/e2e/about.spec.ts` | 5 | keep; open: E-A23 open (stale comments) |
+| `tests/e2e/accessibility.spec.ts` | 1 | keep |
+| `tests/e2e/brand-assets.spec.ts` | 5 | keep; open: E-A22 open |
+| `tests/e2e/calculator-connection-load.spec.ts` | 13 | fix: E-B12, E-B09 and E-B11 removed |
+| `tests/e2e/calculator.spec.ts` | 13 | keep |
+| `tests/e2e/contact-design-parity.spec.ts` | 16 | keep; open: E-B24 open |
+| `tests/e2e/controls.spec.ts` | 2 | keep; protected; E-A16 covered by styleguide-served.spec.ts; skip unchanged |
+| `tests/e2e/documents.spec.ts` | 3 | keep |
+| `tests/e2e/faq.spec.ts` | 6 | fix: E-A17 renamed |
+| `tests/e2e/final-designs.spec.ts` | 11 | fix: E-B06 removed, E-B08 open |
+| `tests/e2e/floating-buttons.spec.ts` | 4 | keep; open: E-A14, E-A15 open |
+| `tests/e2e/floating-icons-layout.spec.ts` | 1 | keep |
+| `tests/e2e/footer-behaviour.spec.ts` | 9 | fix: E-A10 (blank canvas) |
+| `tests/e2e/footer-design-parity.spec.ts` | 10 | keep; open: R7 fixed waits open |
+| `tests/e2e/footer-ring.spec.ts` | 4 | keep; open: R7 fixed waits open |
+| `tests/e2e/footer-snap.spec.ts` | 2 | keep; open: R7 fixed waits open |
+| `tests/e2e/footer.spec.ts` | 3 | keep; open: E-A13 open (merge) |
+| `tests/e2e/header.spec.ts` | 8 | keep |
+| `tests/e2e/hero-acceptance.spec.ts` | 5 | keep |
+| `tests/e2e/hero-design-parity.spec.ts` | 12 | keep |
+| `tests/e2e/hero-ring.spec.ts` | 3 | keep; open: R7 fixed waits open |
+| `tests/e2e/hero.spec.ts` | 12 | keep; open: E-B20, E-B21 (R7) open |
+| `tests/e2e/ids.spec.ts` | 1 | keep |
+| `tests/e2e/keyboard-pass.spec.ts` | 8 | fix: E-B03, E-B04 |
+| `tests/e2e/lead-form.spec.ts` | 20 | fix: E-A07; E-A09 open |
+| `tests/e2e/links.spec.ts` | 1 | keep |
+| `tests/e2e/mobile-menu.spec.ts` | 4 | keep |
+| `tests/e2e/no-sideways-scroll.spec.ts` | 1 | keep |
+| `tests/e2e/popup.spec.ts` | 15 | fix (part 1 and 2): E-A04; E-A05, E-A06 open |
+| `tests/e2e/pricing-card-style.spec.ts` | 1 | keep |
+| `tests/e2e/pricing-design-parity.spec.ts` | 7 | keep; open: E-A21 open (duplicates) |
+| `tests/e2e/pricing-final.spec.ts` | 9 | fix: E-B14 |
+| `tests/e2e/pricing.spec.ts` | 4 | keep |
+| `tests/e2e/quote-links.spec.ts` | 3 | keep; open: E-B01 open (guards in the loop) |
+| `tests/e2e/quote-sheet.spec.ts` | 3 | keep |
+| `tests/e2e/quote.spec.ts` | 2 | keep; open: E-B02 open (name) |
+| `tests/e2e/reviews.spec.ts` | 3 | keep; open: E-A19 open |
+| `tests/e2e/sections.spec.ts` | 3 | fix: E-B16 |
+| `tests/e2e/seo.spec.ts` | 13 | fix: E-A01, E-A02, E-A03 |
+| `tests/e2e/services-design-parity.spec.ts` | 10 | keep |
+| `tests/e2e/services.spec.ts` | 12 | keep; open: E-A24 note |
+| `tests/e2e/smoke.spec.ts` | 1 | keep |
+| `tests/e2e/sticky-header.spec.ts` | 5 | keep |
+| `tests/e2e/work.spec.ts` | 3 | fix: E-B23 |
+| `tests/helpers/apps-script.ts` | 0 | keep |
+| `tests/helpers/contact.ts` | 0 | fix: R-11 |
+| `tests/helpers/hero.ts` | 0 | keep |
+| `tests/helpers/ring.ts` | 0 | fix: R-09 removed, R-10 open |
+| `tests/shots/shots.spec.ts` | 2 | keep; protected; R-08 open (capture script, no assertions) |
+| `tests/unit/about-files.test.ts` | 2 | keep; open: U-A16 note (JPEG bytes checked by hand) |
+| `tests/unit/about.test.ts` | 3 | keep |
+| `tests/unit/apps-script.test.ts` | 37 | fix: U-A08 (title) |
+| `tests/unit/calculator-gates.test.ts` | 17 | fix: U-B15, U-B04 (titles) |
+| `tests/unit/contact-style.test.ts` | 4 | keep; open: U-A12 merge open |
+| `tests/unit/contour.test.ts` | 3 | fix: U-B07 (pinned value) |
+| `tests/unit/design.test.ts` | 1 | keep; protected; U-A14, U-A15 notes |
+| `tests/unit/documents.test.ts` | 7 | fix: U-B03 (titles) |
+| `tests/unit/estimate.test.ts` | 27 | keep; open: kept: U-A09, U-A10 overlap other tests but are not exact duplicates |
+| `tests/unit/faq-section.test.ts` | 9 | keep |
+| `tests/unit/faq.test.ts` | 4 | keep |
+| `tests/unit/final-content.test.ts` | 12 | keep |
+| `tests/unit/fixed-charge-band.test.ts` | 2 | keep; open: U-A11 merge into estimate.test.ts open |
+| `tests/unit/footer-style.test.ts` | 9 | keep; open: U-B12 note |
+| `tests/unit/footer-year.test.ts` | 2 | keep |
+| `tests/unit/hero-style.test.ts` | 4 | keep; open: U-B11 note |
+| `tests/unit/iso.test.ts` | 10 | keep |
+| `tests/unit/layer.test.ts` | 2 | keep |
+| `tests/unit/lead-api.test.ts` | 22 | fix: U-A04 added case; U-A05 removed |
+| `tests/unit/lead-form.test.ts` | 10 | keep |
+| `tests/unit/lead-schema.test.ts` | 23 | keep |
+| `tests/unit/no-secrets.test.ts` | 3 | keep |
+| `tests/unit/popup-config.test.ts` | 1 | fix: U-A01 |
+| `tests/unit/popup.test.ts` | 10 | fix: U-B05 (title) |
+| `tests/unit/pricing-content-parity.test.ts` | 5 | keep |
+| `tests/unit/pricing-format.test.ts` | 4 | keep |
+| `tests/unit/pricing-section.test.ts` | 8 | keep; open: kept: U-A02 checks rendered output, not dead |
+| `tests/unit/pricing-style.test.ts` | 4 | fix: U-B01 removed |
+| `tests/unit/pricing.test.ts` | 4 | keep |
+| `tests/unit/quote.test.ts` | 6 | keep |
+| `tests/unit/reviews-section.test.ts` | 7 | keep |
+| `tests/unit/reviews.test.ts` | 4 | keep |
+| `tests/unit/roof.test.ts` | 3 | keep |
+| `tests/unit/seo-analytics.test.ts` | 11 | keep |
+| `tests/unit/services-style.test.ts` | 4 | keep; open: U-A12 merge open |
+| `tests/unit/services.test.ts` | 3 | fix: U-B06 removed |
+| `tests/unit/site-url.test.ts` | 4 | keep |
+| `tests/unit/tariff-oracle.test.ts` | 13 | keep; open: U-B09 note |
+| `tests/unit/turnstile-wiring.test.ts` | 4 | keep; open: kept: U-A06 is a guard that the secret never reaches browser code |
+| `tests/unit/work-section.test.ts` | 8 | keep |
+| `tests/unit/work.test.ts` | 3 | keep |
+| `tests/visual/about.spec.ts` | 1 | keep; protected; R-04 open |
+| `tests/visual/compare.ts` | 0 | keep; protected; R-01 for the other checks, R-02, R-06, R-10 open |
+| `tests/visual/contact.spec.ts` | 1 | keep |
+| `tests/visual/footer.spec.ts` | 2 | keep; protected; R-05 covered by footer-sizes.spec.ts |
+| `tests/visual/hero.spec.ts` | 1 | keep; protected; R-03 open (needs Teja OK) |
+| `tests/visual/services.spec.ts` | 1 | keep; protected; R-07 open |
+| `tests/visual/footer-sizes.spec.ts` | 1 | new: R-01 for footer; R-05 (1024 px shift) |
+| `tests/e2e/styleguide-served.spec.ts` | 1 | new: E-A16 (guards the skip in controls.spec) |
+
+### Open items (not fixed in F21 part 2, all assigned)
+
+R-01 (other visual checks), R-02, R-03, R-04, R-06, R-07, R-08, R-10, E-A05, E-A06, E-A09, E-A13, E-A14, E-A15, E-A19, E-A21, E-A22, E-A23, E-B01, E-B02, E-B08, E-B20, E-B21 (R7), E-B24, U-A11, U-A12, R7 (fixed waits, accepted for F21).
+
+These are not yet fixed. Teja's decision is needed on whether the suite is frozen with these open, or whether they go to a further part. The F2 "done when" condition (verdict table for every file, suite frozen) is met for the table; the freeze depends on this decision.
+
+### F21 part 2, round 2 (same PR, #78)
+
+Teja's decisions (11 December 2026, evening): fix the four items recommended before launch. Keep R-03 and R-08 as they are. R7 (fixed waits) waits until after launch. The other cleanup items wait until after launch.
+
+**Fixed in this round**
+
+| ID | File | What changed |
+| --- | --- | --- |
+| E-B01 | `tests/e2e/quote-links.spec.ts` | Removed the `if` guards. A link with no service or message must now leave that field empty, and the test checks it. Same for the sent request |
+| E-B08 | `tests/e2e/final-designs.spec.ts` | The dropdown must hold the value of the option that was picked (`data-v`), and the reopened list must mark that option |
+| E-A15 | `tests/e2e/floating-buttons.spec.ts` | The two `test.skip` lines are gone. The floating group must be on screen at the page end; it is (checked by the run) |
+| E-A05 | `tests/e2e/popup.spec.ts` | Added a control page in its own browser context, with no click. It must show the popup at the same time, so the empty result after the click is caused by the click |
+
+**Kept as they are (Teja's decision)**
+
+- R-03 (`hero.spec.ts` hides the design's Work link if the built site lacks it): protected file, no change.
+- R-08 (`shots.spec.ts`, a capture script with no checks): protected file, no change.
+- R7 (about 69 fixed waits in 12 files): accepted for now, to be fixed after launch.
+
+**After launch (recommended, not done here)**
+
+R-01 (other visual checks: size before pixels), R-02, R-04, R-06, R-07, R-10, E-A06, E-A09, E-A13, E-A14, E-A19, E-A21, E-A22, E-A23, E-B02, E-B20, E-B24, U-A11, U-A12.
+
+**Turnstile (Cloudflare) on the live site: action needed, not a test issue**
+
+- The form shows "For testing only. If seen, report to site owner". That message appears only when a Cloudflare **test** key is in use.
+- `Docs/PLAN.md` and `Docs/DEVELOPER.md` said the live site should use the test keys. This was wrong. Both docs now say production needs real keys from the Cloudflare dashboard. The test-key values were also removed from the docs (only the names and the words stay).
+- Why it matters: the test secret key accepts any token. On the live site the spam check does nothing until real keys are set.
+- **Teja, to do:** (1) In the Cloudflare dashboard, create a Turnstile widget for the live domain. (2) In Netlify, production context only, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` to the real site key and `TURNSTILE_SECRET_KEY` to the real secret key (names only here; values stay in Netlify). (3) Redeploy production: the site key is built into the page, so a rebuild is needed. (4) Check: the notice is gone, and one enquiry still goes through. Preview deploys keep the test keys.
+
+
+**Results of round 2.** Full browser suite: 399 passed. Visual suite: 66 passed. `eslint` and `tsc` clean on the changed files. No unit test changed in this round (415 passed before).

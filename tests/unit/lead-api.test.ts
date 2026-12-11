@@ -49,13 +49,6 @@ describe('junk requests are refused before the script is called', () => {
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
-  it('refuses a body over 10 KB', async () => {
-    const fetchImpl = scriptReply({ ok: true })
-    const huge = JSON.stringify({ ...body, message: 'x'.repeat(MAX_BODY_BYTES) })
-    expect((await handleLeadRequest(request({}, huge), config(fetchImpl)))).toMatchObject({ status: 400, body: { code: 'VALIDATION' } })
-    expect(fetchImpl).not.toHaveBeenCalled()
-  })
-
   it('refuses a request that fails the shared rules with VALIDATION', async () => {
     const fetchImpl = scriptReply({ ok: true })
     expect((await handleLeadRequest(request({ phone: '12345' }), config(fetchImpl)))).toEqual({ status: 400, body: { ok: false, code: 'VALIDATION' } })

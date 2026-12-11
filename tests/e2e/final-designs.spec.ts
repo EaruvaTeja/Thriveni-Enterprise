@@ -1,16 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 // T16: checks for the parts of the six final designs that have no other test:
-// floating buttons, footer links, the phone controls, and no sideways scroll at four widths.
-
-for (const width of [1440, 1024, 390, 320]) {
-  test(`the page does not scroll sideways at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 })
-    await page.goto('/', { waitUntil: 'networkidle' })
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-    expect(over).toBeLessThanOrEqual(0)
-  })
-}
+// floating buttons, footer links and the phone controls. (Sideways scroll is in no-sideways-scroll.spec.ts.)
 
 test.describe('floating buttons', () => {
   for (const width of [1440, 390]) {
@@ -67,10 +58,13 @@ test.describe('phone controls', () => {
     await expect(page.locator('#contact .tg')).toBeHidden()
     await btn.click()
     const option = page.locator('#contact #spl [role="option"]').nth(2)
+    const picked = await option.getAttribute('data-v')
+    expect(picked, 'the third option has a service id').toBeTruthy()
     await option.click()
-    await expect(page.locator('#lead-service')).not.toHaveValue('')
+    // F21 E-B08: the value must be the option that was picked, not any value.
+    await expect(page.locator('#lead-service')).toHaveValue(picked!)
     await btn.click()
-    await expect(page.locator('#contact #spl [role="option"][aria-selected="true"]')).toHaveCount(1)
+    await expect(page.locator('#contact #spl [role="option"][aria-selected="true"]')).toHaveAttribute('data-v', picked!)
   })
 
   test('the price topic dropdown works with the keyboard', async ({ page }) => {

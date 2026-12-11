@@ -1113,8 +1113,8 @@ Generate G1 first and attach it as the style reference for the others. Reject ga
 | --- | --- | --- | --- |
 | `APPS_SCRIPT_URL` | Yes | Live script | Test script |
 | `APPS_SCRIPT_KEY` | Yes | Live key | Test key |
-| `TURNSTILE_SECRET_KEY` | Yes | Live | Cloudflare test key |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Live | Cloudflare test key |
+| `TURNSTILE_SECRET_KEY` | Yes | Real key from the Cloudflare dashboard | Cloudflare test key |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Real key from the Cloudflare dashboard (a test key shows "For testing only") | Cloudflare test key |
 | `NEXT_PUBLIC_GA_ID` | No | Existing ID | Empty |
 | `NEXT_PUBLIC_SITE_URL` | No | `https://thrivenienterprise.com` | Unset; at build time use Netlify's `DEPLOY_PRIME_URL` |
 

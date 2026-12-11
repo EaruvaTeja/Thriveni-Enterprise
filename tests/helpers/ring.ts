@@ -71,11 +71,6 @@ export const canvasInked = (page: Page, canvas: string) =>
     const c = document.querySelector<HTMLCanvasElement>(selector)!
     return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v !== 0)
   }, canvas)
-export const canvasSize = (page: Page, canvas: string) =>
-  page.evaluate((selector) => {
-    const c = document.querySelector<HTMLCanvasElement>(selector)!
-    return [c.width, c.height, c.clientWidth, c.clientHeight]
-  }, canvas)
 
 export const pendingFrames = (page: Page) => page.evaluate(() => (window as unknown as { __pending: () => number }).__pending())
 export const stepFrame = (page: Page) => page.evaluate(() => (window as unknown as { __step: () => void }).__step())
