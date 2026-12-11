@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F19 follow-up: About pictures shown, privacy approved and written out, header and footer on /privacy and 404, new 404 wording; same pull request) |
+| Last updated | 11 December 2026, by Claude (F20: PR #75 updated with the accessibility scanner; merge order PR #76 then PR #75) |
 | Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
-| Current part | F19 SEO and privacy: built on `task/F19-seo-privacy`, waiting for Teja's merge. Privacy text approved (`PRIVACY.approved` true) |
-| Next action | Teja merges the F19 pull request. Then F20 (quality). Before launch: confirm the 24-month enquiry retention and the postal address in the privacy text, confirm `NEXT_PUBLIC_SITE_URL`, check the live site is not noindex and submit the sitemap (steps in the pull request). Work and reviews stay hidden until real content is sent |
-| Task branch | `task/F19-seo-privacy` |
+| Current part | F20 quality: pull request #75 (scanner added). PR #76 (Teja's workflow line) to merge first. R7 and R16 accepted; R17 to F21 |
+| Next action | Teja merges PR #76, then PR #75, then the next chat starts F21 (test review). F21 takes R7 (fixed waits) and R17 (F2 items). Before launch still open: 24-month retention and postal address, `NEXT_PUBLIC_SITE_URL` scope, the live site check and the sitemap submission |
+| Task branch | `task/F20-quality` (PR #75) |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
 **Start the next chat with this message** (after F15 is merged):
