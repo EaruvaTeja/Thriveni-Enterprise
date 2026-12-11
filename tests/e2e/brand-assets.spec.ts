@@ -31,11 +31,10 @@ test.describe("brand assets (F18)", () => {
     await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(1)
   })
 
-  test("About photos, the work section and reviews stay hidden until real content exists (F18)", async ({ page }) => {
+  test("the About pictures show; the work section and reviews stay hidden (F18, F19.4)", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" })
-    // ABOUT_PHOTOS_SHOWN is false and WORK_PHOTOS is empty: no placeholder or stock picture reaches the page.
-    // When real photos are confirmed, change these two expectations with the content.
-    await expect(page.locator('#about img[src*="/images/about-"]')).toHaveCount(0)
+    // Teja (11 December 2026): the four About pictures stay. WORK_PHOTOS is empty and REVIEWS is empty: no work or review shows.
+    await expect(page.locator('#about img[src*="/images/about-"]')).toHaveCount(4)
     await expect(page.locator("#work")).toHaveCount(0)
     // Reviews have no written permission yet (REVIEWS is empty): the section stays hidden on the first deploy.
     await expect(page.locator("#reviews")).toHaveCount(0)

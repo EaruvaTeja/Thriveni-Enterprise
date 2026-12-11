@@ -1,36 +1,41 @@
 import React from "react"
 import Link from "next/link"
-import { buttonVariants } from "@/components/ui/button"
-import { PageHeader } from "@/components/layout/page-header"
+import { SiteHeader } from "@/components/layout/site-header"
 import { SiteFooter } from "@/components/footer/site-footer"
+import { FloatingButtons } from "@/components/floating/floating-buttons"
+import "@/components/layout/legal.css"
 
-// Plan 19.4: "This page has moved." with buttons to Home, Services and Contact, and the same header and footer.
-// Links to home sections start with "/#" so they work from any page.
+// F19.4 and the wording change (Teja, 11 December 2026): a clear message, the likely reasons, and three ways on.
+// The page is served with HTTP status 404, so search engines drop it from results.
 export default function NotFound() {
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <PageHeader />
-      <main id="main" tabIndex={-1} className="min-h-[70svh] flex flex-col items-center justify-center px-4 py-24 text-center bg-[var(--bg)] text-[var(--ink)]">
-        <div className="max-w-[500px]">
-          <p className="font-mono text-sm text-[var(--soft)] mb-3">404 error</p>
-          <h1 className="font-bricolage text-5xl font-bold tracking-tight mb-8">This page has moved.</h1>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/" className={buttonVariants()}>
-              Home
+      <SiteHeader prefix="/" />
+      <main id="main" tabIndex={-1} className="page-top legal notfound">
+        <div className="legal-body">
+          <h1>Oops, this page is not here</h1>
+          <p>
+            The page may have moved, the link you followed may be broken, or the address may have a typing mistake. Choose one of the
+            options below to carry on.
+          </p>
+          <div className="notfound-actions">
+            <Link href="/" className="btn btn-p">
+              Go to the home page
             </Link>
-            <Link href="/#services" className={buttonVariants({ variant: "secondary" })}>
-              Services
+            <Link href="/#services" className="btn btn-s">
+              See our services
             </Link>
-            <Link href="/#contact" className={buttonVariants({ variant: "secondary" })}>
-              Contact
+            <Link href="/#contact" className="btn btn-s">
+              Contact us
             </Link>
           </div>
         </div>
       </main>
       <SiteFooter prefix="/" />
+      <FloatingButtons prefix="/" />
     </>
   )
 }

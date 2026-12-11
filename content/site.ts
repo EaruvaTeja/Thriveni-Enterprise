@@ -35,4 +35,4 @@ export const POPUP = {
 
 // F19 (plan 19.4, section 25). The privacy page stays a draft until the client approves its text. While false, the page
 // shows a "Draft" note on every build that is not production. Launch needs this set to true.
-export const PRIVACY = { approved: false }
+export const PRIVACY = { approved: true }

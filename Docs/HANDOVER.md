@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F19 SEO and privacy built; pull request open, waiting for Teja's merge) |
+| Last updated | 11 December 2026, by Claude (F19 follow-up: About pictures shown, privacy approved and written out, header and footer on /privacy and 404, new 404 wording; same pull request) |
 | Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
-| Current part | F19 SEO and privacy: built on `task/F19-seo-privacy`, waiting for Teja's merge. Privacy text not yet approved (`PRIVACY.approved` false) |
-| Next action | Teja merges the F19 pull request. Then F20 (quality). Before launch: client approves the privacy text (then set `PRIVACY.approved` to true), Netlify production gets `NEXT_PUBLIC_GA_ID` only when Teja provides it, and `NEXT_PUBLIC_SITE_URL` is confirmed. Hidden sections stay hidden until real content is sent |
+| Current part | F19 SEO and privacy: built on `task/F19-seo-privacy`, waiting for Teja's merge. Privacy text approved (`PRIVACY.approved` true) |
+| Next action | Teja merges the F19 pull request. Then F20 (quality). Before launch: confirm the 24-month enquiry retention and the postal address in the privacy text, confirm `NEXT_PUBLIC_SITE_URL`, check the live site is not noindex and submit the sitemap (steps in the pull request). Work and reviews stay hidden until real content is sent |
 | Task branch | `task/F19-seo-privacy` |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
@@ -33,7 +33,7 @@ Start with your analysis and plan, then do the whole part.
 - **Calculator flags are on** since 6 December 2026: `tariffVerified` and `subsidyVerified` are `true` in `content/solar.ts`. The subsidy row and the government panel stop after `subsidyExpiryDate` (31 March 2027). The source record still needs filing (F7).
 - **Bill in ₹** is clickable for a home. In Business mode it stays disabled (approved deviation 8).
 - **The popup is built (F15) and off until its wording is approved.** Work, Reviews and FAQ are built and hidden until their content is confirmed.
-- **About uses placeholder pictures** (`public/images/about-*.svg`). Teja's four photos replace them in F9 or F18.
+- **About pictures:** the four About pictures are shown (`public/images/about-*.jpg`, Teja's decision on 11 December 2026). Real photos can replace them later.
 - **Apps Script** has been tested on a test copy only. The live script and the live sheet are not touched by any AI part.
 - **Passing lint, typecheck, unit tests and build does not show that the page works.** Look at the pictures (PLAN 25). The look checks on the last recorded head passed.
 - **Test trust:** the audit in `CHECKS.md` section 11 was made before PRs #37 to #42. Its weak points are the findings R1 to R10 in PROGRESS. F2 closed the test part of R1, R2, R4 and R10 and assigned the rest (F2-01 to F2-36).

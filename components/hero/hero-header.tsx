@@ -18,7 +18,8 @@ export function HeroHeader(): null {
     const burger = document.getElementById('burger')
     const sheet = document.getElementById('sheet')
     const copy = document.getElementById('copy')
-    if (!hero || !pill || !ind || !burger || !sheet || !copy) return
+    // F19.4: other pages have the header only (no copy button, and the page-top wrapper instead of the hero).
+    if (!hero || !pill || !ind || !burger || !sheet) return
 
     const listeners: Array<[EventTarget, string, EventListener]> = []
     const listen = (target: EventTarget, type: string, fn: EventListener) => {
@@ -86,7 +87,7 @@ export function HeroHeader(): null {
       frame = 0
       if (!navbar) return
       const y = window.scrollY
-      const stuck = hero.getBoundingClientRect().top <= -160
+      const stuck = hero.dataset.page !== undefined ? window.scrollY > 160 : hero.getBoundingClientRect().top <= -160
       navbar.toggleAttribute('data-stuck', stuck)
       const busy = sheet.classList.contains('open') || navbar.contains(document.activeElement)
       if (!stuck || busy) navbar.removeAttribute('data-hidden')
@@ -139,11 +140,11 @@ export function HeroHeader(): null {
     })
 
     // Copy: the phone number goes to the clipboard; the label reads "Copied" for a moment.
-    const copyLabel = copy.textContent ?? 'Copy'
+    const copyLabel = copy?.textContent ?? 'Copy'
     const done = (ok: boolean) => {
-      copy.textContent = ok ? 'Copied' : 'Failed'
+      if (copy) copy.textContent = ok ? 'Copied' : 'Failed'
       later(COPIED_MS, () => {
-        copy.textContent = copyLabel
+        if (copy) copy.textContent = copyLabel
       })
     }
     // Clipboard API when the page is secure; otherwise a hidden textarea (older phones, plain http).
@@ -164,7 +165,7 @@ export function HeroHeader(): null {
       ta.remove()
       done(ok)
     }
-    listen(copy, 'click', () => {
+    if (copy) listen(copy, 'click', () => {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(PHONE_DISPLAY).then(() => done(true), fallback)
       } else fallback()

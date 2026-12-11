@@ -45,13 +45,13 @@ test.describe('search and privacy (F19)', () => {
     expect(data.address?.streetAddress).toBeUndefined()
   })
 
-  test('the 404 page says the page moved, has the three buttons, and the header and footer', async ({ page }) => {
+  test('the 404 page has the new wording, three buttons, and the home header and footer', async ({ page }) => {
     const res = await page.goto('/this-page-does-not-exist', { waitUntil: 'networkidle' })
     expect(res?.status()).toBe(404)
-    await expect(page.getByRole('heading', { name: 'This page has moved.' })).toBeVisible()
-    await expect(page.locator('#main').getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/')
-    await expect(page.locator('#main').getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('href', '/#services')
-    await expect(page.locator('#main').getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '/#contact')
+    await expect(page.getByRole('heading', { name: 'Oops, this page is not here' })).toBeVisible()
+    await expect(page.locator('#main').getByRole('link', { name: 'Go to the home page', exact: true })).toHaveAttribute('href', '/')
+    await expect(page.locator('#main').getByRole('link', { name: 'See our services', exact: true })).toHaveAttribute('href', '/#services')
+    await expect(page.locator('#main').getByRole('link', { name: 'Contact us', exact: true })).toHaveAttribute('href', '/#contact')
     await expect(page.locator('header')).toHaveCount(1)
     await expect(page.locator('footer')).toHaveCount(1)
   })
@@ -61,10 +61,46 @@ test.describe('search and privacy (F19)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Your rights' })).toBeVisible()
     await expect(page.getByText('[CONFIRM', { exact: false })).toHaveCount(0)
-    await expect(page.getByText('Draft: this page is not approved yet')).toBeVisible()
+    await expect(page.getByText('Draft: this page is not approved yet')).toHaveCount(0) // approved (PRIVACY.approved)
+    await expect(page.locator('h2')).toHaveCount(19)
     await expect(page.locator('header a[href="/#services"]').first()).toBeVisible()
     await expect(page.locator('footer a[href^="/#"]').first()).toBeVisible()
     await expect(page.locator('footer')).toHaveCount(1)
+  })
+
+  test('the privacy page and the 404 page use the same header and footer as the home page', async ({ page }) => {
+    const size = async (url: string, width: number) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(url, { waitUntil: 'networkidle' })
+      return page.evaluate(() => {
+        const nav = document.querySelector('.navbar .nav') as HTMLElement
+        const foot = document.getElementById('site-footer') as HTMLElement
+        const pick = (el: HTMLElement) => {
+          const s = getComputedStyle(el)
+          return { h: Math.round(el.getBoundingClientRect().height), w: Math.round(el.getBoundingClientRect().width), bg: s.backgroundColor, font: s.fontFamily }
+        }
+        const brand = document.querySelector('.navbar .brand') as HTMLElement
+        const btn = document.querySelector('.navbar .btn-p') as HTMLElement
+        return {
+          nav: pick(nav),
+          brand: pick(brand),
+          navBtn: pick(btn),
+          foot: pick(foot),
+          ring: !!document.getElementById('ring'),
+        }
+      })
+    }
+    for (const width of [390, 1440]) {
+      const home = await size('/', width)
+      for (const url of ['/privacy', '/this-page-does-not-exist']) {
+        const other = await size(url, width)
+        expect(other.nav, `${url} header at ${width}`).toEqual(home.nav)
+        expect(other.brand, `${url} brand at ${width}`).toEqual(home.brand)
+        expect(other.navBtn, `${url} header button at ${width}`).toEqual(home.navBtn)
+        expect(other.foot.h, `${url} footer height at ${width}`).toBe(home.foot.h)
+        expect(other.foot.bg, `${url} footer colour at ${width}`).toBe(home.foot.bg)
+      }
+    }
   })
 
   test('the privacy page sets its own canonical address', async ({ page }) => {

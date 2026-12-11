@@ -34,8 +34,8 @@
 | F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
 | F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
 | F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
-| F18 | Brand and photos | done for icons and social images (earlier set kept); About, work and reviews hidden for the first deploy | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
-| F19 | SEO and privacy | built, pull request open | yes, in F19 | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text needs client approval before launch |
+| F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
+| F19 | SEO and privacy | built, pull request open | yes, in F19 | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
 | F20 | Quality | todo | | | | Device list for Teja |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
 | F22 | Repo review, production ready | todo | | | | |
@@ -1166,4 +1166,14 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **F19.7 Footer prefix (`components/footer/site-footer.tsx`).** The footer takes an optional `prefix` so links work on other pages. The home page output is unchanged.
 - **F19.8 Checks.** Unit: 11 new tests (`tests/unit/seo-analytics.test.ts`). Browser: 9 new tests (`tests/e2e/seo.spec.ts`), plus two older 404 tests scoped to the main area because the new header made their link names match twice. Full browser suite: 356 passed, 4 skipped. Footer look check: 0.19%, under the 0.3% limit.
 - **Not done here, by decision.** No Google Analytics ID is written anywhere; Teja sets it in Netlify. `NEXT_PUBLIC_SITE_URL` is not changed by this part; it is confirmed in Netlify (see the report). No Search Console submission before launch.
+
+### F19 follow-up (11 December 2026, same branch and pull request)
+
+Teja's review of the first F19 pull request:
+- **About pictures restored.** `ABOUT_PHOTOS_SHOWN` is true: the four About pictures show again. Only the work section and the reviews stay hidden. (The F18 decision to hide the About pictures was wrong; Teja had only asked to hide work and reviews.)
+- **Privacy text.** Approved by the client: `PRIVACY.approved` is true, so the draft note is gone. The text is now the full policy (19 sections, with the items for the data collected, the providers and the rights), not the short draft. Changes from the draft: the date is shown (11 December 2026); the contact person and reply time are removed; the 24-month figure stays as proposed, for Teja to confirm; the postal address is not in the text (only "Hyderabad, Telangana, India").
+- **Header and footer.** `/privacy` and the 404 page now use the home page's own header (the navbar markup and menu script) and footer. A new `.page-top` wrapper makes the header styles apply outside the hero. The floating chat and WhatsApp buttons appear on both pages. A browser test compares the header and footer sizes and colours with the home page at 390 and 1440 px.
+- **404 wording.** "Oops, this page is not here", the reasons it may happen (moved page, broken link, typing mistake), and three buttons: go to the home page, see our services, contact us. The "404 error" label is removed. The page still returns HTTP 404.
+- **Analytics ID and site URL.** `NEXT_PUBLIC_GA_ID` is set for all deploy contexts; the code still loads it only on the production build (see the report for the site URL note).
+- **Checks.** Full browser suite 361 passed. Look checks 61 passed (footer 0.19%). Unit tests run again.
 

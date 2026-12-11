@@ -28,8 +28,8 @@ test('the menu links on a narrow screen point to sections that exist', async ({ 
 test('an unknown page shows the moved message with links home', async ({ page }) => {
   const response = await page.goto('/this-page-does-not-exist')
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('heading', { name: 'This page has moved.' })).toBeVisible()
-  await expect(page.locator('#main').getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
-  await expect(page.locator('#main').getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/#services')
-  await expect(page.locator('#main').getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact')
+  await expect(page.getByRole('heading', { name: 'Oops, this page is not here' })).toBeVisible()
+  await expect(page.locator('#main').getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/')
+  await expect(page.locator('#main').getByRole('link', { name: 'See our services' })).toHaveAttribute('href', '/#services')
+  await expect(page.locator('#main').getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/#contact')
 })

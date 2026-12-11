@@ -12,7 +12,8 @@ import './floating.css'
 const WA_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Thriveni, I'd like a free quote.")}`
 const RIPPLE_MS = 650
 
-export function FloatingButtons() {
+// F19.4: on other pages (/privacy, 404) prefix is "/", so the form link goes to "/#contact".
+export function FloatingButtons({ prefix = '' }: { prefix?: string } = {}) {
   const timers = useRef<number[]>([])
   // Plan 16.1: after the popup closes, the form button says "Form is here" for a few seconds.
   const [formHint, setFormHint] = useState(false)
@@ -48,7 +49,7 @@ export function FloatingButtons() {
       <div className="fc-item">
         <a
           className="fc-btn fc-chat"
-          href="#contact"
+          href={`${prefix}#contact`}
           data-quote
           data-service="other"
           data-source="floating"
