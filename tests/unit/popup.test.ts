@@ -72,7 +72,7 @@ describe('cancel for good', () => {
 })
 
 describe('wait 5 s and retry', () => {
-  it('a field, the menu, a dialog or the calculator slider in the way holds the check for 5 s', () => {
+  it('a blocked check (anything in the way, passed as one flag) holds for 5 s', () => {
     const first = popupStep({ ...base, visibleMs: 15_000, blocked: true })
     expect(first.action).toBe('hold')
     expect(first.holdUntilMs).toBe(15_000 + POPUP_HOLD_MS)

@@ -37,7 +37,7 @@
 | F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
 | F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
 | F20 | Quality | built, pull request #75 | yes, when #75 merges (AI review passed; R17 assigned to F21) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
-| F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
+| F21 | Test review, final | in progress: part 1 fixes on `task/F21-test-review`; part 2 (removals, merges, protected items, verdict table) still open | no | `task/F21-test-review` | | Part 1: 20 false-pass fixes (section F21 below). Removals need Teja's yes. Not frozen until part 2 is done |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
@@ -1191,4 +1191,76 @@ Teja's review of the first F19 pull request:
 - **Decisions by Teja (11 December 2026).** Accessibility scanner: proceed (done, R8 closed). Page weight: accepted for now (R16). Fixed waits: accepted, left to F21 (R7). Workflow line: Teja added `contact.spec.ts` in PR #76 (R6).
 - **Merge order.** PR #76 first (one line in `.github/workflows/check.yml`). Then PR #75. The two touch different files, so #75 needs no change after #76 merges. A local test merge of `Final-production` + #76 + #75 applied cleanly.
 - **Contrast fix.** The big "404" on the 404 page was too light (1.7:1 on the page). Changed to `#2A6B4C` (5.4:1), a darker green of the same colour family. Found by the new scanner.
+
+## F21 test review (task/F21-test-review)
+
+Five read-only reviews covered all 98 `.ts` files under `tests/` (41 unit, 46 e2e, 4 helpers, 1 shots, 6 visual). Each finding has an ID here. Status words: **fixed** (changed in this branch, tests pass), **assigned** (open, owner F21 part 2), **removal** (waits for Teja's yes in the chat, F2.6), **note** (no change needed), **protected** (file from CHECKS; only a new, stronger test or Teja's OK).
+
+Part 1 checks: unit 418 passed; `tsc` clean; `eslint` clean on `tests/unit` and `tests/e2e`; the 10 changed browser specs 113 passed, none skipped. Full browser suite: see the PR. Part 2 is not done. The verdict table of F2 for every file is not yet rewritten, and the mutation table M1–M12 and CHECKS 11.4 are not re-run.
+
+### Fixed in part 1 (false passes or wrong names)
+
+| ID | File | What was wrong | Fix |
+|---|---|---|---|
+| U-A01 | `tests/unit/popup-config.test.ts` | Returned before asserting when the variable was `true` | Asserts `POPUP.enabled` equals the variable |
+| U-A04 | `tests/unit/lead-api.test.ts` | "missing settings" test never reached the script-key guard | Renamed; added a missing-script-key case after the Turnstile token passes |
+| E-A04 | `tests/e2e/popup.spec.ts` | Attribute checked only after Close | Asserts `data-popup-open` while open |
+| E-A17 | `tests/e2e/faq.spec.ts` | Title said "one at a time", not tested | Renamed to what it checks |
+| E-A07 | `tests/e2e/lead-form.spec.ts` | Trap-field test checked before the send could happen | Waits up to 1.5 s for a request; none expected |
+| E-A10 | `tests/e2e/footer-behaviour.spec.ts` | Blank canvas would pass | Fails unless drawn pixels exist on both pages |
+| E-B03 | `tests/e2e/keyboard-pass.spec.ts` | Label test passes on an empty list | Requires at least one visible field |
+| E-B04 | `tests/e2e/keyboard-pass.spec.ts` | "reached" used `.focus()`, not Tab | Renamed to "can take keyboard focus" |
+| E-B12 | `tests/e2e/calculator-connection-load.spec.ts` | `₹30` matched `₹300` | Whole-figure match |
+| E-B14 | `tests/e2e/pricing-final.spec.ts` | Empty card loop passes | Requires cards |
+| E-B16 | `tests/e2e/sections.spec.ts` | Empty menu passes | Requires menu links |
+| E-B22 | `tests/e2e/about-rain.spec.ts` | Did not prove the band left the screen | Asserts it is out of view before it comes back |
+| E-B23 | `tests/e2e/work.spec.ts` | Placeholder 2 absent could mean never present | Asserts it exists before the filter |
+| U-B15 | `tests/unit/calculator-gates.test.ts` | Title date (6 Dec) disagreed with the body (8 Dec) | Date removed from the title |
+| U-B04 | `tests/unit/calculator-gates.test.ts` | Title claimed Business mode | Renamed to what it checks |
+| U-B05 | `tests/unit/popup.test.ts` | Title claimed component wiring | Renamed; it tests the step function |
+| U-B03 | `tests/unit/documents.test.ts` | Title claimed a PDF match | Renamed; it compares the document data |
+
+### Assigned to F21 part 2 (open)
+
+| ID | File | Note |
+|---|---|---|
+| R-01 | `tests/visual/compare.ts` (protected) | Sizes are not compared before pixel counts. Serious. Plan: new visual test file that checks size first |
+| R-02, R-04, R-06, R-07 | `tests/visual/*` (protected) | Fixed waits in `openBoth`/`settle`; About pictures hidden on both sides; wholePixel returns without assert; two sections in one test. Notes or new checks |
+| R-03 | `tests/visual/hero.spec.ts` (protected) | Hides the Work link if the build lacks it. Needs Teja's OK |
+| R-05 | `tests/visual/footer.spec.ts` (protected) | Shift test omits 1024 px. Needs Teja's OK |
+| R-08 | `tests/shots/shots.spec.ts` (protected) | 8 tests with no assertion. Capture script; move or label |
+| R-09 | `tests/helpers/ring.ts` | `canvasSize` unused. Removal, needs Teja's yes |
+| R-10 | `tests/helpers/ring.ts`, `tests/visual/compare.ts` | `siteFonts` duplicated. Merge |
+| R-11 | `tests/helpers/contact.ts` | `ContactSnap` unused; `mockServer` export used only inside. Fix |
+| E-A01, E-A02, E-A03 | `tests/e2e/seo.spec.ts` | Loose robots regex; title says calculator event but body does not click; no-op `page.route` |
+| E-A05, E-A06 | `tests/e2e/popup.spec.ts` | Quote test cannot isolate; title overclaims |
+| E-A09 | `tests/e2e/lead-form.spec.ts` | Reload test: decide between reload and goto after the draft-save wait |
+| E-A13, E-A14, E-A20, E-A21 | footer, floating-buttons, about/work/reviews, pricing-design-parity | Duplicates. Merge into one file each. Some are removals |
+| E-A15 | `tests/e2e/floating-buttons.spec.ts` | `test.skip` hides a failure when the group is hidden. Decide the state |
+| E-A16 | `tests/e2e/controls.spec.ts` (protected) | Skips any 404. Needs Teja's OK or a new stronger test |
+| E-A18, E-A19, E-A22 to E-A28 | various | Notes or small renames (see reviewer list); no false pass confirmed yet |
+| E-B01 | `tests/e2e/quote-links.spec.ts` | Assertions wrapped in `if`. Needs each link's expected service and message listed |
+| E-B08 | `tests/e2e/final-designs.spec.ts` | `#lead-service` checked non-empty only. Needs the exact value of the option |
+| E-B05 | `tests/e2e/final-designs.spec.ts` | Checked: `aria-expanded` is asserted after ArrowDown. No change |
+| E-B02, E-B10, E-B13, E-B19, E-B20, E-B21, E-B24 to E-B31 | various | Renames, notes, or R7 fixed waits |
+| U-A02, U-A05, U-A06, U-A09, U-A10, U-B01, U-B06 | unit tests | Removals (see the list below) |
+| U-A03, U-A07, U-A08, U-A11 to U-A20 | unit tests | U-A08 rename; U-A11 and U-A12 merges; others notes |
+| U-B02, U-B07, U-B08 to U-B14 | unit tests | U-B07: `F > 0.5` is loose; tighten to the hill amplitude. Others notes |
+| R7 | e2e (69 fixed waits) | Accepted by Teja for F21; each is still to get its own check |
+
+### Removals waiting for Teja's yes (F2.6, nothing deleted yet)
+
+- U-A02 `pricing-section.test.ts:98-102`: asserts strings are absent from code.
+- U-A05 `lead-api.test.ts:52-57`: duplicate of the boundary test at 203-213.
+- U-A06 `turnstile-wiring.test.ts:31-35`: text scan.
+- U-A09 and U-A10 `estimate.test.ts`: duplicates.
+- U-B01 `pricing-style.test.ts:88-100`: guard checks a class that does not exist (`.pc-scope-note`), so it is vacuous.
+- U-B06 `services.test.ts:25-30`: uniqueness test already covered.
+- E-B06 `final-designs.spec.ts:6-13`: duplicate sideways loop.
+- E-B09 calculator negative duplicate; E-B11 screenshot-only test at `calculator-connection-load.spec.ts:239-247`.
+
+### Notes
+
+- Test counts after part 1: unit 418 (was 417 after F20: +1 for U-A04's new case). Browser count unchanged except renamed tests.
+- The R17 items (F2-25, F2-29, F2-33) stay open under R-01, R-03 and E-A16. They are assigned to F21 part 2.
 

@@ -264,7 +264,8 @@ test('the fixed-charge rows follow the monthly units for a 3 kW load, as the rat
     await expect(section(page).locator('#units-input')).toHaveValue(units)
     const rows = await fixedRows(page).locator('div').allTextContents()
     for (const figure of figures) {
-      expect(rows.join(' | '), `${units} units`).toContain(figure)
+      // F21 E-B12: a figure must not be the start of a longer one (₹30 is not ₹300).
+      expect(rows.join(' | '), `${units} units`).toMatch(new RegExp(`${figure}(?![0-9,])`))
     }
   }
 })

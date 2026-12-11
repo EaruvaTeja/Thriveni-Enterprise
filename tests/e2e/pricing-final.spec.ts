@@ -35,6 +35,7 @@ for (const width of WIDTHS) {
     await open(page, width)
     for (const [label, { key }] of Object.entries(TABS)) {
       await pick(page, label, key)
+      expect(await page.locator('#pg > *').count(), `${label} cards`).toBeGreaterThan(0)
       const grid = await page.locator('#pg').evaluate((el) => ({
         gridWidth: el.getBoundingClientRect().width,
         widths: [...el.children].map((card) => card.getBoundingClientRect().width),

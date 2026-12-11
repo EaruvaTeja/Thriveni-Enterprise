@@ -36,7 +36,7 @@ afterEach(() => {
 })
 
 describe('the shipped settings', () => {
-  it('have the tariff and the subsidy confirmed by Teja (6 December 2026), with no checked-on date', () => {
+  it('have the tariff and the subsidy confirmed by Teja, with no checked-on date', () => {
     expect(real.tariffVerified).toBe(true)
     expect(real.subsidyVerified).toBe(true)
     expect(real.subsidyCheckedOn).toBeNull()
@@ -225,7 +225,7 @@ describe('connection load section (F8.7)', () => {
     expect(html).not.toMatch(/class="[^"]*\bfc\b[^"]*"/)
   })
 
-  it('is not shown in Business mode, and not while the tariff is unconfirmed', async () => {
+  it('is not shown while the tariff is unconfirmed (F21 U-B04: Business mode is not tested here)', async () => {
     const unconfirmed = await render({ tariffVerified: false, subsidyVerified: false })
     expect(unconfirmed).not.toContain('data-deviation="fixed-charge"')
     expect(unconfirmed).not.toContain('Connection load (kW)')

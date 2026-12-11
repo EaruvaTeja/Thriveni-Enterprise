@@ -60,6 +60,7 @@ test('closes with its button, and not by a tap outside it', async ({ page }) => 
   await start(page)
   await passTime(page, DELAY_MS + 500)
   await expect(page.locator(POPUP)).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-popup-open', '') // F21 E-A04: set while open
   await page.mouse.click(4, 4) // a tap outside: the popup stays
   await passTime(page, 300)
   await expect(page.locator(POPUP)).toBeVisible()

@@ -183,7 +183,10 @@ test('a filled trap field stops the send in the browser', async ({ page }) => {
   const form = await fillValid(page)
   // A form-filling bot types into the hidden field.
   await form.locator('input[name="company_website"]').fill('https://spam.example', { force: true })
+  // F21 E-A07: listen for the request before clicking; no request within 1.5 s means nothing was sent.
+  const sent = page.waitForRequest('**/api/lead', { timeout: 1500 }).then(() => true, () => false)
   await form.getByRole('button', { name: 'Request a callback' }).click()
+  expect(await sent, 'the trap-filled form sends no request').toBe(false)
   expect(bodies).toEqual([])
 })
 
