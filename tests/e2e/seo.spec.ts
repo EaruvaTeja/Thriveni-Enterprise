@@ -9,7 +9,7 @@ test.describe('search and privacy (F19)', () => {
     const page = await request.get('/')
     expect(page.headers()['x-robots-tag']).toMatch(/noindex/)
     const robots = await request.get('/robots.txt')
-    expect(await robots.text()).toMatch(/Disallow:\s*\//)
+    expect(await robots.text()).toMatch(/^Disallow: \/$/m)
     const sitemap = await request.get('/sitemap.xml')
     expect(await sitemap.text()).not.toMatch(/<loc>/)
   })
@@ -141,7 +141,7 @@ test.describe('analytics events (F19)', () => {
     }
   })
 
-  test('the pricing tab and the calculator send one event each', async ({ page }) => {
+  test('each click on a pricing tab sends one pricing_tab event', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.locator('#pt .pt-b').nth(1).evaluate((el) => (el as HTMLElement).click())
     await page.locator('#pt .pt-b').nth(2).evaluate((el) => (el as HTMLElement).click())
@@ -150,7 +150,6 @@ test.describe('analytics events (F19)', () => {
   })
 
   test('closing the popup with Escape sends popup_closed', async ({ page }) => {
-    await page.route('**/*', (route) => route.continue())
     await page.goto('/', { waitUntil: 'networkidle' })
     // The popup opens after 15 s on the page (popup.spec.ts); wait for it, then close it from the keyboard.
     const dialog = page.getByRole('dialog').first()

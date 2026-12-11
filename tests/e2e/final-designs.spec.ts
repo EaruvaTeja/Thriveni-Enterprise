@@ -1,16 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 // T16: checks for the parts of the six final designs that have no other test:
-// floating buttons, footer links, the phone controls, and no sideways scroll at four widths.
-
-for (const width of [1440, 1024, 390, 320]) {
-  test(`the page does not scroll sideways at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 })
-    await page.goto('/', { waitUntil: 'networkidle' })
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-    expect(over).toBeLessThanOrEqual(0)
-  })
-}
+// floating buttons, footer links and the phone controls. (Sideways scroll is in no-sideways-scroll.spec.ts.)
 
 test.describe('floating buttons', () => {
   for (const width of [1440, 390]) {

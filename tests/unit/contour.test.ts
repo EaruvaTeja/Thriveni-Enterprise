@@ -3,8 +3,10 @@ import { F, generateContours } from "../../lib/contour";
 
 describe("Contour Map Generator (contour.ts)", () => {
   it("calculates hill elevation field function F(x, y)", () => {
+    // F21 (U-B07): pinned value at the peak of the first hill. The neighbouring hills add to it (1.194, not 1).
+    // The old check (> 0.5) would pass after most changes to the hills. Update this number only when the hills change on purpose.
     const v = F(1150, 330);
-    expect(v).toBeGreaterThan(0.5);
+    expect(v).toBeCloseTo(1.1938, 3);
   });
 
   it("generates valid SVG contour paths and elevation labels", () => {

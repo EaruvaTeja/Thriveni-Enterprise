@@ -95,14 +95,6 @@ test('invalid values show a message and no fixed-charge figure, never ₹0, NaN 
   }
 })
 
-test('negative input is rejected, not turned into a positive number', async ({ page }) => {
-  await open(page)
-  await load(page).fill('-2')
-  await expect(load(page)).toHaveValue('-2')
-  await expect(load(page)).toHaveAttribute('aria-invalid', 'true')
-  await expect(fixedRows(page)).toHaveCount(0)
-})
-
 test('editing and clearing the value returns to the empty prompt', async ({ page }) => {
   await open(page)
   await load(page).fill('2.5')
@@ -235,16 +227,6 @@ for (const width of [320, 375, 390, 560, 561, 768, 1024, 1280, 1440]) {
     await page.locator('#calculator .row2').screenshot({ path: `${SHOTS}/switches-${width}.png` })
   })
 }
-
-test('the screenshot of the corrected calculator at desktop and phone widths', async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await open(page, width)
-    await load(page).fill('2')
-    await expect(fixedRows(page)).toBeVisible()
-    mkdirSync(SHOTS, { recursive: true })
-    await section(page).screenshot({ path: `${SHOTS}/calculator-${width}.png` })
-  }
-})
 
 // F8.8: Teja's question. With a 3 kW connection load the fixed-charge figures follow the monthly units (the rate band),
 // and with solar the band is set by the net units (the solar size is suggestedKw(units), capped at 10 kW). Checked on

@@ -6,7 +6,7 @@ import { openBoth } from '../visual/compare'
 
 /** A stand-in for Cloudflare's Turnstile script (always passes) and for /api/lead. The design file has no
  *  Turnstile and sends nothing: its demo mode (?demo=1) shows the success screen, and without it the failure screen. */
-export async function mockServer(context: BrowserContext, reply: 'ok' | 'fail') {
+async function mockServer(context: BrowserContext, reply: 'ok' | 'fail') {
   await context.route('**/challenges.cloudflare.com/**', (route) =>
     route.fulfill({
       status: 200,
@@ -176,4 +176,3 @@ export const snapContact = (page: Page) =>
     }
   })
 
-export type ContactSnap = Awaited<ReturnType<typeof snapContact>>

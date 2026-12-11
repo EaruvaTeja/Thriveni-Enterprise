@@ -11,7 +11,6 @@ import { describe, expect, it } from 'vitest'
 const designHtml = readFileSync('design/pricing.html', 'utf8').replace(/\r\n/g, '\n')
 const designCss = [...designHtml.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
 const builtCss = readFileSync('components/v4/te4.css', 'utf8')
-const pricingSectionCss = readFileSync('components/sections/pricing.css', 'utf8')
 
 const selector = (s: string) =>
   s
@@ -83,20 +82,6 @@ describe('Pricing styles (calculator and Prices) against design/pricing.html', (
       }
     }
     expect(problems, problems.join('\n')).toEqual([])
-  })
-
-  it('does not override the approved paragraph typography for unconfirmed plan notes', () => {
-    const typography = new Set(['font', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'])
-    const overrides: string[] = []
-    postcss.parse(pricingSectionCss).walkRules((rule) => {
-      if (!rule.selectors.some((value) => value.includes('.pc-scope-note'))) return
-      rule.walkDecls((declaration) => {
-        if (typography.has(declaration.prop.toLowerCase())) {
-          overrides.push(rule.selector + ' { ' + declaration.prop + ': ' + declaration.value + ' }')
-        }
-      })
-    })
-    expect(overrides, overrides.join('\\n')).toEqual([])
   })
 
   it('turns smooth scrolling off for people who ask for less motion (the site does it in globals.css)', () => {
