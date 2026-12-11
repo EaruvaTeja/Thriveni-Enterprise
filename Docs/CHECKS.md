@@ -534,6 +534,57 @@ Commands: `npx playwright test tests/visual tests/e2e/pricing-design-parity.spec
 
 **F18 checks (brand, images and hidden photos).** Unit: `tests/unit/site-url.test.ts`, 4 passed; full unit suite 401 passed. Browser: `tests/e2e/brand-assets.spec.ts`, 8 passed (icon, favicon and social images served with the right type; the page links them; the social address is absolute; every picture that shows has alt text, width and height; pictures below the first screen are lazy, except the high-priority About hero; no About picture or work section reaches the page while the photos are hidden). Look check: About passes at 0.06% to 0.11% with the frames kept and the pictures off. The About picture tests (`tests/e2e/about-pictures.spec.ts`) are skipped while `ABOUT_PHOTOS_SHOWN` is false and run again when it is true. Full browser suite: 348 passed; the three checks that assumed the pictures were on the page were updated, and they pass (12 passed, 4 skipped).
 
+**F20 quality (11 December 2026, on `0cc2b3c`).**
+
+Results:
+- Lint: 0 errors, 6 known warnings. Type check: clean. Unit: 412 passed, then 417 passed with `tests/unit/about-files.test.ts` (5 tests).
+- Browser suite on `0cc2b3c`: 361 passed, none skipped. Plus the two new files: 40 passed (keyboard pass 10, sideways scroll 30). The two new files are part of `tests/e2e`, so `npm run e2e` runs them.
+- Look checks (`tests/visual`, all five files): 61 passed, highest 0.19% (limit 0.3%).
+- Mutation checks, run again, 12 of 12 caught. Each change was made, the tests run, and the file restored:
+
+| # | Break | Caught by | Result |
+| --- | --- | --- | --- |
+| M1 | price shown on unconfirmed plan | unit | CAUGHT, 7 failed |
+| M2 | unverified About facts shown | unit | CAUGHT, 2 failed |
+| M3 | About allows 5 facts | unit | CAUGHT, 1 failed |
+| M4 | unconfirmed FAQ answers shown | unit | CAUGHT, 4 failed |
+| M5 | rounding to nearest ₹10 | unit | CAUGHT, 5 failed |
+| M6 | suggested kW off by half | unit | CAUGHT, 5 failed |
+| M7 | phone accepts any digit | unit | CAUGHT, 2 failed |
+| M8 | forwarded submission id changed | unit | CAUGHT, 2 failed |
+| M9 | services arrow keys stop at the ends | browser (`services.spec.ts`, "arrow keys move between tabs") | CAUGHT, failed on the selected tab |
+| M10 | quote link default source changed | unit | CAUGHT, 2 failed |
+| M11 | first slab rate 1.95 to 1.96 | unit | CAUGHT, 8 failed |
+| M12 | Apps Script duplicate guard removed | unit | CAUGHT, 1 failed |
+
+- Keyboard pass, new `tests/e2e/keyboard-pass.spec.ts` (10 tests, on `/`, `/privacy` and the 404 page): language set; one h1; skip link first, with a visible focus ring, and it moves focus to the main content; header links by keyboard with a focus ring at 1440 px; the menu by keyboard at 390 px (Enter opens, Tab moves in, Escape closes and returns focus to the button); every footer link reachable and named; every visible contact field labelled.
+- Sideways scrolling, new `tests/e2e/no-sideways-scroll.spec.ts` (30 tests): home, privacy and 404 at 320, 360, 390, 768, 901, 1024, 1366, 1440, 1920 px and phone landscape (844 by 390). No page is wider than the screen.
+- Performance (plan section 20). Home page: 203 KB gzip of JavaScript, above the aim of 170 KB (R16, Teja decides). Privacy: 143 KB. 404: 203 KB. Images: the four About pictures are 100 KB each; the social images 64 KB each; all under 200 KB.
+- Fixed waits: 69 in 12 files (R7). Most are animation settles. They stay for F21, each with its own check.
+- Not done: no accessibility scanner (R8, needs approval); F2 items F2-25, F2-29 and F2-33 (R17) stay open for F21.
+
+**Proposal for `.github/workflows/check.yml` (Teja applies; the file is protected).** The contact look check is the only look check missing from GitHub. Add one line after the About look check line:
+
+```yaml
+      - run: npx playwright test tests/visual/contact.spec.ts
+```
+
+The keyboard pass and the sideways-scroll tests need no change: they are in `tests/e2e`, which `npm run e2e` already runs.
+
+**Proposal for an accessibility scanner (not added; needs Teja's OK).** Add `@axe-core/playwright` as a dev dependency and one test file, `tests/e2e/accessibility.spec.ts`, that runs axe with the WCAG 2.2 AA rules on `/`, `/privacy` and the 404 page. It reports contrast and labels automatically, which the tests do not do now. Without Teja's OK, nothing is installed.
+
+**Device list for Teja (manual, not run by the AI):**
+1. Android phone, Chrome: open the test address. Check the menu, the form, the popup after 15 seconds, the call and WhatsApp links, and that nothing scrolls sideways (widths 360 and 412 px).
+2. iPhone, Safari (current iOS): the same checks. Check the form keyboard does not cover the submit button, and the sticky header behaves when scrolling up and down.
+3. Mac, Safari and Firefox; Windows, Edge: the home page, the privacy page and the 404 page at 1440 px.
+4. Screen reader spot check: TalkBack on Android, VoiceOver on iPhone. Check the skip link, the menu, the form labels and the error messages.
+5. Slow network (Chrome DevTools, "Slow 4G"): the page shows its text before the pictures, and the form sends and shows the result.
+6. Reduced motion (phone setting: "Reduce motion" on): the hero animation and the footer ring stop or calm down; no content depends on motion.
+7. JavaScript off (Chrome DevTools, "Disable JavaScript"): the headings, text, phone number and WhatsApp link still work. The form shows that it needs JavaScript.
+
+**Freeze.** F8, F9, F13, F15, F18 and F19 are frozen in F20 (the AI's review passed; their open items are in PROGRESS Findings). F7 is not frozen: the tariff source record is Teja's (section 27). F20 is not frozen until R6, R7, R8, R16 and R17 are decided.
+
+
 **F19 checks, follow-up (11 December 2026).** Full browser suite: 361 passed, none skipped (the About picture tests now run, because the pictures show). Look checks: 61 passed; footer at 320 px 0.19%. Unit: 412 passed. New checks: header and footer on `/privacy` and the 404 page match the home page at 390 and 1440 px (`tests/e2e/seo.spec.ts`).
 
 **F19 checks (SEO, privacy, redirects, analytics).** Unit: `tests/unit/seo-analytics.test.ts`, 11 passed (production gate, GA4 ID pattern, `track` never throws, LocalBusiness data has no address line, robots, sitemap and manifest rules). Full unit suite 412 passed. Browser: `tests/e2e/seo.spec.ts`, 9 passed (staging is noindex and blocked in robots.txt, sitemap empty; the seven old addresses redirect to the right target; one h1 and the JSON-LD on home; 404 wording, buttons, header and footer; `/privacy` has no `[CONFIRM]` marker, shows the draft note, its header and footer links go to `/#...`, canonical `/privacy`; analytics events quote, WhatsApp, call, pricing tab, popup closed, checked with a gtag stub). Two older tests were scoped to the main area after the new header made their link names ambiguous: `tests/e2e/sections.spec.ts` (404) and the new 404 check. Look checks: footer at 320 px 0.19% (limit 0.3%), all seven footer checks pass. Full browser suite: 356 passed, 4 skipped (About picture tests, skipped while `ABOUT_PHOTOS_SHOWN` is false). Lint: 0 errors; the six known warnings only.

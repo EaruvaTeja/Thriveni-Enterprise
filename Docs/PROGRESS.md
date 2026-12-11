@@ -24,19 +24,19 @@
 | F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
 | F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
 | F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
-| F8 | Pricing | merged | yes, in F8 (pull request open) | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
-| F9 | About | done, merged | yes (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
+| F8 | Pricing | merged, frozen | yes, in F20 | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
+| F9 | About | done, merged, frozen | yes, in F20 (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
 | F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
 | F11 | Reviews | done, frozen while hidden | yes, in F11 (pull request open) | | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
 | F12 | FAQ | done, frozen | yes, in F12 (pull request open) | | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
-| F13 | Apps Script | done, pending PR review | no | PR #68 (`f13-squash`, not merged) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
+| F13 | Apps Script | merged, frozen | yes | PR #68 (`f13-squash`, merged by Teja) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
-| F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
+| F15 | Popup | merged as PR #70 (`d60cda7`), frozen | yes, in F20 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
 | F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
 | F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
-| F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
-| F19 | SEO and privacy | built, pull request open | yes, in F19 | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
-| F20 | Quality | todo | | | | Device list for Teja |
+| F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
+| F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
+| F20 | Quality | built, pull request open | no (open items below) | `task/F20-quality` | 11 Dec 2026 | Device list for Teja in CHECKS F20. Open: R6, R7, R8, R16, R17 |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
@@ -64,11 +64,13 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R1 | `lib/estimate.ts` | The first electricity slab rate is never pinned by a test: a change of 0.01 passes (mutation M11) | F7 | test closed in F2 (M11 now caught); tariff source record still open in F7 |
 | R2 | `lib/quote.ts` | A quote link with no source is not tested (mutation M10) | F14 | closed in F14: M10 caught by unit tests and a source scan; every visible quote link tested in the browser at 1440 and 390 px |
 | R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | closed in F13: 37 tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught |
-| R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed in F2 (any image type allowed); file-exists check still open in F9 |
+| R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed: any image type allowed (F2); file-exists, JPG and 200 KB check added in F20 (`tests/unit/about-files.test.ts`, 5 tests) |
 | R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | labels fixed in F3 (exact match); the rest of the quality list stays in F20 |
-| R6 | `.github/workflows/check.yml` | The contact and About look checks do not run in GitHub | F20 (proposal; Teja applies) | open |
-| R7 | several e2e files | About 28 fixed waits (`waitForTimeout`) | F20 | open |
-| R8 | the whole project | No automatic accessibility scanner | F20 (proposal first; a package needs Teja's OK) | open |
+| R6 | `.github/workflows/check.yml` | The contact look check does not run in GitHub (the About look check already does) | F20 (proposal; Teja applies) | open, waiting for Teja |
+| R7 | several e2e files | 69 fixed waits (`waitForTimeout`) in 12 files, counted in F20 (the earlier count of 28 was out of date). Most are animation settles (footer 18, contact 8, about rain 5). Not rewritten in F20: each one needs its own check that the wait is not hiding a bug | F21 | open, counted |
+| R8 | the whole project | No automatic accessibility scanner. Proposal in CHECKS F20: `@axe-core/playwright`, one new test file. Not added: a package needs Teja's OK | F20 (proposal) | open, waiting for Teja |
+| R16 | the home page | First-load JavaScript is 203 KB gzip (PLAN section 20 aim is 170 KB). Measured on `next start`, all JavaScript the page loads. Privacy page 143 KB, 404 page 203 KB | Teja's decision | open, measured |
+| R17 | F2 list owned by F20 | F2-25 (`header.spec` browser guard and fixed tap point), F2-29 (`controls.spec` skips the missing `/styleguide` check on a 404), F2-33 (`compare.ts` compares pixel counts before sizes and waits 1000 ms) | F21 | open, not fixed in F20 |
 | R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 | closed in F1: no failure in the run on `c2a500a`. The sandbox needs its font mock; CI has network access and passed on `671beaa` |
 | R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open on purpose in F14: kept, see the F14 part log below |
 | R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirmed both are protected, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
@@ -1177,3 +1179,13 @@ Teja's review of the first F19 pull request:
 - **Analytics ID and site URL.** `NEXT_PUBLIC_GA_ID` is set for all deploy contexts; the code still loads it only on the production build (see the report for the site URL note).
 - **Checks.** Full browser suite 361 passed. Look checks 61 passed (footer 0.19%). Unit tests run again.
 - **404 number (11 December 2026, Teja's last change).** A large "404" sits above the heading. The 404 wording, buttons, header and footer are unchanged. F19 is frozen after this change.
+
+## Part log: F20 Quality (11 December 2026, branch task/F20-quality)
+
+- **Plan.** F20 from PLAN: full browser suite, every look check, mutation checks again, a keyboard pass, sideways scrolling at 320 to 1920 px, the workflow proposal, an accessibility scanner proposal (no package without approval), the device list, and a freeze of the parts that still pass.
+- **Baseline on `0cc2b3c`.** Lint 0 errors, 6 known warnings. Type check clean. Unit 412 passed. Browser suite 361 passed. Look checks 61 passed (highest 0.19%).
+- **New tests.** `tests/e2e/keyboard-pass.spec.ts` (skip link on each page, one h1, language, visible focus ring, header links by keyboard, the menu by keyboard with Escape returning focus, footer links reachable and named, every visible contact field labelled): 10 tests. `tests/e2e/no-sideways-scroll.spec.ts` (home, privacy and 404 at 320, 360, 390, 768, 901, 1024, 1366, 1440, 1920 px and phone landscape): 30 tests. `tests/unit/about-files.test.ts` (closes R4): 5 tests. All pass.
+- **Mutation checks, run again.** 12 of 12 caught: M1 to M8, M10, M11, M12 by unit tests, M9 by the browser test. Each file was restored after its check; `git status` shows no change to source.
+- **Performance.** Home 203 KB gzip, privacy 143 KB, 404 203 KB (aim 170 KB). Images: the four About pictures are 100 KB each, the social images 64 KB each. R16 is open for Teja's decision.
+- **Freeze.** Frozen in F20 (the AI's review passed; open items are listed in the Findings table): F8, F9, F13, F15, F18 (with work and reviews hidden), F19 (Teja's instruction). Not frozen: F7 (tariff source record, Teja, section 27), F20 itself (R6, R7, R8, R16, R17 and the device list).
+
