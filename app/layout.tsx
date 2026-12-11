@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/site-url";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
+import { analyticsId } from "@/lib/analytics";
+import { AnalyticsLoader } from "@/components/analytics/loader";
+import { AnalyticsClicks } from "@/components/analytics/clicks";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -31,8 +35,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
-  title: "Solar, Construction & AutoCAD in Hyderabad | Thriveni Enterprise",
-  description: "Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team. Fast websites and Tally accounting too.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -46,7 +50,11 @@ export default function RootLayout({
       className={`scroll-smooth ${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <AnalyticsLoader id={analyticsId(process.env)} />
+        <AnalyticsClicks />
+      </body>
     </html>
   );
 }

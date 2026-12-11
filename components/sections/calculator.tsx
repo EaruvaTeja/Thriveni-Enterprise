@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useRef, useState, useSyncExternalStore } from 'react'
+import { track } from '@/lib/analytics'
 import { suggestedKw, estimate, energy, unitsFromBill, subsidyStillShown, tariffStillValid, billEstimate, parseConnectionLoad, fixedChargeRatePerKw } from '@/lib/estimate'
 import { SOLAR_GOV as GOV, SOLAR_NOTES as NOTES, solarConfig } from '@/content/solar'
 
@@ -42,6 +43,7 @@ export const CalculatorSection: React.FC = () => {
   const [units, setUnits] = useState(300)
   const [bill, setBill] = useState(1800)
   const [customKw, setCustomKw] = useState<number | null>(null)
+  const usedRef = useRef(false)
   // F8.7: the connection (contracted) load the visitor types in, in kW. Independent of units, solar size and subsidy.
   // Starts empty. Empty or invalid means no fixed-charge figure is shown.
   const [loadText, setLoadText] = useState('')
@@ -87,6 +89,10 @@ export const CalculatorSection: React.FC = () => {
   const r = RANGE[effectiveBy]
   const value = effectiveBy === 'units' ? units : bill
   const setValue = (n: number) => {
+    if (!usedRef.current) {
+      usedRef.current = true
+      track('calculator_use')
+    }
     const v = clamp(n, r.min, r.max)
     if (effectiveBy === 'units') setUnits(v)
     else setBill(v)

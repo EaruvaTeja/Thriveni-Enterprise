@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { track } from '@/lib/analytics'
 import { LeadForm } from '@/components/lead/lead-form'
 import { DRAFT_EVENT } from '@/lib/lead-form'
 import {
@@ -42,6 +43,7 @@ function Popup({ delayMs }: { delayMs: number }) {
     if (!openRef.current) return
     openRef.current = false
     setOpen(false)
+    track('popup_closed')
     document.documentElement.removeAttribute('data-popup-open')
     window.dispatchEvent(new Event(POPUP_CLOSED_EVENT))
   }, [])
@@ -94,6 +96,7 @@ function Popup({ delayMs }: { delayMs: number }) {
         openRef.current = true
         document.documentElement.setAttribute('data-popup-open', '')
         setOpen(true)
+        track('popup_shown')
       }
     }
 

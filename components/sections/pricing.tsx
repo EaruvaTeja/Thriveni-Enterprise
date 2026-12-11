@@ -9,6 +9,7 @@ import { CalculatorSection } from './calculator'
 import { canShowPrice, formatInr, gstNote, plansFor } from '@/lib/pricing'
 import { PRICES_EVENT } from '@/lib/prices'
 import { TopicSelect } from '@/components/v4/topic-select'
+import { track } from '@/lib/analytics'
 import './pricing.css'
 
 // T11 (design/pricing.html, lower half). Plan 12 still rules: a figure shows only for a confirmed plan with GST
@@ -18,6 +19,10 @@ const TABS = SERVICES.map((s) => ({ key: s.id as ServiceId, label: s.name }))
 
 export const PricingSection: React.FC = () => {
   const [tab, setTab] = useState<ServiceId>('solar')
+  const pickTab = (k: ServiceId) => {
+    setTab(k)
+    track('pricing_tab', { service: k })
+  }
   const tabs = useRef<HTMLDivElement>(null)
 
   // "See prices" in a service panel opens its tab.
@@ -50,10 +55,10 @@ export const PricingSection: React.FC = () => {
             <p className="lead">{COPY.lead}</p>
           </div>
         </div>
-        <TopicSelect items={TABS} value={tab} onPick={(k) => setTab(k as ServiceId)} label="Service" />
+        <TopicSelect items={TABS} value={tab} onPick={(k) => pickTab(k as ServiceId)} label="Service" />
         <div className="seg" id="pt" role="group" aria-label="Service" ref={tabs} style={{ marginBottom: 22 }}>
           {TABS.map((t) => (
-            <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => setTab(t.key)}>
+            <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => pickTab(t.key)}>
               {t.label}
             </button>
           ))}
