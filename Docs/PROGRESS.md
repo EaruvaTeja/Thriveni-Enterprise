@@ -1176,4 +1176,4 @@ Teja's review of the first F19 pull request:
 - **404 wording.** "Oops, this page is not here", the reasons it may happen (moved page, broken link, typing mistake), and three buttons: go to the home page, see our services, contact us. The "404 error" label is removed. The page still returns HTTP 404.
 - **Analytics ID and site URL.** `NEXT_PUBLIC_GA_ID` is set for all deploy contexts; the code still loads it only on the production build (see the report for the site URL note).
 - **Checks.** Full browser suite 361 passed. Look checks 61 passed (footer 0.19%). Unit tests run again.
-
+- **404 number (11 December 2026, Teja's last change).** A large "404" sits above the heading. The 404 wording, buttons, header and footer are unchanged. F19 is frozen after this change.

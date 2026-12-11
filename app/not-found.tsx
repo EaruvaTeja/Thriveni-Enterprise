@@ -16,6 +16,7 @@ export default function NotFound() {
       <SiteHeader prefix="/" />
       <main id="main" tabIndex={-1} className="page-top legal notfound">
         <div className="legal-body">
+          <p className="notfound-code">404</p>
           <h1>Oops, this page is not here</h1>
           <p>
             The page may have moved, the link you followed may be broken, or the address may have a typing mistake. Choose one of the
