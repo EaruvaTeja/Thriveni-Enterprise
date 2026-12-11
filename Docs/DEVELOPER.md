@@ -197,8 +197,8 @@ Check your plan under the team's billing page. On [credit plans](https://docs.ne
 | --- | --- | --- |
 | `APPS_SCRIPT_URL` | Live script URL (add at launch) | Test script URL |
 | `APPS_SCRIPT_KEY` | Live key (add at launch) | Test key |
-| `TURNSTILE_SECRET_KEY` | Real secret key | "Always passes" test **secret** key |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Real site key | `1x00000000000000000000AA` |
+| `TURNSTILE_SECRET_KEY` | Real secret key from the Cloudflare dashboard, for the live domain (names only here) | Cloudflare's published "always passes" test **secret** key (see Cloudflare's Turnstile documentation) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Real site key from the Cloudflare dashboard. A test key shows "For testing only" on the form | Cloudflare's published test site key (see Cloudflare's Turnstile documentation) |
 | `NEXT_PUBLIC_GA_ID` | Your Analytics ID | Leave unset |
 | `NEXT_PUBLIC_SITE_URL` | `https://thrivenienterprise.com` | Leave unset |
 

@@ -1424,3 +1424,35 @@ R-01 (other visual checks), R-02, R-03, R-04, R-06, R-07, R-08, R-10, E-A05, E-A
 
 These are not yet fixed. Teja's decision is needed on whether the suite is frozen with these open, or whether they go to a further part. The F2 "done when" condition (verdict table for every file, suite frozen) is met for the table; the freeze depends on this decision.
 
+### F21 part 2, round 2 (same PR, #78)
+
+Teja's decisions (11 December 2026, evening): fix the four items recommended before launch. Keep R-03 and R-08 as they are. R7 (fixed waits) waits until after launch. The other cleanup items wait until after launch.
+
+**Fixed in this round**
+
+| ID | File | What changed |
+| --- | --- | --- |
+| E-B01 | `tests/e2e/quote-links.spec.ts` | Removed the `if` guards. A link with no service or message must now leave that field empty, and the test checks it. Same for the sent request |
+| E-B08 | `tests/e2e/final-designs.spec.ts` | The dropdown must hold the value of the option that was picked (`data-v`), and the reopened list must mark that option |
+| E-A15 | `tests/e2e/floating-buttons.spec.ts` | The two `test.skip` lines are gone. The floating group must be on screen at the page end; it is (checked by the run) |
+| E-A05 | `tests/e2e/popup.spec.ts` | Added a control page in its own browser context, with no click. It must show the popup at the same time, so the empty result after the click is caused by the click |
+
+**Kept as they are (Teja's decision)**
+
+- R-03 (`hero.spec.ts` hides the design's Work link if the built site lacks it): protected file, no change.
+- R-08 (`shots.spec.ts`, a capture script with no checks): protected file, no change.
+- R7 (about 69 fixed waits in 12 files): accepted for now, to be fixed after launch.
+
+**After launch (recommended, not done here)**
+
+R-01 (other visual checks: size before pixels), R-02, R-04, R-06, R-07, R-10, E-A06, E-A09, E-A13, E-A14, E-A19, E-A21, E-A22, E-A23, E-B02, E-B20, E-B24, U-A11, U-A12.
+
+**Turnstile (Cloudflare) on the live site: action needed, not a test issue**
+
+- The form shows "For testing only. If seen, report to site owner". That message appears only when a Cloudflare **test** key is in use.
+- `Docs/PLAN.md` and `Docs/DEVELOPER.md` said the live site should use the test keys. This was wrong. Both docs now say production needs real keys from the Cloudflare dashboard. The test-key values were also removed from the docs (only the names and the words stay).
+- Why it matters: the test secret key accepts any token. On the live site the spam check does nothing until real keys are set.
+- **Teja, to do:** (1) In the Cloudflare dashboard, create a Turnstile widget for the live domain. (2) In Netlify, production context only, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` to the real site key and `TURNSTILE_SECRET_KEY` to the real secret key (names only here; values stay in Netlify). (3) Redeploy production: the site key is built into the page, so a rebuild is needed. (4) Check: the notice is gone, and one enquiry still goes through. Preview deploys keep the test keys.
+
+
+**Results of round 2.** Full browser suite: 399 passed. Visual suite: 66 passed. `eslint` and `tsc` clean on the changed files. No unit test changed in this round (415 passed before).

@@ -43,8 +43,8 @@ test('at 320 px the floating buttons never cover the footer copyright line', asy
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(400)
   const group = page.locator('.fc')
-  // The group can be hidden in some states (for example while the form is on screen). Then there is nothing to cover.
-  if (!(await group.isVisible())) test.skip(true, 'the floating group is hidden at the page end in this state')
+  // F21 E-A15: no skip. If the group is hidden at the page end, this fails and shows it.
+  await expect(group, 'the floating group is on screen at the page end').toBeVisible()
   const groupBox = await group.boundingBox()
   const copyright = await page.locator('.fcopy').boundingBox()
   expect(copyright).not.toBeNull()
@@ -63,7 +63,7 @@ test('at 320 px no footer link or text is covered by the floating buttons at the
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(400)
   const group = page.locator('.fc')
-  if (!(await group.isVisible())) test.skip(true, 'the floating group is hidden at the page end in this state')
+  await expect(group, 'the floating group is on screen at the page end').toBeVisible() // F21 E-A15: no skip
   const hits = await page.evaluate(() => {
     const g = document.querySelector('.fc')!.getBoundingClientRect()
     const boxes = [...document.querySelectorAll('footer a, footer .fcopy')]
