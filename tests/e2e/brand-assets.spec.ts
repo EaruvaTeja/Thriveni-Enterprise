@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test"
 
 const ASSETS: Array<[string, RegExp]> = [
   ["/favicon.ico", /icon|image\/x-icon|vnd\.microsoft/],
-  ["/icon.svg", /image\/svg\+xml/],
+  ["/icon.png", /image\/png/],
   ["/apple-icon.png", /image\/png/],
   ["/opengraph-image.png", /image\/png/],
   ["/twitter-image.png", /image\/png/],
@@ -23,12 +23,20 @@ test.describe("brand assets (F18)", () => {
 
   test("the page links the icons and the social image", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" })
-    await expect(page.locator('link[rel="icon"][href*="icon.svg"], link[rel="icon"][href*="favicon.ico"]').first()).toHaveCount(1)
+    await expect(page.locator('link[rel="icon"][href*="icon.png"], link[rel="icon"][href*="favicon.ico"]').first()).toHaveCount(1)
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1)
     const og = await page.locator('meta[property="og:image"]').first().getAttribute("content")
     expect(og, "og:image must be an absolute address").toMatch(/^https?:\/\//)
     expect(og).toMatch(/\/opengraph-image\.png(\?|$)/) // Next adds a cache query string
     await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(1)
+  })
+
+  test("About photos and the work section stay hidden until real photos are confirmed (F18)", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" })
+    // ABOUT_PHOTOS_SHOWN is false and WORK_PHOTOS is empty: no placeholder or stock picture reaches the page.
+    // When real photos are confirmed, change these two expectations with the content.
+    await expect(page.locator('#about img[src*="/images/about-"]')).toHaveCount(0)
+    await expect(page.locator("#work")).toHaveCount(0)
   })
 
   test("every picture on the home page has alt text and a fixed size", async ({ page }) => {
@@ -44,7 +52,7 @@ test.describe("brand assets (F18)", () => {
         top: Math.round(el.getBoundingClientRect().top + window.scrollY),
       })),
     )
-    expect(imgs.length).toBeGreaterThan(0)
+    // The About pictures are hidden (F18), so the page may have no pictures at all; each one that shows must still pass.
     for (const img of imgs) {
       expect(img.alt, `alt on ${img.src}`).not.toBeNull()
       expect(img.width, `width on ${img.src}`).not.toBeNull()

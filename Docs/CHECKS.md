@@ -532,7 +532,7 @@ The hero check always saves the pictures, even when shapes or links differ, so y
 
 Commands: `npx playwright test tests/visual tests/e2e/pricing-design-parity.spec.ts tests/e2e/pricing-card-style.spec.ts tests/e2e/pricing-final.spec.ts --project=chromium`. The pictures go to `proof/compare/` (not committed).
 
-**F18 checks (brand and images).** Unit: `tests/unit/site-url.test.ts`, 4 passed (live domain, preview address, invalid value, localhost). Browser: `tests/e2e/brand-assets.spec.ts`, 7 passed (each icon and social image served with the right type; the page links them; the social address is absolute; every home-page picture has alt text, width and height; pictures below the first screen are lazy, except the high-priority About hero). Full browser suite: 350 passed, 0 failed. Look checks: unchanged (the icons do not touch the designs).
+**F18 checks (brand, images and hidden photos).** Unit: `tests/unit/site-url.test.ts`, 4 passed; full unit suite 401 passed. Browser: `tests/e2e/brand-assets.spec.ts`, 8 passed (icon, favicon and social images served with the right type; the page links them; the social address is absolute; every picture that shows has alt text, width and height; pictures below the first screen are lazy, except the high-priority About hero; no About picture or work section reaches the page while the photos are hidden). Look check: About passes at 0.06% to 0.11% with the frames kept and the pictures off. The About picture tests (`tests/e2e/about-pictures.spec.ts`) are skipped while `ABOUT_PHOTOS_SHOWN` is false and run again when it is true. Full browser suite: 348 passed; the three checks that assumed the pictures were on the page were updated, and they pass (12 passed, 4 skipped).
 
 ## 8. Link, button and id tests
 

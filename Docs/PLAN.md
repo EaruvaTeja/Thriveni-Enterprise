@@ -193,11 +193,11 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Popup (F15) | **Not built** | No |
 | Final designs (F16) | Look checks for four of six files. About has none | No |
 | Contact (F17) | Done and frozen (11 December 2026). Netlify test values set; form tested on the preview | No |
-| Brand and photos (F18) | Partly done: icons and social image in place; About photos still placeholders | Photos: yes (Teja) |
+| Brand and photos (F18) | Done for icons, favicon and social images (final files from Teja). About and work photos hidden until real photos arrive | Photos: yes (Teja) |
 | SEO and privacy (F19) | Not started | No |
 | Quality (F20), test review (F21), repo review (F22), launch (F23, F24) | Not started | No |
 
-**Needed from Teja across the parts:** the four About pictures (F9); the sheet test address and Cloudflare keys, set only in Netlify (F17); real-phone checks (F20); the client's confirmations (section 27); the tariff and subsidy sources on file (F7).
+**Needed from Teja across the parts:** the real photos of the work for the About section and the work section (F9, F18; both hidden until then); the sheet test address and Cloudflare keys, set only in Netlify (F17); real-phone checks (F20); the client's confirmations (section 27); the tariff and subsidy sources on file (F7).
 
 ### 4.1 The old live site (checked 26 November 2026)
 
@@ -1209,7 +1209,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F15 | Popup: opens once after 15 seconds, one form, tests | `task/F15-popup` | F14 | Merged as PR #70 (`d60cda7`). Off on the live site until the Netlify variable `NEXT_PUBLIC_POPUP_ENABLED` is set to `true` (preview first). Wording approved by Teja on 10 December 2026. Tests: `tests/unit/popup.test.ts`, `tests/unit/popup-config.test.ts`, `tests/e2e/popup.spec.ts` (14 browser tests) |
 | F16 | Final designs: all six files, all states, four widths, every percentage reported | `task/F16-final-designs` | F15 | Built and checked. 105 look checks pass at the 0.3% limit (highest 0.19%, footer at 320 px). New states added: all five hero tabs at four widths, and the contact service dropdown on phones. Full browser suite: 343 passed. Pull request open, not merged |
 | F17 | Contact: review, sheet link and Cloudflare test values in Netlify, freeze | `task/F17-contact` | F16 | Done and frozen (11 December 2026). Teja set the Netlify test values and tested the popup and contact forms on the preview. Docs-only pull request #72 still open |
-| F18 | Brand and photos: logo, favicon, the About photos, any further pictures | `task/F18-brand` | F17 | Built on `task/F18-brand`: icons and social image from the brand kit (`app/`), metadata base helper (`lib/site-url.ts`), brand browser test. Logo lockups not added (the approved designs already show the wordmark). About photos still placeholders: partly done, waiting for Teja's photos |
+| F18 | Brand and photos: icons, favicon and social images from the final files; About and work photos hidden until real photos | `task/F18-brand` | F17 | Built on `task/F18-brand` (pull request #73). Icons and social images are Teja's final files; the uploaded icon SVG is a PNG inside an SVG, so the 1024 px PNG is the source for the app icon (192 px tab icon, 180 px Apple icon). About photos: the frames keep the approved layout, the pictures are off (`ABOUT_PHOTOS_SHOWN = false`). Work section stays hidden (no confirmed photos). Real photos needed to switch on |
 | F19 | SEO, privacy, redirects, 404, noindex on staging only | `task/F19-seo-privacy` | F18 | Not started |
 | F20 | Quality: full browser suite, every look check, keyboard pass, device list | `task/F20-quality` | F19 | Not started |
 | F21 | Test review, final, code by code, after all the changes | `task/F21-test-review` | F20 | Not started |
@@ -1397,7 +1397,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | Netlify plan | Assume credit plan | T1.1 |
 | Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
 | English only | English only | T5.1 |
-| About pictures (four photos) and their alt texts | Placeholder frames show | F9, F18 |
+| About pictures (four photos) and their alt texts | Hidden until real photos (`ABOUT_PHOTOS_SHOWN = false`); the frames keep the approved layout | F9, F18 |
 | Popup wording | No popup until approved. Built in F15; off until Teja sets `NEXT_PUBLIC_POPUP_ENABLED` to `true` in Netlify | F15 |
 | Sheet test address and Cloudflare test keys | Not set in Netlify; the form is not live | F17 |
 | Client's privacy approval, retention period, contact person | Privacy page keeps its `[CONFIRM]` lines; launch waits | F19, F23 |

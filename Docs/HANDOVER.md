@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F18 brand on task/F18-brand, pull request to be opened) |
-| Head of `Final-production` | `130c6ed` (pull request #69, F14, merged by Teja) |
-| Current part | F18 brand and photos: icons and social image in place; About photos still placeholders (partly done) |
-| Next action | Teja merges F18 and sends the About photos when ready. Also merge or close the docs-only pull request #72 (F17) first, to avoid a docs conflict. Then F19 (SEO, privacy, redirects, 404, noindex on staging only) |
+| Last updated | 11 December 2026, by Claude (F18 final images, About and work photos hidden; PR #73 updated; merge PR #73 then F19) |
+| Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
+| Current part | F18 brand: final icons and social images in; About and work photos hidden until real photos. Done for the brand files, waiting for merge |
+| Next action | Teja merges PR #73 (F18). Then F19 (SEO, privacy, redirects, 404, noindex on staging only). Teja sends real photos when ready (switches on the About and work photos) |
 | Task branch | `task/F18-brand` |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 

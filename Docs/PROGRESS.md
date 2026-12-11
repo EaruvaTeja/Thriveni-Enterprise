@@ -32,9 +32,9 @@
 | F13 | Apps Script | done, pending PR review | no | PR #68 (`f13-squash`, not merged) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
 | F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
-| F16 | Final designs check | built, pull request open | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
-| F17 | Contact | done, frozen | no | #72 (docs only, still open) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
-| F18 | Brand and photos | built on `task/F18-brand`; partly done | yes, in F18 | `task/F18-brand` | 11 Dec 2026 | Icons and social image from the brand kit; About photos still placeholders (Teja's photos) |
+| F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
+| F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
+| F18 | Brand and photos | done for icons and social images; photos hidden until Teja's real photos | yes, in F18 | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Final icon, favicon and social images from Teja; About and work photos hidden; Teja sends real photos to switch them on |
 | F19 | SEO and privacy | todo | | | | |
 | F20 | Quality | todo | | | | Device list for Teja |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
@@ -1121,6 +1121,14 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Not checked here.** Hover, touch, timing and keyboard behaviour are checked by the behaviour tests in tests/e2e, not by the look checks. Real devices are not checked (device list in F20).
 - **Freeze.** F16 is frozen when the pull request is merged.
 
+## Part log: F17 Contact (10 December 2026, branch task/F17-contact)
+
+- **Plan.** F17 from PLAN: review the contact section once more against `design/contact.html`; connect the sheet test address and the Cloudflare test values in Netlify (no key value written by the AI); check the thank-you and failure screens on the preview; freeze when the review passes.
+- **F17.1 Review (no code change).** The contact section matches the design: look checks at 1440, 1024, 390 and 320 px pass at 0.00% to 0.05% (empty, errors and the phone dropdown). The thank-you and failure screens are compared against the design in `tests/e2e/contact-design-parity.spec.ts` and pass. The lead form tests (`tests/e2e/lead-form.spec.ts`) pass.
+- **F17.2 Environment names.** `.env.example` holds the six names with nothing after `=`. The code reads `APPS_SCRIPT_URL`, `APPS_SCRIPT_KEY`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (names only; no value is in the repo).
+- **Manual for Teja (not done by the AI).** Follow DEVELOPER.md section 8b, F17 row. (1) In Netlify, Deploy Previews context: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` set to the test script and test key. (2) Confirm the Cloudflare test values in the same context (`TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`). (3) Send one test enquiry from the preview: one sheet row, one email. (4) Check the thank-you screen. (5) Check the failure screen. Report the names only, never the values.
+- **Freeze.** F17 is frozen after the manual steps are confirmed in the chat and recorded here.
+
 ## Part log: F18 Brand and photos (11 December 2026, branch task/F18-brand)
 
 - **Plan.** F18 from PLAN: use the brand kit Teja uploaded; add only the images the site needs; check width, height, alt text and lazy loading; if photos are missing, report partly done.
@@ -1130,4 +1138,13 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **F18.4 Checks.** `tests/e2e/brand-assets.spec.ts` (7 tests): each file served with the right type; the page links the icons and the social image; every picture on the home page has alt text, width and height; pictures below the first screen are lazy, except the About hero, which is marked high priority on purpose.
 - **F18.5 Photos: partly done.** The kit has no photos. The About pictures in `public/images/about-*.jpg` are still placeholders (F9). Teja's real photos are needed; see the manual steps.
 - **Docs.** PLAN, PROGRESS, CHECKS and HANDOVER updated. The F17 row now says done and frozen.
+
+## Part log: F18 update (11 December 2026, task/F18-brand, pull request #73)
+
+- **Conflict.** Pull request #72 (F17 docs) merged as `80b5aa2`. The F18 branch merged that head (no history rewritten). Conflicts were in PLAN, HANDOVER and PROGRESS only; both sets of entries are kept (F16 and F17 rows and the F17 log first, then this F18 log).
+- **Final images from Teja.** `app/favicon.ico` is the uploaded 16, 32 and 48 px icon. `app/opengraph-image.png` and `app/twitter-image.png` are the uploaded 1200 by 630 px pictures (they differ from each other; the earlier kit copy is replaced). The uploaded icon is a 1024 px PNG wrapped in an SVG tag (600 KB, not a vector), so it is not used: `app/icon.png` (192 px) and `app/apple-icon.png` (180 px) are made from the 1024 px PNG. `app/icon.svg` is removed.
+- **Alt text.** Social images: "Thriveni Enterprise logo, a teal leaf mark, with the name and the words Sustainable Power Solutions".
+- **Copy check (for Teja).** The text inside the uploaded social images reads "Sustainable Power Solutions", "Innovative Energy Storage", "Clean Power Infrastructure" and "Global Energy Innovation". The site's services are solar, construction, drawings, accounts and websites, and there is no storage or global service in the copy. Used as sent; Teja to confirm.
+- **Photos hidden.** `ABOUT_PHOTOS_SHOWN = false` in `content/about.ts`: the About hero and the three plan pictures are not rendered. Their frames stay, so the approved layout is kept. The work section stays hidden (`WORK_PHOTOS` is empty).
+- **Checks.** About look check passes at 0.06% to 0.11% (limit 0.3%). Brand browser test: 8 passed (includes a check that no About picture or work section reaches the page). Unit: 401 passed.
 
