@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { ABOUT_PHOTOS_SHOWN } from '../../content/about'
+
+// F18: the About pictures are hidden until real photos are confirmed (ABOUT_PHOTOS_SHOWN is false), so these
+// checks run again when the flag is turned on.
 
 // F9 About pictures. The hero picture sits on the page with no card (no frame, radius, shadow or background).
 // Every About picture is not draggable or selectable, and shows the not-allowed cursor.
@@ -6,6 +10,7 @@ import { expect, test } from '@playwright/test'
 for (const width of [1440, 390]) {
   test.describe(`at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } })
+    test.skip(!ABOUT_PHOTOS_SHOWN, 'About pictures are hidden until real photos are confirmed (F18)')
 
     test('the hero picture has no card look', async ({ page }) => {
       await page.goto('/')

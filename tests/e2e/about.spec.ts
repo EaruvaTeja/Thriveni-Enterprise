@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ABOUT_PHOTOS_SHOWN } from '../../content/about'
 
 // T8.1.2 (plan 13.2): the About layout with the draft text, no numbers, no leader-line facts yet.
 
@@ -10,8 +11,8 @@ test('About shows the heading and the draft text, with no [CONFIRM] marker', asy
   await expect(section.getByRole('heading', { name: 'A Hyderabad team you can call' })).toBeVisible()
   await expect(section.getByText('works on rooftop solar, home construction and AutoCAD drawings in Hyderabad')).toBeVisible()
   await expect(section.getByText(/CONFIRM/)).toHaveCount(0)
-  // The four pictures are drawings kept in /public/images until real photos replace them.
-  await expect(section.locator('img')).toHaveCount(4)
+  // F18: the four About pictures stay hidden until real photos are confirmed (ABOUT_PHOTOS_SHOWN). Turn this to 4 with the flag.
+  await expect(section.locator('img')).toHaveCount(ABOUT_PHOTOS_SHOWN ? 4 : 0)
   for (const img of await section.locator('img').all()) await expect(img).toHaveAttribute('alt', /.+/)
 })
 

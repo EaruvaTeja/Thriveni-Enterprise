@@ -1,5 +1,9 @@
 // Plan 13.2: About copy. The draft text has no numbers and is flagged for approval.
 // [CONFIRM] Teja or the client approves the text before launch.
+// F18: the About pictures (hero and the three plan pictures) stay hidden until Teja sends real photos of the work.
+// The placeholder files in public/images stay for the swap. Flip to true only with real, confirmed photos (plan 13.1).
+export const ABOUT_PHOTOS_SHOWN = false
+
 export const ABOUT_HEADING = 'A Hyderabad team you can call'
 
 export const ABOUT_TEXT =

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl(),
   title: "Solar, Construction & AutoCAD in Hyderabad | Thriveni Enterprise",
   description: "Rooftop solar, home construction and AutoCAD drawings from one Hyderabad team. Fast websites and Tally accounting too.",
 };

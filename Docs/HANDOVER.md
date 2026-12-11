@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 10 December 2026, by Claude (F17 contact review on task/F17-contact, waiting for Teja's manual steps) |
-| Head of `Final-production` | `130c6ed` (pull request #69, F14, merged by Teja) |
-| Current part | F17 contact: review passed. Waiting for Teja's manual steps in Netlify and the preview check. Not frozen yet |
-| Next action | Teja does the manual steps in PROGRESS (F17) and reports back in the chat. Then the AI freezes F17 and starts F18 (brand and photos; waits for Teja's files) |
-| Task branch | `task/F17-contact` |
+| Last updated | 11 December 2026, by Claude (F18 earlier images kept; work, reviews and About pictures hidden for the first deploy; PR #73 to merge) |
+| Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
+| Current part | F18 brand: earlier images kept. Work, reviews and About pictures hidden for the first deploy (no real content yet). Waiting for merge of PR #73 |
+| Next action | Teja merges PR #73. Then F19 (SEO, privacy, redirects, 404, noindex on staging only). Hidden sections stay hidden until real content is sent |
+| Task branch | `task/F18-brand` |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
 **Start the next chat with this message** (after F15 is merged):

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ABOUT_FACTS, ABOUT_HEADING, ABOUT_PAGE as P, ABOUT_TEXT } from '@/content/about'
+import { ABOUT_FACTS, ABOUT_HEADING, ABOUT_PAGE as P, ABOUT_PHOTOS_SHOWN, ABOUT_TEXT } from '@/content/about'
 import { verifiedFacts } from '@/lib/about'
 import { LeaderLine } from '@/components/ui/leader-line'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '@/content/site'
@@ -52,8 +52,11 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
           <figure className="photo hero-art">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/about-hero.jpg" alt={P.heroAlt} width={1152} height={864} fetchPriority="high" decoding="async" draggable={false} />
+            {/* F18: the frame keeps the approved layout; the picture shows only when ABOUT_PHOTOS_SHOWN is true */}
+            {ABOUT_PHOTOS_SHOWN && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src="/images/about-hero.jpg" alt={P.heroAlt} width={1152} height={864} fetchPriority="high" decoding="async" draggable={false} />
+            )}
           </figure>
         </div>
       </section>
@@ -93,8 +96,11 @@ export const AboutSection: React.FC = () => {
           {P.plan.map((c) => (
             <figure className="cardx" key={c.kick}>
               <div className="photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.src} alt={c.alt} width={1152} height={864} loading="lazy" decoding="async" draggable={false} />
+                {/* F18: the frame keeps the approved layout; the picture shows only when ABOUT_PHOTOS_SHOWN is true */}
+                {ABOUT_PHOTOS_SHOWN && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={c.src} alt={c.alt} width={1152} height={864} loading="lazy" decoding="async" draggable={false} />
+                )}
               </div>
               <figcaption>
                 <small className="kick">{c.kick}</small>
