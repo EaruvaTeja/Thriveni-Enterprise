@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F20 quality: pull request open; F19 merged as PR #74) |
+| Last updated | 11 December 2026, by Claude (F20: PR #75 updated with the accessibility scanner; merge order PR #76 then PR #75) |
 | Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
-| Current part | F20 quality: built on `task/F20-quality`, pull request open. Not frozen: R6 (Teja applies the workflow line), R7, R8 (scanner needs approval), R16 (JavaScript size), R17 |
-| Next action | Teja merges the F20 pull request, applies the workflow line in CHECKS F20 if he agrees, and does the device list. Decide R8 (scanner) and R16 (JavaScript size). Then F21 (test review). Before launch: confirm the 24-month retention and postal address, confirm `NEXT_PUBLIC_SITE_URL`, check the live site is not noindex and submit the sitemap |
-| Task branch | `task/F20-quality` |
+| Current part | F20 quality: pull request #75 (scanner added). PR #76 (Teja's workflow line) to merge first. R7 and R16 accepted; R17 to F21 |
+| Next action | Teja merges PR #76, then PR #75, then the next chat starts F21 (test review). F21 takes R7 (fixed waits) and R17 (F2 items). Before launch still open: 24-month retention and postal address, `NEXT_PUBLIC_SITE_URL` scope, the live site check and the sitemap submission |
+| Task branch | `task/F20-quality` (PR #75) |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
 **Start the next chat with this message** (after F15 is merged):

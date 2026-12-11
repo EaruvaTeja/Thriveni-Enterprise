@@ -36,7 +36,7 @@
 | F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
 | F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
 | F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
-| F20 | Quality | built, pull request open | no (open items below) | `task/F20-quality` | 11 Dec 2026 | Device list for Teja in CHECKS F20. Open: R6, R7, R8, R16, R17 |
+| F20 | Quality | built, pull request #75 | yes, when #75 merges (AI review passed; R17 assigned to F21) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
@@ -66,10 +66,10 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | closed in F13: 37 tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught |
 | R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed: any image type allowed (F2); file-exists, JPG and 200 KB check added in F20 (`tests/unit/about-files.test.ts`, 5 tests) |
 | R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | labels fixed in F3 (exact match); the rest of the quality list stays in F20 |
-| R6 | `.github/workflows/check.yml` | The contact look check does not run in GitHub (the About look check already does) | F20 (proposal; Teja applies) | open, waiting for Teja |
-| R7 | several e2e files | 69 fixed waits (`waitForTimeout`) in 12 files, counted in F20 (the earlier count of 28 was out of date). Most are animation settles (footer 18, contact 8, about rain 5). Not rewritten in F20: each one needs its own check that the wait is not hiding a bug | F21 | open, counted |
-| R8 | the whole project | No automatic accessibility scanner. Proposal in CHECKS F20: `@axe-core/playwright`, one new test file. Not added: a package needs Teja's OK | F20 (proposal) | open, waiting for Teja |
-| R16 | the home page | First-load JavaScript is 203 KB gzip (PLAN section 20 aim is 170 KB). Measured on `next start`, all JavaScript the page loads. Privacy page 143 KB, 404 page 203 KB | Teja's decision | open, measured |
+| R6 | `.github/workflows/check.yml` | The contact look check does not run in GitHub (the About look check already does) | F20 | closed by PR #76 (Teja's line, `contact.spec.ts`), once merged |
+| R7 | several e2e files | 69 fixed waits (`waitForTimeout`) in 12 files, counted in F20 (the earlier count of 28 was out of date). Most are animation settles (footer 18, contact 8, about rain 5). Teja accepted leaving them to F21, where each gets its own check | F21 | open, accepted by Teja (deferred to F21) |
+| R8 | the whole project | No automatic accessibility scanner | F20 | closed: `@axe-core/playwright` 4.14.1 added (Teja approved); `tests/e2e/accessibility.spec.ts` scans `/`, `/privacy` and the 404 page for WCAG 2.2 AA. One finding fixed (404 number colour, now 5.4:1). Not scanned: the popup dialog and the form's error states |
+| R16 | the home page | First-load JavaScript is 203 KB gzip (PLAN section 20 aim is 170 KB). Measured on `next start`, all JavaScript the page loads. Privacy page 143 KB, 404 page 203 KB | Teja | accepted by Teja for now (11 December 2026) |
 | R17 | F2 list owned by F20 | F2-25 (`header.spec` browser guard and fixed tap point), F2-29 (`controls.spec` skips the missing `/styleguide` check on a 404), F2-33 (`compare.ts` compares pixel counts before sizes and waits 1000 ms) | F21 | open, not fixed in F20 |
 | R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 | closed in F1: no failure in the run on `c2a500a`. The sandbox needs its font mock; CI has network access and passed on `671beaa` |
 | R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open on purpose in F14: kept, see the F14 part log below |
@@ -1188,4 +1188,7 @@ Teja's review of the first F19 pull request:
 - **Mutation checks, run again.** 12 of 12 caught: M1 to M8, M10, M11, M12 by unit tests, M9 by the browser test. Each file was restored after its check; `git status` shows no change to source.
 - **Performance.** Home 203 KB gzip, privacy 143 KB, 404 203 KB (aim 170 KB). Images: the four About pictures are 100 KB each, the social images 64 KB each. R16 is open for Teja's decision.
 - **Freeze.** Frozen in F20 (the AI's review passed; open items are listed in the Findings table): F8, F9, F13, F15, F18 (with work and reviews hidden), F19 (Teja's instruction). Not frozen: F7 (tariff source record, Teja, section 27), F20 itself (R6, R7, R8, R16, R17 and the device list).
+- **Decisions by Teja (11 December 2026).** Accessibility scanner: proceed (done, R8 closed). Page weight: accepted for now (R16). Fixed waits: accepted, left to F21 (R7). Workflow line: Teja added `contact.spec.ts` in PR #76 (R6).
+- **Merge order.** PR #76 first (one line in `.github/workflows/check.yml`). Then PR #75. The two touch different files, so #75 needs no change after #76 merges. A local test merge of `Final-production` + #76 + #75 applied cleanly.
+- **Contrast fix.** The big "404" on the 404 page was too light (1.7:1 on the page). Changed to `#2A6B4C` (5.4:1), a darker green of the same colour family. Found by the new scanner.
 

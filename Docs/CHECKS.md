@@ -563,15 +563,9 @@ Results:
 - Fixed waits: 69 in 12 files (R7). Most are animation settles. They stay for F21, each with its own check.
 - Not done: no accessibility scanner (R8, needs approval); F2 items F2-25, F2-29 and F2-33 (R17) stay open for F21.
 
-**Proposal for `.github/workflows/check.yml` (Teja applies; the file is protected).** The contact look check is the only look check missing from GitHub. Add one line after the About look check line:
+**Workflow line (`.github/workflows/check.yml`).** Teja added the contact look check in PR #76 (`- run: npx playwright test tests/visual/contact.spec.ts`), a one-line change. Checked by the AI: PR #76 touches only that file, and the simulated merge of `Final-production` + #76 + #75 applies cleanly. Merge #76 first, then #75.
 
-```yaml
-      - run: npx playwright test tests/visual/contact.spec.ts
-```
-
-The keyboard pass and the sideways-scroll tests need no change: they are in `tests/e2e`, which `npm run e2e` already runs.
-
-**Proposal for an accessibility scanner (not added; needs Teja's OK).** Add `@axe-core/playwright` as a dev dependency and one test file, `tests/e2e/accessibility.spec.ts`, that runs axe with the WCAG 2.2 AA rules on `/`, `/privacy` and the 404 page. It reports contrast and labels automatically, which the tests do not do now. Without Teja's OK, nothing is installed.
+**Accessibility scanner (approved by Teja, R8 closed).** `@axe-core/playwright` 4.14.1 added as a dev dependency. `tests/e2e/accessibility.spec.ts` runs axe with the WCAG 2.2 AA rules on `/`, `/privacy` and the 404 page: 3 passed. First run found one problem, the big "404" on the 404 page at 1.7:1 contrast; changed to `#2A6B4C` (5.4:1). Not scanned: the popup dialog and the form's error states (the next step for F21). `npm audit --omit=dev`: 0 vulnerabilities.
 
 **Device list for Teja (manual, not run by the AI):**
 1. Android phone, Chrome: open the test address. Check the menu, the form, the popup after 15 seconds, the call and WhatsApp links, and that nothing scrolls sideways (widths 360 and 412 px).
@@ -582,7 +576,7 @@ The keyboard pass and the sideways-scroll tests need no change: they are in `tes
 6. Reduced motion (phone setting: "Reduce motion" on): the hero animation and the footer ring stop or calm down; no content depends on motion.
 7. JavaScript off (Chrome DevTools, "Disable JavaScript"): the headings, text, phone number and WhatsApp link still work. The form shows that it needs JavaScript.
 
-**Freeze.** F8, F9, F13, F15, F18 and F19 are frozen in F20 (the AI's review passed; their open items are in PROGRESS Findings). F7 is not frozen: the tariff source record is Teja's (section 27). F20 is not frozen until R6, R7, R8, R16 and R17 are decided.
+**Freeze.** F8, F9, F13, F15, F18 and F19 are frozen in F20 (the AI's review passed; their open items are in PROGRESS Findings). F7 is not frozen: the tariff source record is Teja's (section 27). F20 is frozen when PR #75 merges (R17 is assigned to F21; R7 and R16 were accepted by Teja). F20 is not frozen until R6, R7, R8, R16 and R17 are decided.
 
 
 **F19 checks, follow-up (11 December 2026).** Full browser suite: 361 passed, none skipped (the About picture tests now run, because the pictures show). Look checks: 61 passed; footer at 320 px 0.19%. Unit: 412 passed. New checks: header and footer on `/privacy` and the 404 page match the home page at 390 and 1440 px (`tests/e2e/seo.spec.ts`).

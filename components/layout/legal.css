@@ -12,4 +12,4 @@
 .notfound-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .notfound-actions .btn { flex: 0 0 auto; }
 .notfound h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
-.legal .notfound-code { font: 700 clamp(5rem, 18vw, 9rem)/1 var(--display); letter-spacing: -.05em; color: var(--green); margin: 0 0 8px; }
+.legal .notfound-code { font: 700 clamp(5rem, 18vw, 9rem)/1 var(--display); letter-spacing: -.05em; color: #2A6B4C; margin: 0 0 8px; } /* darker green: 5.4:1 on the page background (F20 contrast check) */
