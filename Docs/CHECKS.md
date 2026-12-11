@@ -532,6 +532,8 @@ The hero check always saves the pictures, even when shapes or links differ, so y
 
 Commands: `npx playwright test tests/visual tests/e2e/pricing-design-parity.spec.ts tests/e2e/pricing-card-style.spec.ts tests/e2e/pricing-final.spec.ts --project=chromium`. The pictures go to `proof/compare/` (not committed).
 
+**F18 checks (brand and images).** Unit: `tests/unit/site-url.test.ts`, 4 passed (live domain, preview address, invalid value, localhost). Browser: `tests/e2e/brand-assets.spec.ts`, 7 passed (each icon and social image served with the right type; the page links them; the social address is absolute; every home-page picture has alt text, width and height; pictures below the first screen are lazy, except the high-priority About hero). Full browser suite: 350 passed, 0 failed. Look checks: unchanged (the icons do not touch the designs).
+
 ## 8. Link, button and id tests
 
 Each file goes in only at the sub-task shown, because it fails before that.

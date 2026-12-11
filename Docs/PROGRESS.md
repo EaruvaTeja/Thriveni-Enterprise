@@ -33,8 +33,8 @@
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
 | F15 | Popup | merged as PR #70 (`d60cda7`) | yes, in F15 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
 | F16 | Final designs check | built, pull request open | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
-| F17 | Contact | merged | no | #40 | 5 Dec 2026 | Sheet address and Cloudflare keys: Teja |
-| F18 | Brand and photos | todo | | | | Files from Teja |
+| F17 | Contact | done, frozen | no | #72 (docs only, still open) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
+| F18 | Brand and photos | built on `task/F18-brand`; partly done | yes, in F18 | `task/F18-brand` | 11 Dec 2026 | Icons and social image from the brand kit; About photos still placeholders (Teja's photos) |
 | F19 | SEO and privacy | todo | | | | |
 | F20 | Quality | todo | | | | Device list for Teja |
 | F21 | Test review, final | todo | | | | Re-run of the F2 list after the later parts |
@@ -1120,4 +1120,14 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **Checks.** Look checks: 105 passed (tests/visual plus pricing pixel checks in tests/e2e). Highest difference by file: hero 0.11% (320 px), footer 0.19% (320 px), services 0.13% (390 px), about 0.11% (1024 px), contact 0.05% (390 px), pricing 0.10% (768 px). Calculator (not one of the six) 0.13% for information. Unit: 397 passed. Full browser suite: 343 passed.
 - **Not checked here.** Hover, touch, timing and keyboard behaviour are checked by the behaviour tests in tests/e2e, not by the look checks. Real devices are not checked (device list in F20).
 - **Freeze.** F16 is frozen when the pull request is merged.
+
+## Part log: F18 Brand and photos (11 December 2026, branch task/F18-brand)
+
+- **Plan.** F18 from PLAN: use the brand kit Teja uploaded; add only the images the site needs; check width, height, alt text and lazy loading; if photos are missing, report partly done.
+- **F18.1 Icons and social image (`app/`).** Added the Next.js file-convention files from the kit's `nextjs-app` folder: `favicon.ico` (16, 32, 48), `icon.svg`, `apple-icon.png` (180 px), `opengraph-image.png` and `twitter-image.png` (1200 by 630 px; byte-identical, so one picture) with their alt text. Decision: the plan's wording says `public/images/`, but Next.js picks up these names only from `app/`; the page photos stay in `public/images/`.
+- **F18.2 Not added, by decision.** Logo lockups (SVG and PNG), the 192 and 512 px Android icons and `site.webmanifest` (the site is not an installable app), and the brand sheet. The approved designs already show the wordmark, so the lockups would not be used; the kit's source files stay in the zip.
+- **F18.3 Absolute links (`lib/site-url.ts`, `app/layout.tsx`).** The social image needs an absolute address. `metadataBase` now comes from `NEXT_PUBLIC_SITE_URL` (live domain in Netlify production only), then `DEPLOY_PRIME_URL` (previews and branches), then localhost. Unit test: `tests/unit/site-url.test.ts` (4 tests).
+- **F18.4 Checks.** `tests/e2e/brand-assets.spec.ts` (7 tests): each file served with the right type; the page links the icons and the social image; every picture on the home page has alt text, width and height; pictures below the first screen are lazy, except the About hero, which is marked high priority on purpose.
+- **F18.5 Photos: partly done.** The kit has no photos. The About pictures in `public/images/about-*.jpg` are still placeholders (F9). Teja's real photos are needed; see the manual steps.
+- **Docs.** PLAN, PROGRESS, CHECKS and HANDOVER updated. The F17 row now says done and frozen.
 
