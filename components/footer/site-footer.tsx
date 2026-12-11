@@ -7,7 +7,8 @@ import './footer.css'
 // Fix F3: the footer's id is site-footer (contact belongs to the form section).
 // Fix F10: the years come from the build date. Fix F9: the Work link is not rendered.
 
-export function SiteFooter() {
+// F19: on pages other than the home page, `prefix` is "/" so the section links go to "/#...".
+export function SiteFooter({ prefix = "" }: { prefix?: string } = {}) {
   const year = new Date().getFullYear()
   const label = `© ${year} Thriveni enterprise all rights reserved`
 
@@ -16,17 +17,17 @@ export function SiteFooter() {
       <ClickRing id="ring" area="#site-footer" />
       <div className="wrap">
         <div className="ftop">
-          <a className="brand" href="#home">
+          <a className="brand" href={`${prefix}#home`}>
             <i />
             <span className="bn-full">Thriveni Enterprise</span>
             <span className="bn-short">Thriveni</span>
           </a>
           <p className="ftag">{FOOTER_TAGLINE}</p>
           <nav className="flinks" aria-label="Footer">
-            <a href="#services">Services</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact us</a>
+            <a href={`${prefix}#services`}>Services</a>
+            <a href={`${prefix}#pricing`}>Pricing</a>
+            <a href={`${prefix}#about`}>About</a>
+            <a href={`${prefix}#contact`}>Contact us</a>
           </nav>
           <div className="fmeta">
             <span className="fcopy">&copy; {year} Thriveni</span>

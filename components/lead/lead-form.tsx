@@ -11,6 +11,7 @@ import {
 import { readQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/content/site'
 import { Turnstile, type TurnstileHandle } from '@/components/lead/turnstile'
+import { track } from '@/lib/analytics'
 
 type Status = 'idle' | 'sending' | 'success' | 'failure'
 
@@ -97,11 +98,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
     if (!token) {
       turnstile.current?.reset()
       sendingRef.current = false
+      track('lead_error', { code: 'turnstile' })
       setStatus('failure')
       return
     }
 
     let ok = false
+    let reason = 'server'
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
@@ -117,6 +120,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
       ok = response.ok && body?.ok === true
     } catch {
       ok = false
+      reason = 'network'
     } finally {
       sendingRef.current = false
       turnstile.current?.reset()
@@ -127,8 +131,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
       setDonePhone(data.phone)
       submissionRef.current = null
       clearDraft()
+      track('lead_success', { source: sourceRef.current, service: data.service })
       setStatus('success')
     } else {
+      track('lead_error', { code: reason })
       setStatus('failure')
     }
   }

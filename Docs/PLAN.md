@@ -194,7 +194,7 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Final designs (F16) | Look checks for four of six files. About has none | No |
 | Contact (F17) | Done and frozen (11 December 2026). Netlify test values set; form tested on the preview | No |
 | Brand and photos (F18) | Done for icons and social images (earlier set kept). About photos, work photos and reviews hidden for the first deploy | Photos and reviews: yes (Teja), when available |
-| SEO and privacy (F19) | Not started | No |
+| SEO and privacy (F19) | Built on `task/F19-seo-privacy`; pull request open, waiting for Teja's merge. Privacy text not yet approved (`PRIVACY.approved` is false) | Privacy text: yes (client approval). Merge: Teja |
 | Quality (F20), test review (F21), repo review (F22), launch (F23, F24) | Not started | No |
 
 **First deploy (decided by Teja, 11 December 2026):** the work section, the reviews section and the About pictures are hidden. They have no real images or reviews yet, and they stay hidden until Teja sends real content (then the flags change: `WORK_PHOTOS`, `REVIEWS`, `ABOUT_PHOTOS_SHOWN`). Teja does not need to be asked again about these.
@@ -1212,7 +1212,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F16 | Final designs: all six files, all states, four widths, every percentage reported | `task/F16-final-designs` | F15 | Built and checked. 105 look checks pass at the 0.3% limit (highest 0.19%, footer at 320 px). New states added: all five hero tabs at four widths, and the contact service dropdown on phones. Full browser suite: 343 passed. Pull request open, not merged |
 | F17 | Contact: review, sheet link and Cloudflare test values in Netlify, freeze | `task/F17-contact` | F16 | Done and frozen (11 December 2026). Teja set the Netlify test values and tested the popup and contact forms on the preview. Docs-only pull request #72 still open |
 | F18 | Brand and photos: icons, favicon and social images (the earlier images, kept at Teja's request); About, work and reviews hidden for the first deploy | `task/F18-brand` | F17 | Built on `task/F18-brand` (pull request #73). Files kept: `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png`, `app/opengraph-image.png`, `app/twitter-image.png` (with alt text). The newer uploaded images were not used (Teja's decision). About pictures hidden (`ABOUT_PHOTOS_SHOWN = false`; the frames keep the approved layout). Work section hidden (`WORK_PHOTOS` empty). Reviews hidden (`REVIEWS` empty). These three stay hidden in the first deploy |
-| F19 | SEO, privacy, redirects, 404, noindex on staging only | `task/F19-seo-privacy` | F18 | Not started |
+| F19 | SEO, privacy, redirects, 404, noindex on staging only | `task/F19-seo-privacy` | F18 | Built on `task/F19-seo-privacy` (pull request open). Robots, sitemap (production only), manifest, JSON-LD, canonical links, redirects checked, 404 with header and footer, `/privacy` draft (no `[CONFIRM]` markers; the lines still to confirm are left out, see §19 decisions), analytics code that loads only on production with a real `NEXT_PUBLIC_GA_ID`. Full browser suite: 356 passed, 4 skipped (About picture tests, skipped while the photos are hidden) |
 | F20 | Quality: full browser suite, every look check, keyboard pass, device list | `task/F20-quality` | F19 | Not started |
 | F21 | Test review, final, code by code, after all the changes | `task/F21-test-review` | F20 | Not started |
 | F22 | Repo review, file by file and line by line; freeze everything; mark production ready | `task/F22-repo-review` | F21 | Not started |
@@ -1402,7 +1402,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | About pictures (four photos) and their alt texts | Hidden until real photos (`ABOUT_PHOTOS_SHOWN = false`); the frames keep the approved layout | F9, F18 |
 | Popup wording | No popup until approved. Built in F15; off until Teja sets `NEXT_PUBLIC_POPUP_ENABLED` to `true` in Netlify | F15 |
 | Sheet test address and Cloudflare test keys | Not set in Netlify; the form is not live | F17 |
-| Client's privacy approval, retention period, contact person | Privacy page keeps its `[CONFIRM]` lines; launch waits | F19, F23 |
+| Client's privacy approval, retention period, contact person | Privacy text is shown as a draft; the unconfirmed lines are left out (not shown as markers). `PRIVACY.approved` stays false until Teja confirms; launch waits | F19, F23 |
 | Real phones, Safari, screen reader | Listed for Teja in the F20 report | F20 |
 | Tariff and subsidy source records | Confirmed by Teja on 6 December 2026; record in PLAN 27 (F7). Teja files the official copies | F7 |
 

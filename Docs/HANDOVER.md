@@ -10,11 +10,11 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F18 earlier images kept; work, reviews and About pictures hidden for the first deploy; PR #73 to merge) |
+| Last updated | 11 December 2026, by Claude (F19 SEO and privacy built; pull request open, waiting for Teja's merge) |
 | Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
-| Current part | F18 brand: earlier images kept. Work, reviews and About pictures hidden for the first deploy (no real content yet). Waiting for merge of PR #73 |
-| Next action | Teja merges PR #73. Then F19 (SEO, privacy, redirects, 404, noindex on staging only). Hidden sections stay hidden until real content is sent |
-| Task branch | `task/F18-brand` |
+| Current part | F19 SEO and privacy: built on `task/F19-seo-privacy`, waiting for Teja's merge. Privacy text not yet approved (`PRIVACY.approved` false) |
+| Next action | Teja merges the F19 pull request. Then F20 (quality). Before launch: client approves the privacy text (then set `PRIVACY.approved` to true), Netlify production gets `NEXT_PUBLIC_GA_ID` only when Teja provides it, and `NEXT_PUBLIC_SITE_URL` is confirmed. Hidden sections stay hidden until real content is sent |
+| Task branch | `task/F19-seo-privacy` |
 | Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
 
 **Start the next chat with this message** (after F15 is merged):
