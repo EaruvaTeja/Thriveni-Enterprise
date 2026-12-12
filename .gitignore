@@ -33,3 +33,5 @@ Thumbs.db
 # TypeScript build cache and local proof pictures
 *.tsbuildinfo
 proof/
+
+cloudflare widget keys.jpg
