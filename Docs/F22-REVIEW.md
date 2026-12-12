@@ -12,9 +12,9 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `Docs/DEVELOPER.md` | 864 | PENDING |
 | `Docs/DOCS-REVIEW-V5.md` | 104 | PENDING |
 | `Docs/F22-REVIEW.md` | 248 | PENDING |
-| `Docs/HANDOVER.md` | 795 | PENDING |
-| `Docs/PLAN.md` | 1982 | PENDING |
-| `Docs/PROGRESS.md` | 1531 | PENDING |
+| `Docs/HANDOVER.md` | 795 | E-58, E-59, E-60, E-61, E-62 |
+| `Docs/PLAN.md` | 1982 | E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-19, E-20, E-21, E-22, E-23, E-24, E-25, E-26, E-27, E-28, E-29, E-30 |
+| `Docs/PROGRESS.md` | 1531 | E-31, E-32, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, E-44, E-45, E-46, E-47, E-48, E-49, E-50, E-51, E-52, E-53, E-54, E-55, E-56, E-57 |
 | `Docs/REVIEW-2026-11-28.md` | 56 | PENDING |
 | `Docs/official-sources/MNRE_PM_Surya_Ghar_Guidelines.pdf` | 5267 | PENDING |
 | `Docs/official-sources/TGERC_Tariff_Schedule_FY_2026-27.pdf` | 6414 | PENDING |
