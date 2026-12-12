@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { ABOUT_PHOTOS_SHOWN } from '../../content/about'
 
-// F18: the About pictures are hidden until real photos are confirmed (ABOUT_PHOTOS_SHOWN is false), so these
+// F18: the About pictures are shown (ABOUT_PHOTOS_SHOWN is true, approved by Teja), so these
 // checks run again when the flag is turned on.
 
 // F9 About pictures. The hero picture sits on the page with no card (no frame, radius, shadow or background).
@@ -10,7 +10,7 @@ import { ABOUT_PHOTOS_SHOWN } from '../../content/about'
 for (const width of [1440, 390]) {
   test.describe(`at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } })
-    test.skip(!ABOUT_PHOTOS_SHOWN, 'About pictures are hidden until real photos are confirmed (F18)')
+    test.skip(!ABOUT_PHOTOS_SHOWN, 'About pictures are hidden (ABOUT_PHOTOS_SHOWN is false)')
 
     test('the hero picture has no card look', async ({ page }) => {
       await page.goto('/')
@@ -63,3 +63,28 @@ for (const width of [1440, 390]) {
     })
   })
 }
+
+// F21 R-04: the screenshot checks hide the About pictures on both sides, so this checks that each one really loads.
+test.describe('the About pictures load', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+  test.skip(!ABOUT_PHOTOS_SHOWN, 'About pictures are hidden (ABOUT_PHOTOS_SHOWN is false)')
+
+  test('all four About pictures have loaded with a real size, not broken', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const pictures = page.locator('#about img')
+    expect(await pictures.count(), 'About pictures on the page').toBe(4)
+    // The later pictures are lazy-loaded: scroll each one into view, as a visitor would, then wait for it.
+    for (let i = 0; i < 4; i++) {
+      const picture = pictures.nth(i)
+      await picture.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => picture.evaluate((el) => (el as HTMLImageElement).naturalWidth > 0), {
+          message: `About picture ${i + 1} has loaded`,
+        })
+        .toBe(true)
+      const [w, h] = await picture.evaluate((el) => [(el as HTMLImageElement).naturalWidth, (el as HTMLImageElement).naturalHeight])
+      expect(w, `About picture ${i + 1} width`).toBeGreaterThan(0)
+      expect(h, `About picture ${i + 1} height`).toBeGreaterThan(0)
+    }
+  })
+})

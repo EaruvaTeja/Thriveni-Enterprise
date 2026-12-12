@@ -41,6 +41,7 @@ test.describe("brand assets (F18)", () => {
   })
 
   test("every picture on the home page has alt text and a fixed size", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 }) // F21 E-A22: the comment below relies on this height
     await page.goto("/", { waitUntil: "networkidle" })
     const imgs = await page.locator("img").evaluateAll((els) =>
       els.map((el) => ({

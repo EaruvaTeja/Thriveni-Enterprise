@@ -11,7 +11,7 @@ test('About shows the heading and the draft text, with no [CONFIRM] marker', asy
   await expect(section.getByRole('heading', { name: 'A Hyderabad team you can call' })).toBeVisible()
   await expect(section.getByText('works on rooftop solar, home construction and AutoCAD drawings in Hyderabad')).toBeVisible()
   await expect(section.getByText(/CONFIRM/)).toHaveCount(0)
-  // F18: the four About pictures stay hidden until real photos are confirmed (ABOUT_PHOTOS_SHOWN). Turn this to 4 with the flag.
+  // F18: the four About pictures are shown (ABOUT_PHOTOS_SHOWN is true). The count is checked against the flag.
   await expect(section.locator('img')).toHaveCount(ABOUT_PHOTOS_SHOWN ? 4 : 0)
   for (const img of await section.locator('img').all()) await expect(img).toHaveAttribute('alt', /.+/)
 })

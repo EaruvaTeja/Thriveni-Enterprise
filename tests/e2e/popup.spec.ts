@@ -209,7 +209,7 @@ test('the popup stays within the screen at 1440 px, and the close button is 44 p
   expect(close!.height).toBeGreaterThanOrEqual(44)
 })
 
-test('the floating form button says "Form is here" for a few seconds after the popup closes', async ({ page }) => {
+test('after the popup closes, the floating form button says "Form is here", then "Contact us" about 4.5 s later', async ({ page }) => {
   await start(page)
   await passTime(page, DELAY_MS + 500)
   await page.keyboard.press('Escape')
