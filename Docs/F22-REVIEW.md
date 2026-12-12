@@ -4,10 +4,10 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 
 | File | Lines | Result |
 |---|---|---|
-| `.env.example` | 6 | PENDING |
-| `.github/workflows/check.yml` | 32 | PENDING |
-| `.gitignore` | 35 | PENDING |
-| `AGENTS.md` | 176 | PENDING |
+| `.env.example` | 6 | F-13 |
+| `.github/workflows/check.yml` | 32 | F-06, F-07 |
+| `.gitignore` | 35 | F-14 |
+| `AGENTS.md` | 176 | F-03 |
 | `Docs/CHECKS.md` | 999 | PENDING |
 | `Docs/DEVELOPER.md` | 864 | PENDING |
 | `Docs/DOCS-REVIEW-V5.md` | 104 | PENDING |
@@ -19,7 +19,7 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `Docs/official-sources/MNRE_PM_Surya_Ghar_Guidelines.pdf` | 5267 | PENDING |
 | `Docs/official-sources/TGERC_Tariff_Schedule_FY_2026-27.pdf` | 6414 | PENDING |
 | `Docs/research/telangana-solar-verification-2026-12-08.md` | 157 | PENDING |
-| `README.md` | 60 | PENDING |
+| `README.md` | 60 | F-04, F-05 |
 | `app/api/lead/route.ts` | 20 | A-01 |
 | `app/apple-icon.png` | 4 | PENDING |
 | `app/documents/[file]/route.ts` | 25 | OK |
@@ -38,13 +38,13 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `app/styleguide/page.tsx` | 184 | A-05, A-06, A-07 |
 | `app/twitter-image.alt.txt` | 0 | PENDING |
 | `app/twitter-image.png` | 254 | PENDING |
-| `apps-script/Art.gs` | 30 | PENDING |
-| `apps-script/Code.gs` | 188 | PENDING |
-| `apps-script/Email.gs` | 400 | PENDING |
-| `apps-script/Setup.gs` | 45 | PENDING |
-| `apps-script/appsscript.json` | 15 | PENDING |
-| `apps-script/email-art/art.html` | 29 | PENDING |
-| `apps-script/email-art/header.html` | 26 | PENDING |
+| `apps-script/Art.gs` | 30 | D-18 |
+| `apps-script/Code.gs` | 188 | D-10, D-11, D-12, D-13, D-14 |
+| `apps-script/Email.gs` | 400 | D-15, D-16, D-17 |
+| `apps-script/Setup.gs` | 45 | OK |
+| `apps-script/appsscript.json` | 15 | OK |
+| `apps-script/email-art/art.html` | 29 | OK |
+| `apps-script/email-art/header.html` | 26 | OK |
 | `components/analytics/clicks.tsx` | 24 | OK |
 | `components/analytics/loader.tsx` | 16 | OK |
 | `components/effects/click-ring.tsx` | 127 | OK |
@@ -69,47 +69,47 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `components/lead/popup.css` | 37 | B-12 |
 | `components/lead/popup.tsx` | 197 | B-06 |
 | `components/lead/turnstile.tsx` | 131 | B-11 |
-| `components/sections/about.tsx` | 173 | PENDING |
-| `components/sections/calculator.tsx` | 456 | PENDING |
-| `components/sections/contact.tsx` | 41 | PENDING |
-| `components/sections/faq.tsx` | 65 | PENDING |
-| `components/sections/pricing.css` | 22 | PENDING |
-| `components/sections/pricing.tsx` | 140 | PENDING |
-| `components/sections/quote-sheet.tsx` | 150 | PENDING |
-| `components/sections/reviews.tsx` | 40 | PENDING |
-| `components/sections/sections.tsx` | 48 | PENDING |
-| `components/sections/services.tsx` | 233 | PENDING |
-| `components/sections/work-grid.tsx` | 146 | PENDING |
-| `components/sections/work.tsx` | 20 | PENDING |
-| `components/ui/button.tsx` | 42 | PENDING |
-| `components/ui/input.tsx` | 34 | PENDING |
-| `components/ui/leader-line.tsx` | 16 | PENDING |
-| `components/ui/tabs.tsx` | 77 | PENDING |
-| `components/ui/text-control.tsx` | 21 | PENDING |
-| `components/ui/textarea.tsx` | 33 | PENDING |
-| `components/v4/ascii-rain.tsx` | 106 | PENDING |
-| `components/v4/icons.tsx` | 60 | PENDING |
-| `components/v4/te4.css` | 581 | PENDING |
-| `components/v4/topic-select.tsx` | 76 | PENDING |
-| `components/v4/use-media.ts` | 20 | PENDING |
-| `content/about.ts` | 59 | PENDING |
+| `components/sections/about.tsx` | 173 | OK |
+| `components/sections/calculator.tsx` | 456 | C-01, C-02, C-03, C-04 |
+| `components/sections/contact.tsx` | 41 | OK |
+| `components/sections/faq.tsx` | 65 | C-05, C-06 |
+| `components/sections/pricing.css` | 22 | C-07 |
+| `components/sections/pricing.tsx` | 140 | C-08 |
+| `components/sections/quote-sheet.tsx` | 150 | C-09, C-10 |
+| `components/sections/reviews.tsx` | 40 | OK |
+| `components/sections/sections.tsx` | 48 | C-11 |
+| `components/sections/services.tsx` | 233 | C-12 |
+| `components/sections/work-grid.tsx` | 146 | C-13, C-14 |
+| `components/sections/work.tsx` | 20 | C-15 |
+| `components/ui/button.tsx` | 42 | C-21 |
+| `components/ui/input.tsx` | 34 | C-16 |
+| `components/ui/leader-line.tsx` | 16 | OK |
+| `components/ui/tabs.tsx` | 77 | C-20 |
+| `components/ui/text-control.tsx` | 21 | OK |
+| `components/ui/textarea.tsx` | 33 | C-17 |
+| `components/v4/ascii-rain.tsx` | 106 | OK |
+| `components/v4/icons.tsx` | 60 | OK |
+| `components/v4/te4.css` | 581 | C-22, C-23, C-24, C-25 |
+| `components/v4/topic-select.tsx` | 76 | C-18, C-19 |
+| `components/v4/use-media.ts` | 20 | OK |
+| `content/about.ts` | 59 | D-05 |
 | `content/documents/pm-surya-ghar-guidelines.pdf` | 5267 | PENDING |
 | `content/documents/tgerc-tariff-fy-2026-27.pdf` | 6414 | PENDING |
-| `content/faq.ts` | 47 | PENDING |
-| `content/pricing.ts` | 166 | PENDING |
-| `content/privacy.ts` | 161 | PENDING |
-| `content/reviews.ts` | 14 | PENDING |
-| `content/services.ts` | 127 | PENDING |
-| `content/site.ts` | 38 | PENDING |
-| `content/solar.ts` | 92 | PENDING |
-| `content/work.ts` | 17 | PENDING |
-| `design/about.html` | 206 | PENDING |
-| `design/contact.html` | 296 | PENDING |
-| `design/footer.html` | 333 | PENDING |
-| `design/hero.html` | 453 | PENDING |
-| `design/pricing.html` | 338 | PENDING |
-| `design/services.html` | 171 | PENDING |
-| `eslint.config.mjs` | 10 | PENDING |
+| `content/faq.ts` | 47 | D-03, D-04 |
+| `content/pricing.ts` | 166 | OK |
+| `content/privacy.ts` | 161 | D-07 |
+| `content/reviews.ts` | 14 | OK |
+| `content/services.ts` | 127 | D-08 |
+| `content/site.ts` | 38 | D-06 |
+| `content/solar.ts` | 92 | D-01, D-02, D-09 |
+| `content/work.ts` | 17 | OK |
+| `design/about.html` | 206 | F-08 |
+| `design/contact.html` | 296 | F-10 |
+| `design/footer.html` | 333 | F-09 |
+| `design/hero.html` | 453 | OK |
+| `design/pricing.html` | 338 | OK |
+| `design/services.html` | 171 | OK |
+| `eslint.config.mjs` | 10 | F-15 |
 | `lib/about.ts` | 10 | OK |
 | `lib/analytics.ts` | 39 | OK |
 | `lib/contour.ts` | 89 | A-15 |
@@ -131,14 +131,14 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `lib/turnstile.ts` | 31 | A-20 |
 | `lib/utils.ts` | 6 | OK |
 | `lib/work.ts` | 18 | OK |
-| `netlify.toml` | 14 | PENDING |
-| `next-env.d.ts` | 7 | PENDING |
-| `next.config.ts` | 83 | PENDING |
-| `opencode.jsonc` | 18 | PENDING |
+| `netlify.toml` | 14 | F-12 |
+| `next-env.d.ts` | 7 | OK |
+| `next.config.ts` | 83 | F-02 |
+| `opencode.jsonc` | 18 | OK |
 | `package-lock.json` | 7665 | PENDING |
-| `package.json` | 41 | PENDING |
-| `playwright.config.ts` | 33 | PENDING |
-| `postcss.config.mjs` | 2 | PENDING |
+| `package.json` | 41 | F-01 |
+| `playwright.config.ts` | 33 | F-11 |
+| `postcss.config.mjs` | 2 | OK |
 | `public/images/about-accounts.jpg` | 342 | PENDING |
 | `public/images/about-build.jpg` | 307 | PENDING |
 | `public/images/about-hero.jpg` | 238 | PENDING |
@@ -244,5 +244,5 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `tests/visual/footer.spec.ts` | 82 | T2-16 |
 | `tests/visual/hero.spec.ts` | 62 | OK |
 | `tests/visual/services.spec.ts` | 58 | OK |
-| `tsconfig.json` | 42 | PENDING |
-| `vitest.config.mjs` | 7 | PENDING |
+| `tsconfig.json` | 42 | OK |
+| `vitest.config.mjs` | 7 | OK |
