@@ -217,6 +217,8 @@ test('"Ask about this" on a service selects that service', async ({ page }) => {
 test('typed values are kept for the tab after a reload', async ({ page }) => {
   await page.goto('/')
   await page.locator('#contact form #lead-name').fill('Test Person')
+  // F21 E-A09: wait until the draft is in session storage, so the reload cannot beat the save.
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('te.lead.draft.v1') ?? '')).toContain('Test Person')
   await page.reload()
   await expect(page.locator('#contact form #lead-name')).toHaveValue('Test Person')
 })

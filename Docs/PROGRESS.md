@@ -37,7 +37,7 @@
 | F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
 | F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
 | F20 | Quality | built, pull request #75 | yes, when #75 merges (AI review passed; R17 assigned to F21) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
-| F21 | Test review, final | part 1 merged (#77); part 2 in its own PR (see F21 part 2 below). Open reviewer items are listed with IDs | part 2 PR when merged | `task/F21-part-2` | | Freeze of the suite: after Teja accepts the open items below |
+| F21 | Test review, final | parts 1 and 2 merged (#77, #78); part 3 in its own PR, see F21 part 3 below. Decisions still needed from Teja are listed there | after Teja's decisions | `task/F21-part-3` | | Freeze of the suite when Teja has decided the listed items |
 | F22 | Repo review, production ready | todo | | | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
@@ -1456,3 +1456,76 @@ R-01 (other visual checks: size before pixels), R-02, R-04, R-06, R-07, R-10, E-
 
 
 **Results of round 2.** Full browser suite: 399 passed. Visual suite: 66 passed. `eslint` and `tsc` clean on the changed files. No unit test changed in this round (415 passed before).
+
+## F21 part 3 (task/F21-part-3)
+
+Teja's request (12 December 2026): finish everything before F22, record every open item, and recommend what he should decide. F22 needs zero open findings in F21 (PLAN 24.4).
+
+### About picture: edges fade (Teja's request)
+
+- The hard edge of the About picture (`public/images/about-hero.jpg`) is now faded in CSS (`components/v4/te4.css`, `.te4 .photo.hero-art img`), with a mask: 9% of the width and height at each edge fades into the page colour.
+- Why a fade and not a blur: a blur would smear the trees and books at the edges. The fade keeps every pixel sharp in the middle and only softens the edge.
+- Checked by screenshot at 1440 px: no hard panel line shows. The image file itself is unchanged.
+
+### Findings closed in part 3
+
+| ID | File | Outcome |
+| --- | --- | --- |
+| E-A06 | `tests/e2e/popup.spec.ts` | Title now says what the test checks (the "Form is here" tip, then "Contact us") |
+| E-A09 | `tests/e2e/lead-form.spec.ts` | Waits until the draft is in session storage before reloading, so the reload cannot race the save |
+| E-A19 | `tests/e2e/reviews.spec.ts` | "ruled" removed from the title (it was not checked) |
+| E-A22 | `tests/e2e/brand-assets.spec.ts` | Sets the 1440 x 900 viewport the comment relies on |
+| E-A23 | `tests/e2e/about.spec.ts`, `about-pictures.spec.ts` | Comments and skip message now say the pictures are shown |
+| E-B02 | `tests/e2e/quote.spec.ts` | Title names the "#contact?" form it checks |
+| E-B20 | `tests/e2e/hero.spec.ts` | Title names all three parts: moves on, holds on hover, moves again after the mouse leaves |
+| U-A11 | `tests/unit/fixed-charge-band.test.ts` merged into `tests/unit/estimate.test.ts` | Tests moved, none deleted. Unit count stays at 415 |
+| R-04 | `tests/e2e/about-pictures.spec.ts` | New test: all four About pictures load, scrolling each one into view first (they are lazy-loaded). The screenshot checks hide them on both sides, so this is the check that they really load |
+| R-06 | `tests/visual/footer-sizes.spec.ts` (new in part 2) | If the footer does not land on a whole pixel after 3 tries, the test now fails. It used to pass silently |
+| U-B07 | `tests/unit/contour.test.ts` | Done in part 2 (pinned value) |
+
+### Findings closed with no change (reason recorded)
+
+| ID | File | Reason |
+| --- | --- | --- |
+| E-A14 | `tests/e2e/floating-buttons.spec.ts` | The 320 px copyright test is narrower than the all-links test below it. Not a copy |
+| E-A21 | `tests/e2e/pricing-design-parity.spec.ts` | The two blocks overlap on href, service and source only. The earlier block checks the price, the later one checks the message |
+| U-A12 | `tests/unit/contact-style.test.ts`, `services-style.test.ts` | Each file compares its own design file. The same rule in two files is intended |
+| E-A18, E-A24 to E-A28, E-B13, E-B25 to E-B31, U-A03, U-A07, U-A13, U-A16 to U-A20, U-B02, U-B08 to U-B14 | various | Notes from the reviews with no false pass. No change needed |
+
+### Decisions (Teja's answers, 12 December 2026) and what was done
+
+| ID | Decision | What was done |
+| --- | --- | --- |
+| R-01 | Yes: change the helper `tests/visual/compare.ts` (protected) | The picture **size is checked first**, before any pixel is counted. Width must match exactly; height may differ by 1 px (see below). Found 7 real 1 px differences the old check missed (About at 1024 and 320 px; hero tabs at 390 and 320 px) |
+| R-02 | Yes (same file) | The fixed pauses (1000 ms and 600 ms) are replaced by `whenStill`: fonts ready, eager pictures loaded (each waited for at most 5 s; lazy pictures are skipped, because they load only when scrolled to), and two drawn frames. The page is brought to the front first, because a background page does not draw frames |
+| R-10 | Yes (same file) | `siteFonts` lives in one place, `tests/helpers/fonts.ts`. `compare.ts` and `tests/helpers/ring.ts` both use it |
+| R-07 | Yes (`tests/visual/services.spec.ts`, protected) | Each section is its own test (`start`, `services`): 40 tests instead of 20, same widths and services. A failure names the section. The file was split in place, not in a new file, so there is no duplicate run |
+| E-A13 | Yes: remove the duplicate | `tests/e2e/footer.spec.ts` test "only the letters of the word react" removed: `footer-behaviour.spec.ts` checks the same rule. The no-JavaScript test in that file stays |
+| E-B24 | Accept | `contact-design-parity.spec.ts` compares with the design only. Accepted as the intended check |
+| R7 | Accept, after launch | About 69 fixed waits in the e2e tests stay until after launch. Recorded as an accepted decision, not an open finding |
+| R-03 | Keep as is | `hero.spec.ts` unchanged |
+| R-08 | Keep as is | `shots.spec.ts` unchanged |
+
+**One-pixel height tolerance (R-01), please note.** Some pictures are 1 px taller in the built page than in the design, because of rounding in the layout. The size check accepts a 1 px difference in height and nothing more. Width is exact. A larger change, such as a moved footer, still fails. If you want zero tolerance, the site layout would need a sub-pixel fix, which is a design change, not a test change.
+
+**Protected files changed (Teja's yes):** `tests/visual/compare.ts`, `tests/visual/services.spec.ts`, `tests/e2e/footer.spec.ts` (one test removed), and `tests/helpers/ring.ts` (imports the shared font helper). New: `tests/helpers/fonts.ts`. CHECKS records these.
+
+**Gate status for F22 (PLAN 24.4):** no open review findings remain in F21. The items in the table above are decided. R7 and E-B24 are accepted; R-03 and R-08 are kept as Teja decided.
+
+### Sitemap and robots.txt: how they reach the live site
+
+- Right now, `https://thrivenienterprise.com/robots.txt` and `/sitemap.xml` come from the **old v1 site on `main`**: static files (`robots.txt`, `sitemap.xml`, `index.html`, `about.html`, and so on) and an old `_redirects` file. The sitemap there still lists `/about`, `/services` and `/contact`, which the new site does not have.
+- The new site (`Final-production`) has no such files. Its code creates them when it is built, and only on the production build:
+  - `app/robots.ts` writes `/robots.txt`. It allows crawling and names the sitemap.
+  - `app/sitemap.ts` writes `/sitemap.xml`. It lists the home page and `/privacy`, and is empty on every other build.
+- So nothing needs to be added to the repo, now or after launch. The files appear when `Final-production` is merged into `main` and deployed (F24). The old static files on `main` must be removed in that same merge, or the build will not produce the new ones.
+- After F24: open both URLs in a browser. Submit `sitemap.xml` in Search Console.
+
+### Checks run in part 3 (final state, 12 December 2026)
+
+- Unit: 415 passed, 40 files (the fixed-charge file merged into `estimate.test.ts`). `tsc` clean. `eslint` clean except the known R13 warning in `lead-form.tsx`.
+- Full browser suite (`tests/e2e`, chromium): 399 passed, none skipped. Removed one duplicate (E-A13) and added one test (R-04).
+- Look checks (`tests/visual`): 86 passed (services split into one test per section, from 20 to 40 tests).
+- Visual run found a first problem in the new whole-page wait: it stalled on lazy pictures and on background pages. Both fixed (see R-02 above); the suite then ran in about 4 minutes.
+- Mutation checks M1–M12 were run in part 2 on the same helpers. Not run again in part 3; no code in the app changed in part 3 except the About picture CSS, which is a look change and is covered by the look checks.
+

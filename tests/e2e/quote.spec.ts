@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // T4.2.4 (plan 15.4): quote links keep their values in data attributes, not in the address.
 
-test('no link address carries values after the hash', async ({ page }) => {
+test('no link address has the old "#contact?" form that carried values', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''))
   expect(hrefs.filter((href) => href.includes('#contact?'))).toEqual([])

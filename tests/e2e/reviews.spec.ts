@@ -11,7 +11,7 @@ test('the live site has no Reviews section yet', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Reviews', exact: true })).toHaveCount(0)
 })
 
-test('the review layout shows its three sample quotes on /styleguide, ruled, without a carousel', async ({ page }) => {
+test('the review layout shows its three sample quotes on /styleguide, without a carousel', async ({ page }) => {
   await page.goto('/styleguide')
   const list = page
     .locator('section', { has: page.getByRole('heading', { name: 'Review layout (sample)' }) })

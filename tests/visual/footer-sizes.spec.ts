@@ -22,6 +22,7 @@ async function wholePixel(built: Page) {
     }, missing)
     await built.waitForTimeout(150)
   }
+  throw new Error('wholePixel: the footer did not land on a whole pixel after 3 tries') // F21 R-06: no silent pass
 }
 
 async function prepare(design: Page, built: Page, width: number) {

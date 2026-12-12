@@ -982,3 +982,18 @@ No test suite proves a website is perfect. These tests prove the rules the docs 
 - The About visual compare (`tests/visual/about.spec.ts`) hides the hero box on both pages, along with the pictures and the rain.
 - Every About picture is not draggable or selectable and shows the not-allowed cursor (Teja's request, 9 December 2026).
 
+## F21 part 3 (12 December 2026): protected files changed with Teja's yes
+
+Teja approved these changes on 12 December 2026, after the recommendations in PROGRESS "F21 part 3". Each is recorded here so the freeze rule (AGENTS, CHECKS) stays true.
+
+| File | Change | Why |
+| --- | --- | --- |
+| `tests/visual/compare.ts` | Size checked before pixels (width exact, height ±1 px). Fixed waits (1000 ms, 600 ms) replaced by `whenStill`. Font helper moved to `tests/helpers/fonts.ts` | R-01, R-02, R-10 |
+| `tests/visual/services.spec.ts` | One test per section (`start`, `services`), same widths and services | R-07 |
+| `tests/e2e/footer.spec.ts` | Test "only the letters of the word react" removed (duplicate of `footer-behaviour.spec.ts`) | E-A13 |
+| `tests/helpers/ring.ts` | Imports and re-exports `siteFonts` from `tests/helpers/fonts.ts` | R-10 |
+
+New helper: `tests/helpers/fonts.ts`. Still unchanged on purpose (Teja's decision): `tests/visual/hero.spec.ts` (R-03), `tests/shots/shots.spec.ts` (R-08), `tests/e2e/controls.spec.ts` (skip kept; a new test `styleguide-served.spec.ts` checks the page exists).
+
+Results after these changes: unit 415, browser 399, look checks 86, all passed.
+

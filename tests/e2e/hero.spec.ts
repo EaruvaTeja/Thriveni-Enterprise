@@ -106,7 +106,7 @@ test('Pause stops the cycle, the bobbing and the steps; Play resumes; Enter work
   await expect(page.locator('#house')).not.toHaveClass(/\bnomo\b/)
 })
 
-test('the step line moves on, and holds while a step is hovered', async ({ page }) => {
+test('the step line moves on, holds while a step is hovered, and moves again after the mouse leaves', async ({ page }) => {
   await openHome(page)
   const width = () => page.locator('.track').evaluate((el) => parseFloat((el as HTMLElement).style.width))
   const first = await width()
