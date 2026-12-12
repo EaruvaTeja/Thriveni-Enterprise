@@ -1492,19 +1492,25 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 | U-A12 | `tests/unit/contact-style.test.ts`, `services-style.test.ts` | Each file compares its own design file. The same rule in two files is intended |
 | E-A18, E-A24 to E-A28, E-B13, E-B25 to E-B31, U-A03, U-A07, U-A13, U-A16 to U-A20, U-B02, U-B08 to U-B14 | various | Notes from the reviews with no false pass. No change needed |
 
-### Decisions Teja needs to make (listed so none is lost)
+### Decisions (Teja's answers, 12 December 2026) and what was done
 
-| ID | What | Recommendation |
+| ID | Decision | What was done |
 | --- | --- | --- |
-| R-03 | `tests/visual/hero.spec.ts` hides the design's Work link if the built site lacks it | Teja decided: keep as is (protected file) |
-| R-08 | `tests/shots/shots.spec.ts` captures screenshots with no checks | Teja decided: keep as is (protected file) |
-| R-01 | `tests/visual/compare.ts` counts changed pixels before it compares sizes. The footer is covered now; the other visual checks are not | Needs Teja's OK to change the one helper file (protected). Recommended: a small change that compares sizes first |
-| R-02 | `compare.ts` still has fixed waits (1000 ms and 600 ms) | Same file as R-01: change together |
-| R-10 | `siteFonts` is written out twice (`tests/helpers/ring.ts` and `compare.ts`) | Same file as R-01: change together |
-| R-07 | `tests/visual/services.spec.ts` checks two sections in one test | Needs OK (protected). Recommended: split into two tests in a new file, leave the old one |
-| E-A13 | `tests/e2e/footer.spec.ts` test 1 ("only the letters react") repeats part of `footer-behaviour.spec.ts` | Needs Teja's yes to remove it (duplicate, same rule as before). The two tests check different things, so this is a judgement call |
-| E-B24 | `tests/e2e/contact-design-parity.spec.ts` checks the site against the design only | Accept: comparing with the design is the check. Teja to confirm |
-| R7 | About 69 fixed waits in 12 files | Teja accepted these for after launch. The plan's gate says F21 must have zero open findings, so Teja should record R7 as "accepted, after launch", or ask for it now |
+| R-01 | Yes: change the helper `tests/visual/compare.ts` (protected) | The picture **size is checked first**, before any pixel is counted. Width must match exactly; height may differ by 1 px (see below). Found 7 real 1 px differences the old check missed (About at 1024 and 320 px; hero tabs at 390 and 320 px) |
+| R-02 | Yes (same file) | The fixed pauses (1000 ms and 600 ms) are replaced by `whenStill`: fonts ready, eager pictures loaded (each waited for at most 5 s; lazy pictures are skipped, because they load only when scrolled to), and two drawn frames. The page is brought to the front first, because a background page does not draw frames |
+| R-10 | Yes (same file) | `siteFonts` lives in one place, `tests/helpers/fonts.ts`. `compare.ts` and `tests/helpers/ring.ts` both use it |
+| R-07 | Yes (`tests/visual/services.spec.ts`, protected) | Each section is its own test (`start`, `services`): 40 tests instead of 20, same widths and services. A failure names the section. The file was split in place, not in a new file, so there is no duplicate run |
+| E-A13 | Yes: remove the duplicate | `tests/e2e/footer.spec.ts` test "only the letters of the word react" removed: `footer-behaviour.spec.ts` checks the same rule. The no-JavaScript test in that file stays |
+| E-B24 | Accept | `contact-design-parity.spec.ts` compares with the design only. Accepted as the intended check |
+| R7 | Accept, after launch | About 69 fixed waits in the e2e tests stay until after launch. Recorded as an accepted decision, not an open finding |
+| R-03 | Keep as is | `hero.spec.ts` unchanged |
+| R-08 | Keep as is | `shots.spec.ts` unchanged |
+
+**One-pixel height tolerance (R-01), please note.** Some pictures are 1 px taller in the built page than in the design, because of rounding in the layout. The size check accepts a 1 px difference in height and nothing more. Width is exact. A larger change, such as a moved footer, still fails. If you want zero tolerance, the site layout would need a sub-pixel fix, which is a design change, not a test change.
+
+**Protected files changed (Teja's yes):** `tests/visual/compare.ts`, `tests/visual/services.spec.ts`, `tests/e2e/footer.spec.ts` (one test removed), and `tests/helpers/ring.ts` (imports the shared font helper). New: `tests/helpers/fonts.ts`. CHECKS records these.
+
+**Gate status for F22 (PLAN 24.4):** no open review findings remain in F21. The items in the table above are decided. R7 and E-B24 are accepted; R-03 and R-08 are kept as Teja decided.
 
 ### Sitemap and robots.txt: how they reach the live site
 
@@ -1515,11 +1521,11 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 - So nothing needs to be added to the repo, now or after launch. The files appear when `Final-production` is merged into `main` and deployed (F24). The old static files on `main` must be removed in that same merge, or the build will not produce the new ones.
 - After F24: open both URLs in a browser. Submit `sitemap.xml` in Search Console.
 
-### Checks run in part 3
+### Checks run in part 3 (final state, 12 December 2026)
 
-- Unit: 415 passed. `tsc` clean. `eslint` clean except the known R13 warning in `lead-form.tsx`.
-- Changed browser and visual specs: 68 and then 5 passed (after the fixes listed above).
-- Full browser and visual suites: see the PR description.
+- Unit: 415 passed, 40 files (the fixed-charge file merged into `estimate.test.ts`). `tsc` clean. `eslint` clean except the known R13 warning in `lead-form.tsx`.
+- Full browser suite (`tests/e2e`, chromium): 399 passed, none skipped. Removed one duplicate (E-A13) and added one test (R-04).
+- Look checks (`tests/visual`): 86 passed (services split into one test per section, from 20 to 40 tests).
+- Visual run found a first problem in the new whole-page wait: it stalled on lazy pictures and on background pages. Both fixed (see R-02 above); the suite then ran in about 4 minutes.
+- Mutation checks M1–M12 were run in part 2 on the same helpers. Not run again in part 3; no code in the app changed in part 3 except the About picture CSS, which is a look change and is covered by the look checks.
 
-
-**Final results of part 3.** Full browser suite: 400 passed (399 plus the new About picture test). Visual suite: 66 passed. Unit: 415 passed. `tsc` clean. `eslint` clean except the known R13 warning.

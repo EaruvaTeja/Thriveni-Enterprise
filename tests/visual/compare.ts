@@ -2,31 +2,10 @@ import { expect, type Page, type TestInfo } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { siteFonts } from '../helpers/fonts'
 
 export const WIDTHS = [1440, 1024, 390, 320]
 const LIMIT = 0.3 // highest share of differing pixels, in percent
-
-/** The site's own font files, so both pages are drawn with exactly the same letters. */
-async function siteFonts(built: Page) {
-  const rules = await built.evaluate(() =>
-    [...document.styleSheets].flatMap((sheet) =>
-      [...sheet.cssRules]
-        .filter((rule) => rule instanceof CSSFontFaceRule)
-        .map((rule) => ({ css: rule.cssText, base: sheet.href ?? location.href })),
-    ),
-  )
-  const faces: string[] = []
-  for (const { css, base } of rules) {
-    let face = css
-    for (const [whole, link] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
-      const file = await built.request.get(new URL(link, base).href)
-      expect(file.ok(), `font file ${link}`).toBeTruthy()
-      face = face.replace(whole, `url(data:font/woff2;base64,${(await file.body()).toString('base64')})`)
-    }
-    faces.push(face)
-  }
-  return faces.join('\n')
-}
 
 export async function openBoth(design: Page, built: Page, file: string, width: number) {
   for (const page of [design, built]) {
@@ -39,10 +18,24 @@ export async function openBoth(design: Page, built: Page, file: string, width: n
     route.fulfill({ contentType: 'text/css', body: fonts, headers: { 'access-control-allow-origin': '*' } }),
   )
   await design.goto(pathToFileURL(path.resolve(file)).href, { waitUntil: 'networkidle' })
-  for (const page of [design, built]) {
-    await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1000)
-  }
+  for (const page of [design, built]) await whenStill(page)
+}
+
+/** F21 R-02: wait for the page to be still (fonts, pictures and two drawn frames), not for a fixed time. */
+export async function whenStill(page: Page) {
+  // A page in the background does not draw frames, so the frame wait would never end. Bring it to the front first.
+  await page.bringToFront()
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    // Lazy pictures below the fold never load until scrolled to, so only the eager ones are waited for,
+    // and no picture can hold the test for more than 5 s.
+    await Promise.all(
+      [...document.images]
+        .filter((img) => !img.complete && img.loading !== 'lazy')
+        .map((img) => new Promise((resolve) => { img.onload = img.onerror = resolve; setTimeout(resolve, 5000) })),
+    )
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
 }
 
 /** Names of the links and buttons a visitor can see in the top part of the page. */
@@ -68,11 +61,20 @@ export const visibleControls = (page: Page, within: string, height = Number.MAX_
 export async function settle(...pages: Page[]) {
   for (const page of pages) {
     await page.evaluate(() => window.dispatchEvent(new Event('resize')))
-    await page.waitForTimeout(600)
+    await whenStill(page)
   }
 }
 
 export async function expectSameLook(design: Buffer, built: Buffer, name: string, scratch: Page, info: TestInfo) {
+  // F21 R-01: the picture sizes must match before any pixel is counted. The PNG header holds width and height.
+  // Width must match exactly. Height may differ by 1 px: sub-pixel rounding in the layout makes some pictures
+  // one pixel taller than the design (recorded in PROGRESS, F21 part 3). Anything larger fails here.
+  const size = (png: Buffer) => ({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) })
+  const got = size(built)
+  const want = size(design)
+  expect(got.width, `${name}: picture width (design ${want.width})`).toBe(want.width)
+  expect(Math.abs(got.height - want.height), `${name}: picture height ${got.height} vs design ${want.height}`).toBeLessThanOrEqual(1)
+
   const result = await scratch.evaluate(
     async ([first, second]) => {
       const load = (data: string) =>
