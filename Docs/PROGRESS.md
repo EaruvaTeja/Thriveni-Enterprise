@@ -18,31 +18,31 @@
 | Part | Work | Status | Frozen | Pull request | Date | Note |
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | Baseline: checks run, numbers recorded, status reconciled | merged, frozen | yes | #44 (merged 7 Dec 2026) | 7 Dec 2026 | Baseline recorded on `c2a500a`. Manual items for Teja listed in F1 proof |
-| F2 | Test review, code by code | review done, pull request open | no | pending (see F2 pull request) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
-| F3 | Hero | frozen | **yes** | #34, #39, F3 pull request (open) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
-| F4 | Floating buttons (Contact and WhatsApp) | frozen, verified | **yes** | #37, F4 pull request (open) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
-| F5 | Footer | frozen | **yes** | #18, #41, F5 pull request (open) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
-| F6 | Services | frozen | **yes** | #35, #39, F6 pull request (open) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
-| F7 | Solar calculator | merged | yes, in F7 (pull request open) | #22, #32, #42 | 6 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
-| F8 | Pricing | merged, frozen | yes, in F20 | #36, #38, #42 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
-| F9 | About | done, merged, frozen | yes, in F20 (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, PR 57). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
-| F10 | Work | done, frozen while hidden | yes, in F10 (pull request open) | | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
-| F11 | Reviews | done, frozen while hidden | yes, in F11 (pull request open) | | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
-| F12 | FAQ | done, frozen | yes, in F12 (pull request open) | | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
+| F2 | Test review, code by code | review done, merged | no | #45 (`c432a51`) | 7 Dec 2026 | Unit gaps fixed; every finding has an owner in 'Part log: F2' |
+| F3 | Hero | merged, frozen | **yes** | #46 (`c9a9fd0`) | 4 Dec and 6 Dec 2026; frozen 7 Dec 2026 | Review in F3 done: see 'Part log: F3' |
+| F4 | Floating buttons (Contact and WhatsApp) | merged, frozen, verified | **yes** | #47 (`5be2947`) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
+| F5 | Footer | merged, frozen | **yes** | #48 (`e010685`) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
+| F6 | Services | merged, frozen | **yes** | #49 (`f410915`) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
+| F7 | Solar calculator | merged | yes, in F7 | #50 (`99f924e`) | 8 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
+| F8 | Pricing | merged, frozen | yes, at F8.2 (`7fe61cf`, 8 Dec 2026) | #52, #53, #55 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
+| F9 | About | done, merged, frozen | yes, in F20 (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, via `a0b1766`). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
+| F10 | Work | done, frozen while hidden | yes, in F10 | PR #59 merged | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |
+| F11 | Reviews | done, frozen while hidden | yes, in F11 | PR #60 merged | 10 Dec 2026 | Hidden until a review has written permission. Shown state tested; no real reviews yet |
+| F12 | FAQ | done, frozen | yes, in F12 | PR #61 merged | 10 Dec 2026 | Shown on the live site: 17 answers confirmed (subsidy answer shows while the subsidy is shown). Phones show one topic control |
 | F13 | Apps Script | merged, frozen | yes | PR #68 (`f13-squash`, merged by Teja) | 10 Dec 2026 | Script's decisions tested by 37 unit tests. Lead emails match the final template. Header is one small PNG (PR #67, merged). One real bug fixed (hand-typed row with no Received date now sends). Live copy still needs Teja's manual check after deploy |
 | F14 | Lead form and API | merged, frozen | yes, in F14 (PR #69) | #69 (`task/F14-lead-form-v2`) | 10 Dec 2026 | Quote links tested in the browser at 1440 and 390 px; source scan; focus tests; Turnstile names checked. Fixes: About picture cursor, phone services list closes. Turnstile test keys set in Netlify by Teja |
 | F15 | Popup | merged as PR #70 (`d60cda7`), frozen | yes, in F20 | `task/F15-popup` | 10 Dec 2026 | Once after 15 s of visible time; never takes focus; cancel rules; waits 5 s while a field, menu or dialog is open; one form (short variant); Add more details keeps typed values; off until `NEXT_PUBLIC_POPUP_ENABLED` is true |
 | F16 | Final designs check | merged as PR #71 (`17c4e90`) | yes, in F16 | `task/F16-final-designs` | 10 Dec 2026 | 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed |
-| F17 | Contact | done, frozen | no | #72 (docs only, merged) | 11 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
+| F17 | Contact | done, not frozen (waiting for Teja's manual steps) | no | #72 (docs only, merged) | 10 Dec 2026 | Netlify test values set by Teja; popup and contact forms tested on the preview by Teja |
 | F18 | Brand and photos | done for icons and social images (earlier set kept); About pictures shown (11 December 2026); work and reviews hidden for the first deploy | yes, in F20 (work and reviews stay hidden) | `task/F18-brand` (pull request #73) | 11 Dec 2026 | Earlier images kept at Teja's request. Photos and reviews come later; the three sections stay hidden |
-| F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Waiting for Teja's merge. Privacy text approved by the client and written out in full; About pictures shown again |
-| F20 | Quality | built, pull request #75 | yes, when #75 merges (AI review passed; R17 assigned to F21) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
-| F21 | Test review, final | parts 1 and 2 merged (#77, #78); part 3 in its own PR, see F21 part 3 below. Decisions still needed from Teja are listed there | after Teja's decisions | `task/F21-part-3` | | Freeze of the suite when Teja has decided the listed items |
-| F22 | Repo review, production ready | todo | | | | |
+| F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Privacy text approved by the client and written out in full; About pictures shown again |
+| F20 | Quality | merged (PR #75) | no (see 'Part log: F20', Freeze) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
+| F21 | Test review, final | parts 1, 2 and 3 merged (#77, #78, #79); no decisions pending (see 'F21 part 3') | per PLAN 24.4 | `task/F21-part-3` (#79) | | Freeze of the suite follows the gate in PLAN 24.4 |
+| F22 | Repo review | in progress, not frozen, not production ready | no | `task/F22-repo-review` | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
 
-**Head of `Final-production`:** `c2a500a` (pull request #43, the version 5 docs, merged on 7 December 2026; same tree as the passing PR head `671beaa`). **Check results recorded in F1 on `c2a500a`** (7 December 2026): lint 0 errors, 6 warnings (5 come from local sandbox files that are not in the repo, 1 is a real warning, finding R13); typecheck clean; unit 209 passed (27 files); build clean; end-to-end 270 passed; design comparison 39 passed, highest 0.19% (limit 0.3%).
+**Head checked in F1:** `c2a500a` (pull request #43, the version 5 docs, merged on 7 December 2026; same tree as the passing PR head `671beaa`). **Check results recorded in F1 on `c2a500a`** (7 December 2026): lint 0 errors, 6 warnings (5 come from local sandbox files that are not in the repo, 1 is a real warning, finding R13); typecheck clean; unit 209 passed (27 files); build clean; end-to-end 270 passed; design comparison 39 passed, highest 0.19% (limit 0.3%).
 
 ---
 
@@ -66,13 +66,13 @@ Found in the reviews of 7 December 2026 (the audit in `CHECKS.md` section 11, an
 | R3 | `apps-script/` | No test reads the script's duplicate guard or UUID check (mutation M12) | F13 | closed in F13: 37 tests in `tests/unit/apps-script.test.ts`; 18 of 18 guard mutations caught |
 | R4 | `tests/unit/final-content.test.ts` | Requires every About picture to be an `.svg`, which contradicts D13 and will fail when Teja's photos arrive | F9 | closed: any image type allowed (F2); file-exists, JPG and 200 KB check added in F20 (`tests/unit/about-files.test.ts`, 5 tests) |
 | R5 | `tests/e2e/hero-acceptance.spec.ts` | The keyboard test uses loose label matches | F3 (hero) and F20 | labels fixed in F3 (exact match); the rest of the quality list stays in F20 |
-| R6 | `.github/workflows/check.yml` | The contact look check does not run in GitHub (the About look check already does) | F20 | closed by PR #76 (Teja's line, `contact.spec.ts`), once merged |
-| R7 | several e2e files | 69 fixed waits (`waitForTimeout`) in 12 files, counted in F20 (the earlier count of 28 was out of date). Most are animation settles (footer 18, contact 8, about rain 5). Teja accepted leaving them to F21, where each gets its own check | F21 | open, accepted by Teja (deferred to F21) |
+| R6 | `.github/workflows/check.yml` | The contact look check does not run in GitHub (the About look check already does) | F20 | closed by PR #76 (merged; Teja's line, `contact.spec.ts`) |
+| R7 | several e2e files | 69 fixed waits (`waitForTimeout`) in 12 files, counted in F20 (the earlier count of 28 was out of date). Recounted on 13 December 2026 at `61e2650` (`grep -rho waitForTimeout`): 59 in 13 files under `tests/e2e`, 4 in 2 files under `tests/visual`. Most are animation settles (footer 18, contact 8, about rain 5). Teja accepted leaving them to F21, where each gets its own check | F21 | open, accepted by Teja (deferred to F21) |
 | R8 | the whole project | No automatic accessibility scanner | F20 | closed: `@axe-core/playwright` 4.14.1 added (Teja approved); `tests/e2e/accessibility.spec.ts` scans `/`, `/privacy` and the 404 page for WCAG 2.2 AA. One finding fixed (404 number colour, now 5.4:1). Not scanned: the popup dialog and the form's error states |
 | R16 | the home page | First-load JavaScript is 203 KB gzip (PLAN section 20 aim is 170 KB). Measured on `next start`, all JavaScript the page loads. Privacy page 143 KB, 404 page 203 KB | Teja | accepted by Teja for now (11 December 2026) |
-| R17 | F2 list owned by F20 | F2-25 (`header.spec` browser guard and fixed tap point), F2-29 (`controls.spec` skips the missing `/styleguide` check on a 404), F2-33 (`compare.ts` compares pixel counts before sizes and waits 1000 ms) | F21 | open, not fixed in F20 |
+| R17 | F2 list owned by F20 | F2-29 (`controls.spec` skips the missing `/styleguide` check on a 404), F2-33 (`compare.ts` compares pixel counts before sizes and waits 1000 ms) | F21 | open, not fixed in F20 |
 | R9 | tests in `tests/e2e` | Sandbox stub fonts gave two false failures in the 5 December audit | F1 | closed in F1: no failure in the run on `c2a500a`. The sandbox needs its font mock; CI has network access and passed on `671beaa` |
-| R13 | `components/lead/lead-form.tsx:63` | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open on purpose in F14: kept, see the F14 part log below |
+| R13 | `components/lead/lead-form.tsx:31` (component start; the warning's own line is not confirmed, lint not run here) | ESLint warning: "Compilation Skipped: Use of incompatible library" (the form library cannot be optimised by the React Compiler). A real warning, not a sandbox one | F14 | open on purpose in F14: kept, see the F14 part log below |
 | R14 | GitHub settings | The AI cannot read branch protection on `Final-production` or `main` (HTTP 403 with this session's access). Teja confirmed both are protected, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
 | R15 | Netlify test site | The AI cannot open the Netlify test site. Teja confirmed the test environment variables are set in Netlify and the preview link appears on the pull request, 7 December 2026 | F1 (Teja) | closed by Teja's confirmation |
 | R10 | `tests/` helpers | `same()` and `expectSameLook()` are hard to read; the rule to keep them is CHECKS 5 | F2 | closed in F2: the helpers stay and CHECKS 5 is the rule |
@@ -188,9 +188,8 @@ The sub-tasks below use the earlier T numbers. Their ticks are as recorded at th
 
 - [x] **T2.1.1** Buttons and links
   - Proof: `asChild` removed everywhere (`grep -rn asChild app components lib` prints nothing). `buttonVariants` exported; five links converted (404, services x2, calculator, pricing); hero CTAs and header buttons no longer wrap a button in a link. `tests/e2e/controls.spec.ts` added from CHECKS 8. Before the fix, the test failed on `/` with 4 nested pairs: "Call us", "Get a quote", "Get a free quote", "WhatsApp us". After: `npm run e2e` (sandbox config, webpack build) "6 passed (7.0s)" (controls on `/` and `/styleguide`, smoke at 4 widths). Edge clicks checked by hand in Chromium, a point 3 px inside each edge of every visible button: 18 of 18 at 1440 px, 17 of 17 at 390 px. Header at 390 px: "Call us" hidden; at 1440 px both header buttons visible. Pictures regenerated; opened 390 and 1440 first screens: look unchanged. Lint exit 0; typecheck exit 0; test exit 0 ("Tests 15 passed (15)"). Not checked: keyboard focus on each button by hand; real touch devices.
-- [ ] **T2.1.2** Type and section layout
+- [x] **T2.1.2** Type and section layout
   - Proof: `/styleguide` type samples now use the section 6.3 values: h1 `clamp(3.4rem, 8.6vw, 7.6rem)` / 0.93 / -0.05em; h2 `clamp(2.4rem, 5vw, 4.25rem)` / 1 / -0.04em; h3 `clamp(1.5rem, 2.4vw, 2rem)` 600 / 1.15 / -0.02em; body 1.0625rem / 1.55, under 65 characters; small .9rem; mono .75rem and 1.5rem with tabular figures. Section component already matches 6.4 (h2 left, supporting line beside on desktop, 1 px rule, paper or bg tone, padding clamp). `npm run shots`: "8 passed (18.1s)" (sandbox config, webpack build); opened styleguide at 1440 (first screen), 1024 (first screen), 390 (full page) and 320 (first screen): sizes and weights match the table. No all-capital labels in the samples. Lint exit 0; typecheck exit 0. Not checked: hover on headings; sample text is temporary styleguide copy.
-  - Proof:
 - [x] **T2.1.3** Controls
   - Proof: lint 0 errors (4 warnings only in untracked sandbox configs); typecheck passes; vitest 15 passed; e2e 6 passed (controls + smoke); shots 8 passed. Keyboard: tab and input show a 2 px ink outline / ink border with 2 px ring. Tab press target: 4 px above and below the pill hit, 6 px outside misses (44 px target). Ripple appears on press and is removed after 650 ms; reduced motion gives 0.00001 s. JavaScript off: tabs and fonts render; no sideways scroll at 390 px. Tabs wrap inside their card at 390 px (was 593 px wide). Pictures at 1440, 1024, 390, 320: first screens and the 390 full page opened; the 1440/1024/320 controls section was not opened. Not checked: a real phone; hover states by hand.
 
@@ -236,7 +235,6 @@ The sub-tasks below use the earlier T numbers. Their ticks are as recorded at th
   - Proof: commit `9e75757`. Ring uses `ClickRing` with `id` and `area` props. `tests/e2e/footer.spec.ts` 2 passed; full e2e 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. **Footer compare NOT passing**: 1440 5.16%, 1024 0.53%, 390 6.95%, 320 7.90% (limit 0.3%). Cause: the footer starts at a fractional page position (e.g. 4277.41 px at 1024), because the hero's content heights are fractional (`header#home`, `.mapbox`, `.dock`, `#steps`). Chrome then snaps the links, copyright and wordmark one pixel differently from the design page. Fix needs a decision on the hero's typography (approved at T3.3.2). Footer compare line not yet in `check.yml`.
 - [x] **T4.1.4** (Teja) Approve the footer
   - Proof: Teja said "approved" in this chat (29 November 2026, after merging PR #18). He accepts the footer with the known footer-compare gap recorded under T4.1.3.
-  - Proof:
 
 #### T4.2 Sections, header and links
 
@@ -255,13 +253,10 @@ The sub-tasks below use the earlier T numbers. Their ticks are as recorded at th
 
 - [x] **T5.1.1** One service list
   - Proof: `content/services.ts` is the only list. Hero tabs and description, hero motion, pricing tabs, styleguide and the drawing labels read it (`serviceByIsoKey`). Grep for service names in components finds no second list. Unit tests 23 passed; full e2e 42 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%.
-  - Proof:
 - [x] **T5.1.2** Drawing for one service
   - Proof: `lib/iso.ts` `layerNodes`, `nodesBounds` (unit `tests/unit/layer.test.ts`, 6 passed). `tests/e2e/ids.spec.ts` (2 passed) and `tests/e2e/services.spec.ts` (2 passed: phone rows each show a drawing; desktop shows one). Full e2e 46 passed; unit 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. Pictures in `proof/services-*.png`: 1440 and 390 opened and checked (desktop panel shows one layer with leader labels; phone rows each have a drawing). 1024 and 320 pictures made but not opened yet.
-  - Proof:
 - [x] **T5.1.3** Rows and links
   - Proof: `tests/e2e/services.spec.ts` (4 new tests): "See prices" opens the Websites tab; "Ask about this" saves `accounts` in `te.quote.v1`; Solar's "Estimate your savings" goes to #calculator (only Solar has it); focus on a row's link shows that row's drawing on desktop. Full e2e 50 passed; unit 29 passed; hero compare 0.00 / 0.00 / 0.10 / 0.11%. Not checked: keyboard focus was set in code, not with the Tab key; tabbing by hand is still to do.
-  - Proof:
 
 ### T6 Solar calculator
 
@@ -341,7 +336,7 @@ The sub-tasks below use the earlier T numbers. Their ticks are as recorded at th
   - Proof: deploy log of Final-production at 494b994 showed `Starting to deploy site from '/'` (128 files, repository root), no Next.js runtime step, so the root has no index.html and every page showed Page not found. `netlify.toml` now sets `publish = ".next"` and loads `@netlify/plugin-nextjs`. Checks: `npm run build` passes locally; the live preview is for Teja to check after merge (paste the deploy log if still failing).
 
 - [x] **T10.1.5** (Teja) Real test enquiry
-  - Proof: Teja reported in chat on 1 December 2026: "T10.1.5 done: one row, one email". Test enquiry on the Final-production test site (preview) with the test copy of the sheet and script. Sheet: one new row, Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt. Email: one, received. Note: the row shows service **Construction**, not the Solar named in the steps; Teja accepted the result as a delivery test. Steps used (for reference): waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = `1x00000000000000000000AA`; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked: real Cloudflare verification (the preview uses the test key, which shows "For testing only"); the real live script and sheet (T15.1.2).
+  - Proof: Teja reported in chat on 1 December 2026: "T10.1.5 done: one row, one email". Test enquiry on the Final-production test site (preview) with the test copy of the sheet and script. Sheet: one new row, Lead ID TE-00647792, source `direct`, Email status SENT, 1 attempt. Email: one, received. Note: the row shows service **Construction**, not the Solar named in the steps; Teja accepted the result as a delivery test. Steps used (for reference): waiting for Teja. Steps (on the Final-production test site, test copy only): (1) Netlify → Environment variables, for Deploy Previews and Branch deploys only: `APPS_SCRIPT_URL` and `APPS_SCRIPT_KEY` (test copy, from T9.1.4), `TURNSTILE_SECRET_KEY` (Cloudflare's always-passes test secret, tick Contains secret values), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = Cloudflare's published test site key; (2) trigger a new deploy and wait for green; (3) open the test site, send one test enquiry (Test Person, 9000000000, Solar, no email); (4) expect the thank-you message; (5) check the test sheet: exactly one new row, Email status SENT; (6) check the email: exactly one, subject `New enquiry: Solar | Test Person | Location not given`; (7) do not send again; (8) tell the AI: "T10.1.5 done: one row, one email" with the Lead ID. Not checked: real Cloudflare verification (the preview uses the test key, which shows "For testing only"); the real live script and sheet (T15.1.2).
 
 ### T11 Popup and floating buttons
 
@@ -520,11 +515,11 @@ Branch `pricing-final` (from `Final-production` at `38bdbe7`, then merged with t
 Work order from Teja, on the existing branch `Pricing-Section-Final` (PR #38). Normal commits on top of `8dc7a37`; no new branch, no force push. This entry **replaces** the T19.2 claims above where they differ: the flags are `false` again, the "no orphan card" rule is reversed, and the comparison is rebuilt. T19.2 stays unticked until Teja approves.
 
 - [x] **T19.3.1** Plan names, units and card counts are the design's (solar 3 + Something else?, construction 3, drawings 2, accounts 2, websites 2); the design's `auto-fit, minmax(250px, 1fr)` grid is back; `PRICE_COPY.scopeNote` holds the scope sentence; the calculator and its dashed divider appear together. **Reversal, on Teja's instruction (6 December 2026): the T19.1 "no orphan card" rule is removed.** Real column counts, measured against the design at 1440, 1024, 768, 640, 390, 320: at 1440 solar 4, construction 4, drawings 3, accounts 3, websites 3; at 1024 3; at 768 and 640 2; at 390 and 320 1. Each count is identical to the design's at every width (checked by the grid tests).
-- [x] **T19.3.2** `tariffVerified` and `subsidyVerified` are `false`, `subsidyCheckedOn` is empty, the government panel wording is the design's again. Only Teja can switch them on (see HANDOVER, decision 1). New `tests/unit/calculator-gates.test.ts` (flags off hides savings, bill input and subsidy; flags on, with the content module mocked, shows them; the shipped settings are `false`). Business mode keeps the safe behaviour (no Bill-in-₹ toggle, so a business roof never gets a home-tariff estimate): approved deviation. Same as the design now: quote message "Solar estimate: 3.0 kW for about 300 units a month.", result line is one text node, size buttons are not disabled at the ends.
+- [x] **T19.3.2** `tariffVerified` and `subsidyVerified` are `false`, `subsidyCheckedOn` is empty, the government panel wording is the design's again. Only Teja can switch them on (see HANDOVER, decision 1). New `tests/unit/calculator-gates.test.ts` (flags off hides savings, bill input and subsidy; flags on, with the content module mocked, shows them; the shipped settings are `false`). Business mode keeps the safe behaviour (no Bill-in-₹ toggle, so a business roof never gets a home-tariff estimate): approved deviation. Same as the design now: quote message "Solar estimate: 3.0 kW for about 300 units a month.", result line is one text node, size buttons are not disabled at the ends. **Superseded by T24.7 (6 December 2026): both flags are `true`.**
 - [x] **T19.3.3** Tests rewritten: the old test copied markup and injected CSS into the design page (removed). `pricing-style.test.ts` covers the whole design file including the calculator selectors; new `pricing-content-parity.test.ts` checks every service against the design's own tables, with a written allow-list; `pricing-design-parity.spec.ts` rebuilt (facts, grid, pictures of the regions that are the same, calculator actions and pictures, phone picker). Rewritten because they encoded wrong data: `pricing.spec.ts`, `pricing-final.spec.ts`, `pricing.test.ts`, `pricing-section.test.ts`, `pricing-format.test.ts`, `calculator.spec.ts`, and the quote prefill in `lead-form.spec.ts`.
 - [x] **T19.3.4** PLAN and CHECKS (section 8c: both new checks, 11 approved deviations) describe what the code does.
 - [x] **T19.3.5** `tests/visual/footer.spec.ts`: the built footer is given the design's sub-pixel top, like services and contact. Before this the footer comparison failed at 1024, 390 and 320 (10.07%, 8.94%, 8.61%) because the longer page rounded the footer one pixel taller. Footer code and the 0.3% limit are unchanged.
-- Proof (head of this branch after merging `Final-production` `08ce526`): `npm run lint` 0 errors (6 warnings, all older); `npm run typecheck` clean; `npm run test` 25 files, 190 passed; `npm run build` compiled; `npm run e2e` 218 passed; `npm run compare` 24 passed; `visual/services` 8 passed; `hero-design-parity` 15 passed; `pricing-design-parity` 23 passed. Pricing region pictures: 0.00% at every width (114 pictures); calculator pictures: 0.00% at 1440, 640, 390 and 320, 0.12% at 1024, 0.05% at 768 (limit 0.3%).
+- Proof (head of this branch after merging `Final-production` `08ce526`): `npm run lint` 0 errors (6 warnings, all older); `npm run typecheck` clean; `npm run test` 25 files, 190 passed; `npm run build` compiled; `npm run e2e` 218 passed; `npm run compare` 24 passed; `visual/services` 8 passed; `hero-design-parity` 15 passed; `pricing-design-parity` 23 passed. Pricing region pictures: 0.00% at every width (114 pictures); calculator pictures: 0.00% at 1440, 640, 390 and 320, 0.12% at 1024, 0.05% at 768 (limit 0.3%). The flags named in this proof are superseded by T24.7 (6 December 2026): both are `true`.
 - Break checks: old plan names fail the content-parity test; switching `tariffVerified` on fails the shipped-settings test; both restored.
 - Not checked: a real phone (Android/iPhone), Safari, a screen reader, a slow network; Teja's visual approval; Teja's check of the tariff and subsidy sources.
 ### T20 Final Hero and Services audit (5 December 2026)
@@ -624,7 +619,7 @@ Rows changed on 7 December 2026 (the wording before the change is in git history
 | Pricing section end to end (T24) | Teja | 6 December 2026 (chat: "exactly like the html file … go ahead"). Merged in PR #42 (`c38e4e6`) |
 | Tariff and subsidy figures (flags on) | Teja | 6 December 2026 (chat). Record in PLAN 27 (F7); Teja files the official copies |
 | Floating buttons (Contact and WhatsApp), frozen | Teja | 7 December 2026 (chat: frozen as they are) |
-| Version 5 docs (this pull request) | Teja | Waiting for Teja's merge |
+| Version 5 docs (PR #43) | Teja | Merged 7 December 2026 (`c2a500a`) |
 | Launch | Teja and client | |
 
 ---
@@ -635,14 +630,14 @@ Found in the review of 28 November 2026 (`REVIEW-2026-11-28.md`). **Not re-check
 
 | Problem | Fixed in | Status |
 | --- | --- | --- |
-| Tailwind not connected; page has almost no styles | T1.1.1, T1.1.2 | open |
-| `.env.example` holds values; `tsconfig.tsbuildinfo` committed; packages old | T1.1.3, T1.1.4 | open |
-| No test looks at the screen; browser tests run zero tests | T1.2 | open |
-| Buttons nested in links; many buttons work only on the text | T2.1.1 | open |
+| Tailwind not connected; page has almost no styles | T1.1.1, T1.1.2 | fixed in T1.1.1, T1.1.2 |
+| `.env.example` holds values; `tsconfig.tsbuildinfo` committed; packages old | T1.1.3, T1.1.4 | fixed in T1.1.3, T1.1.4 |
+| No test looks at the screen; browser tests run zero tests | T1.2 | fixed in T1.2.1 to T1.2.4 (T1.2.5 waits for Teja) |
+| Buttons nested in links; many buttons work only on the text | T2.1.1 | fixed in T2.1.1 |
 | Hero not ported: drawing, map, tabs, Pause, phone layout | T3, T17 | fixed; re-audited in T20 |
 | Footer design file overwritten | T0.1.1 | fixed (design file restored in `a876db5`; Teja's final `design/footer.html` ported in T16, `7dea708`; guarded by `tests/unit/design.test.ts`) |
 | Built footer is invented, no character wordmark | T4.1 | fixed (T4.1.1 to T4.1.3: `3bc68cd`, `50245f7`, `9e75757`; rebuilt from the final design in T16, `7dea708`; checked part by part against the design in T21) |
-| Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | open |
+| Header not sticky; Escape does not close the menu; missing sections; quote links broken | T4.2, T3.2.3 | fixed in T4.2.1 to T4.2.4 and T3.2.3 (header on /privacy and the 404 page not done, see T4.2.2) |
 | Services reuses the hero drawing; no phone drawings; See prices does not open the tab | T5.1, T16, T18 | fixed; final T20 visual audit extended to all five services |
 | Typing 300 units gives 2000; unverified figures and claims shown; date error | T6.1.1, T6.1.2 | fixed |
 | No roof drawing | T6.2.2 | fixed |
@@ -679,7 +674,7 @@ Branch `task/F7-calculator`, from `f410915` (Final-production after PR #49).
 - **Left open for Teja:** `subsidyVerified` and `tariffVerified` stay `true` (F2-02 decision still open). The bill steps at 101 and 201 units by plan rule; Teja to confirm against the official order.
 - Counts: unit 234 pass (28 files); calculator browser 12 pass; lint 0 errors (6 warnings, as before); typecheck clean.
 
-## Part log: F8.9 (9 December 2026, PR #55 on top of PR #54)
+## Part log: F8.9 (9 December 2026, PR #55)
 
 Teja's follow-up after F8.8: the calculations were questioned, the phone switch was rejected, and the government card had blank space.
 
@@ -691,7 +686,7 @@ Teja's follow-up after F8.8: the calculations were questioned, the phone switch 
 - **Links renamed.** "Read the MNRE guideline (PDF)" and "Read the TGERC tariff (PDF)", set per document in `content/solar.ts` (`linkLabel`).
 - **Mobile checks.** Screenshots at 390 px were compared with the PR 53 picture; the 320 px switch picture matches the design (0.00%).
 
-## Part log: F8.8 (9 December 2026, branch `task/F8-followups`, PR #54)
+## Part log: F8.8 (9 December 2026, branch `task/F8-followups`, commit `20b4309`, in PR #55)
 
 Teja's follow-ups after F8.7: the footer ring, the fixed-charge question, the switch row and label, and the government card.
 
@@ -994,18 +989,18 @@ Branch `task/F6-services`, from `e010685` (F5 merged as PR #48; that merge is th
 - **Picture test (done).** `tests/unit/final-content.test.ts` no longer requires `.svg`. It requires an allowed picture type under `/images` and that the file exists in `public/`. The svg placeholders pass it today.
 - **Rain (done, defensive).** `components/v4/ascii-rain.tsx` acts on the newest observer entry (the last one), not the first, and never takes a negative time step. Teja's audit saw the rain stop on 3 of 40 page loads; 30 fresh loads of the new test (`tests/e2e/about-rain.spec.ts`) all show movement, before and after the change, so the stop could not be reproduced here. The test stays as a regression check.
 - **Design match (done).** `tests/visual/about.spec.ts` compares the design's About page (its header to the closing band) with the built `#about` at 1440, 1024, 390 and 320 px: 0.05 to 0.10% different, limit 0.3%. Pictures and the rain are hidden on both pages for this compare only (the design has no pictures and an animated rain). Added to the CI check.
-- **Pictures (done, PR 57).** The four JPG pictures are in. `content/about.ts` points at them.
+- **Pictures (done, via `a0b1766`).** The four JPG pictures are in. They are drawn illustrations, not photographs; Teja's real photos are still T12.1.2. `content/about.ts` points at them.
 - **Hero without card (done, Teja).** The hero picture has no frame, radius, shadow or background; it sits on the page. Plan cards keep their card (`cardx`).
 - **Pictures cannot be dragged (done).** Every About picture has `draggable=false`, `user-select:none`, and shows the not-allowed cursor on drag.
 
-**Photo files (were needed; now in via PR 57):**
+**Photo files (were needed; now in via `a0b1766`):**
 
 | File | Where it shows | Alt text | Suggested size |
 |---|---|---|---|
 | `about-hero.jpg` | Intro picture, 560 × 440 px | A Hyderabad home with solar panels on its roof | 1,120 px wide or more |
 | `about-plans.jpg` | "01 / Plan" card, 400 × 300 px | Architectural floor plans on a drawing sheet | 800 px wide or more |
 | `about-build.jpg` | "02 / Build" card | A house under construction, floor by floor | 800 px wide or more |
-| `about-accounts.jpg` | "03 / Books" card | An accounts ledger and laptop on a desk | 800 px wide or more |
+| `about-accounts.jpg` | "03 / Books" card | Two desks, one for accounting and GST work and one for web design and development | 800 px wide or more |
 
 Place them in `public/images/`, then in `content/about.ts` point the four `src` values at the new files (the test checks each file exists).
 
@@ -1079,7 +1074,7 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 
 - **Final template (10 December 2026, PR #68 `f13-squash`; header change in PR #67).** Both lead emails now follow the final template exactly: the team email ("New website enquiry", facts card with icons, Call / WhatsApp / Email buttons, quoted message) and the customer email ("Dear <first name>,", reference pill, "What happens next" steps, Call and WhatsApp buttons). The header is one small PNG (brand name, tagline, bar and corner art, about 13 KB, 64 colours; source `apps-script/email-art/header.html`). The footer corners and line icons are PNGs (source `apps-script/email-art/art.html`). All are stored in `apps-script/Art.gs` (base64) and attached to each email inline (`cid:`), so they show without any website request. The corner art is a close drawing of the template's shapes, not a pixel copy. Customer replies go to the public business address; the team inbox is never shown to customers (test). The team email has no Email button when the customer gave no email. The template has no signature block, so none is printed. Checks: tsc 0; eslint 0; vitest 376 passed (full run); mutation checks on the template rules all caught. Previous local commits on `task/F13-email-v3` (an earlier palette) were not carried over.
 - **Header as one PNG (PR #67, merged).** The lead email header (brand name, tagline, bar, corner art) is one PNG of about 13 KB, `cid:header`, from `apps-script/email-art/header.html`. It replaces the text header and the separate corner image, so the brand name shows even when mail apps block web images. Test: "has every image the templates use" lists `header`. Checks: 376 tests passed, tsc and eslint 0; renders at 700 and 390 px: no overflow, no broken images.
-- **Squash (PR #68, `f13-squash`).** All F13 work from PRs 61 to 67 was squashed into one commit on top of `058a86c`, so `Final-production` gets one clean F13 commit. Its code tree is identical to `Final-production` after PR 67. This branch then adds docs and source tidy-ups (unused header block removed from `art.html`; test and doc counts corrected). Not force-pushed.
+- **Squash (PR #68, `f13-squash`).** All F13 work from PRs 62 to 67 was squashed into one commit on top of `058a86c`, so `Final-production` gets one clean F13 commit. Its code tree is identical to `Final-production` after PR 67. This branch then adds docs and source tidy-ups (unused header block removed from `art.html`; test and doc counts corrected). Not force-pushed.
 
 ## Part log: F14 Lead form and API (10 December 2026, branch task/F14-lead-form-v2)
 
@@ -1093,7 +1088,7 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **R13 (lint warning, `components/lead/lead-form.tsx`), kept open on purpose.** React Compiler skips the form component because React Hook Form's `watch()` cannot be memoised. The warning does not change what the form does. Draft saving uses `watch()`: moving it to `useWatch` would also save the empty first render before the saved draft is restored, which can lose a typed draft on the next reload. Not changed in F14. **Decision for Teja:** accept the warning, or allow a separate change to draft saving with its own test.
 - **Checks.** Unit: 386 passed (36 files). Typecheck clean. Lint: 0 errors; 6 warnings, five from local sandbox configs and R13. Browser: final full run `npx playwright test tests/e2e`: 329 passed, 0 failed. (An earlier full run had one failure, the design parity test; fixed as above and passing on its own at both widths.)
 - **Mutation checks (CHECKS 11.2, F14).** M10 (default source removed in `lib/quote.ts`): caught by two unit tests. M10b (one link's `data-source` removed): caught by the source scan. Both files restored from copies; `git diff` clean.
-- **Manual for Teja.** (1) In Netlify, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to Cloudflare's test keys for the preview (names only; values are in `Docs/DEVELOPER.md`). (2) Send one enquiry from the preview; check one row in the sheet and the team email. (3) On a real phone: open and close a service; press and drag an About picture on a computer to see the cursor.
+- **Manual for Teja.** (1) In Netlify, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to Cloudflare's test keys for the preview (names only; values are Cloudflare's published test keys, linked from `Docs/DEVELOPER.md` section 5.3). (2) Send one enquiry from the preview; check one row in the sheet and the team email. (3) On a real phone: open and close a service; press and drag an About picture on a computer to see the cursor.
 - **Freeze.** F14 is frozen when the pull request is merged.
 
 ## Part log: F15 Popup (10 December 2026, branch task/F15-popup)
@@ -1138,7 +1133,7 @@ Place them in `public/images/`, then in `content/about.ts` point the four `src` 
 - **F18.2 Not added, by decision.** Logo lockups (SVG and PNG), the 192 and 512 px Android icons and `site.webmanifest` (the site is not an installable app), and the brand sheet. The approved designs already show the wordmark, so the lockups would not be used; the kit's source files stay in the zip.
 - **F18.3 Absolute links (`lib/site-url.ts`, `app/layout.tsx`).** The social image needs an absolute address. `metadataBase` now comes from `NEXT_PUBLIC_SITE_URL` (live domain in Netlify production only), then `DEPLOY_PRIME_URL` (previews and branches), then localhost. Unit test: `tests/unit/site-url.test.ts` (4 tests).
 - **F18.4 Checks.** `tests/e2e/brand-assets.spec.ts` (7 tests): each file served with the right type; the page links the icons and the social image; every picture on the home page has alt text, width and height; pictures below the first screen are lazy, except the About hero, which is marked high priority on purpose.
-- **F18.5 Photos: partly done.** The kit has no photos. The About pictures in `public/images/about-*.jpg` are still placeholders (F9). Teja's real photos are needed; see the manual steps.
+- **F18.5 Photos: partly done.** The kit has no photos. The About pictures in `public/images/about-*.jpg` are drawn illustrations, not photographs, and they are shown (F9). Teja's real photos are still needed (T12.1.2 stays unticked); see the manual steps.
 - **Docs.** PLAN, PROGRESS, CHECKS and HANDOVER updated. The F17 row now says done and frozen.
 
 ## Part log: F18 update (11 December 2026, task/F18-brand, pull request #73)
@@ -1196,7 +1191,7 @@ Teja's review of the first F19 pull request:
 
 Five read-only reviews covered all 98 `.ts` files under `tests/` (41 unit, 46 e2e, 4 helpers, 1 shots, 6 visual). Each finding has an ID here. Status words: **fixed** (changed in this branch, tests pass), **assigned** (open, owner F21 part 2), **removal** (waits for Teja's yes in the chat, F2.6), **note** (no change needed), **protected** (file from CHECKS; only a new, stronger test or Teja's OK).
 
-Part 1 checks: unit 418 passed; `tsc` clean; `eslint` clean on `tests/unit` and `tests/e2e`; the 10 changed browser specs 113 passed, none skipped. Full browser suite: see the PR. Part 2 is not done. The verdict table of F2 for every file is not yet rewritten, and the mutation table M1–M12 and CHECKS 11.4 are not re-run.
+Part 1 checks: unit 418 passed; `tsc` clean; `eslint` clean on `tests/unit` and `tests/e2e`; the 10 changed browser specs 113 passed, none skipped. Full browser suite: see the PR. Part 2 is recorded below (F21 part 2, PR #78).
 
 ### Fixed in part 1 (false passes or wrong names)
 
@@ -1262,7 +1257,7 @@ Part 1 checks: unit 418 passed; `tsc` clean; `eslint` clean on `tests/unit` and 
 ### Notes
 
 - Test counts after part 1: unit 418 (was 417 after F20: +1 for U-A04's new case). Browser count unchanged except renamed tests.
-- The R17 items (F2-25, F2-29, F2-33) stay open under R-01, R-03 and E-A16. They are assigned to F21 part 2.
+- The R17 items (F2-29, F2-33; F2-25 was fixed in F3.6) stay open under R-01, R-03 and E-A16. They are assigned to F21 part 2.
 
 ## F21 part 2 (task/F21-part-2)
 
@@ -1313,61 +1308,63 @@ Teja's answers (11 December 2026): removals approved, "carefully". Protected ite
 
 ### Verdict table (F2 list, every test file)
 
+*Status: as at part 2 (superseded where a later section says so). The static counts were re-counted on 13 December 2026 at commit `61e2650`; the verdicts are not re-checked.*
+
 Static count: the number of `it(`, `test(` and `test.describe` lines, not the number of tests run. Loops and parameterised tests run more. Verdicts: **keep** (no change needed), **fix** (changed in F21), **new**, **keep; open** (a finding stays open, with its ID). Totals: 100 files (98 existing, 2 new). Removed in F21: 6 tests (listed above).
 
 | File | Test declarations (static) | Verdict and finding IDs |
 | --- | --- | --- |
 | `tests/e2e/about-pictures.spec.ts` | 5 | keep; open: E-A23 open (stale comments) |
-| `tests/e2e/about-rain.spec.ts` | 3 | fix: E-B22; R7 fixed waits open |
-| `tests/e2e/about.spec.ts` | 5 | keep; open: E-A23 open (stale comments) |
+| `tests/e2e/about-rain.spec.ts` | 2 | fix: E-B22; R7 fixed waits open |
+| `tests/e2e/about.spec.ts` | 4 | keep; open: E-A23 open (stale comments) |
 | `tests/e2e/accessibility.spec.ts` | 1 | keep |
 | `tests/e2e/brand-assets.spec.ts` | 5 | keep; open: E-A22 open |
 | `tests/e2e/calculator-connection-load.spec.ts` | 13 | fix: E-B12, E-B09 and E-B11 removed |
-| `tests/e2e/calculator.spec.ts` | 13 | keep |
+| `tests/e2e/calculator.spec.ts` | 12 | keep |
 | `tests/e2e/contact-design-parity.spec.ts` | 16 | keep; open: E-B24 open |
-| `tests/e2e/controls.spec.ts` | 2 | keep; protected; E-A16 covered by styleguide-served.spec.ts; skip unchanged |
+| `tests/e2e/controls.spec.ts` | 1 | keep; protected; E-A16 covered by styleguide-served.spec.ts; skip unchanged |
 | `tests/e2e/documents.spec.ts` | 3 | keep |
-| `tests/e2e/faq.spec.ts` | 6 | fix: E-A17 renamed |
-| `tests/e2e/final-designs.spec.ts` | 11 | fix: E-B06 removed, E-B08 open |
+| `tests/e2e/faq.spec.ts` | 5 | fix: E-A17 renamed |
+| `tests/e2e/final-designs.spec.ts` | 10 | fix: E-B06 removed, E-B08 open |
 | `tests/e2e/floating-buttons.spec.ts` | 4 | keep; open: E-A14, E-A15 open |
 | `tests/e2e/floating-icons-layout.spec.ts` | 1 | keep |
 | `tests/e2e/footer-behaviour.spec.ts` | 9 | fix: E-A10 (blank canvas) |
 | `tests/e2e/footer-design-parity.spec.ts` | 10 | keep; open: R7 fixed waits open |
 | `tests/e2e/footer-ring.spec.ts` | 4 | keep; open: R7 fixed waits open |
 | `tests/e2e/footer-snap.spec.ts` | 2 | keep; open: R7 fixed waits open |
-| `tests/e2e/footer.spec.ts` | 3 | keep; open: E-A13 open (merge) |
+| `tests/e2e/footer.spec.ts` | 1 | keep; open: E-A13 open (merge) |
 | `tests/e2e/header.spec.ts` | 8 | keep |
-| `tests/e2e/hero-acceptance.spec.ts` | 5 | keep |
+| `tests/e2e/hero-acceptance.spec.ts` | 4 | keep |
 | `tests/e2e/hero-design-parity.spec.ts` | 12 | keep |
 | `tests/e2e/hero-ring.spec.ts` | 3 | keep; open: R7 fixed waits open |
-| `tests/e2e/hero.spec.ts` | 12 | keep; open: E-B20, E-B21 (R7) open |
+| `tests/e2e/hero.spec.ts` | 11 | keep; open: E-B20, E-B21 (R7) open |
 | `tests/e2e/ids.spec.ts` | 1 | keep |
-| `tests/e2e/keyboard-pass.spec.ts` | 8 | fix: E-B03, E-B04 |
-| `tests/e2e/lead-form.spec.ts` | 20 | fix: E-A07; E-A09 open |
+| `tests/e2e/keyboard-pass.spec.ts` | 7 | fix: E-B03, E-B04 |
+| `tests/e2e/lead-form.spec.ts` | 19 | fix: E-A07; E-A09 open |
 | `tests/e2e/links.spec.ts` | 1 | keep |
-| `tests/e2e/mobile-menu.spec.ts` | 4 | keep |
+| `tests/e2e/mobile-menu.spec.ts` | 3 | keep |
 | `tests/e2e/no-sideways-scroll.spec.ts` | 1 | keep |
-| `tests/e2e/popup.spec.ts` | 15 | fix (part 1 and 2): E-A04; E-A05, E-A06 open |
+| `tests/e2e/popup.spec.ts` | 14 | fix (part 1 and 2): E-A04; E-A05, E-A06 open |
 | `tests/e2e/pricing-card-style.spec.ts` | 1 | keep |
 | `tests/e2e/pricing-design-parity.spec.ts` | 7 | keep; open: E-A21 open (duplicates) |
 | `tests/e2e/pricing-final.spec.ts` | 9 | fix: E-B14 |
-| `tests/e2e/pricing.spec.ts` | 4 | keep |
-| `tests/e2e/quote-links.spec.ts` | 3 | keep; open: E-B01 open (guards in the loop) |
+| `tests/e2e/pricing.spec.ts` | 3 | keep |
+| `tests/e2e/quote-links.spec.ts` | 2 | keep; open: E-B01 open (guards in the loop) |
 | `tests/e2e/quote-sheet.spec.ts` | 3 | keep |
 | `tests/e2e/quote.spec.ts` | 2 | keep; open: E-B02 open (name) |
-| `tests/e2e/reviews.spec.ts` | 3 | keep; open: E-A19 open |
+| `tests/e2e/reviews.spec.ts` | 2 | keep; open: E-A19 open |
 | `tests/e2e/sections.spec.ts` | 3 | fix: E-B16 |
-| `tests/e2e/seo.spec.ts` | 13 | fix: E-A01, E-A02, E-A03 |
+| `tests/e2e/seo.spec.ts` | 12 | fix: E-A01, E-A02, E-A03 |
 | `tests/e2e/services-design-parity.spec.ts` | 10 | keep |
-| `tests/e2e/services.spec.ts` | 12 | keep; open: E-A24 note |
+| `tests/e2e/services.spec.ts` | 11 | keep; open: E-A24 note |
 | `tests/e2e/smoke.spec.ts` | 1 | keep |
-| `tests/e2e/sticky-header.spec.ts` | 5 | keep |
+| `tests/e2e/sticky-header.spec.ts` | 4 | keep |
 | `tests/e2e/work.spec.ts` | 3 | fix: E-B23 |
 | `tests/helpers/apps-script.ts` | 0 | keep |
 | `tests/helpers/contact.ts` | 0 | fix: R-11 |
 | `tests/helpers/hero.ts` | 0 | keep |
 | `tests/helpers/ring.ts` | 0 | fix: R-09 removed, R-10 open |
-| `tests/shots/shots.spec.ts` | 2 | keep; protected; R-08 open (capture script, no assertions) |
+| `tests/shots/shots.spec.ts` | 1 | keep; protected; R-08 open (capture script, no assertions) |
 | `tests/unit/about-files.test.ts` | 2 | keep; open: U-A16 note (JPEG bytes checked by hand) |
 | `tests/unit/about.test.ts` | 3 | keep |
 | `tests/unit/apps-script.test.ts` | 37 | fix: U-A08 (title) |
@@ -1375,37 +1372,36 @@ Static count: the number of `it(`, `test(` and `test.describe` lines, not the nu
 | `tests/unit/contact-style.test.ts` | 4 | keep; open: U-A12 merge open |
 | `tests/unit/contour.test.ts` | 3 | fix: U-B07 (pinned value) |
 | `tests/unit/design.test.ts` | 1 | keep; protected; U-A14, U-A15 notes |
-| `tests/unit/documents.test.ts` | 7 | fix: U-B03 (titles) |
-| `tests/unit/estimate.test.ts` | 27 | keep; open: kept: U-A09, U-A10 overlap other tests but are not exact duplicates |
+| `tests/unit/documents.test.ts` | 6 | fix: U-B03 (titles) |
+| `tests/unit/estimate.test.ts` | 26 | keep; open: kept: U-A09, U-A10 overlap other tests but are not exact duplicates |
 | `tests/unit/faq-section.test.ts` | 9 | keep |
 | `tests/unit/faq.test.ts` | 4 | keep |
 | `tests/unit/final-content.test.ts` | 12 | keep |
-| `tests/unit/fixed-charge-band.test.ts` | 2 | keep; open: U-A11 merge into estimate.test.ts open |
 | `tests/unit/footer-style.test.ts` | 9 | keep; open: U-B12 note |
-| `tests/unit/footer-year.test.ts` | 2 | keep |
+| `tests/unit/footer-year.test.ts` | 1 | keep |
 | `tests/unit/hero-style.test.ts` | 4 | keep; open: U-B11 note |
 | `tests/unit/iso.test.ts` | 10 | keep |
 | `tests/unit/layer.test.ts` | 2 | keep |
-| `tests/unit/lead-api.test.ts` | 22 | fix: U-A04 added case; U-A05 removed |
+| `tests/unit/lead-api.test.ts` | 21 | fix: U-A04 added case; U-A05 removed |
 | `tests/unit/lead-form.test.ts` | 10 | keep |
 | `tests/unit/lead-schema.test.ts` | 23 | keep |
-| `tests/unit/no-secrets.test.ts` | 3 | keep |
-| `tests/unit/popup-config.test.ts` | 1 | fix: U-A01 |
+| `tests/unit/no-secrets.test.ts` | 2 | keep |
+| `tests/unit/popup-config.test.ts` | 4 | fix: U-A01 |
 | `tests/unit/popup.test.ts` | 10 | fix: U-B05 (title) |
-| `tests/unit/pricing-content-parity.test.ts` | 5 | keep |
-| `tests/unit/pricing-format.test.ts` | 4 | keep |
+| `tests/unit/pricing-content-parity.test.ts` | 3 | keep |
+| `tests/unit/pricing-format.test.ts` | 3 | keep |
 | `tests/unit/pricing-section.test.ts` | 8 | keep; open: kept: U-A02 checks rendered output, not dead |
 | `tests/unit/pricing-style.test.ts` | 4 | fix: U-B01 removed |
-| `tests/unit/pricing.test.ts` | 4 | keep |
+| `tests/unit/pricing.test.ts` | 3 | keep |
 | `tests/unit/quote.test.ts` | 6 | keep |
 | `tests/unit/reviews-section.test.ts` | 7 | keep |
 | `tests/unit/reviews.test.ts` | 4 | keep |
-| `tests/unit/roof.test.ts` | 3 | keep |
+| `tests/unit/roof.test.ts` | 2 | keep |
 | `tests/unit/seo-analytics.test.ts` | 11 | keep |
 | `tests/unit/services-style.test.ts` | 4 | keep; open: U-A12 merge open |
 | `tests/unit/services.test.ts` | 3 | fix: U-B06 removed |
 | `tests/unit/site-url.test.ts` | 4 | keep |
-| `tests/unit/tariff-oracle.test.ts` | 13 | keep; open: U-B09 note |
+| `tests/unit/tariff-oracle.test.ts` | 11 | keep; open: U-B09 note |
 | `tests/unit/turnstile-wiring.test.ts` | 4 | keep; open: kept: U-A06 is a guard that the secret never reaches browser code |
 | `tests/unit/work-section.test.ts` | 8 | keep |
 | `tests/unit/work.test.ts` | 3 | keep |
@@ -1415,10 +1411,12 @@ Static count: the number of `it(`, `test(` and `test.describe` lines, not the nu
 | `tests/visual/footer.spec.ts` | 2 | keep; protected; R-05 covered by footer-sizes.spec.ts |
 | `tests/visual/hero.spec.ts` | 1 | keep; protected; R-03 open (needs Teja OK) |
 | `tests/visual/services.spec.ts` | 1 | keep; protected; R-07 open |
-| `tests/visual/footer-sizes.spec.ts` | 1 | new: R-01 for footer; R-05 (1024 px shift) |
+| `tests/visual/footer-sizes.spec.ts` | 2 | new: R-01 for footer; R-05 (1024 px shift) |
 | `tests/e2e/styleguide-served.spec.ts` | 1 | new: E-A16 (guards the skip in controls.spec) |
 
 ### Open items (not fixed in F21 part 2, all assigned)
+
+*Status: as at part 2 (superseded where a later section says so). Items closed later are recorded in 'F21 part 2, round 2' and 'F21 part 3'.*
 
 R-01 (other visual checks), R-02, R-03, R-04, R-06, R-07, R-08, R-10, E-A05, E-A06, E-A09, E-A13, E-A14, E-A15, E-A19, E-A21, E-A22, E-A23, E-B01, E-B02, E-B08, E-B20, E-B21 (R7), E-B24, U-A11, U-A12, R7 (fixed waits, accepted for F21).
 
@@ -1441,7 +1439,7 @@ Teja's decisions (11 December 2026, evening): fix the four items recommended bef
 
 - R-03 (`hero.spec.ts` hides the design's Work link if the built site lacks it): protected file, no change.
 - R-08 (`shots.spec.ts`, a capture script with no checks): protected file, no change.
-- R7 (about 69 fixed waits in 12 files): accepted for now, to be fixed after launch.
+- R7 (about 69 fixed waits, counted at F20; see R7 in the Findings table for the 13 December 2026 count): accepted for now, to be fixed after launch.
 
 **After launch (recommended, not done here)**
 
@@ -1502,7 +1500,7 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 | R-07 | Yes (`tests/visual/services.spec.ts`, protected) | Each section is its own test (`start`, `services`): 40 tests instead of 20, same widths and services. A failure names the section. The file was split in place, not in a new file, so there is no duplicate run |
 | E-A13 | Yes: remove the duplicate | `tests/e2e/footer.spec.ts` test "only the letters of the word react" removed: `footer-behaviour.spec.ts` checks the same rule. The no-JavaScript test in that file stays |
 | E-B24 | Accept | `contact-design-parity.spec.ts` compares with the design only. Accepted as the intended check |
-| R7 | Accept, after launch | About 69 fixed waits in the e2e tests stay until after launch. Recorded as an accepted decision, not an open finding |
+| R7 | Accept, after launch | About 69 fixed waits in the e2e tests (counted at F20) stay until after launch. Recorded as an accepted decision, not an open finding |
 | R-03 | Keep as is | `hero.spec.ts` unchanged |
 | R-08 | Keep as is | `shots.spec.ts` unchanged |
 

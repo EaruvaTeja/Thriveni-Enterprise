@@ -24,7 +24,7 @@ Teja replaced the look of the hero, footer, services, pricing, about and contact
 | 10 Services | "Start from what you want" (five lines, each opens a service) and "What we do" (tabs on wide screens, a list on screens up to 900 px). Each service shows what is included, who it suits and what it pairs with |
 | 11 Calculator | New layout with panels, kW stepper and a "How we worked this out" list. **Flags on (6 December 2026):** Teja confirmed the tariff and the subsidy, so `tariffVerified` and `subsidyVerified` are `true`. The savings lines, the government panel and the subsidy row show. The subsidy hides itself after 31 March 2027 (`subsidyExpiryDate`). The gates stay in the code; only Teja changes the flags. Business mode never uses the home tariff. The calculator sits inside the single Pricing section (#pricing). All sums stay in `lib/estimate.ts` |
 | 12 Pricing | Five service buttons (a dropdown on phones), one card per proposed plan, a "Something else?" card and a three-step quote process. A price shows only when `canShowPrice(plan)` is true, otherwise "Quote after a call". The sample prices and "Show sample prices" switch in `design/pricing.html` are **not shipped** |
-| 13 About | New About section with a "Who we are" quote, "What we help with", "From plan to finished work" (three pictures), "How we work" and a "Start here" band. Pictures are real photos in `public/images/about-*.jpg`. The wording is `[CONFIRM]` until Teja approves it |
+| 13 About | New About section with a "Who we are" quote, "What we help with", "From plan to finished work" (three pictures), "How we work" and a "Start here" band. Pictures are four drawn illustrations in `public/images/about-*.jpg` (not photographs). The wording is `[CONFIRM]` until Teja approves it |
 | 14 FAQ | Four topic groups (solar, building, pricing, working). Still hidden until at least four answers are `confirmed: true` |
 | 15 Contact | New contact section and form markup. Same lead stack: React Hook Form, zod, Turnstile, `/api/lead`, draft and quote prefill. Service pills on wide screens, a dropdown on phones. New optional "location" field |
 | 16 Floating buttons | Two independent Contact and WhatsApp circles in one horizontal row at the bottom right (`components/floating`); the wrapper is layout-only, with no visible capsule. Contact saves source `floating` |
@@ -33,7 +33,7 @@ New code lives in `components/v4` (shared parts and `te4.css`, the stylesheet fo
 
 **Hero frozen (4 December 2026, T17).** **Services checked against its design and tested like the hero (T18, same date):** About cards open their service, the detail title is bold, and design and built page are compared in three ways (CSS values, actions, pixels). **Contact done the same way (T20, 5 December):** focus after a failed send, form height, the small "(optional)" and placeholder look, and a `91` mobile prefix now match the design. Pricing, calculator and about get the same treatment when Teja says.
 
-Still needed from Teja: confirm the About wording, confirm prices, tariff and subsidy so those parts switch on.
+Still needed from Teja: confirm the About wording, confirm prices, tariff and subsidy so those parts switch on. Real photos may replace the About illustrations later (T12.1.2).
 
 ---
 
@@ -185,7 +185,7 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Services (F6) | Merged (PRs #35, #39); frozen in F6 | Yes |
 | Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026. Frozen in F7 (pull request open) | **Yes, in F7** |
 | Pricing (F8) | Merged (PRs #36, #38, #42). Frozen in F8 on 8 December 2026 (F8.2, `7fe61cf`) | **Yes, in F8** |
-| About (F9) | Built, real pictures in (PR 58). Frozen in F9 (9 December 2026) | **Yes, in F9** |
+| About (F9) | Built, four illustrations in (PR 58, 9 December 2026). Frozen in F20 (see Findings and freeze record in PROGRESS) | **Yes, in F20** |
 | Work, Reviews (F10, F11) | Built, hidden until content | No |
 | FAQ (F12) | Shown on the live site with 17 confirmed answers (Teja, 10 December 2026) | Yes, F12 |
 | Apps Script (F13) | Merged (PR #68, `f13-squash`, 10 December 2026). 37 unit tests in `tests/unit/apps-script.test.ts`. Teja's live-copy check pending | **Yes, in F13** |
@@ -1206,7 +1206,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Frozen in F6 (7 December 2026, PR open); fixed waits and a real Tab test open in F20 |
 | F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Frozen in F7 (pull request open) |
 | F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Frozen in F8 (pull request open) |
-| F9 | About: test fix, rain fix, match `design/about.html`, real pictures | `task/F9-about` | F8 | Built with real pictures (PR 58, merged). Frozen |
+| F9 | About: test fix, rain fix, match `design/about.html`, pictures | `task/F9-about` | F8 | Built with the four illustrations (PR 58, merged). Frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |
 | F11 | Reviews section: hidden-until-permission rules, tests, freeze | `task/F11-reviews` | F10 | Built, hidden until a permitted review exists. Frozen hidden |
 | F12 | FAQ: four-confirmed rule, subsidy rule, tests, freeze | `task/F12-faq` | F11 | Shown with 17 confirmed answers. Frozen |
@@ -1404,7 +1404,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | Netlify plan | Assume credit plan | T1.1 |
 | Privacy approval, retention period, contact person | Page built on staging without the unconfirmed lines; launch waits | T13.1, launch |
 | English only | English only | T5.1 |
-| About pictures (four photos) and their alt texts | Shown (`ABOUT_PHOTOS_SHOWN = true`, Teja's decision 11 December 2026). Real photos may replace them later | F9, F18 |
+| About pictures (four illustrations) and their alt texts | Shown (`ABOUT_PHOTOS_SHOWN = true`, Teja's decision 11 December 2026). Real photos may replace them later | F9, F18 |
 | Popup wording | Wording approved by Teja, 10 December 2026. Off until `NEXT_PUBLIC_POPUP_ENABLED` is `true` in Netlify | F15 |
 | Sheet test address and Cloudflare test keys | Set in Netlify by Teja (11 December 2026). Preview only; live sheet and live script untouched | F17 |
 | Client's privacy approval, retention period, contact person | Approved (11 December 2026). The text uses 24 months for enquiry records, as proposed in the draft; Teja to confirm that figure and the postal address before launch | F19, F23 |
@@ -1457,7 +1457,7 @@ Every change to a decision or a rule is recorded here, with its date and reason.
 | 9 December 2026 | 5.3 | F8.8 (Teja's follow-ups): the footer's top edge is snapped to a whole pixel with an empty spacer (under 1 px) before the footer, so the built click ring matches the design's at 1024 px too (footer deviation 12 in CHECKS, section 8 footer table). The "For" and "Enter by" groups sit side by side at every width, with the caption hidden on phones, and "Energy Charges (₹)" is renamed "Charges (₹)" (deviation 15). The government support card has two key-line blocks, each with a PDF link (renamed in F8.9) to the official PDF, served by `app/documents/[file]/route.ts` from an allowlist (deviation 16). The fixed-charge figures were checked against the band rule and the browser (see PROGRESS, F8.8) | Teja's request in the chat, 9 December 2026 |
 | 9 December 2026 | 5.4 | F8.9 (Teja's follow-ups on PR 54): the calculations are checked against the official table with an independent oracle; the arithmetic matches, and the rule readings are listed for Teja's decision before freezing. The phone switch is back to the PR 53 stacked layout with "Charges (₹)"; the government card has no empty space (section padding and stretch removed), and its links read "Read the MNRE guideline (PDF)" and "Read the TGERC tariff (PDF)" | Teja's request in the chat, 9 December 2026 |
 | 13 December 2026 | 5.5 | Node decision: **Node 22 LTS everywhere**. `netlify.toml` already sets `NODE_VERSION = "22"`; the Node statements in section 5 and the section 22 snippet now say 22 (they said 24) | Decision of 13 December 2026 |
-| 13 December 2026 | 5.5 | Review corrections to the status rows (checked against git and PROGRESS), the About pictures (four real JPG photos, shown), the popup, Apps Script tests, the official copies, the Netlify test values, the FAQ groups, the file tree, the popup settings, the `Code.gs` function names, and the `netlify.toml` plugin block (kept). F22 gets the `/styleguide` decision. Header moved to version 5.5 | Review of this file, 13 December 2026 |
+| 13 December 2026 | 5.5 | Review corrections to the status rows (checked against git and PROGRESS), the About pictures (four JPG illustrations, shown), the popup, Apps Script tests, the official copies, the Netlify test values, the FAQ groups, the file tree, the popup settings, the `Code.gs` function names, and the `netlify.toml` plugin block (kept). F22 gets the `/styleguide` decision. Header moved to version 5.5 | Review of this file, 13 December 2026 |
 | 7 December 2026 | 5.0 | Decision D8 (floating buttons) now reads: Contact and WhatsApp, frozen (16.0). D11 (branch names) now uses `task/F<n>-<name>`. D17 (approval gates) is replaced by the freeze rule (24.0) | Version 5.0 |
 | 7 December 2026 | 5.0 | README and the status rows of section 27 updated to the flags-on state | Review of the docs (see DOCS-REVIEW-V5.md) |
 
