@@ -2,7 +2,7 @@
 // (`#contact?service=...` points to nothing). One click listener saves the values and sends
 // the window event `te:prefill`; the form (T10) reads the saved value when it loads.
 
-export const QUOTE_KEY = 'te.quote.v1'
+const QUOTE_KEY = 'te.quote.v1'
 export const PREFILL_EVENT = 'te:prefill'
 
 export type QuoteValues = { service: string; message: string; source: string }
@@ -30,6 +30,15 @@ export function readQuote(): QuoteValues | null {
     return raw ? (JSON.parse(raw) as QuoteValues) : null
   } catch {
     return null
+  }
+}
+
+// Called after a successful submit, so a later page load does not refill the form with the old quote.
+export function clearQuote() {
+  try {
+    sessionStorage.removeItem(QUOTE_KEY)
+  } catch {
+    // ignored on purpose
   }
 }
 

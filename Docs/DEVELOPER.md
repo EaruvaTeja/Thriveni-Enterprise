@@ -35,13 +35,13 @@ Version 5.0, 7 December 2026. The work is now in F parts (PLAN section 24). Menu
 Commands are for Windows PowerShell.
 
 1. Install **Git** from https://git-scm.com/downloads
-2. Install **Node.js 24 LTS** from https://nodejs.org
+2. Install **Node.js 22 LTS** from https://nodejs.org (the same major version as Netlify and CI)
 3. Turn on two-step sign-in for GitHub, Google, Netlify, Cloudflare and Spaceship.
 4. Check the tools, then get the code:
 
 ```powershell
 git --version
-node --version          # should start with v24
+node --version          # should start with v22
 npm --version
 git config --global user.name
 git config --global user.email
@@ -201,6 +201,7 @@ Check your plan under the team's billing page. On [credit plans](https://docs.ne
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Real site key from the Cloudflare dashboard. A test key shows "For testing only" on the form | Cloudflare's published test site key (see Cloudflare's Turnstile documentation) |
 | `NEXT_PUBLIC_GA_ID` | Your Analytics ID | Leave unset |
 | `NEXT_PUBLIC_SITE_URL` | `https://thrivenienterprise.com` | Leave unset |
+| `NEXT_PUBLIC_POPUP_ENABLED` | Unset until the popup wording is approved (approved 10 December 2026), then `true` to turn it on | `true` (to test the popup on the preview) |
 
 Copy the test secret from Cloudflare's [test keys page](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). Do not write it into any repo file: Netlify would find it and fail the build. Never use test keys in Production.
 
@@ -543,7 +544,7 @@ $b = New-Object byte[] 32
 1. Create a new Google Sheet named `Thriveni leads TEST`. Its ID is the long text between `/d/` and `/edit` in the address.
 2. Open https://script.google.com → **New project** → name it `thriveni-leads-test`.
 3. In **Project Settings**, tick **Show "appsscript.json" manifest file in editor**.
-4. Create `Code.gs`, `Email.gs`, `Setup.gs` and paste each file from `apps-script/`, including `appsscript.json`.
+4. Create `Code.gs`, `Email.gs`, `Setup.gs` and `Art.gs`, and paste each file from `apps-script/`, including `appsscript.json`.
 5. **Project Settings → Script properties**:
 
 | Property | Test value |
@@ -553,6 +554,8 @@ $b = New-Object byte[] 32
 | `SHEET_TAB` | `Leads` |
 | `NOTIFY_TO` | Your own email |
 | `ALERT_TO` | Your own email |
+
+`SIMULATE_NO_QUOTA` = `true` is used only by the test copy, to test the quota branch (`Docs/PLAN.md` section 18). Remove it afterwards, and never set it on the live copy.
 
 6. In the editor, run `setupSheet`, then `installTrigger`, then `sendTestEmail`.
 7. Google asks for permission. For your own new script it may say the app is unverified: choose **Advanced**, continue to your project, and allow. Do this only for code you reviewed.
@@ -737,7 +740,7 @@ Do it after launch, when work is quiet. Two things can change:
 | The AI cannot see pictures | You open them and describe what is wrong, or use a model that can |
 | Pull request shows hundreds of files | Check the base is `Final-production` |
 | Push rejected on a protected branch | Correct: push a `task/` branch instead |
-| Build fails on Netlify, passes locally | Open the deploy log; check Node 24 and the variables for that context |
+| Build fails on Netlify, passes locally | Open the deploy log; check the Node version Netlify uses (`NODE_VERSION = "22"` in netlify.toml) and the variables for that context |
 | Form says it could not send | Check the Netlify variables, redeploy, then Apps Script **Executions** log |
 | Row saved, no email | Check spam folder, the status column, the trigger, and the daily email limit |
 | Script answers `AUTH` | Key in Netlify and in script properties differ |

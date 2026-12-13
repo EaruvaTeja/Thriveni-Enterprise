@@ -24,7 +24,7 @@ const nameOf = (id: ServiceId) => SERVICES.find((s) => s.id === id)?.name ?? id
 
 export const ServicesSection: React.FC = () => {
   const [active, setActive] = useState<ServiceId>('solar')
-  // Phones only: the open row can be closed by tapping it again. Opening is optional, so it may start closed.
+  // Phones only: the solar panel starts open (folded starts as false) and can be closed by tapping the row again.
   const [folded, setFolded] = useState(false)
   const narrow = useMedia('(max-width:900px)')
   const wwd = useRef<HTMLDivElement>(null)

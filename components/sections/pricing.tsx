@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { PRICES_UPDATED, PRICE_COPY as COPY, type ServiceId } from '@/content/pricing'
 import { SERVICES } from '@/content/services'
 import { SECTIONS } from '@/content/site'
@@ -23,7 +23,6 @@ export const PricingSection: React.FC = () => {
     setTab(k)
     track('pricing_tab', { service: k })
   }
-  const tabs = useRef<HTMLDivElement>(null)
 
   // "See prices" in a service panel opens its tab.
   useEffect(() => {
@@ -56,7 +55,7 @@ export const PricingSection: React.FC = () => {
           </div>
         </div>
         <TopicSelect items={TABS} value={tab} onPick={(k) => pickTab(k as ServiceId)} label="Service" />
-        <div className="seg" id="pt" role="group" aria-label="Service" ref={tabs} style={{ marginBottom: 22 }}>
+        <div className="seg" id="pt" role="group" aria-label="Service" style={{ marginBottom: 22 }}>
           {TABS.map((t) => (
             <button key={t.key} type="button" className="pt-b" data-k={t.key} aria-pressed={t.key === tab} onClick={() => pickTab(t.key)}>
               {t.label}

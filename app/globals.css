@@ -27,24 +27,7 @@
     --edge: #4B6358;
     --green: #62CE8F;
     --deep: #1D6B45;
-    --sun: #F3D597;
     --error: #A52A1D;
-
-    /* Drawing Fills */
-    --draw-top-rest: #F8FAF5;
-    --draw-a-rest: #E6EBE2;
-    --draw-b-rest: #DAE1D7;
-    --draw-win-rest: #DEE6DF;
-    --draw-panel-rest: #8AA297;
-    --draw-door-rest: #6C8377;
-
-    --draw-top-sel: #E3F3E8;
-    --draw-a-sel: #C7E8D2;
-    --draw-b-sel: #AADBBB;
-    --draw-win-sel: #F6FBF7;
-    --draw-panel-sel: #6BAA89;
-    --draw-door-sel: #4F7563;
-    --draw-outline-sel: #2F4A3E;
   }
 }
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { PHONE_DISPLAY, PHONE_TEL } from '../../content/site'
 
 // T3.2.3: the menu button and sheet, the press ripple, Copy → Copied, and the call box.
 // Test data is generic; the phone number is the public one from content/site.ts.
@@ -63,7 +64,7 @@ test('Copy puts the number on the clipboard and reads Copied for a moment', asyn
   const copy = page.locator('#copy')
   await copy.click()
   await expect(copy).toHaveText('Copied')
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('+91 97046 18853')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(PHONE_DISPLAY)
   await expect(copy).toHaveText('Copy', { timeout: 3000 })
 })
 
@@ -92,6 +93,6 @@ test('a press on the hero draws the ring of plus signs on the canvas', async ({ 
 
 test('the call box shows the number as a tel link', async ({ page }) => {
   await openHome(page)
-  await expect(page.locator('#home .cmd a[data-fix]')).toHaveAttribute('href', 'tel:+919704618853')
-  await expect(page.locator('#home .cmd a[data-fix]')).toHaveText('+91 97046 18853')
+  await expect(page.locator('#home .cmd a[data-fix]')).toHaveAttribute('href', PHONE_TEL)
+  await expect(page.locator('#home .cmd a[data-fix]')).toHaveText(PHONE_DISPLAY)
 })

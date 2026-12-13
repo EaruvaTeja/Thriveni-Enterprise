@@ -1,6 +1,6 @@
 'use client'
 
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 
 // Plan 15.3: the token is requested at submit time, used once, and reset after every attempt.
 // The script loads only when the form is near the screen (plan 15.3). The site key is public (plan 22).

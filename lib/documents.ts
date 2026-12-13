@@ -11,8 +11,6 @@ export type OfficialDocument = {
   path: string
   /** The name the browser suggests when the visitor saves the PDF. */
   saveAs: string
-  /** What the PDF is, for the page's own text. */
-  title: string
 }
 
 export const OFFICIAL_DOCUMENTS: readonly OfficialDocument[] = [
@@ -20,13 +18,11 @@ export const OFFICIAL_DOCUMENTS: readonly OfficialDocument[] = [
     file: 'pm-surya-ghar-guidelines.pdf',
     path: 'content/documents/pm-surya-ghar-guidelines.pdf',
     saveAs: 'PM Surya Ghar guidelines (MNRE).pdf',
-    title: 'MNRE guidelines for PM Surya Ghar',
   },
   {
     file: 'tgerc-tariff-fy-2026-27.pdf',
     path: 'content/documents/tgerc-tariff-fy-2026-27.pdf',
     saveAs: 'TGERC tariff schedule FY 2026-27.pdf',
-    title: 'TGERC tariff schedule for FY 2026-27',
   },
 ]
 

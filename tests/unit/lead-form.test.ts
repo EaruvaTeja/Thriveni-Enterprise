@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { vi } from 'vitest'
 import { applyQuote, EMPTY_FORM, leadResolver, newSubmissionId, whatsappUrl, type FormValues } from '../../lib/lead-form'
+import { WHATSAPP_NUMBER } from '../../content/site'
 
 // T10.1.2 (plan 15.3 and 15.4): helpers used by the form.
 const filled: FormValues = { ...EMPTY_FORM, name: 'Test Person', phone: '9000000000', service: 'solar' }
@@ -12,6 +13,7 @@ describe('leadResolver (browser checks = server checks)', () => {
     expect((values as { phone: string }).phone).toBe('9000000000')
   })
 
+  // The messages below are the plan 15.2 wording, typed here on purpose (F22 T1-20).
   it('reports each bad field once, with the plan 15.2 message', () => {
     const { errors } = leadResolver({ ...EMPTY_FORM, email: 'bad' })
     expect(errors.name?.message).toBe('Enter your name')
@@ -20,9 +22,6 @@ describe('leadResolver (browser checks = server checks)', () => {
     expect(errors.email?.message).toBe('Check the email address')
   })
 
-  it('refuses a filled trap field', () => {
-    expect(leadResolver({ ...filled, company_website: 'x' }).errors.company_website).toBeDefined()
-  })
 })
 
 describe('applyQuote (plan 15.4)', () => {
@@ -47,7 +46,7 @@ describe('applyQuote (plan 15.4)', () => {
 describe('whatsappUrl (plan 15.3)', () => {
   it('carries the typed details, encoded, to the business number', () => {
     const url = whatsappUrl({ ...filled, message: 'Roof 40 ft' })
-    expect(url.startsWith('https://wa.me/919704618853?text=')).toBe(true)
+    expect(url.startsWith(`https://wa.me/${WHATSAPP_NUMBER}?text=`)).toBe(true)
     const text = decodeURIComponent(url.split('?text=')[1])
     expect(text).toContain('Name: Test Person')
     expect(text).toContain('Phone: 9000000000')

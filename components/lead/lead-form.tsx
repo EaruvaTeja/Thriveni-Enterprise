@@ -8,7 +8,7 @@ import {
   DRAFT_EVENT, DRAFT_KEYS, EMPTY_FORM, SERVICE_LABELS, applyQuote, clearDraft, leadResolver, newSubmissionId, readDraft,
   saveDraft, whatsappUrl, type FormPayload, type FormValues,
 } from '@/lib/lead-form'
-import { readQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
+import { readQuote, clearQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/content/site'
 import { Turnstile, type TurnstileHandle } from '@/components/lead/turnstile'
 import { track } from '@/lib/analytics'
@@ -131,6 +131,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
       setDonePhone(data.phone)
       submissionRef.current = null
       clearDraft()
+      clearQuote()
       track('lead_success', { source: sourceRef.current, service: data.service })
       setStatus('success')
     } else {
@@ -163,7 +164,6 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
 
   if (status === 'success') {
     const first = doneName.trim().split(/\s+/)[0]
-    const label = (SERVICE_LABELS[service as keyof typeof SERVICE_LABELS] ?? 'your enquiry').toLowerCase()
     const shown = `+91 ${donePhone.slice(0, 5)} ${donePhone.slice(5)}`
     return (
       <div className="ok" role="status" tabIndex={-1} ref={okRef}>
@@ -180,7 +180,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
           <a className="btn btn-p" href={PHONE_TEL}>
             Call {PHONE_DISPLAY.replace(/ /g, ' ')}
           </a>
-          <a className="btn btn-s" href={whatsappUrl({ ...EMPTY_FORM, name: doneName, service: service || '' })} target="_blank" rel="noopener noreferrer" data-service-label={label}>
+          <a className="btn btn-s" href={whatsappUrl({ ...EMPTY_FORM, name: doneName, service: service || '' })} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
         </div>

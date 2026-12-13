@@ -3,7 +3,9 @@ import { expect, test, type Browser, type Page, type Route } from '@playwright/t
 // F14 (plan 15.4): every visible quote link on the page fills the enquiry form with its own service and message,
 // and the request sends its own source. /api/lead and Turnstile are mocked; test data only.
 
-const SERVICES = ['solar', 'construction', 'drawings', 'accounts', 'websites', 'other']
+import { SERVICE_IDS } from '../../lib/lead-schema'
+
+const SERVICES: readonly string[] = SERVICE_IDS
 const ok = (route: Route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })
 
 // The popup (F15) is marked as shown, so it cannot open in these short pages (see playwright.config.ts).
@@ -65,7 +67,10 @@ for (const width of [1440, 390]) {
         await page.waitForFunction(() => typeof (window as unknown as { turnstile?: unknown }).turnstile !== 'undefined')
 
         const form = page.locator('#contact form')
-        const expectedService = link.service && SERVICES.includes(link.service) ? link.service : ''
+        // F22 T2-08: a link must name a real service (or none) and must carry a source; no silent fallback to '' or 'direct'.
+        expect(link.service === null || SERVICES.includes(link.service), `${link.label}: service is a real one`).toBe(true)
+        expect(link.source, `${link.label}: has a source`).not.toBeNull()
+        const expectedService = link.service ?? ''
         // F21 E-B01: no 'if' here. A link with no service or message must leave that field empty, and this says so.
         await expect(form.locator('#lead-service'), `${link.label}: service`).toHaveValue(expectedService)
         await expect(form.locator('#lead-message'), `${link.label}: message`).toHaveValue(link.message ?? '')
@@ -76,7 +81,7 @@ for (const width of [1440, 390]) {
         await expect(page.locator('#contact .ok'), `${link.label}: enquiry sent`).toBeVisible()
 
         const sent = bodies[0]
-        expect(sent.source, `${link.label}: source`).toBe(link.source ?? 'direct')
+        expect(sent.source, `${link.label}: source`).toBe(link.source)
         expect(sent.service ?? '', `${link.label}: sent service`).toBe(expectedService)
         expect(sent.message ?? '', `${link.label}: sent message`).toBe(link.message ?? '')
         await context.close()

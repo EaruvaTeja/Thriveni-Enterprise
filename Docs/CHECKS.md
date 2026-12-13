@@ -189,7 +189,7 @@ const APPROVED = {
   'design/hero.html': 'd5b589255e4717b2b08455293bb6c0890eb1c67f0fc3d49a7181a7c28e3f7bf7',
   'design/footer.html': '1702b67e6f46e214f3fc3df96f527b16961964d9eb062b04cac06e37d0559a00',
   'design/services.html': '5e1bd091f6ecd6d828bafaa7885743cef0eeda7ed7b787f2f4407de1ec3206da',
-  'design/pricing.html': 'ba8d487dec3438ba79b417ea3e97b8d039c669829c58fc12e24969b3f2fb84f6',
+  'design/pricing.html': '39097b9aa26aecbb424bc3a6e122a55438b14b268e9f14dcd4c7183d7319bd64',
   'design/about.html': '9b5b0a78831621910ff8f6b17b393fdf3e880c753d81b43a8cd8426c1d08aa06',
   'design/contact.html': '3ded3024a3150b1474de892abca8f35ec73fb196a2afe24eba69a5f3f49a6e83',
 }
@@ -755,7 +755,7 @@ Footer (T21), same method as the hero:
 | `tests/e2e/footer-ring.spec.ts` | The footer click ring against the design's: a clock moved by hand, the same press, a SHA-256 of every pixel of the ring canvas after the press and after each of the 25 frames; a second press while it grows restarts it with one loop and no picture of its own; a press on a link starts nothing; none with reduced motion. No tolerance: the two canvases have the same size |
 | `tests/e2e/hero-ring.spec.ts` | The same comparison for the hero ring against `design/hero.html` (the ring is one shared component). 1440 and 390 px, second press, reduced motion |
 | `tests/e2e/footer-behaviour.spec.ts` | The word reacts on its letters and not on the space just outside them (points chosen where a broken check would show); the keyboard reaches the six footer links in order and each shows the design's focus ring; hovering leaves nothing running; repeated resizing across every breakpoint, and leaving the page and coming back (client navigation) add no listener or observer; a hidden tab and a footer off screen keep nothing running; reduced motion switched on and off after load; no sideways scroll at 360 and 320 px |
-| `tests/e2e/footer.spec.ts` | Letters-only hover (rewritten in T21: picks a letter pixel from the middle of the word, using the ink/dots colour split, instead of the first dark pixel), and the plain word without JavaScript |
+| `tests/e2e/footer.spec.ts` | The plain word without JavaScript (one test). The letters-only hover is in `tests/e2e/footer-behaviour.spec.ts` (rewritten in T21: picks a letter pixel from the middle of the word, using the ink/dots colour split, instead of the first dark pixel) |
 | `tests/visual/footer.spec.ts` | The whole footer against the design at four widths, limit 0.3%; and again at 1440, 390 and 320 px with the page above the footer moved by fractions of a pixel |
 | `tests/helpers/ring.ts` | The shared helpers of the two ring specs: the manual animation clock, the site's fonts served to the design page, the canvas hash |
 
@@ -992,8 +992,37 @@ Teja approved these changes on 12 December 2026, after the recommendations in PR
 | `tests/visual/services.spec.ts` | One test per section (`start`, `services`), same widths and services | R-07 |
 | `tests/e2e/footer.spec.ts` | Test "only the letters of the word react" removed (duplicate of `footer-behaviour.spec.ts`) | E-A13 |
 | `tests/helpers/ring.ts` | Imports and re-exports `siteFonts` from `tests/helpers/fonts.ts` | R-10 |
+| `tests/visual/footer-sizes.spec.ts` | New file added in F21 part 2 and not in this table until F22. Checks that the footer is a whole-pixel size at 1440, 1024, 390 and 320 px before comparing pixels, with no tolerance | F21 R-01 and R-05 decisions, Teja, 12 December 2026. A stronger check is allowed by AGENTS line 71 |
 
 New helper: `tests/helpers/fonts.ts`. Still unchanged on purpose (Teja's decision): `tests/visual/hero.spec.ts` (R-03), `tests/shots/shots.spec.ts` (R-08), `tests/e2e/controls.spec.ts` (skip kept; a new test `styleguide-served.spec.ts` checks the page exists).
 
 Results after these changes: unit 415, browser 399, look checks 86, all passed.
 
+
+## F22 (13 December 2026): protected-file changes approved by Teja
+
+Teja answered the F22 decision "approve the listed fixes" on 13 December 2026. Only the changes below are approved. Each is recorded here so the freeze rule (AGENTS, CHECKS) stays true.
+
+| File | Change | Why |
+| --- | --- | --- |
+| `tests/unit/popup-config.test.ts` | Rewritten: the test sets `NEXT_PUBLIC_POPUP_ENABLED` to `true`, `false` and unset, reloads `content/site.ts` and checks the real `POPUP.enabled`. Four tests instead of one. The old test compared the file with the same expression it contains. | T1-15: the old test could not detect a hard-coded wrong switch. Mutation check: with `enabled: true` hard-coded, three of four tests fail |
+| `.github/workflows/check.yml` | `actions/setup-node` `node-version` changed from 24 to 22, to match `netlify.toml` (`NODE_VERSION = "22"`) and the local setup | Teja's answer on 13 December 2026: Node 22 everywhere (F-12, E-68). Checked: Next 16 needs Node 20.9 or later |
+| `playwright.config.ts` | `NEXT_PUBLIC_POPUP_ENABLED=true` moved from the POSIX inline prefix of the `webServer` command into the `env` option. The command is now `npm run build && npx next start -p 3100`. | F-11: the inline prefix fails under Windows `cmd.exe`, which Playwright uses for `shell: true` |
+
+Verified: `tests/e2e/smoke.spec.ts` and `tests/e2e/popup.spec.ts` on chromium pass (18 of 18) with the new setup. `tests/unit/popup-config.test.ts`: 4 of 4 pass, and fails when the switch is hard-coded.
+
+Note (F22 fix 5): the popup test now has four cases, so the unit total is 418 tests in 40 files (it was 415).
+
+**F22 change (13 December 2026).** On Teja's instruction the loan point "Low-interest loans, around 7%, with no collateral, for systems up to 3 kW" was removed from `design/pricing.html`, `content/solar.ts`, and `tests/unit/calculator-gates.test.ts` (now asserts the text is absent). The fingerprint in `tests/unit/design.test.ts` for `design/pricing.html` was updated to match. Unit: 418 passed.
+
+**F22 protected-file decisions (Teja, 13 December 2026).** Teja said to follow the recommendation for each protected item. The recorded decision for each:
+
+- `playwright.config.ts` (E-63, `storageState` and the popup environment, earlier commits): approved and recorded here.
+- `.github/workflows/check.yml` About look-check step (E-64, earlier commit): approved and recorded here.
+- `tests/visual/hero.spec.ts` F16.1 change (E-65, earlier commit): approved and recorded here.
+- `.github/workflows/check.yml` `actions/upload-artifact@v4` (F-06): kept at v4. It still runs; no change.
+- `.github/workflows/check.yml` read-only permissions (F-07): added `permissions: contents: read` at the top. Validated by parsing the YAML.
+- `design/about.html`, `design/footer.html`, `design/contact.html` reference details (F-08, F-09, F-10): not changed. These are approved reference files; they stay as they are.
+- `.env.example` (F-13): `NEXT_PUBLIC_POPUP_ENABLED=` added (names only). `tests/unit/no-secrets.test.ts` now expects the seven names exactly, and scans every tracked text file, including `design/`, with no try/catch that hides read errors (T1-16, T1-17, T1-18).
+
+**F22 test removals and deviation (Teja, 13 December 2026).** Teja approved the removals in writing in chat. Removed: T1-05, T1-06, T1-07, T1-08, T1-22, T1-28 (duplicate unit checks; the remaining test covers each rule), T2-03 and T2-17 (the `test.skip` on a 404 is gone, so a missing page now fails), T2-04 (duplicate 320 px copyright test), T2-06 (`tests/e2e/mobile-menu.spec.ts` deleted; `header.spec.ts` covers the same behaviour at 390 px), T2-10 and T2-18 (`console.log` leftovers), T2-11 (duplicate per-tab link block), and C-21 (unused `deep` variant and `sm` size; `buttonVariants` no longer exported). Approved deviation: in `tests/e2e/pricing-design-parity.spec.ts` the calculator's government panel as a whole is not compared (the design stretches it, the built page does not); its parts are compared at every width. Design reference unchanged.

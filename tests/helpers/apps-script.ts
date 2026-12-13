@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { createContext, runInContext } from 'node:vm'
 import { randomUUID } from 'node:crypto'
 
-// Loads the lead script (apps-script/Code.gs, Email.gs, Setup.gs) into a Node sandbox with fake Google services,
+// Loads the lead script (apps-script/Code.gs, Email.gs, Setup.gs, Art.gs) into a Node sandbox with fake Google services,
 // so Vitest can call the real functions. The sheet is an in-memory grid. The fakes follow the real services where
 // it matters for the tests: formatDate throws on an invalid date, and a lock can be made busy.
 

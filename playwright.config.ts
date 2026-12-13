@@ -25,7 +25,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'NEXT_PUBLIC_POPUP_ENABLED=true npm run build && npx next start -p 3100',
+    command: 'npm run build && npx next start -p 3100',
+    // Set through Playwright's env option, not a POSIX inline assignment: Playwright runs the
+    // command with the OS shell, and cmd.exe on Windows does not accept VAR=value commands.
+    env: { NEXT_PUBLIC_POPUP_ENABLED: 'true' },
     url: 'http://localhost:3100',
     reuseExistingServer: false,
     timeout: 240_000,

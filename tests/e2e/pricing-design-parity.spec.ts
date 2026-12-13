@@ -182,7 +182,6 @@ for (const width of WIDTHS) {
         expect(Math.abs(b.cards[i].width - card.width), `${key} card ${i} width`).toBeLessThanOrEqual(1)
       })
     }
-    console.log(`columns at ${width}px (${measured.join('; ')})`)
   })
 }
 
@@ -412,7 +411,12 @@ for (const width of WIDTHS) {
     const parts: [string, string][] = [
       ['for-and-enter-as', '.row2'],
       ['lead', '.hd .lead'],
-      ['government-panel', '#gvh'],
+      // The government panel as a whole is not compared. Approved deviation (F22, Teja, 13 December 2026): on desktop the
+      // design's panel stretches to fill its column (design .lc .gv flex:1) while the built panel keeps its content height
+      // (.te4 .lc .gv flex:none), because the built column is taller (fixed-charge panel). Its parts are compared below.
+      ['gov-slabs', '#gvh .sl'],
+      ['gov-points', '#gvh ul'],
+      ['gov-eligible', '#gvh .el'],
       ['savings', '.df'],
       ['saves-line', '.sv'],
       ['subsidy-row', '.sb'],

@@ -1,3 +1,5 @@
+import { solarConfig } from '@/content/solar';
+
 export function energy(u: number): number {
   if (u <= 0) return 0;
   if (u <= 100) {
@@ -7,35 +9,26 @@ export function energy(u: number): number {
       return 50 * 1.95 + (u - 50) * 3.10;
     }
   } else if (u <= 200) {
-    if (u <= 100) {
-      return u * 3.40;
-    } else {
-      return 100 * 3.40 + (u - 100) * 4.80;
-    }
+    return 100 * 3.40 + (u - 100) * 4.80;
   } else {
-    let total = 0;
-    if (u <= 200) {
-      total = u * 5.10;
+    let total = 200 * 5.10;
+    const rem1 = u - 200;
+    if (rem1 <= 100) {
+      total += rem1 * 7.70;
     } else {
-      total += 200 * 5.10;
-      const rem1 = u - 200;
-      if (rem1 <= 100) {
-        total += rem1 * 7.70;
+      total += 100 * 7.70;
+      const rem2 = rem1 - 100;
+      if (rem2 <= 100) {
+        total += rem2 * 9.00;
       } else {
-        total += 100 * 7.70;
-        const rem2 = rem1 - 100;
-        if (rem2 <= 100) {
-          total += rem2 * 9.00;
+        total += 100 * 9.00;
+        const rem3 = rem2 - 100;
+        if (rem3 <= 400) {
+          total += rem3 * 9.50;
         } else {
-          total += 100 * 9.00;
-          const rem3 = rem2 - 100;
-          if (rem3 <= 400) {
-            total += rem3 * 9.50;
-          } else {
-            total += 400 * 9.50;
-            const rem4 = rem3 - 400;
-            total += rem4 * 10.00;
-          }
+          total += 400 * 9.50;
+          const rem4 = rem3 - 400;
+          total += rem4 * 10.00;
         }
       }
     }
@@ -89,7 +82,7 @@ export function estimate(
   const savingPerMonth = energy(units) - energy(remaining);
   const savingPerYear = savingPerMonth * 12;
   const subsidyAmount = subsidy(kw, propertyType);
-  const roofArea = kw * 108;
+  const roofArea = kw * solarConfig.roofAreaPerKwSqFt;
 
   return {
     kw,

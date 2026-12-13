@@ -1,4 +1,3 @@
-import React from "react"
 import Link from "next/link"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SiteFooter } from "@/components/footer/site-footer"

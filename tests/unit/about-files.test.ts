@@ -1,7 +1,6 @@
-import { existsSync, statSync } from "node:fs"
+import { existsSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
-import { readFileSync } from "node:fs"
 
 // F20 (closes R4 from F9): every About picture the page uses exists in public/, is a JPG, and is at most 200 KB.
 const root = join(__dirname, "..", "..")
@@ -26,6 +25,9 @@ describe("About pictures (F20)", () => {
       const file = join(root, "public", path)
       expect(existsSync(file), `${file} is missing`).toBe(true)
       expect(path.endsWith(".jpg")).toBe(true)
+      // a real JPEG starts with the bytes FF D8 FF, so a renamed file of another type fails
+      const head = readFileSync(file).subarray(0, 3)
+      expect([...head]).toEqual([0xff, 0xd8, 0xff])
       expect(statSync(file).size).toBeLessThanOrEqual(200 * 1024)
     })
   }

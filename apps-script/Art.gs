@@ -1,5 +1,5 @@
 // Images for the lead emails (plan 18.4). They are attached to each email inline, so mail apps show them
-// without any website request. Generated from apps-script/email-art/art.html: one base64 PNG per name.
+// without any website request. The header comes from apps-script/email-art/header.html; the other images are generated from apps-script/email-art/art.html: one base64 PNG per name.
 // Paste this whole file into the script project as Art.gs. Do not edit by hand.
 
 var ART_PNG = {

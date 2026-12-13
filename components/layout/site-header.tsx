@@ -1,4 +1,3 @@
-import React from 'react'
 import '@/components/hero/hero.css'
 import { HeroHeader } from '@/components/hero/hero-header'
 import { PHONE_TEL } from '@/content/site'

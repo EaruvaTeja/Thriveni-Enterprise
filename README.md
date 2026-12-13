@@ -28,7 +28,7 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Checks (all must pass before a pull request is merged):
+Checks. CI runs lint, typecheck, unit tests, e2e and five visual specs (hero, services, footer, about, contact) before a pull request is merged. `npm run compare` runs every visual spec locally, including `footer-sizes`:
 
 ```bash
 npm run lint
@@ -47,7 +47,7 @@ Keys and addresses are set as variables in Netlify. Never write them in a file. 
 | Path | Holds |
 | --- | --- |
 | `app/` | Pages, `api/lead`, metadata |
-| `components/` | `hero`, `footer`, `sections`, `lead` (the form), `floating`, `v4` (shared parts and `te4.css`), `effects`, `layout`, `ui` |
+| `components/` | `hero`, `footer`, `sections`, `lead` (the form), `floating`, `v4` (shared parts and `te4.css`), `effects`, `layout`, `ui`, `analytics` |
 | `content/` | All business text, prices and settings |
 | `lib/` | Pure functions with tests (the calculator sums are in `lib/estimate.ts`) |
 | `apps-script/` | Google Apps Script source |

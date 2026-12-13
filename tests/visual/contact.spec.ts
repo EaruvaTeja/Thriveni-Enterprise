@@ -3,8 +3,9 @@ import { openContact, sendButton } from '../helpers/contact'
 import { WIDTHS, expectSameLook, settle } from './compare'
 
 // Final contact (T20): the built "Tell us what you need" section against design/contact.html. Two states are
-// compared: the empty form (how the page starts) and the form after "Request a callback" is pressed with
-// nothing filled in (every error line showing). Limit 0.3%, as for the hero, services and footer.
+// compared at every width: the empty form (how the page starts) and the form after "Request a callback" is pressed
+// with nothing filled in (every error line showing). Below 768 px a third state, the open service dropdown, is
+// compared too. Limit 0.3%, as for the hero, services and footer.
 
 for (const width of WIDTHS) {
   // The service dropdown is the phone control (the pills are shown from 768 px), so it is compared on phones only

@@ -10,25 +10,25 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 11 December 2026, by Claude (F20: PR #75 updated with the accessibility scanner; merge order PR #76 then PR #75) |
-| Head of `Final-production` | `80b5aa2` (pull request #72, F17 docs, merged by Teja) |
-| Current part | F20 quality: pull request #75 (scanner added). PR #76 (Teja's workflow line) to merge first. R7 and R16 accepted; R17 to F21 |
-| Next action | Teja merges PR #76, then PR #75, then the next chat starts F21 (test review). F21 takes R7 (fixed waits) and R17 (F2 items). Before launch still open: 24-month retention and postal address, `NEXT_PUBLIC_SITE_URL` scope, the live site check and the sitemap submission |
-| Task branch | `task/F20-quality` (PR #75) |
-| Blocked by | Nothing in code. Teja: the popup wording approval (plan 27), the About photos (F9), the R13 decision (lint warning, see PROGRESS F14) |
+| Last updated | 13 December 2026, by Claude (F22 repo review complete: 217 of 217 findings closed, 0 open; PR #81 ready for Teja to merge; Apps Script redeployed by Teja) |
+| Head of `Final-production` | `7babe39` (pull request #79, F21 part 3, merged by Teja). F22 not yet merged |
+| Current part | F22 repo review: complete on `task/F22-repo-review` (pull request #81). Waiting for Teja to merge. Not yet frozen on `Final-production`. Gate in PLAN 24.4 and 25 met on commit `0ad527f` (docs on `ecbceeb`). Full browser suite 390 passed; look checks 86 passed; unit 419 passed; mutation checks 12 of 12 caught; `npm audit` 0 vulnerabilities |
+| Next action | Teja merges PR #81 with "Squash and merge" (the AI does not merge). Then F23 (launch readiness) starts from the new `Final-production`. Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console. Open items noticed after F22 and not in its register: `[CONFIRM per photo]` comment in `content/work.ts` and the popup wording comment in `content/site.ts`; flag to Teja before F23 |
+| Task branch | `task/F22-repo-review` (pull request #81, base `Final-production`) |
+| Blocked by | Teja's merge of PR #81. Teja: the R13 decision (lint warning, see PROGRESS F14) |
 
-**Start the next chat with this message** (after F15 is merged):
+**Start the next chat with this message** (after PR #81 is merged):
 
 ```
-Follow AGENTS.md. Do part F16 end to end, in this chat.
-Start with your analysis and plan, then do the whole part.
+Follow AGENTS.md. Start part F23 (launch readiness) on branch task/F23-launch-readiness from the updated origin/Final-production, end to end, in this chat.
+Start with Docs/PLAN.md section 25 and 26, then do the whole part and open the pull request.
 ```
 ---
 
 ## Things the next session must know
 
 - **Work is in F parts, F1 to F24.** One part per chat, with the full cycle (PLAN 24.0). The AI opens the pull request; Teja merges. The AI never merges.
-- **Frozen:** the floating buttons (Contact and WhatsApp), frozen by Teja's instruction on 7 December 2026. Do not change them. Nothing else is frozen yet.
+- **Frozen:** the floating buttons (Contact and WhatsApp), frozen by Teja's instruction on 7 December 2026. Do not change them. Also frozen per the F20 freeze record in PROGRESS: F8, F9, F13, F15, F18 and F19. Not frozen: F7 (tariff source record) and F20 itself.
 - **The design files are final and read only.** The site matches them exactly, except PLAN 7.3. The floating buttons are the one difference Teja chose.
 - **Calculator flags are on** since 6 December 2026: `tariffVerified` and `subsidyVerified` are `true` in `content/solar.ts`. The subsidy row and the government panel stop after `subsidyExpiryDate` (31 March 2027). The source record still needs filing (F7).
 - **Bill in ₹** is clickable for a home. In Business mode it stays disabled (approved deviation 8).
@@ -53,14 +53,51 @@ Start with your analysis and plan, then do the whole part.
 | Contact section: the right column is short (call, WhatsApp, email, location). Fill it when the client confirms hours and address, or leave it? | Teja and client | 1 Dec |
 | Pricing: the right side stays empty until the client confirms prices (PLAN 12). Nothing to do until then | Client | 1 Dec |
 | Are the tariff and subsidy source records filed (TGSPDCL tariff order, MNRE subsidy page)? | Teja | 6 Dec |
-| The popup wording (F15) | Teja and client | 7 Dec |
-| The four About photos and their alt texts (F9) | Teja | 7 Dec |
+| The popup wording (F15) | Teja and client | Approved 10 Dec 2026 (PROGRESS F15); switched on only by `NEXT_PUBLIC_POPUP_ENABLED` |
+| The four About illustrations and their alt texts (F9) | Teja | Shown since 11 Dec 2026; real photos may replace them later (T12.1.2) |
 
 Full list: "Client inputs" in `PROGRESS.md`.
 
 ---
 
 ## Log
+
+### 12 December 2026: F21 part 3, test review closed (branch `task/F21-part-3`, PR #79, squash commit `7babe39`)
+
+- Last part of the test review. Teja's decisions on R-01, R-02, R-03, R-07, R-08, R-10, E-A13, E-B24 and R7 are in `PROGRESS.md` ('F21 part 3'). No open review findings remain in F21.
+- About picture edges faded in CSS (`components/v4/te4.css`); the image file is unchanged.
+- Checks at the end of part 3: unit 415 passed; browser suite 399 passed; look checks 86 passed.
+
+### 11 December 2026: F21 part 2, removals and protected-file checks (branch `task/F21-part-2`, PR #78, squash commit `0e52b0c`)
+
+- Removals, protected-area checks and the verdict table for the 98 test files under `tests/`; two new files, six tests removed. Details in `PROGRESS.md` ('F21 part 2').
+
+### 11 December 2026: F21 part 1, test false passes (branch `task/F21-test-review`, PR #77, squash commit `e0ab58c`)
+
+- Fixed 17 test false passes and wrong test names. Unit 418 passed; `tsc` and `eslint` clean on the test folders.
+
+### 11 December 2026: F20 quality pass (branch `task/F20-quality`, PR #75, squash commit `3956d77`)
+
+- Keyboard, sideways-scroll and mutation checks, device list for Teja (`CHECKS.md`, F20). Accessibility scanner added for `/`, `/privacy` and the 404 page (R8).
+- PR #76 (squash commit `a3b7c70`, Teja's workflow line) added `contact.spec.ts` to the Playwright tests (R6).
+- Teja's decisions: R7 and R16 accepted; R17 moved to F21.
+
+### 11 December 2026: F19 SEO and privacy (branch `task/F19-seo-privacy`, PR #74, squash commit `0cc2b3c`)
+
+- SEO, privacy page, redirects, 404 page and analytics. Privacy text approved by the client and written out in full.
+- Frozen by Teja's instruction. About pictures shown again.
+
+### 11 December 2026: F18 brand and photos (branch `task/F18-brand`, PR #73, squash commit `0abfe2a`)
+
+- Earlier brand icons and social images kept, at Teja's request. Work, reviews and About pictures hidden for the first deploy; About pictures shown again on 11 December (Teja's decision).
+
+### 10 December 2026: F17 contact review (branch `task/F17-contact`, PR #72, squash commit `80b5aa2`)
+
+- Documentation only. Contact review recorded; manual steps for the sheet test address and the Netlify preview checks. Not frozen.
+
+### 10 December 2026: F16 final designs check (branch `task/F16-final-designs`, PR #71, squash commit `17c4e90`)
+
+- 105 look checks pass at 0.3% (highest 0.19%). Hero tabs and the contact phone dropdown added as states; full browser suite 343 passed. Frozen.
 
 ### 10 December 2026: F15 popup (branch `task/F15-popup`)
 
@@ -367,7 +404,7 @@ Full list: "Client inputs" in `PROGRESS.md`.
 - Hero and footer designs were replaced with Teja's approval: `design/hero.html`, `design/footer.html` and the two fingerprints in `tests/unit/design.test.ts` changed together. Floating WhatsApp and Contact pill: `components/floating/` (marked `data-added` so the footer compare ignores it).
 - Page titles inside the single page are `h2`; the hero keeps the only `h1`.
 - Hidden until the client confirms: prices, calculator savings and subsidy, FAQ (all in `content/`). Flip `confirmed: true` per FAQ answer; set `tariffVerified` / `subsidyVerified` in `content/solar.ts`; fill price, `gst` and `confirmed` per plan in `content/pricing.ts`.
-- About pictures are SVG drawings in `public/images/about-*.svg`; replace by photos with the same file names or change `content/about.ts`.
+- About pictures are SVG drawings in `public/images/about-*.svg`; replace by photos with the same file names or change `content/about.ts`. (superseded 11 December: JPG illustrations, see Now)
 
 ### 1 December 2026: T6.2.3 calculator balance
 

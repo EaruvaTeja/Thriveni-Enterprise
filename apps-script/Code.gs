@@ -6,11 +6,12 @@ var LEADS_HEADERS = [
   'Submission ID', 'Email status', 'Attempts', 'Last attempt', 'Follow-up', 'Notes'
 ];
 var COL = { LEAD_ID: 1, RECEIVED: 2, NAME: 3, PHONE: 4, EMAIL: 5, LOCATION: 6, SERVICE: 7, MESSAGE: 8,
-  SOURCE: 9, SUBMISSION_ID: 10, STATUS: 11, ATTEMPTS: 12, LAST_ATTEMPT: 13, FOLLOW_UP: 14, NOTES: 15 };
+  SOURCE: 9, SUBMISSION_ID: 10, STATUS: 11, ATTEMPTS: 12, LAST_ATTEMPT: 13, FOLLOW_UP: 14 };
 
 var SERVICE_IDS = ['solar', 'construction', 'drawings', 'accounts', 'websites', 'other'];
 var SOURCE_IDS = ['popup', 'hero', 'header', 'floating', 'services', 'calculator', 'pricing', 'direct'];
-var MAX_BODY_BYTES = 10 * 1024;
+// Counted in characters (JavaScript string length), not bytes. The website's own limit in lib/lead-api.ts counts bytes (F22 D-11).
+var MAX_BODY_CHARS = 10 * 1024;
 var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,7 +35,7 @@ function doPost(e) {
 
 function handlePost_(e) {
   var raw = e && e.postData && e.postData.contents ? e.postData.contents : '';
-  if (raw.length > MAX_BODY_BYTES) return { ok: false, code: 'VALIDATION' };
+  if (raw.length > MAX_BODY_CHARS) return { ok: false, code: 'VALIDATION' };
 
   var body;
   try {
@@ -51,7 +52,7 @@ function handlePost_(e) {
   if (!checked.ok) return { ok: false, code: 'VALIDATION' };
   var lead = checked.lead;
 
-  // Rule 3: one writer at a time. If another request holds the lock, ask the browser to try again.
+  // Rule 3: one writer at a time. If another request holds the lock, return BUSY; lib/lead-api.ts maps it to UPSTREAM.
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { ok: false, code: 'BUSY' };
 
@@ -148,7 +149,7 @@ function saveLead_(lead) {
   }
 
   // Rule 5: a real Date, shown in the sheet's own time zone. That must be Asia/Kolkata (File > Settings,
-  // DEVELOPER 9.3), because a script cannot set it.
+  // DEVELOPER 9.3), because the sheet's time zone is set by hand, not by code.
   var leadId = 'TE-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase();
   var row = last + 1;
   sheet.getRange(row, COL.PHONE).setNumberFormat('@');

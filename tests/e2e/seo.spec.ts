@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { POPUP_MAX_DELAY_MS } from '../../lib/popup'
+import { PRIVACY_SECTIONS } from '../../content/privacy'
 
 // F19 (plan 19.1 to 19.4): the test build is not production, so it must be hidden from search engines, and the
 // production-only parts (sitemap, analytics ID) must stay off. Also: redirects, the 404 page, the privacy page,
@@ -62,7 +64,7 @@ test.describe('search and privacy (F19)', () => {
     await expect(page.getByRole('heading', { name: 'Your rights' })).toBeVisible()
     await expect(page.getByText('[CONFIRM', { exact: false })).toHaveCount(0)
     await expect(page.getByText('Draft: this page is not approved yet')).toHaveCount(0) // approved (PRIVACY.approved)
-    await expect(page.locator('h2')).toHaveCount(19)
+    await expect(page.locator('h2')).toHaveCount(PRIVACY_SECTIONS.length)
     await expect(page.locator('header a[href="/#services"]').first()).toBeVisible()
     await expect(page.locator('footer a[href^="/#"]').first()).toBeVisible()
     await expect(page.locator('footer')).toHaveCount(1)
@@ -99,6 +101,7 @@ test.describe('search and privacy (F19)', () => {
         expect(other.navBtn, `${url} header button at ${width}`).toEqual(home.navBtn)
         expect(other.foot.h, `${url} footer height at ${width}`).toBe(home.foot.h)
         expect(other.foot.bg, `${url} footer colour at ${width}`).toBe(home.foot.bg)
+        expect(other.ring, `${url} ring at ${width}`).toBe(home.ring)
       }
     }
   })
@@ -151,9 +154,9 @@ test.describe('analytics events (F19)', () => {
 
   test('closing the popup with Escape sends popup_closed', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
-    // The popup opens after 15 s on the page (popup.spec.ts); wait for it, then close it from the keyboard.
+    // The popup opens by its latest delay (lib/popup.ts POPUP_MAX_DELAY_MS, popup.spec.ts); wait for it with 5 s to spare, then close it from the keyboard.
     const dialog = page.getByRole('dialog').first()
-    await dialog.waitFor({ state: 'visible', timeout: 25_000 })
+    await dialog.waitFor({ state: 'visible', timeout: POPUP_MAX_DELAY_MS + 5_000 })
     await page.keyboard.press('Escape')
     await expect.poll(async () => (await events(page)).map((e) => e.name)).toEqual(expect.arrayContaining(['popup_shown', 'popup_closed']))
   })

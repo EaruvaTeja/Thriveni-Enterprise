@@ -50,7 +50,6 @@ export const CalculatorSection: React.FC = () => {
   // Typed text is a draft until the box is left or Enter is pressed (T6.1.2): "3" on the way to "300" is not clamped to 50.
   const [draft, setDraft] = useState<string | null>(null)
   const [flash, setFlash] = useState(false)
-  const gvh = useRef<HTMLDivElement>(null)
 
   const subsidyOpen = useSyncExternalStore(
     noSubscribe,
@@ -70,6 +69,8 @@ export const CalculatorSection: React.FC = () => {
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
+  // F22 C-01: savings wording and the energy-charge note are for home only (business is not modelled here).
+  const showSavingsHome = showSavings && home
   // A home can enter its bill, as in the design. Business stays on units (approved deviation 8): a business roof must not be sized from the home tariff.
   // The bill input works with the tariff year's rates: it is off once that year has ended. The flag itself does not turn it off (unit test: flags off).
   const allowBillInput = home && tariffOpen
@@ -137,7 +138,7 @@ export const CalculatorSection: React.FC = () => {
         <div>
           <h2>How much solar does your roof need?</h2>
           <p className="lead">
-            {showSavings
+            {showSavingsHome
               ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
               : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
@@ -151,7 +152,7 @@ export const CalculatorSection: React.FC = () => {
                 <span className="sgc" aria-hidden="true">
                   Who is it for
                 </span>
-                <div className="seg" role="group" aria-label="For">
+                <div className="seg" role="group" aria-label="Who is it for">
                   {(['home', 'business'] as const).map((v) => (
                     <button key={v} type="button" aria-pressed={who === v} onClick={() => setWho(v)}>
                       {v === 'home' ? 'Home' : 'Business'}
@@ -218,7 +219,7 @@ export const CalculatorSection: React.FC = () => {
             <input
               id="rg"
               type="range"
-              aria-label="Electricity use"
+              aria-label={effectiveBy === 'bill' ? '₹ a month' : 'Electricity use'}
               aria-describedby="ll"
               min={r.min}
               max={r.max}
@@ -262,7 +263,7 @@ export const CalculatorSection: React.FC = () => {
           </div>
 
           {showSubsidy && home && (
-            <div className={`gv${flash ? ' flash' : ''}`} id="gvh" ref={gvh} onAnimationEnd={() => setFlash(false)}>
+            <div className={`gv${flash ? ' flash' : ''}`} id="gvh" onAnimationEnd={() => setFlash(false)}>
               <span className="bd">{GOV.badge}</span>
               <h3>{GOV.title}</h3>
               <div className="sl">
@@ -447,7 +448,7 @@ export const CalculatorSection: React.FC = () => {
           >
             Get an exact quote
           </a>
-          <p className="fine">{showSavings ? (loadKw === null ? NOTES.estimateOnly : NOTES.estimateOnlyWithFixed) : NOTES.estimateOnlySize}</p>
+          <p className="fine">{showSavingsHome ? (loadKw === null ? NOTES.estimateOnly : NOTES.estimateOnlyWithFixed) : NOTES.estimateOnlySize}</p>
           <p className="fine" data-deviation="checked-date">{NOTES.infoChecked}</p>
         </div>
       </div>

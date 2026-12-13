@@ -2,7 +2,6 @@ export const solarConfig = {
   enabled: true,
   unitsPerKwPerMonth: 100,
   roofAreaPerKwSqFt: 108,
-  subsidyHomeMax: 78000,
   subsidyExpiryDate: '2027-03-31',
   // Plan 11.3 and the Telangana verification report of 8 December 2026 (Docs/research/telangana-solar-verification-2026-12-08.md).
   // A flag means: the official source and rule were checked on its verifiedAt date, and the rule applies between its dates.
@@ -36,7 +35,7 @@ export const SOLAR_NOTES = {
     'Estimate only, based on energy charges. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlyWithFixed: 'Estimate only. Based on the energy charges and the fixed charge above. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
   estimateOnlySize: 'Estimate only. Your actual figure depends on your bill, roof, sanctioned load and eligibility.',
-  // F8.5: Teja's decision (8 December 2026). The date comes from solarConfig.infoCheckedOn.
+  // F8.5: Teja's decision (8 December 2026). The date is hard-coded here, so update it together with solarConfig.infoCheckedOn (a unit test checks they match).
   infoChecked: 'Tariff and subsidy information last checked: 8 December 2026',
 } as const
 
@@ -50,7 +49,6 @@ export const SOLAR_GOV = {
   ],
   points: [
     'Up to 300 units of free electricity a month from your own roof',
-    'Low-interest loans, around 7%, with no collateral, for systems up to 3 kW',
     'We help with the application, approval and net metering',
   ],
   eligible: ['You own the house', 'Valid electricity connection', 'No other solar subsidy'],

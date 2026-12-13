@@ -215,8 +215,8 @@ export function buildEraser(): ShapeNode[] {
   }));
 }
 
-// T5.1.2: one layer on its own, for the services drawings (plan 10). It comes from the same
-// buildHouse() the hero draws, so both match. The labels, the text and the sun's hit circle are left out.
+// T5.1.2: one layer on its own (plan 10). It comes from the same buildHouse() the hero draws, so both match.
+// The labels, the text and the sun's hit circle are left out. Used only by tests/unit/layer.test.ts: no app component imports layerNodes or nodesBounds.
 const DROP_CLASSES = new Set(["lb", "lbl", "dotl", "hit"]);
 
 function drawable(nodes: ShapeNode[]): ShapeNode[] {
@@ -284,7 +284,7 @@ export function nodesBounds(nodes: ShapeNode[]): DrawingBounds {
   return out;
 }
 
-// Solar calculator roof (plan 11.1, T6.2.2). Panels: round(kW × 2), at most 20.
+// Roof panels (plan 11.1, T6.2.2). Panels: round(kW × 2), at most 20. Used only by tests/unit/roof.test.ts: no app component imports roofPanelCount or buildSolarRoof.
 export const ROOF_PANEL_MAX = 20;
 const ROOF_GRID = 5; // 5 × 5 cells hold the maximum of 20 panels with room to spare
 const ROOF_HALF = 2.8;

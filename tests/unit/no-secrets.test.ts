@@ -17,7 +17,7 @@ const SELF = 'tests/unit/no-secrets.test.ts'
 describe('no secrets in the repo', () => {
   const files = execSync('git ls-files', { encoding: 'utf8' })
     .split('\n')
-    .filter((f) => f && f !== SELF && !f.startsWith('design/') && !f.startsWith('proof/') && !/\.(png|jpe?g|webp|ico|woff2?|pdf)$/i.test(f))
+    .filter((f) => f && f !== SELF && !/\.(png|jpe?g|webp|ico|woff2?|pdf)$/i.test(f))
 
   it('scans a real set of files', () => {
     expect(files.length).toBeGreaterThan(50)
@@ -25,18 +25,23 @@ describe('no secrets in the repo', () => {
 
   it.each(PATTERNS)('no %s', (_name, pattern) => {
     const hits = files.filter((file) => {
-      try {
-        return pattern.test(readFileSync(file, 'utf8'))
-      } catch {
-        return false
-      }
+      return pattern.test(readFileSync(file, 'utf8'))
     })
     expect(hits).toEqual([])
   })
 
-  it('.env.example lists the names only', () => {
+  it('.env.example lists the names only, with no values', () => {
     const lines = readFileSync('.env.example', 'utf8').split('\n').filter(Boolean)
-    expect(lines.length).toBe(6)
-    for (const line of lines) expect(line).toMatch(/^[A-Z_]+=$/)
+    const names = lines.map((line) => line.replace(/=$/, ''))
+    expect(lines.every((line) => /^[A-Z_]+=$/.test(line))).toBe(true)
+    expect(names.sort()).toEqual([
+      'APPS_SCRIPT_KEY',
+      'APPS_SCRIPT_URL',
+      'NEXT_PUBLIC_GA_ID',
+      'NEXT_PUBLIC_POPUP_ENABLED',
+      'NEXT_PUBLIC_SITE_URL',
+      'NEXT_PUBLIC_TURNSTILE_SITE_KEY',
+      'TURNSTILE_SECRET_KEY',
+    ])
   })
 })

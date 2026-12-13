@@ -37,7 +37,6 @@ const WORD: Letter[] = [
     w: 72,
     patch: [[0, 48, 20, 68, '#']],
     // One even-odd shape (outer and inner ellipse), then the bar, then the opening cut out of the ring.
-    // The older version cut the inner ellipse with destination-out, which left stray dots in the counter.
     draw: (o) => {
       o.beginPath()
       o.ellipse(36, 63.5, 36, 37.5, 0, 0, 6.2832)

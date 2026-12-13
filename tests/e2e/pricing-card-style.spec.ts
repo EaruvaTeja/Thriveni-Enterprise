@@ -69,6 +69,7 @@ for (const width of [1440, 390]) {
       for (const page of [design, built]) await choose(page, key)
       const d = await cards(design)
       const b = await cards(built)
+      expect(d.length, `${key}: the design has cards to compare`).toBeGreaterThan(0)
       expect(b.length, `${key}: card count`).toBe(d.length)
       for (let c = 0; c < d.length; c++) {
         expect(b[c].length, `${key} card ${c}: element count`).toBe(d[c].length)

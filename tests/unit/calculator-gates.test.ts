@@ -127,8 +127,9 @@ describe('calculator with both confirmed (made by mocking the content module)', 
     expect(html).toMatch(/That saves about ₹[\d,]+ a month, or ₹[\d,]+ a year\./)
     expect(html).toContain('id="gvh"')
     expect(html).toContain('Government support')
-    // verbatim from design/pricing.html
-    expect(html).toContain('Low-interest loans, around 7%, with no collateral, for systems up to 3 kW')
+    // verbatim from design/pricing.html (F22: the loan point was removed on Teja's instruction, 13 December 2026)
+    expect(html).not.toContain('Low-interest loans')
+    expect(html).not.toContain('with no collateral')
     expect(html).toContain('We help with the application, approval and net metering')
     expect(html).toContain('Amounts can change, so check')
     expect(html).toContain('We will suggest a size and show what it could save.')
@@ -221,7 +222,6 @@ describe('connection load section (F8.7)', () => {
 
   it('does not reuse the class of the floating quick-links bar (the section must not be fixed to the screen)', async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).not.toMatch(/class="fc"/)
     expect(html).not.toMatch(/class="[^"]*\bfc\b[^"]*"/)
   })
 

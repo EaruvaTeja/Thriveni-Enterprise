@@ -29,6 +29,7 @@ const ALLOWED: Record<string, string> = {}
 describe('Prices content against design/pricing.html', () => {
   const services = Object.keys(PL) as ServiceId[]
 
+  // The five service ids are the design's fixed order, so they are typed here on purpose (F22 T1-27).
   it('reads the five services and every plan of the design', () => {
     expect(services).toEqual(['solar', 'construction', 'drawings', 'accounts', 'websites'])
     expect(services.flatMap((s) => PL[s]).length).toBe(12)

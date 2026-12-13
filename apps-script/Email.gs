@@ -13,8 +13,7 @@ function sendLeadEmail_(row) {
   var sheet = leadsSheet_();
 
   // Step 2 first: with no quota the row keeps its status and no attempt is used up.
-  if (PropertiesService.getScriptProperties().getProperty('SIMULATE_NO_QUOTA') === 'true' ||
-      MailApp.getRemainingDailyQuota() < 1) {
+  if (MailApp.getRemainingDailyQuota() < 1) {
     return { sent: false, reason: 'no-quota' };
   }
 
@@ -62,6 +61,12 @@ function claimRow_(sheet, row) {
     var values = sheet.getRange(row, 1, 1, LEADS_HEADERS.length).getValues()[0];
     var status = String(values[COL.STATUS - 1] || '').trim();
     if (status === 'SENT' || status === 'FAILED') return null;
+    // F22 D-16: a row that another run claimed a moment ago is being sent now. Only a stale SENDING row is taken again (18.4 step 3).
+    if (status === 'SENDING') {
+      var lastTry = values[COL.LAST_ATTEMPT - 1];
+      var fresh = lastTry instanceof Date && lastTry.getTime() > Date.now() - STALE_SENDING_MINUTES * 60 * 1000;
+      if (fresh) return null;
+    }
 
     var used = Number(values[COL.ATTEMPTS - 1] || 0);
     if (used >= MAX_EMAIL_ATTEMPTS) {
@@ -140,7 +145,7 @@ var MAIL_COLOURS = {
 var MAIL_FONT = 'Arial, Helvetica, sans-serif';
 
 // Business details shown to customers (plan 18.4). The same values as content/site.ts;
-// tests/unit/apps-script.test.ts fails if they drift apart.
+// tests/unit/apps-script.test.ts fails if PHONE_DISPLAY, EMAIL_ADDRESS or WHATSAPP_NUMBER drift from content/site.ts.
 var BUSINESS = {
   name: 'Thriveni Enterprise',
   tagline: 'Sustainable power solutions',

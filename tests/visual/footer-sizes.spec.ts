@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { WIDTHS, expectSameLook, openBoth, settle } from './compare'
 
 // F21 (R-01, R-05). footer.spec.ts and compare.ts are protected and are not changed. This file adds two checks they lack:
-// 1. The footer pictures must be the same size before their pixels are compared. compare.ts only counts differing
-//    pixels, so a footer one row taller would still pass if most pixels matched. Sizes are read from the PNG header.
+// 1. The footer pictures must be the same size before their pixels are compared. compare.ts allows a 1 px height
+//    difference; this file requires the exact size (toEqual), read from the PNG header.
 // 2. The footer's fractional-position check also runs at 1024 px, which footer.spec.ts leaves out.
 // The footer setup is the same as in footer.spec.ts.
 
@@ -22,7 +22,12 @@ async function wholePixel(built: Page) {
     }, missing)
     await built.waitForTimeout(150)
   }
-  throw new Error('wholePixel: the footer did not land on a whole pixel after 3 tries') // F21 R-06: no silent pass
+  // F22 T2-21: check once more after the last adjustment; throw only if the footer still is not on a whole pixel.
+  const left = await built.evaluate(() => {
+    const top = document.querySelector('#site-footer')!.getBoundingClientRect().top + window.scrollY
+    return Math.ceil(top - 0.0005) - top
+  })
+  if (Math.abs(left) >= 0.0005) throw new Error('wholePixel: the footer did not land on a whole pixel after 3 tries') // F21 R-06: no silent pass
 }
 
 async function prepare(design: Page, built: Page, width: number) {

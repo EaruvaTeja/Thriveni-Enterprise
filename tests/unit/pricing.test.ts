@@ -20,12 +20,14 @@ describe('Pricing content (plan 12)', () => {
   })
 
   it('shows no price on an unconfirmed plan, but its card points and "Most asked" come from the design', () => {
+    // guard: the loop below must not pass by checking nothing
+    expect(PRICING_PLANS.some((p) => !p.confirmed)).toBe(true)
     for (const plan of PRICING_PLANS.filter((p) => !p.confirmed)) {
       expect(plan.price, plan.id).toBeNull()
       expect(plan.includes.length, plan.id).toBeGreaterThan(0)
       expect(canShowPrice(plan), plan.id).toBe(false)
     }
-    // one "Most asked" card per service, as in the design
+    // one "Most asked" card per service, as in the design (the five ids are the plan's fixed list, F22 T1-24)
     for (const service of ['solar', 'construction', 'drawings', 'accounts', 'websites'] as const) {
       expect(plansFor(service).filter((p) => p.popular).length, service).toBe(1)
     }

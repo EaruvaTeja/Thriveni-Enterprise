@@ -62,6 +62,4 @@ export const leadSchema = leadFormSchema.extend({
   company_website: z.string().max(0).optional().default(''),
 })
 
-export type LeadFormValues = z.input<typeof leadFormSchema>
 export type LeadFormData = z.output<typeof leadFormSchema>
-export type LeadRequest = z.output<typeof leadSchema>

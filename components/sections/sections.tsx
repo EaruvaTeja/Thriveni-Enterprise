@@ -4,7 +4,6 @@ import React from 'react'
 import { SECTIONS } from '@/content/site'
 import '@/components/v4/te4.css'
 import { ServicesSection } from './services'
-import { CalculatorSection } from './calculator'
 import { PricingSection } from './pricing'
 import { WorkSection } from './work'
 import { AboutSection } from './about'
@@ -45,4 +44,3 @@ export const Sections: React.FC = () => {
     </div>
   )
 }
-export { ServicesSection, CalculatorSection, PricingSection, AboutSection, ContactSection }
