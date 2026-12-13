@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { loadScript, type ScriptHarness } from '../helpers/apps-script'
+import { EMAIL_ADDRESS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../content/site'
 
 // F13 (plan 18): the lead script's decisions, run for real in a sandbox. Each test seeds an in-memory Leads tab.
 // Test data only: the names, phone numbers and emails are made up.
@@ -146,7 +147,7 @@ describe('the lead email on save (plan 18.4)', () => {
     const mail = customer()[0]
     expect(mail.subject).toBe('Thank you for your enquiry, Ravi | Thriveni Enterprise')
     expect(mail.name).toBe('Thriveni Enterprise')
-    expect(mail.replyTo).toBe('thrivenienterprise@gmail.com')
+    expect(mail.replyTo).toBe(EMAIL_ADDRESS)
     expect(h.state.sent.indexOf(team()[0] as never)).toBeLessThan(h.state.sent.indexOf(customer()[0] as never))
   })
 
@@ -165,15 +166,15 @@ describe('the lead email on save (plan 18.4)', () => {
       'We call you on the number you gave, to understand what you need.',
       'We explain what it takes. Plain answers, with no obligation.',
       'You get a written quote. Every item and price is listed before any work starts.',
-      'Call +91 97046 18853',
+      `Call ${PHONE_DISPLAY}`,
       'Message us on WhatsApp',
       'Sustainable power solutions',
     ]) {
       expect(html).toContain(text)
     }
     expect(html).toContain('TE-')
-    expect(html).toContain('https://wa.me/919704618853')
-    expect(html).toContain('tel:+919704618853')
+    expect(html).toContain(`https://wa.me/${WHATSAPP_NUMBER}`)
+    expect(html).toContain(PHONE_TEL)
   })
 
   it('never shows the team inbox to the customer, in any part of the customer email', () => {

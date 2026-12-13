@@ -138,6 +138,7 @@ describe('built footer styles against design/footer.html', () => {
     expect(designRoot, 'a :root rule in the design').toBeTruthy()
     expect(siteRoot, 'a :root rule in app/globals.css').toBeTruthy()
     for (const name of ['--bg', '--white', '--paper', '--ink', '--soft', '--line', '--green', '--hot']) {
+      expect(designRoot?.get(name), `${name} in the design`).toBeDefined()
       expect(siteRoot?.get(name), name).toBe(designRoot?.get(name))
     }
   })

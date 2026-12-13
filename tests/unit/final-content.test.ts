@@ -28,6 +28,7 @@ describe('services final content', () => {
     for (const id of ids) {
       const fit = SERVICE_FIT[id]
       expect(fit.goodFor.length).toBeGreaterThan(1)
+      expect(fit.pairsWith.length, id).toBeGreaterThan(0)
       for (const other of fit.pairsWith) {
         expect(ids).toContain(other)
         expect(other).not.toBe(id)
@@ -57,6 +58,7 @@ describe('prices and about wording', () => {
 
   it('points every about picture at a picture file that exists under public/images, with a description', () => {
     // Drawings now; Teja's real photos may replace them (decision D13), so any picture type is allowed.
+    expect(ABOUT_PAGE.plan.length).toBeGreaterThan(0)
     for (const p of ABOUT_PAGE.plan) {
       expect(p.src).toMatch(/^\/images\/about-[a-z]+\.(jpe?g|png|webp|svg)$/)
       expect(existsSync(join(process.cwd(), 'public', p.src)), `${p.src} is missing`).toBe(true)

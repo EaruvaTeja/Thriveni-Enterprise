@@ -34,6 +34,7 @@ describe('name', () => {
     expect(leadFormSchema.safeParse({ ...valid, name: 'x'.repeat(80) }).success).toBe(true)
   })
 
+  // The messages below are the plan 15.2 wording, typed here on purpose (F22 T1-21).
   it('shows "Enter your name" when missing or too short', () => {
     expect(firstMessage({ ...valid, name: '' })).toBe('Enter your name')
     expect(firstMessage({ ...valid, name: undefined })).toBe('Enter your name')

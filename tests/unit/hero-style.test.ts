@@ -69,7 +69,7 @@ const OWNER_APPROVED_OVERRIDES = new Set([' | .fc'])
 // Declarations that differ on purpose.
 const INTENDED: Record<string, string> = {
   ' | .track|width': 'starts at the first step in CSS so the line is right before the script runs (JavaScript off)',
-  ' | ::selection|background': 'app/globals.css keeps the same colours; checked by the page test',
+  ' | ::selection|background': 'app/globals.css keeps the same colours; no test checks this value yet (F22 T1-13)',
   ' | .fc-tip|right': 'T11.1.3: the tooltip sits to the left of its own floating icon',
   ' | .fc-tip|bottom': 'T11.1.3: the tooltip is vertically centred on its icon, not positioned above it',
   ' | .fc-tip|transform': 'T11.1.3: the hidden tooltip enters horizontally while staying vertically centred',

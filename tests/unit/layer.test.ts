@@ -20,4 +20,10 @@ describe('one drawing layer', () => {
     expect(JSON.stringify(layerNodes('solar'))).toContain('"data-k":"sun"')
     expect(JSON.stringify(layerNodes('cons'))).not.toContain('"data-k":"sun"')
   })
+
+  it('no layer other than the solar layer draws the sun (F22 T1-09: every other key is checked)', () => {
+    for (const key of KEYS.filter((k) => k !== 'solar')) {
+      expect(JSON.stringify(layerNodes(key)), key).not.toContain('"data-k":"sun"')
+    }
+  })
 })

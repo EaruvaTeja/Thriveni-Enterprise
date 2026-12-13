@@ -41,7 +41,8 @@ function collect(css: string): Rules {
       const key = `${context} | ${selector(sel)}`
       const props = rules.get(key) ?? new Map<string, string>()
       rule.walkDecls((d) => {
-        props.set(d.prop.toLowerCase(), value(d.value))
+        // keep !important in the value, so a rule that drops it is a difference (F22 T1-29)
+        props.set(d.prop.toLowerCase(), value(d.value) + (d.important ? ' !important' : ''))
       })
       rules.set(key, props)
     }

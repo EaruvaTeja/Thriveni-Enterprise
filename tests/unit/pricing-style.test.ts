@@ -10,7 +10,8 @@ import { describe, expect, it } from 'vitest'
 
 const designHtml = readFileSync('design/pricing.html', 'utf8').replace(/\r\n/g, '\n')
 const designCss = [...designHtml.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
-const builtCss = readFileSync('components/v4/te4.css', 'utf8')
+// The live Prices half has its own stylesheet, so both are read (F22 T1-26).
+const builtCss = readFileSync('components/v4/te4.css', 'utf8') + '\n' + readFileSync('components/sections/pricing.css', 'utf8')
 
 const selector = (s: string) =>
   s
@@ -57,6 +58,36 @@ const INTENDED: Record<string, string> = {
   ' | .lc .gv|flex': GOV_CARD,
 }
 const globals = readFileSync('app/globals.css', 'utf8')
+
+// Keyframes are not in collect() (it skips @keyframes), so each design keyframe is compared here by name and steps (F22 T1-25).
+function keyframeSteps(css: string): Map<string, string> {
+  const out = new Map<string, string>()
+  postcss.parse(css).walkAtRules(/^(-webkit-)?keyframes$/, (at) => {
+    const steps = (at.nodes ?? []).flatMap((node) => (node.type === 'rule' ? [node as postcss.Rule] : []))
+    const text = steps
+      .map((rule) => {
+        const decls: string[] = []
+        rule.walkDecls((d) => {
+          decls.push(`${d.prop.toLowerCase()}:${d.value.replace(/\s+/g, ' ').trim().toLowerCase()}${d.important ? '!important' : ''}`)
+        })
+        return `${rule.selectors.join(',')}{${decls.sort().join(';')}}`
+      })
+      .join('|')
+    out.set(at.params.trim(), text)
+  })
+  return out
+}
+
+describe('Pricing keyframes against design/pricing.html', () => {
+  const designFrames = keyframeSteps(designCss)
+  const builtFrames = keyframeSteps(builtCss)
+  it('the design has the keyframes it uses (gvf and tsi)', () => {
+    expect([...designFrames.keys()].sort()).toEqual(['gvf', 'tsi'])
+  })
+  it.each([...designFrames.keys()])('%s has the same steps and values in the built styles', (name) => {
+    expect(builtFrames.get(name), name).toBe(designFrames.get(name))
+  })
+})
 
 describe('Pricing styles (calculator and Prices) against design/pricing.html', () => {
   const design = collect(designCss)
