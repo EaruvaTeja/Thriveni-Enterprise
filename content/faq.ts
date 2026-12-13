@@ -17,7 +17,7 @@ export interface FaqItem {
   question: string
   answer: string
   confirmed: boolean
-  // Plan 11.5 / 14: the subsidy and metering answers carry "Checked <date>" and follow the subsidy flag.
+  // Plan 11.5 / 14: the subsidy answer shows "Checked <date>" when solarConfig.subsidyCheckedOn is set (currently null), and follows the subsidy flag.
   subsidy?: boolean
 }
 

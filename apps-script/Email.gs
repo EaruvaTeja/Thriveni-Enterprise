@@ -13,8 +13,7 @@ function sendLeadEmail_(row) {
   var sheet = leadsSheet_();
 
   // Step 2 first: with no quota the row keeps its status and no attempt is used up.
-  if (PropertiesService.getScriptProperties().getProperty('SIMULATE_NO_QUOTA') === 'true' ||
-      MailApp.getRemainingDailyQuota() < 1) {
+  if (MailApp.getRemainingDailyQuota() < 1) {
     return { sent: false, reason: 'no-quota' };
   }
 
@@ -140,7 +139,7 @@ var MAIL_COLOURS = {
 var MAIL_FONT = 'Arial, Helvetica, sans-serif';
 
 // Business details shown to customers (plan 18.4). The same values as content/site.ts;
-// tests/unit/apps-script.test.ts fails if they drift apart.
+// tests/unit/apps-script.test.ts fails if PHONE_DISPLAY, EMAIL_ADDRESS or WHATSAPP_NUMBER drift from content/site.ts.
 var BUSINESS = {
   name: 'Thriveni Enterprise',
   tagline: 'Sustainable power solutions',
