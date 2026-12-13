@@ -250,16 +250,19 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 
 ## Status (13 December 2026, updated after Teja's decisions)
 
-**F22 is not production ready yet.** 14 findings are still open (see below). The gate (PLAN 24.4 and 25) needs zero open findings.
+**F22 is not production ready yet.** Open items are listed below. The gate (PLAN 24.4 and 25) needs zero open findings.
 
-Totals (217 findings): 180 fixed, 11 resolved or recorded (Teja's decisions or approvals), 12 accepted with a reason, 14 open.
+Totals (217 findings): 180 fixed, 11 resolved or recorded (Teja's decisions or approvals), 12 accepted with a reason, 14 open, plus the government panel item below (15 open in all).
 
 ### Branch state
 
 - `task/F22-repo-review` merges `origin/Final-production` at `99bf7c0` (merge `ab4332b`). Conflict only in `.gitignore`: both lines kept (`.netlify/` and `cloudflare widget keys.jpg`).
 - Fix commits after the merge: `21f8f68` (decisions 1), `b3c7bda` (decisions 2), `bcff869` (test batch 1), `ee46df1` (test batch 2 and the Apps Script claim fix), `0a915d6` and `c8e5956` (batch 3), `8435fdb` (batch 4), `9a48554` (batch 5).
 
-### Open (14)
+### Open (15)
+
+- **New, caused by the loan removal (D-01):** the 1440 px calculator parity test fails on the government panel: built 406 px, design 442 px (`tests/e2e/pricing-design-parity.spec.ts`, `#gvh`). Cause: `design/pricing.html` has `.lc .gv{flex:1}` on desktop, so the design panel stretches to its column; the built CSS has `.te4 .lc .gv{flex:none}`, and the built column is taller because of the fixed-charge panel (approved deviation). With the loan point gone the design panel has 34 px to fill; before, its content was taller than that. Not fixed: the fix needs Teja's choice (a) align the design reference (`.lc .gv{flex:none}`, an approved-reference edit), or (b) keep the design and approve a recorded deviation in the test. The test is not weakened.
+- **Flaky, passed on rerun:** `tests/visual/hero.spec.ts` at 1024 px tab 1 once showed 25% difference (a capture during an animation); passed on rerun, 20 of 20.
 
 - **Test removals approved in principle, not done:** T1-05, T1-06, T1-07, T1-08, T1-22, T1-28, T2-03, T2-04, T2-06, T2-10, T2-11, T2-17, T2-18. The removal step was refused by a safety check on deleting tests. Each one needs a fresh request from Teja that names the removal. Nothing else was changed for them.
 - **C-21:** unused button variant `deep`, size `sm`, and the `buttonVariants` export (a deletion, not done).
