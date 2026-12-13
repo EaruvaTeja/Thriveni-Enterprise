@@ -1527,3 +1527,33 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 - Visual run found a first problem in the new whole-page wait: it stalled on lazy pictures and on background pages. Both fixed (see R-02 above); the suite then ran in about 4 minutes.
 - Mutation checks M1–M12 were run in part 2 on the same helpers. Not run again in part 3; no code in the app changed in part 3 except the About picture CSS, which is a look change and is covered by the look checks.
 
+
+## F22 repo review (task/F22-repo-review)
+
+Status on 13 December 2026: **in progress, not frozen, not production ready.** The gate is zero open findings (PLAN 24.4 and 25). The register and evidence are in `Docs/F22-REVIEW.md`.
+
+### What was done
+
+- Every tracked file (242 ledger rows, including the ledger itself) was reviewed; 217 findings were recorded.
+- 124 findings fixed in 10 fix commits (some touch protected files, listed below) and 4 docs commits. The commit list is in `Docs/F22-REVIEW.md`. Protected files changed only where Teja approved on 13 December 2026: `playwright.config.ts` (F-11), `tests/unit/popup-config.test.ts` (T1-15), `.github/workflows/check.yml` (Node 22).
+- Node 22 is the one version everywhere (CI, DEVELOPER, netlify.toml).
+- `npm audit fix` (cross-spawn, minimatch) and `lucide-react` removed. `npm audit` now shows 0 vulnerabilities.
+- `/styleguide` returns 404 on production (A-05). Built and checked with `CONTEXT=production`.
+
+### Checks on 9d8cbf1
+
+- tsc: pass. eslint: 0 errors, 1 accepted warning. Unit: 418 passed.
+- Full e2e (chromium): 399 passed. Visual: 86 passed.
+- Mutation check: 12 of 12 caught.
+- `npm audit`: 0 vulnerabilities.
+
+### Still open (93 findings)
+
+Decisions and approvals are listed in `Docs/F22-REVIEW.md` under "Decisions needed from Teja". Main items: the 24-month retention promise (D-14, E-29), the two `[CONFIRM]` markers (D-05, D-06), the loan wording (D-01), net-metering source files (E-73, E-74), protected-change approvals (E-63 to E-65, F-06 to F-10, F-13), and the test-change approvals (T1 and T2 items). Apps Script changes need a redeploy by Teja.
+
+### Corrections recorded, not rewritten
+
+- `dec52e0` message says "123 of 241"; the true count then was 78 of 241.
+- `d15bdb9` message says the unit count was unchanged; it went from 415 to 418.
+- `3aea71a` message says the YAML "parses"; only the text was checked.
+- Local `Final-production` ref is stale (f65a778). `origin/Final-production` is 7babe39 and is the correct base.

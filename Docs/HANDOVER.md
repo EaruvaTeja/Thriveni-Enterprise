@@ -10,10 +10,10 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 13 December 2026, by Claude (F22 repo review in progress; docs corrections on `task/F22-repo-review`) |
+| Last updated | 13 December 2026, by Claude (F22 repo review: 124 of 217 findings fixed, 93 open; status and register in `Docs/F22-REVIEW.md` on `task/F22-repo-review`) |
 | Head of `Final-production` | `7babe39` (pull request #79, F21 part 3, merged by Teja) |
 | Current part | F22 repo review: in progress on `task/F22-repo-review`, not frozen, not production ready. F21 is merged with no open review findings (PROGRESS 'F21 part 3', PLAN 24.4). R7 and E-B24 accepted; R-03 and R-08 kept as Teja decided |
-| Next action | Finish F22 (findings in `Docs/F22-REVIEW.md`), then the AI opens its pull request and Teja merges. Then F23 (launch readiness) and F24 (Teja merges to `main`). Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console |
+| Next action | F22 is not production ready. Teja decides the open items listed under "Decisions needed from Teja" in `Docs/F22-REVIEW.md` (retention wording, the two CONFIRM markers, loan wording, net-metering sources, protected and test-change approvals, the touch swipe, the Apps Script claim race). Then the remaining findings are closed, the gate is checked, and the pull request is marked ready. Teja merges. Then F23 (launch readiness) and F24 (Teja merges to `main`). Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console Then F23 (launch readiness) and F24 (Teja merges to `main`). Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console |
 | Task branch | `task/F22-repo-review` (no pull request yet) |
 | Blocked by | Nothing in code. Teja: the R13 decision (lint warning, see PROGRESS F14) |
 
