@@ -6,10 +6,12 @@ import type { Plan } from '@/content/pricing'
 const rule = 'border-[var(--line)]'
 
 function PlanPrice({ plan }: { plan: Plan }) {
+  // F22 C-10: a plan without a confirmed price never shows a rupee figure.
+  if (plan.price == null) return <>Quote after a call</>
   return (
     <>
       {plan.prefix === 'from' && <span className="text-sm font-normal text-[var(--soft)] mr-1">from</span>}
-      ₹{(plan.price ?? 0).toLocaleString('en-IN')}
+      ₹{plan.price.toLocaleString('en-IN')}
     </>
   )
 }

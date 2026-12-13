@@ -89,9 +89,10 @@ export async function handleLeadRequest(input: LeadApiInput, config: LeadApiConf
   const timer = setTimeout(() => controller.abort(), config.timeoutMs ?? SCRIPT_TIMEOUT_MS)
   const fetchImpl = config.fetchImpl ?? fetch
 
-  let response: Response
+  let text: string
   try {
-    response = await fetchImpl(config.scriptUrl, {
+    // F22 A-12: the timer also covers reading the body, so a script that sends headers and then stalls is cut off too.
+    const response = await fetchImpl(config.scriptUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow', // Apps Script answers through a redirect (plan 18.2)
@@ -108,6 +109,7 @@ export async function handleLeadRequest(input: LeadApiInput, config: LeadApiConf
         source: lead.source,
       }),
     })
+    text = await response.text()
   } catch {
     if (controller.signal.aborted) return fail(504, 'TIMEOUT')
     console.error('lead api: script unreachable')
@@ -116,7 +118,6 @@ export async function handleLeadRequest(input: LeadApiInput, config: LeadApiConf
     clearTimeout(timer)
   }
 
-  const text = await response.text().catch(() => '')
   let answer: { ok?: unknown; code?: unknown } | null = null
   try {
     answer = JSON.parse(text) as { ok?: unknown; code?: unknown }

@@ -140,7 +140,7 @@ Honesty
 
 | Path | Holds |
 | --- | --- |
-| `app/` | Pages, `api/lead`, `app/documents/[file]` (PDF route), `app/styleguide/`, metadata files |
+| `app/` | Pages, `api/lead`, `app/documents/[file]` (PDF route), `app/styleguide/` (blocked on production), metadata files |
 | `components/` | `layout`, `hero`, `footer`, `effects`, `sections`, `lead`, `ui`, `analytics/`, `v4` (shared parts and `te4.css` for the final designs), `floating` (Contact and WhatsApp buttons, frozen) |
 | `content/` | All business text, prices, settings |
 | `lib/` | Pure functions with tests |

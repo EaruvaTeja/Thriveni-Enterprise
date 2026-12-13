@@ -27,6 +27,22 @@ const config = (fetchImpl: typeof fetch, extra: object = {}) => ({
   scriptUrl: SCRIPT, scriptKey: KEY, fetchImpl, turnstileSecret: SECRET, turnstileFetch: verifier(), ...extra,
 })
 
+describe('the script timeout covers the whole answer (F22 A-12)', () => {
+  it('a script that sends headers and then stalls the body gets TIMEOUT (504), not a hang', async () => {
+    const stalled = vi.fn(async (_url: string, init?: RequestInit) => {
+      // headers arrive at once; the body never finishes until the request is aborted
+      const body = new ReadableStream({
+        start(controller) {
+          init?.signal?.addEventListener('abort', () => controller.error(new DOMException('aborted', 'AbortError')))
+        },
+      })
+      return new Response(body, { status: 200 })
+    }) as unknown as typeof fetch
+    const result = await handleLeadRequest(request(), config(stalled, { timeoutMs: 50 }))
+    expect(result).toEqual({ status: 504, body: { ok: false, code: 'TIMEOUT' } })
+  })
+})
+
 describe('junk requests are refused before the script is called', () => {
   it('refuses another origin and a missing origin with BOT', async () => {
     const fetchImpl = scriptReply({ ok: true })

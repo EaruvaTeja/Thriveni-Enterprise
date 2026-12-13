@@ -10,7 +10,8 @@ var COL = { LEAD_ID: 1, RECEIVED: 2, NAME: 3, PHONE: 4, EMAIL: 5, LOCATION: 6, S
 
 var SERVICE_IDS = ['solar', 'construction', 'drawings', 'accounts', 'websites', 'other'];
 var SOURCE_IDS = ['popup', 'hero', 'header', 'floating', 'services', 'calculator', 'pricing', 'direct'];
-var MAX_BODY_BYTES = 10 * 1024;
+// Counted in characters (JavaScript string length), not bytes. The website's own limit in lib/lead-api.ts counts bytes (F22 D-11).
+var MAX_BODY_CHARS = 10 * 1024;
 var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,7 +35,7 @@ function doPost(e) {
 
 function handlePost_(e) {
   var raw = e && e.postData && e.postData.contents ? e.postData.contents : '';
-  if (raw.length > MAX_BODY_BYTES) return { ok: false, code: 'VALIDATION' };
+  if (raw.length > MAX_BODY_CHARS) return { ok: false, code: 'VALIDATION' };
 
   var body;
   try {

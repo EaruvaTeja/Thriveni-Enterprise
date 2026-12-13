@@ -1,6 +1,6 @@
 // Plan 14: FAQ answers. Only confirmed answers show. The subsidy answer also needs solarConfig.subsidyVerified and the date.
 // Teja asked on 10 December 2026 for the FAQ to show, so the answers are confirmed here (the wording is the design's, in
-// design/contact.html). Set confirmed to false on any answer that must come off the live site.
+// design/contact.html). To take an answer off the live site, change its q() call in this file (the helper sets confirmed: true for every answer; F22 D-04).
 export type FaqGroup = 'solar' | 'building' | 'pricing' | 'working'
 
 // Topic order and names on the site (final design, T11).

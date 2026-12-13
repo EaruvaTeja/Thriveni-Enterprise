@@ -10,10 +10,11 @@ import { workServices } from '@/lib/work'
 const NAME: Record<string, string> = Object.fromEntries(SERVICES.map((s) => [s.id, s.name]))
 
 // A photo, or a plain box while a photo is missing (styleguide placeholders only).
-function Frame({ photo }: { photo: WorkPhoto }) {
+function Frame({ photo, decorative = false }: { photo: WorkPhoto; decorative?: boolean }) {
   if (photo.src) {
     // eslint-disable-next-line @next/next/no-img-element -- a plain img keeps the frame as the design has it
-    return <img src={photo.src} alt={photo.alt} loading="lazy" className="w-full h-full object-cover" />
+    // F22 C-13: inside a thumbnail button the visually hidden text names the button, so the picture is decorative there.
+    return <img src={photo.src} alt={decorative ? '' : photo.alt} loading="lazy" className="w-full h-full object-cover" />
   }
   return (
     <div className="w-full h-full bg-[var(--line)] flex items-center justify-center">
@@ -85,7 +86,7 @@ export function WorkGrid({ photos }: { photos: WorkPhoto[] }) {
               <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left cursor-pointer">
                 <div className="overflow-hidden aspect-[4/3]">
                   <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
-                    <Frame photo={photo} />
+                    <Frame photo={photo} decorative />
                   </div>
                 </div>
                 <span className="sr-only">Open photo: {photo.alt}</span>

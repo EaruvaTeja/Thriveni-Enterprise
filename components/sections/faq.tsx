@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { FAQ_GROUPS, FAQ_ITEMS, type FaqItem } from '@/content/faq'
 import { solarConfig } from '@/content/solar'
 import { faqVisible, shownFaq, subsidyShown } from '@/lib/faq'
@@ -42,11 +42,18 @@ export const FaqList: React.FC<{ items: FaqItem[] }> = ({ items }) => {
 
 // The answers come from content/faq.ts and the subsidy state from the solar config and today's date. The props let a
 // test render both states; the page uses the defaults.
-export const FaqSection: React.FC<{ items?: FaqItem[]; subsidyOk?: boolean }> = ({
-  items = FAQ_ITEMS,
-  subsidyOk = subsidyShown(new Date()),
-}) => {
-  if (!faqVisible(items, subsidyOk)) return null
+const noSubscribe = () => () => {}
+
+export const FaqSection: React.FC<{ items?: FaqItem[]; subsidyOk?: boolean }> = ({ items = FAQ_ITEMS, subsidyOk }) => {
+  // F22 C-05: the date is read in the browser, as in the calculator, so the page does not show a server-built answer
+  // that the visitor's date would change. The server shows the subsidy answer (as the design does) until the browser decides.
+  const todayOk = useSyncExternalStore(
+    noSubscribe,
+    () => subsidyShown(new Date()),
+    () => true,
+  )
+  const shownSubsidy = subsidyOk ?? todayOk
+  if (!faqVisible(items, shownSubsidy)) return null
 
   return (
     <>
@@ -57,7 +64,7 @@ export const FaqSection: React.FC<{ items?: FaqItem[]; subsidyOk?: boolean }> = 
             <h2>Common questions</h2>
             <p className="lead">Short answers. For anything else, call or WhatsApp us.</p>
           </div>
-          <FaqList items={shownFaq(items, subsidyOk)} />
+          <FaqList items={shownFaq(items, shownSubsidy)} />
         </div>
       </section>
     </>
