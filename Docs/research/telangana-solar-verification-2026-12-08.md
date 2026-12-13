@@ -108,7 +108,7 @@ For eligible Group Housing Societies (GHS)/Resident Welfare Associations (RWA) c
 ### Subsidy and vendor eligibility
 
 - [PM Surya Ghar — National Portal](https://pmsuryaghar.gov.in) — national application and registered-vendor portal.
-- [MNRE — PM Surya Ghar Operational Guidelines (official PDF; includes the 7 July 2025 amendment)](https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf) — CFA rates, domestic-content/technical requirements, vendor registration and maintenance obligations.
+- [MNRE — PM Surya Ghar Operational Guidelines (official PDF; the copy in `Docs/official-sources/` does not state a 7 July 2025 amendment, so that amendment is not verified in the repo)](https://mnre.gov.in/static/uploads/2025/07/5307df6a2e5fa7bdf8a5efa80a5ab29c.pdf) — CFA rates, domestic-content/technical requirements, vendor registration and maintenance obligations.
 - [TGREDCO — Solar Links](https://www.tgredco.telangana.gov.in/SolarLinks.aspx) — Telangana-specific links, CFA information and empanelled-supplier information.
 - [TGREDCO — CFA Subsidy Structure (official PDF)](https://tgredco.telangana.gov.in/Updates_2024/CFA_Subsidy_Structure.pdf) — Telangana agency's published summary of the central CFA structure; use the MNRE guideline as the governing detailed scheme document.
 
@@ -119,7 +119,7 @@ For eligible Group Housing Societies (GHS)/Resident Welfare Associations (RWA) c
 ### What is verified now
 
 - **Tariff facts:** verified against the FY 2026–27 TGSPDCL schedule and the TGERC FY 2026–27 order record, as of 8 December 2026.
-- **Subsidy facts:** verified against the MNRE operational guidelines (including the 7 July 2025 amendment), the National Portal and TGREDCO's official links, as of 8 December 2026.
+- **Subsidy facts:** verified against the MNRE operational guidelines (the repo copy has no 7 July 2025 amendment text; not verified in the repo), the National Portal and TGREDCO's official links, as of 8 December 2026.
 - **PLAN/code state:** not verified. The PLAN file/repository was not supplied in this task, so the existing source fields, flag assignments and F2 implementation have not been inspected or modified.
 
 ### Recommended flag contract

@@ -755,7 +755,7 @@ Footer (T21), same method as the hero:
 | `tests/e2e/footer-ring.spec.ts` | The footer click ring against the design's: a clock moved by hand, the same press, a SHA-256 of every pixel of the ring canvas after the press and after each of the 25 frames; a second press while it grows restarts it with one loop and no picture of its own; a press on a link starts nothing; none with reduced motion. No tolerance: the two canvases have the same size |
 | `tests/e2e/hero-ring.spec.ts` | The same comparison for the hero ring against `design/hero.html` (the ring is one shared component). 1440 and 390 px, second press, reduced motion |
 | `tests/e2e/footer-behaviour.spec.ts` | The word reacts on its letters and not on the space just outside them (points chosen where a broken check would show); the keyboard reaches the six footer links in order and each shows the design's focus ring; hovering leaves nothing running; repeated resizing across every breakpoint, and leaving the page and coming back (client navigation) add no listener or observer; a hidden tab and a footer off screen keep nothing running; reduced motion switched on and off after load; no sideways scroll at 360 and 320 px |
-| `tests/e2e/footer.spec.ts` | Letters-only hover (rewritten in T21: picks a letter pixel from the middle of the word, using the ink/dots colour split, instead of the first dark pixel), and the plain word without JavaScript |
+| `tests/e2e/footer.spec.ts` | The plain word without JavaScript (one test). The letters-only hover is in `tests/e2e/footer-behaviour.spec.ts` (rewritten in T21: picks a letter pixel from the middle of the word, using the ink/dots colour split, instead of the first dark pixel) |
 | `tests/visual/footer.spec.ts` | The whole footer against the design at four widths, limit 0.3%; and again at 1440, 390 and 320 px with the page above the footer moved by fractions of a pixel |
 | `tests/helpers/ring.ts` | The shared helpers of the two ring specs: the manual animation clock, the site's fonts served to the design page, the canvas hash |
 
@@ -992,6 +992,7 @@ Teja approved these changes on 12 December 2026, after the recommendations in PR
 | `tests/visual/services.spec.ts` | One test per section (`start`, `services`), same widths and services | R-07 |
 | `tests/e2e/footer.spec.ts` | Test "only the letters of the word react" removed (duplicate of `footer-behaviour.spec.ts`) | E-A13 |
 | `tests/helpers/ring.ts` | Imports and re-exports `siteFonts` from `tests/helpers/fonts.ts` | R-10 |
+| `tests/visual/footer-sizes.spec.ts` | New file added in F21 part 2 and not in this table until F22. Checks that the footer is a whole-pixel size at 1440, 1024, 390 and 320 px before comparing pixels, with no tolerance | F21 R-01 and R-05 decisions, Teja, 12 December 2026. A stronger check is allowed by AGENTS line 71 |
 
 New helper: `tests/helpers/fonts.ts`. Still unchanged on purpose (Teja's decision): `tests/visual/hero.spec.ts` (R-03), `tests/shots/shots.spec.ts` (R-08), `tests/e2e/controls.spec.ts` (skip kept; a new test `styleguide-served.spec.ts` checks the page exists).
 

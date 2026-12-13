@@ -76,7 +76,7 @@ Also restored: every older sub-task proof line, and every dated log entry.
 | `PROGRESS` Known problems | Rows marked "open" with no re-check since 28 November | Marked as not re-checked; F1 and F2 check them |
 | `HANDOVER` "Now" | Pointed at T24 and "Teja checks the preview" | Rewritten for version 5 |
 | `DEVELOPER` section 1 | "Open pull requests and merge" for the AI | Split: the AI opens, Teja merges |
-| `CHECKS` (GitHub) | The contact and About look checks are not in `check.yml`; not stated anywhere | Stated in CHECKS 10; F20 proposes the change |
+| `CHECKS` (GitHub) | The contact and About look checks are not in `check.yml`; not stated anywhere | Stated in CHECKS 10; F20 proposes the change. Note (F22): true at c38e4e6 only. The About look check is in `check.yml` from F9 (commit `180c753`); the contact check from PR #76 (`a3b7c70`) |
 | `PLAN` section 4.0 | No status existed for PR #41 (footer) and PR #42 (pricing) | Added |
 
 ---
