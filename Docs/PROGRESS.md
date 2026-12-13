@@ -1530,7 +1530,7 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 
 ## F22 repo review (task/F22-repo-review)
 
-Status on 13 December 2026: **in progress, not frozen, not production ready.** The gate is zero open findings (PLAN 24.4 and 25). The register and evidence are in `Docs/F22-REVIEW.md`.
+Status on 13 December 2026: **all 217 findings closed (0 open); the gate in PLAN 24.4 and 25 is met on commit `0ad527f`.** The register and evidence are in `Docs/F22-REVIEW.md`. Teja merges the PR and redeploys the Apps Script.
 
 ### What was done
 
@@ -1547,7 +1547,7 @@ Status on 13 December 2026: **in progress, not frozen, not production ready.** T
 - Mutation check: 12 of 12 caught.
 - `npm audit`: 0 vulnerabilities.
 
-### Still open (93 findings)
+### Earlier status (superseded)
 
 Decisions and approvals are listed in `Docs/F22-REVIEW.md` under "Decisions needed from Teja". Main items: the 24-month retention promise (D-14, E-29), the two `[CONFIRM]` markers (D-05, D-06), the loan wording (D-01), net-metering source files (E-73, E-74), protected-change approvals (E-63 to E-65, F-06 to F-10, F-13), and the test-change approvals (T1 and T2 items). Apps Script changes need a redeploy by Teja.
 
