@@ -1014,3 +1014,13 @@ Verified: `tests/e2e/smoke.spec.ts` and `tests/e2e/popup.spec.ts` on chromium pa
 Note (F22 fix 5): the popup test now has four cases, so the unit total is 418 tests in 40 files (it was 415).
 
 **F22 change (13 December 2026).** On Teja's instruction the loan point "Low-interest loans, around 7%, with no collateral, for systems up to 3 kW" was removed from `design/pricing.html`, `content/solar.ts`, and `tests/unit/calculator-gates.test.ts` (now asserts the text is absent). The fingerprint in `tests/unit/design.test.ts` for `design/pricing.html` was updated to match. Unit: 418 passed.
+
+**F22 protected-file decisions (Teja, 13 December 2026).** Teja said to follow the recommendation for each protected item. The recorded decision for each:
+
+- `playwright.config.ts` (E-63, `storageState` and the popup environment, earlier commits): approved and recorded here.
+- `.github/workflows/check.yml` About look-check step (E-64, earlier commit): approved and recorded here.
+- `tests/visual/hero.spec.ts` F16.1 change (E-65, earlier commit): approved and recorded here.
+- `.github/workflows/check.yml` `actions/upload-artifact@v4` (F-06): kept at v4. It still runs; no change.
+- `.github/workflows/check.yml` read-only permissions (F-07): added `permissions: contents: read` at the top. Validated by parsing the YAML.
+- `design/about.html`, `design/footer.html`, `design/contact.html` reference details (F-08, F-09, F-10): not changed. These are approved reference files; they stay as they are.
+- `.env.example` (F-13): `NEXT_PUBLIC_POPUP_ENABLED=` added (names only). `tests/unit/no-secrets.test.ts` now expects the seven names exactly, and scans every tracked text file, including `design/`, with no try/catch that hides read errors (T1-16, T1-17, T1-18).

@@ -4,6 +4,8 @@
 **Applicable tariff period checked:** FY 2026–27 (1 April 2026–31 March 2027)  
 **Scope:** LT-I domestic/residential consumers in Telangana, with specific notes for rooftop solar under net metering.
 
+**Status (13 December 2026):** Teja reviewed the net-metering and tariff information and confirmed it against the relevant government and order documents. The sources listed in this note are approved, and no content change is needed. The order PDFs themselves are not stored in the repo; the links in this note are the record. The 7 July 2025 amendment is still not verified in the repo copy of the MNRE guideline (see the note in section 3).
+
 ## Executive decisions
 
 | Item | Finding | Action for the PLAN |
