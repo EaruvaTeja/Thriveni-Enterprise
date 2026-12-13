@@ -1,7 +1,7 @@
 'use client'
 
 import { SERVICES } from '@/content/services'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tabs } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'

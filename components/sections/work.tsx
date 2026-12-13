@@ -1,4 +1,3 @@
-import React from 'react'
 import { WORK_PHOTOS, type WorkPhoto } from '@/content/work'
 import { confirmedWork, workVisible } from '@/lib/work'
 import { WorkGrid } from './work-grid'

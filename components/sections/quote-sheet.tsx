@@ -1,4 +1,3 @@
-import React from 'react'
 import type { Plan } from '@/content/pricing'
 
 // The quote sheet (plan 12, T7.1.2): one column per confirmed plan on desktop, a ruled block per plan
