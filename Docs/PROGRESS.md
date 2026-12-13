@@ -39,7 +39,7 @@
 | F20 | Quality | merged (PR #75) | no (see 'Part log: F20', Freeze) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
 | F21 | Test review, final | parts 1, 2 and 3 merged (#77, #78, #79); no decisions pending (see 'F21 part 3') | per PLAN 24.4 | `task/F21-part-3` (#79) | | Freeze of the suite follows the gate in PLAN 24.4 |
 | F22 | Repo review | complete, 0 open findings; PR #81 ready for Teja to merge | no | `task/F22-repo-review` | | |
-| F23 | Launch readiness | todo | | | | |
+| F23 | Launch readiness | partly done: checks run; Lighthouse performance not met (80 to 83); items waiting for Teja listed in `Docs/F23-READINESS.md` | no | `task/F23-launch-readiness` | 13 Dec 2026 | Waiting for Teja: Netlify variables, client check, real phones, Lighthouse decision, floating-button label decision, rollback read-through |
 | F24 | Launch | todo | | | | Teja merges to `main` |
 
 **Head checked in F1:** `c2a500a` (pull request #43, the version 5 docs, merged on 7 December 2026; same tree as the passing PR head `671beaa`). **Check results recorded in F1 on `c2a500a`** (7 December 2026): lint 0 errors, 6 warnings (5 come from local sandbox files that are not in the repo, 1 is a real warning, finding R13); typecheck clean; unit 209 passed (27 files); build clean; end-to-end 270 passed; design comparison 39 passed, highest 0.19% (limit 0.3%).
@@ -1557,3 +1557,15 @@ Decisions and approvals are listed in `Docs/F22-REVIEW.md` under "Decisions need
 - `d15bdb9` message says the unit count was unchanged; it went from 415 to 418.
 - `3aea71a` message says the YAML "parses"; only the text was checked.
 - Local `Final-production` ref is stale (f65a778). `origin/Final-production` is 7babe39 and is the correct base.
+
+## F23 launch readiness (task/F23-launch-readiness)
+
+Date: 13 December 2026. Record: `Docs/F23-READINESS.md` (each item of PLAN 25 "Before launch", with its evidence). Based on `Final-production` at `0af4112` (PR #81 merged by Teja).
+
+- **Checks run:** lint 0 errors (1 accepted warning R13); typecheck pass; unit 419 passed; production build pass; full browser suite 390 passed; look checks 86 passed; `npm audit` 0 vulnerabilities; production routes (`/styleguide` 404 in production), sitemap and canonical on the live domain, all seven redirects 308, 404 with noindex.
+- **Not met:** Lighthouse mobile performance 80 and 83 (target 95 or more). LCP 4.3 to 4.4 s; first-load JavaScript 203 KB (R16, accepted by Teja on 11 December 2026). Accessibility, best practices and SEO 100. No change made; a speed sub-task needs Teja's request.
+- **Decision for Teja:** the F22 change to the WhatsApp accessible name ("opens in a new tab") is a change to the frozen floating buttons (16.0). The F15 "Form is here" hint is specified in 16.1. Teja decides whether the accessible-name change stays.
+- **Closed by Teja on 13 December 2026:** the retention figure and postal address (PLAN 27, "ignore and mark done"); the two comment-only markers (`content/work.ts`, `content/site.ts`).
+- **Waiting for Teja:** Netlify production variables (names only in docs); client check of claims, prices, hours and WhatsApp number; real phone checks; rollback read-through (PLAN 26).
+- **Corrected:** PLAN F2 row said "Not started"; F2 was reviewed and merged in PR #45.
+

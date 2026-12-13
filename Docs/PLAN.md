@@ -1199,7 +1199,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | Part | Work | Branch | Needs merged | State at v5.0 (7 December 2026) |
 | --- | --- | --- | --- | --- |
 | F1 | Baseline: run every check on `Final-production`, record the numbers, reconcile the status | `task/F1-baseline` | v5 docs | Merged (PR #44, 7 December 2026) and frozen |
-| F2 | Test review, code by code: every test read, verdict per file, findings with IDs, mutation checks | `task/F2-test-review` | F1 | Not started |
+| F2 | Test review, code by code: every test read, verdict per file, findings with IDs, mutation checks | `task/F2-test-review` | F1 | Review done and merged (PR #45, `c432a51`). Row corrected in F23 |
 | F3 | Hero: review, match `design/hero.html`, compare at four widths, freeze | `task/F3-hero` | F2 | Built and merged (PRs #34, #39). Frozen in F3 (7 December 2026, PR open) |
 | F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026. Verified in F4** |
 | F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Frozen in F5 (7 December 2026, PR open); font-load redraw test open in F20 |
@@ -1220,7 +1220,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F20 | Quality: full browser suite, every look check, keyboard pass, device list | `task/F20-quality` | F19 | Merged as PR #75 (`3956d77`, base `Final-production`). Full browser suite 361 passed, plus 41 new checks (keyboard pass 10, sideways scroll 30, accessibility scan 3); look checks 61 passed; mutation checks M1 to M12, 12 of 12 caught; About file test 5 passed. Workflow line for the contact look check in PR #76 (Teja). Accessibility scanner added (`@axe-core/playwright`, WCAG 2.2 AA, Teja approved). Accepted by Teja: first-load JavaScript (R16), fixed waits to F21 (R7). Open to F21: R17 |
 | F21 | Test review, final, code by code, after all the changes | `task/F21-test-review` | F20 | Parts 1, 2 and 3 merged (#77, #78, #79; part 3 is `7babe39`). Not frozen until Teja decides the items listed in PROGRESS (F21 part 3) |
 | F22 | Repo review, file by file and line by line; freeze everything; mark production ready | `task/F22-repo-review` | F21 | Complete on `task/F22-repo-review` (pull request #81, ready for Teja to merge). All 217 findings closed, 0 open (`Docs/F22-REVIEW.md`); gate in 24.4 and 25 met. Apps Script redeployed by Teja. Frozen after Teja merges |
-| F23 | Launch readiness: checklist item by item, rollback, merge plan for `main` | `task/F23-launch-readiness` | F22 | Not started |
+| F23 | Launch readiness: checklist item by item, rollback, merge plan for `main` | `task/F23-launch-readiness` | F22 | Partly done (`Docs/F23-READINESS.md`): checks run and recorded; Lighthouse performance not met (80 to 83, target 95); Teja to decide the items listed there |
 | F24 | Launch: Teja merges to `main`; the AI checks the live site and records the result | `task/F24-launch` | F23 and Teja's approval | Not started |
 
 Twenty-four parts means twenty-four chats, plus the chat that produced this version of the docs. Parts can be split into more sub-tasks, but the count of parts does not grow unless Teja adds one in section 29.
@@ -1407,7 +1407,7 @@ Work does not stop for these. Use the default until the answer arrives.
 | About pictures (four illustrations) and their alt texts | Shown (`ABOUT_PHOTOS_SHOWN = true`, Teja's decision 11 December 2026). Real photos may replace them later | F9, F18 |
 | Popup wording | Wording approved by Teja, 10 December 2026. Off until `NEXT_PUBLIC_POPUP_ENABLED` is `true` in Netlify | F15 |
 | Sheet test address and Cloudflare test keys | Set in Netlify by Teja (11 December 2026). Preview only; live sheet and live script untouched | F17 |
-| Client's privacy approval, retention period, contact person | Approved (11 December 2026). The text uses 24 months for enquiry records, as proposed in the draft; Teja to confirm that figure and the postal address before launch | F19, F23 |
+| Client's privacy approval, retention period, contact person | Approved (11 December 2026). The text uses 24 months for enquiry records, as proposed in the draft. Closed by Teja on 13 December 2026 ("ignore and mark done"); the text stays as approved | F19, F23 |
 | Real phones, Safari, screen reader | Listed for Teja in the F20 report | F20 |
 | Tariff and subsidy source records | Confirmed by Teja on 6 December 2026; record in PLAN 27 (F7). Filed in `Docs/official-sources/` (PR #51) | F7 |
 

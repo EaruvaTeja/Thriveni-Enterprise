@@ -10,18 +10,18 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 13 December 2026, by Claude (F22 repo review complete: 217 of 217 findings closed, 0 open; PR #81 ready for Teja to merge; Apps Script redeployed by Teja) |
-| Head of `Final-production` | `7babe39` (pull request #79, F21 part 3, merged by Teja). F22 not yet merged |
-| Current part | F22 repo review: complete on `task/F22-repo-review` (pull request #81). Waiting for Teja to merge. Not yet frozen on `Final-production`. Gate in PLAN 24.4 and 25 met on commit `0ad527f` (docs on `ecbceeb`). Full browser suite 390 passed; look checks 86 passed; unit 419 passed; mutation checks 12 of 12 caught; `npm audit` 0 vulnerabilities |
-| Next action | Teja merges PR #81 with "Squash and merge" (the AI does not merge). Then F23 (launch readiness) starts from the new `Final-production`. Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console. Open items noticed after F22 and not in its register: `[CONFIRM per photo]` comment in `content/work.ts` and the popup wording comment in `content/site.ts`; flag to Teja before F23 |
-| Task branch | `task/F22-repo-review` (pull request #81, base `Final-production`) |
-| Blocked by | Teja's merge of PR #81. Teja: the R13 decision (lint warning, see PROGRESS F14) |
+| Last updated | 13 December 2026, by Claude (F23 launch readiness: checks run and recorded in `Docs/F23-READINESS.md`, branch `task/F23-launch-readiness`) |
+| Head of `Final-production` | `0af4112` (PR #81, F22 repo review, merged by Teja) |
+| Current part | F23 launch readiness: partly done. Lighthouse performance 80 and 83 (target 95) is not met; the rest is waiting for Teja (see the record). Not launched |
+| Next action | Teja: (1) confirm the Netlify production variables (names in PLAN 22); (2) client check of claims, prices, hours and WhatsApp number; (3) real phone checks; (4) decide on Lighthouse (accept at launch, or a speed sub-task); (5) decide on the WhatsApp accessible-name change in the frozen floating buttons; (6) rollback read-through (PLAN 26). Then F24: Teja merges the F23 pull request, then the launch steps in PLAN 26 |
+| Task branch | `task/F23-launch-readiness` (pull request opened from this branch) |
+| Blocked by | Teja's items above. Teja: the R13 decision (lint warning, see PROGRESS F14) |
 
-**Start the next chat with this message** (after PR #81 is merged):
+**Start the next chat with this message** (after the F23 pull request is merged and Teja's items are answered):
 
 ```
-Follow AGENTS.md. Start part F23 (launch readiness) on branch task/F23-launch-readiness from the updated origin/Final-production, end to end, in this chat.
-Start with Docs/PLAN.md section 25 and 26, then do the whole part and open the pull request.
+Follow AGENTS.md. Start part F24 (launch) from the updated origin/Final-production, in this chat. Follow PLAN section 26 with Teja.
+Read Docs/F23-READINESS.md first and do not start a step that Teja has not approved.
 ```
 ---
 
@@ -61,6 +61,12 @@ Full list: "Client inputs" in `PROGRESS.md`.
 ---
 
 ## Log
+
+### 13 December 2026: F22 closed by Teja's merge; F23 launch readiness (branch `task/F23-launch-readiness`)
+
+- F22 merged as PR #81 (`0af4112`). Teja closed the retention figure, the postal address and the two comment markers ("ignore and mark done").
+- F23: checks run on the production build and recorded in `Docs/F23-READINESS.md`. Lighthouse performance 80 and 83 (target 95) is not met; not changed.
+- Waiting for Teja: Netlify variables, client check, real phones, Lighthouse decision, WhatsApp accessible-name decision in the frozen floating buttons, rollback read-through.
 
 ### 12 December 2026: F21 part 3, test review closed (branch `task/F21-part-3`, PR #79, squash commit `7babe39`)
 
