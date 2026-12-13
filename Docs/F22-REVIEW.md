@@ -8,36 +8,36 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `.github/workflows/check.yml` | 32 | F-06, F-07 |
 | `.gitignore` | 35 | F-14 |
 | `AGENTS.md` | 176 | F-03 |
-| `Docs/CHECKS.md` | 999 | PENDING |
-| `Docs/DEVELOPER.md` | 864 | PENDING |
-| `Docs/DOCS-REVIEW-V5.md` | 104 | PENDING |
-| `Docs/F22-REVIEW.md` | 248 | PENDING |
+| `Docs/CHECKS.md` | 999 | E-63, E-64, E-65, E-66, E-67 |
+| `Docs/DEVELOPER.md` | 864 | E-68, E-69, E-70, E-71 |
+| `Docs/DOCS-REVIEW-V5.md` | 104 | E-72 |
+| `Docs/F22-REVIEW.md` | 248 | OK (this ledger; updated in each F22 commit) |
 | `Docs/HANDOVER.md` | 795 | E-58, E-59, E-60, E-61, E-62 |
 | `Docs/PLAN.md` | 1982 | E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-19, E-20, E-21, E-22, E-23, E-24, E-25, E-26, E-27, E-28, E-29, E-30 |
 | `Docs/PROGRESS.md` | 1531 | E-31, E-32, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, E-44, E-45, E-46, E-47, E-48, E-49, E-50, E-51, E-52, E-53, E-54, E-55, E-56, E-57 |
-| `Docs/REVIEW-2026-11-28.md` | 56 | PENDING |
-| `Docs/official-sources/MNRE_PM_Surya_Ghar_Guidelines.pdf` | 5267 | PENDING |
-| `Docs/official-sources/TGERC_Tariff_Schedule_FY_2026-27.pdf` | 6414 | PENDING |
-| `Docs/research/telangana-solar-verification-2026-12-08.md` | 157 | PENDING |
+| `Docs/REVIEW-2026-11-28.md` | 56 | OK |
+| `Docs/official-sources/MNRE_PM_Surya_Ghar_Guidelines.pdf` | binary | OK |
+| `Docs/official-sources/TGERC_Tariff_Schedule_FY_2026-27.pdf` | binary | OK |
+| `Docs/research/telangana-solar-verification-2026-12-08.md` | 157 | E-73 |
 | `README.md` | 60 | F-04, F-05 |
 | `app/api/lead/route.ts` | 20 | A-01 |
-| `app/apple-icon.png` | 4 | PENDING |
+| `app/apple-icon.png` | binary | OK |
 | `app/documents/[file]/route.ts` | 25 | OK |
-| `app/favicon.ico` | 21 | PENDING |
+| `app/favicon.ico` | binary | OK |
 | `app/globals.css` | 125 | A-02 |
-| `app/icon.svg` | 7 | PENDING |
+| `app/icon.svg` | 7 | OK |
 | `app/layout.tsx` | 60 | OK |
 | `app/manifest.ts` | 17 | OK |
 | `app/not-found.tsx` | 42 | A-03 |
-| `app/opengraph-image.alt.txt` | 0 | PENDING |
-| `app/opengraph-image.png` | 254 | PENDING |
+| `app/opengraph-image.alt.txt` | 0 | OK |
+| `app/opengraph-image.png` | binary | OK |
 | `app/page.tsx` | 39 | A-04 |
 | `app/privacy/page.tsx` | 55 | OK |
 | `app/robots.ts` | 12 | OK |
 | `app/sitemap.ts` | 10 | OK |
 | `app/styleguide/page.tsx` | 184 | A-05, A-06, A-07 |
-| `app/twitter-image.alt.txt` | 0 | PENDING |
-| `app/twitter-image.png` | 254 | PENDING |
+| `app/twitter-image.alt.txt` | 0 | OK |
+| `app/twitter-image.png` | binary | OK |
 | `apps-script/Art.gs` | 30 | D-18 |
 | `apps-script/Code.gs` | 188 | D-10, D-11, D-12, D-13, D-14 |
 | `apps-script/Email.gs` | 400 | D-15, D-16, D-17 |
@@ -93,8 +93,8 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `components/v4/topic-select.tsx` | 76 | C-18, C-19 |
 | `components/v4/use-media.ts` | 20 | OK |
 | `content/about.ts` | 59 | D-05 |
-| `content/documents/pm-surya-ghar-guidelines.pdf` | 5267 | PENDING |
-| `content/documents/tgerc-tariff-fy-2026-27.pdf` | 6414 | PENDING |
+| `content/documents/pm-surya-ghar-guidelines.pdf` | binary | OK |
+| `content/documents/tgerc-tariff-fy-2026-27.pdf` | binary | OK |
 | `content/faq.ts` | 47 | D-03, D-04 |
 | `content/pricing.ts` | 166 | OK |
 | `content/privacy.ts` | 161 | D-07 |
@@ -135,14 +135,14 @@ Every tracked file (git ls-files at 7babe39, 241 files) with its review result. 
 | `next-env.d.ts` | 7 | OK |
 | `next.config.ts` | 83 | F-02 |
 | `opencode.jsonc` | 18 | OK |
-| `package-lock.json` | 7665 | PENDING |
+| `package-lock.json` | 7665 | OK |
 | `package.json` | 41 | F-01 |
 | `playwright.config.ts` | 33 | F-11 |
 | `postcss.config.mjs` | 2 | OK |
-| `public/images/about-accounts.jpg` | 342 | PENDING |
-| `public/images/about-build.jpg` | 307 | PENDING |
-| `public/images/about-hero.jpg` | 238 | PENDING |
-| `public/images/about-plans.jpg` | 304 | PENDING |
+| `public/images/about-accounts.jpg` | binary | OK |
+| `public/images/about-build.jpg` | binary | OK |
+| `public/images/about-hero.jpg` | binary | OK |
+| `public/images/about-plans.jpg` | binary | OK |
 | `tests/e2e/about-pictures.spec.ts` | 90 | OK |
 | `tests/e2e/about-rain.spec.ts` | 44 | OK |
 | `tests/e2e/about.spec.ts` | 41 | T2-01 |
