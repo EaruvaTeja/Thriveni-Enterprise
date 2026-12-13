@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test'
+import { POPUP_DELAY_MS } from '../../lib/popup'
 
 // F15 (plan 16.1): the enquiry popup. These tests clear the "already shown" mark that the other tests use, and move the
 // page's clock with Playwright (no real waiting). Mocks: /api/lead and Turnstile. Test data only.
@@ -6,7 +7,7 @@ import { expect, test, type Page, type Route } from '@playwright/test'
 test.use({ storageState: { cookies: [], origins: [] } })
 
 const POPUP = '.enq[role="dialog"]'
-const DELAY_MS = 15_000
+const DELAY_MS = POPUP_DELAY_MS
 
 async function mockTurnstile(page: Page) {
   await page.route('**/challenges.cloudflare.com/**', (route) =>

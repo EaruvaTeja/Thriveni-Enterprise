@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 // F8.7 (Teja's corrections, 8 December 2026). The connection (contracted) load is its own optional input. It starts
 // empty and is independent of the monthly units, the solar size and the subsidy. The fixed charge is Rs 10 per kW a
@@ -7,7 +9,7 @@ import { mkdirSync } from 'node:fs'
 // clause 2.1(h)). The "Charges (₹)" mode takes the energy-charge component of the bill only.
 
 const WIDTHS = [320, 375, 768, 1024, 1280, 1440]
-const SHOTS = process.env.F87_SHOTS ?? '/tmp/claude-0/-home-claude/108596b7-b7a8-55e7-b152-6bf6b705eb7e/scratchpad/shots'
+const SHOTS = process.env.F87_SHOTS ?? join(tmpdir(), 'thriveni-calculator-shots')
 
 const section = (page: Page) => page.locator('#calculator')
 const load = (page: Page) => section(page).locator('#load-input')

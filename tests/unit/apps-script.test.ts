@@ -345,6 +345,15 @@ describe('the retry timer (plan 18.4)', () => {
     expect(statusOf(fresh)).toBe('SENDING')
   })
 
+  it('does not send a row that another run is sending right now (F22 D-16: no double send)', () => {
+    // The timer can read a row as PENDING before the request that saved it has claimed it. The claim must then refuse it.
+    const row = seed({ status: 'SENDING', attempts: 1, lastAttempt: h.date(new Date().toISOString()), submissionId: '3f2a9c1e-7b4d-4e8a-9c6f-1a2b3c4d5e73' })
+    const before = h.state.sent.length
+    expect(h.sendLeadEmail_(row)).toEqual({ sent: false, reason: 'not-claimed' })
+    expect(h.state.sent.length).toBe(before)
+    expect(statusOf(row)).toBe('SENDING')
+  })
+
   it('marks a row FAILED and alerts the developer once after five attempts', () => {
     h.state.mailFails = true
     const row = seed({ attempts: 4 })

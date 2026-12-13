@@ -61,6 +61,12 @@ function claimRow_(sheet, row) {
     var values = sheet.getRange(row, 1, 1, LEADS_HEADERS.length).getValues()[0];
     var status = String(values[COL.STATUS - 1] || '').trim();
     if (status === 'SENT' || status === 'FAILED') return null;
+    // F22 D-16: a row that another run claimed a moment ago is being sent now. Only a stale SENDING row is taken again (18.4 step 3).
+    if (status === 'SENDING') {
+      var lastTry = values[COL.LAST_ATTEMPT - 1];
+      var fresh = lastTry instanceof Date && lastTry.getTime() > Date.now() - STALE_SENDING_MINUTES * 60 * 1000;
+      if (fresh) return null;
+    }
 
     var used = Number(values[COL.ATTEMPTS - 1] || 0);
     if (used >= MAX_EMAIL_ATTEMPTS) {
