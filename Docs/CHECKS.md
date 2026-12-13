@@ -997,3 +997,13 @@ New helper: `tests/helpers/fonts.ts`. Still unchanged on purpose (Teja's decisio
 
 Results after these changes: unit 415, browser 399, look checks 86, all passed.
 
+
+## F22 (13 December 2026): protected-file changes approved by Teja
+
+Teja answered the F22 decision "approve the listed fixes" on 13 December 2026. Only the changes below are approved. Each is recorded here so the freeze rule (AGENTS, CHECKS) stays true.
+
+| File | Change | Why |
+| --- | --- | --- |
+| `playwright.config.ts` | `NEXT_PUBLIC_POPUP_ENABLED=true` moved from the POSIX inline prefix of the `webServer` command into the `env` option. The command is now `npm run build && npx next start -p 3100`. | F-11: the inline prefix fails under Windows `cmd.exe`, which Playwright uses for `shell: true` |
+
+Verified: `tests/e2e/smoke.spec.ts` and `tests/e2e/popup.spec.ts` on chromium pass (18 of 18) with the new setup.
