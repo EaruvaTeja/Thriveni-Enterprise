@@ -8,7 +8,7 @@ import {
   DRAFT_EVENT, DRAFT_KEYS, EMPTY_FORM, SERVICE_LABELS, applyQuote, clearDraft, leadResolver, newSubmissionId, readDraft,
   saveDraft, whatsappUrl, type FormPayload, type FormValues,
 } from '@/lib/lead-form'
-import { readQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
+import { readQuote, clearQuote, PREFILL_EVENT, type QuoteValues } from '@/lib/quote'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/content/site'
 import { Turnstile, type TurnstileHandle } from '@/components/lead/turnstile'
 import { track } from '@/lib/analytics'
@@ -131,6 +131,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
       setDonePhone(data.phone)
       submissionRef.current = null
       clearDraft()
+      clearQuote()
       track('lead_success', { source: sourceRef.current, service: data.service })
       setStatus('success')
     } else {

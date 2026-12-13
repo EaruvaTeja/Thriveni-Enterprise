@@ -1,9 +1,9 @@
 // Plan 15.3 and 18.1: the server checks each Turnstile token with Cloudflare before saving anything.
 // Tokens work once and expire after 300 seconds, so a repeat or old token is refused.
-export const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
-export const VERIFY_TIMEOUT_MS = 5_000
+const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
+const VERIFY_TIMEOUT_MS = 5_000
 
-export type TurnstileVerdict = 'ok' | 'refused' | 'unreachable'
+type TurnstileVerdict = 'ok' | 'refused' | 'unreachable'
 
 export async function verifyTurnstile(
   token: string,
