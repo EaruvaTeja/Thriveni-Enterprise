@@ -5,7 +5,7 @@ import type { WorkPhoto } from '@/content/work'
 export const WORK_MIN_PHOTOS = 3
 
 export function confirmedWork(photos: WorkPhoto[]): WorkPhoto[] {
-  return photos.filter((photo) => photo.confirmed && photo.src !== null)
+  return photos.filter((photo) => photo.confirmed && photo.src !== null && photo.src !== '')
 }
 
 export function workVisible(photos: WorkPhoto[]): boolean {
