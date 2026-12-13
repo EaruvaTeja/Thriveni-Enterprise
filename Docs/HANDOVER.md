@@ -10,18 +10,18 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 13 December 2026, by Claude (F22 repo review: 124 of 217 findings fixed, 93 open; status and register in `Docs/F22-REVIEW.md` on `task/F22-repo-review`) |
-| Head of `Final-production` | `7babe39` (pull request #79, F21 part 3, merged by Teja) |
-| Current part | F22 repo review: in progress on `task/F22-repo-review`, not frozen, not production ready. F21 is merged with no open review findings (PROGRESS 'F21 part 3', PLAN 24.4). R7 and E-B24 accepted; R-03 and R-08 kept as Teja decided |
-| Next action | F22 is not production ready. Teja decides the open items listed under "Decisions needed from Teja" in `Docs/F22-REVIEW.md` (retention wording, the two CONFIRM markers, loan wording, net-metering sources, protected and test-change approvals, the touch swipe, the Apps Script claim race). Then the remaining findings are closed, the gate is checked, and the pull request is marked ready. Teja merges. Then F23 (launch readiness) and F24 (Teja merges to `main`). Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console Then F23 (launch readiness) and F24 (Teja merges to `main`). Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console |
-| Task branch | `task/F22-repo-review` (no pull request yet) |
-| Blocked by | Nothing in code. Teja: the R13 decision (lint warning, see PROGRESS F14) |
+| Last updated | 13 December 2026, by Claude (F22 repo review complete: 217 of 217 findings closed, 0 open; PR #81 ready for Teja to merge; Apps Script redeployed by Teja) |
+| Head of `Final-production` | `7babe39` (pull request #79, F21 part 3, merged by Teja). F22 not yet merged |
+| Current part | F22 repo review: complete on `task/F22-repo-review` (pull request #81). Waiting for Teja to merge. Not yet frozen on `Final-production`. Gate in PLAN 24.4 and 25 met on commit `0ad527f` (docs on `ecbceeb`). Full browser suite 390 passed; look checks 86 passed; unit 419 passed; mutation checks 12 of 12 caught; `npm audit` 0 vulnerabilities |
+| Next action | Teja merges PR #81 with "Squash and merge" (the AI does not merge). Then F23 (launch readiness) starts from the new `Final-production`. Still for Teja before launch: confirm the 24-month retention figure and decide on the postal address (privacy page). After launch: check the live site and submit the sitemap in Search Console. Open items noticed after F22 and not in its register: `[CONFIRM per photo]` comment in `content/work.ts` and the popup wording comment in `content/site.ts`; flag to Teja before F23 |
+| Task branch | `task/F22-repo-review` (pull request #81, base `Final-production`) |
+| Blocked by | Teja's merge of PR #81. Teja: the R13 decision (lint warning, see PROGRESS F14) |
 
-**Start the next chat with this message** (F22 is open):
+**Start the next chat with this message** (after PR #81 is merged):
 
 ```
-Follow AGENTS.md. Continue part F22 (repo review) on branch task/F22-repo-review, end to end, in this chat.
-Start with Docs/F22-REVIEW.md and the open findings, then do the whole part and open the pull request.
+Follow AGENTS.md. Start part F23 (launch readiness) on branch task/F23-launch-readiness from the updated origin/Final-production, end to end, in this chat.
+Start with Docs/PLAN.md section 25 and 26, then do the whole part and open the pull request.
 ```
 ---
 

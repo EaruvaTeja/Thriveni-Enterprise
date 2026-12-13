@@ -38,7 +38,7 @@
 | F19 | SEO and privacy | merged (PR #74), frozen | yes, in F19 (Teja's instruction) | `task/F19-seo-privacy` | 11 Dec 2026 | Privacy text approved by the client and written out in full; About pictures shown again |
 | F20 | Quality | merged (PR #75) | no (see 'Part log: F20', Freeze) | `task/F20-quality` (#75) | 11 Dec 2026 | Device list for Teja in CHECKS F20. Accessibility scanner added. R6 by PR #76 (Teja). R7 and R16 accepted by Teja; R17 to F21 |
 | F21 | Test review, final | parts 1, 2 and 3 merged (#77, #78, #79); no decisions pending (see 'F21 part 3') | per PLAN 24.4 | `task/F21-part-3` (#79) | | Freeze of the suite follows the gate in PLAN 24.4 |
-| F22 | Repo review | in progress, not frozen, not production ready | no | `task/F22-repo-review` | | |
+| F22 | Repo review | complete, 0 open findings; PR #81 ready for Teja to merge | no | `task/F22-repo-review` | | |
 | F23 | Launch readiness | todo | | | | |
 | F24 | Launch | todo | | | | Teja merges to `main` |
 
@@ -1530,7 +1530,7 @@ Teja's request (12 December 2026): finish everything before F22, record every op
 
 ## F22 repo review (task/F22-repo-review)
 
-Status on 13 December 2026: **all 217 findings closed (0 open); the gate in PLAN 24.4 and 25 is met on commit `0ad527f`.** The register and evidence are in `Docs/F22-REVIEW.md`. Teja merges the PR and redeploys the Apps Script.
+Status on 13 December 2026: **all 217 findings closed (0 open); the gate in PLAN 24.4 and 25 is met on commit `0ad527f`.** The register and evidence are in `Docs/F22-REVIEW.md`. Teja merges the PR. Teja has redeployed the Apps Script after the final changes (13 December 2026).
 
 ### What was done
 
@@ -1549,7 +1549,7 @@ Status on 13 December 2026: **all 217 findings closed (0 open); the gate in PLAN
 
 ### Earlier status (superseded)
 
-Decisions and approvals are listed in `Docs/F22-REVIEW.md` under "Decisions needed from Teja". Main items: the 24-month retention promise (D-14, E-29), the two `[CONFIRM]` markers (D-05, D-06), the loan wording (D-01), net-metering source files (E-73, E-74), protected-change approvals (E-63 to E-65, F-06 to F-10, F-13), and the test-change approvals (T1 and T2 items). Apps Script changes need a redeploy by Teja.
+Decisions and approvals are listed in `Docs/F22-REVIEW.md` under "Decisions needed from Teja". Main items: the 24-month retention promise (D-14, E-29), the two `[CONFIRM]` markers (D-05, D-06), the loan wording (D-01), net-metering source files (E-73, E-74), protected-change approvals (E-63 to E-65, F-06 to F-10, F-13), and the test-change approvals (T1 and T2 items). Apps Script changes were redeployed by Teja on 13 December 2026 after the final changes.
 
 ### Corrections recorded, not rewritten
 
