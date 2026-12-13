@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 
 // The dropdown the finals use on phones for prices and FAQ topics (.tsel). A button opens a list of options;
 // arrows, Home, End and Escape work as in a listbox.
@@ -9,6 +9,7 @@ export type TopicItem = { key: string; label: string }
 
 export function TopicSelect({ items, value, onPick, label }: { items: TopicItem[]; value: string; onPick: (key: string) => void; label: string }) {
   const [open, setOpen] = useState(false)
+  const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const btn = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -44,9 +45,21 @@ export function TopicSelect({ items, value, onPick, label }: { items: TopicItem[
   }
 
   return (
-    <div className="tsel" ref={root} onKeyDown={onKey}>
-      <button type="button" className="tsel-btn" ref={btn} aria-haspopup="listbox" aria-expanded={open} aria-label={label} onClick={() => setOpen((v) => !v)}>
-        <span className="tsel-l">{(items.find((i) => i.key === value) ?? items[0]).label}</span>
+    // F22 C-19: the list also closes when focus leaves the control (Tab out), not only on Escape or a tap outside.
+    <div
+      className="tsel"
+      ref={root}
+      onKeyDown={onKey}
+      onBlur={(e) => {
+        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+    >
+      {/* F22 C-18: the name is the label plus the chosen value, so a screen reader hears the current choice. */}
+      <button type="button" className="tsel-btn" ref={btn} aria-haspopup="listbox" aria-expanded={open} aria-labelledby={`${id}-label ${id}-value`} onClick={() => setOpen((v) => !v)}>
+        <span id={`${id}-label`} hidden>
+          {label}
+        </span>
+        <span id={`${id}-value`} className="tsel-l">{(items.find((i) => i.key === value) ?? items[0]).label}</span>
         <svg className="tsel-chev" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
         </svg>

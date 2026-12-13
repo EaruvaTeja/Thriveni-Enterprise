@@ -18,7 +18,8 @@ export const FaqList: React.FC<{ items: FaqItem[] }> = ({ items }) => {
   return (
     <div className="fq">
       <TopicSelect items={topics} value={current} onPick={(k) => setTopic(k as typeof topic)} label="Topic" />
-      <div className="seg" role="group" aria-label="Topic">
+      {/* F22 C-06: id "ft" is the design's hook for these pills (design/contact.html, te4.css #ft rules). */}
+      <div className="seg" id="ft" role="group" aria-label="Topic">
         {topics.map((t) => (
           <button key={t.key} type="button" className="ft-b" data-k={t.key} aria-pressed={t.key === current} onClick={() => setTopic(t.key as typeof topic)}>
             {t.label}

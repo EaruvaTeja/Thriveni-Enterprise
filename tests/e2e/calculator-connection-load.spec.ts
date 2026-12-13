@@ -206,7 +206,7 @@ for (const width of [320, 375, 390, 560, 561, 768, 1024, 1280, 1440]) {
         }
       })
     })
-    expect(groups.map((g) => g.label)).toEqual(['For', 'Enter by'])
+    expect(groups.map((g) => g.label)).toEqual(['Who is it for', 'Enter by'])
     const [forGroup, enterBy] = groups
     if (width <= 560) {
       expect(forGroup.b <= enterBy.t + 1, 'the For group is above the Enter by group').toBe(true)

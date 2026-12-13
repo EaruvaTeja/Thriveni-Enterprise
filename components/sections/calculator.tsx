@@ -150,7 +150,7 @@ export const CalculatorSection: React.FC = () => {
                 <span className="sgc" aria-hidden="true">
                   Who is it for
                 </span>
-                <div className="seg" role="group" aria-label="For">
+                <div className="seg" role="group" aria-label="Who is it for">
                   {(['home', 'business'] as const).map((v) => (
                     <button key={v} type="button" aria-pressed={who === v} onClick={() => setWho(v)}>
                       {v === 'home' ? 'Home' : 'Business'}
