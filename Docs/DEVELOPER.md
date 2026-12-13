@@ -35,7 +35,7 @@ Version 5.0, 7 December 2026. The work is now in F parts (PLAN section 24). Menu
 Commands are for Windows PowerShell.
 
 1. Install **Git** from https://git-scm.com/downloads
-2. Install **Node.js 24 LTS** from https://nodejs.org
+2. Install **Node.js 22 LTS** from https://nodejs.org (the same major version as Netlify and CI)
 3. Turn on two-step sign-in for GitHub, Google, Netlify, Cloudflare and Spaceship.
 4. Check the tools, then get the code:
 
@@ -737,7 +737,7 @@ Do it after launch, when work is quiet. Two things can change:
 | The AI cannot see pictures | You open them and describe what is wrong, or use a model that can |
 | Pull request shows hundreds of files | Check the base is `Final-production` |
 | Push rejected on a protected branch | Correct: push a `task/` branch instead |
-| Build fails on Netlify, passes locally | Open the deploy log; check Node 24 and the variables for that context |
+| Build fails on Netlify, passes locally | Open the deploy log; check the Node version Netlify uses (`NODE_VERSION = "22"` in netlify.toml) and the variables for that context |
 | Form says it could not send | Check the Netlify variables, redeploy, then Apps Script **Executions** log |
 | Row saved, no email | Check spam folder, the status column, the trigger, and the daily email limit |
 | Script answers `AUTH` | Key in Netlify and in script properties differ |

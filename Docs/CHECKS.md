@@ -1005,6 +1005,9 @@ Teja answered the F22 decision "approve the listed fixes" on 13 December 2026. O
 | File | Change | Why |
 | --- | --- | --- |
 | `tests/unit/popup-config.test.ts` | Rewritten: the test sets `NEXT_PUBLIC_POPUP_ENABLED` to `true`, `false` and unset, reloads `content/site.ts` and checks the real `POPUP.enabled`. Four tests instead of one. The old test compared the file with the same expression it contains. | T1-15: the old test could not detect a hard-coded wrong switch. Mutation check: with `enabled: true` hard-coded, three of four tests fail |
+| `.github/workflows/check.yml` | `actions/setup-node` `node-version` changed from 24 to 22, to match `netlify.toml` (`NODE_VERSION = "22"`) and the local setup | Teja's answer on 13 December 2026: Node 22 everywhere (F-12, E-68). Checked: Next 16 needs Node 20.9 or later |
 | `playwright.config.ts` | `NEXT_PUBLIC_POPUP_ENABLED=true` moved from the POSIX inline prefix of the `webServer` command into the `env` option. The command is now `npm run build && npx next start -p 3100`. | F-11: the inline prefix fails under Windows `cmd.exe`, which Playwright uses for `shell: true` |
 
 Verified: `tests/e2e/smoke.spec.ts` and `tests/e2e/popup.spec.ts` on chromium pass (18 of 18) with the new setup. `tests/unit/popup-config.test.ts`: 4 of 4 pass, and fails when the switch is hard-coded.
+
+Note (F22 fix 5): the popup test now has four cases, so the unit total is 418 tests in 40 files (it was 415).
