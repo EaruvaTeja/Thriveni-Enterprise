@@ -12,8 +12,8 @@ const NAME: Record<string, string> = Object.fromEntries(SERVICES.map((s) => [s.i
 // A photo, or a plain box while a photo is missing (styleguide placeholders only).
 function Frame({ photo, decorative = false }: { photo: WorkPhoto; decorative?: boolean }) {
   if (photo.src) {
-    // eslint-disable-next-line @next/next/no-img-element -- a plain img keeps the frame as the design has it
     // F22 C-13: inside a thumbnail button the visually hidden text names the button, so the picture is decorative there.
+    // eslint-disable-next-line @next/next/no-img-element -- a plain img keeps the frame as the design has it
     return <img src={photo.src} alt={decorative ? '' : photo.alt} loading="lazy" className="w-full h-full object-cover" />
   }
   return (
