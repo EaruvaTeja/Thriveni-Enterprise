@@ -23,7 +23,7 @@
 | F4 | Floating buttons (Contact and WhatsApp) | merged, frozen, verified | **yes** | #47 (`5be2947`) | merged 5 Dec 2026; frozen 7 Dec 2026; verified in F4 | Frozen by Teja's instruction (PLAN 16.0). Verification done: see 'Part log: F4' |
 | F5 | Footer | merged, frozen | **yes** | #48 (`e010685`) | 29 Nov and 6 Dec 2026; frozen in F5 | Review done: see 'Part log: F5' |
 | F6 | Services | merged, frozen | **yes** | #49 (`f410915`) | frozen in F6, 7 Dec 2026 | Review done: see 'Part log: F6' |
-| F7 | Solar calculator | merged | yes, in F7 | #50 (`99f924e`) | 8 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
+| F7 | Solar calculator | merged, not frozen (waiting for Teja's tariff source record, PLAN 27) | no | #50 (`99f924e`) | 8 Dec 2026 | Flags on. Slab, boundary and expiry tests added; source record in PLAN 27 |
 | F8 | Pricing | merged, frozen | yes, at F8.2 (`7fe61cf`, 8 Dec 2026) | #52, #53, #55 | 8 Dec 2026 | Tabs and plan cards match the design element by element. F2-17 and F2-32 closed |
 | F9 | About | done, merged, frozen | yes, in F20 (PR 58, merged into Final-production at 8e14744) | | 9 Dec 2026 | Four pictures in (JPG, via `a0b1766`). Hero sits on the page with no card. Pictures cannot be dragged (not-allowed cursor). Rain fix; design match 0.06 to 0.10% |
 | F10 | Work | done, frozen while hidden | yes, in F10 | PR #59 merged | 10 Dec 2026 | Hidden until three confirmed real photos. Shown state tested with three photos; no real photos yet, so the live site stays hidden |

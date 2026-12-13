@@ -183,7 +183,7 @@ Status is taken from the merge history of `Final-production` at `c38e4e6` (pull 
 | Floating buttons (F4) | Merged (PR #37) | **Yes, by Teja's instruction (7 December 2026)** |
 | Footer (F5) | Merged (PRs #18, #41) | No |
 | Services (F6) | Merged (PRs #35, #39); frozen in F6 | Yes |
-| Calculator (F7) | Merged (PRs #22, #32, #42). Tariff and subsidy flags on since 6 December 2026. Frozen in F7 (pull request open) | **Yes, in F7** |
+| Calculator (F7) | Merged (PRs #22, #32, #42, #50). Tariff and subsidy flags on since 6 December 2026. Not frozen: waiting for Teja's tariff source record (section 27) | No |
 | Pricing (F8) | Merged (PRs #36, #38, #42). Frozen in F8 on 8 December 2026 (F8.2, `7fe61cf`) | **Yes, in F8** |
 | About (F9) | Built, four illustrations in (PR 58, 9 December 2026). Frozen in F20 (see Findings and freeze record in PROGRESS) | **Yes, in F20** |
 | Work, Reviews (F10, F11) | Built, hidden until content | No |
@@ -1204,7 +1204,7 @@ The work from here to launch is 24 parts, **F1 to F24**. One part is done in one
 | F4 | Floating buttons (Contact and WhatsApp): **frozen as Teja finalised them**. Verify and record, do not change | `task/F4-floating` | F3 | Built and merged (PR #37). **Frozen by Teja's instruction, 7 December 2026. Verified in F4** |
 | F5 | Footer: compare `design/footer.html` at four widths, freeze | `task/F5-footer` | F4 | Built and merged (PRs #18, #41). Frozen in F5 (7 December 2026, PR open); font-load redraw test open in F20 |
 | F6 | Services: five services, open and closed states, four widths, freeze | `task/F6-services` | F5 | Built and merged (PRs #35, #39). Frozen in F6 (7 December 2026, PR open); fixed waits and a real Tab test open in F20 |
-| F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42). Flags on since 6 December 2026. Frozen in F7 (pull request open) |
+| F7 | Solar calculator: slab and boundary tests, flag record, freeze | `task/F7-calculator` | F6 | Built and merged (PRs #22, #32, #42, #50). Flags on since 6 December 2026. Not frozen: waiting for Teja's tariff source record (section 27) |
 | F8 | Pricing: review each tab and plan card against `design/pricing.html`, freeze | `task/F8-pricing` | F7 | Built and merged (PRs #36, #38, #42). Frozen in F8 (pull request open) |
 | F9 | About: test fix, rain fix, match `design/about.html`, pictures | `task/F9-about` | F8 | Built with the four illustrations (PR 58, merged). Frozen |
 | F10 | Work section: hidden-until-content rules, tests, freeze | `task/F10-work` | F9 | Built, hidden until three confirmed photos. Frozen hidden |

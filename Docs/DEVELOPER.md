@@ -41,7 +41,7 @@ Commands are for Windows PowerShell.
 
 ```powershell
 git --version
-node --version          # should start with v24
+node --version          # should start with v22
 npm --version
 git config --global user.name
 git config --global user.email
@@ -201,6 +201,7 @@ Check your plan under the team's billing page. On [credit plans](https://docs.ne
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Real site key from the Cloudflare dashboard. A test key shows "For testing only" on the form | Cloudflare's published test site key (see Cloudflare's Turnstile documentation) |
 | `NEXT_PUBLIC_GA_ID` | Your Analytics ID | Leave unset |
 | `NEXT_PUBLIC_SITE_URL` | `https://thrivenienterprise.com` | Leave unset |
+| `NEXT_PUBLIC_POPUP_ENABLED` | Unset until the popup wording is approved (approved 10 December 2026), then `true` to turn it on | `true` (to test the popup on the preview) |
 
 Copy the test secret from Cloudflare's [test keys page](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). Do not write it into any repo file: Netlify would find it and fail the build. Never use test keys in Production.
 
@@ -543,7 +544,7 @@ $b = New-Object byte[] 32
 1. Create a new Google Sheet named `Thriveni leads TEST`. Its ID is the long text between `/d/` and `/edit` in the address.
 2. Open https://script.google.com → **New project** → name it `thriveni-leads-test`.
 3. In **Project Settings**, tick **Show "appsscript.json" manifest file in editor**.
-4. Create `Code.gs`, `Email.gs`, `Setup.gs` and paste each file from `apps-script/`, including `appsscript.json`.
+4. Create `Code.gs`, `Email.gs`, `Setup.gs` and `Art.gs`, and paste each file from `apps-script/`, including `appsscript.json`.
 5. **Project Settings → Script properties**:
 
 | Property | Test value |
@@ -553,6 +554,8 @@ $b = New-Object byte[] 32
 | `SHEET_TAB` | `Leads` |
 | `NOTIFY_TO` | Your own email |
 | `ALERT_TO` | Your own email |
+
+`SIMULATE_NO_QUOTA` = `true` is used only by the test copy, to test the quota branch (`Docs/PLAN.md` section 18). Remove it afterwards, and never set it on the live copy.
 
 6. In the editor, run `setupSheet`, then `installTrigger`, then `sendTestEmail`.
 7. Google asks for permission. For your own new script it may say the app is unverified: choose **Advanced**, continue to your project, and allow. Do this only for code you reviewed.
