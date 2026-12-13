@@ -60,7 +60,7 @@ export default function StyleguideView() {
           Thriveni Enterprise · Design System Styleguide
         </h1>
         <p className="text-[var(--soft)] mb-12">
-          Temporary styleguide showing all design tokens, components, and interactive states (Plan Section 6).
+          Temporary styleguide showing the main colour tokens, components, and interactive states (Plan Section 6).
         </p>
 
         {/* Colours */}
@@ -75,7 +75,6 @@ export default function StyleguideView() {
               { name: '--soft', val: '#47564F' },
               { name: '--green', val: '#62CE8F' },
               { name: '--deep', val: '#1D6B45' },
-              { name: '--sun', val: '#F3D597' },
               { name: '--error', val: '#A52A1D' },
               { name: '--edge', val: '#4B6358' },
             ].map((c) => (

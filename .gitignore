@@ -33,3 +33,4 @@ Thumbs.db
 # TypeScript build cache and local proof pictures
 *.tsbuildinfo
 proof/
+.netlify/
