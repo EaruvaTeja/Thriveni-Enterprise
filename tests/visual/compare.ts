@@ -121,6 +121,5 @@ export async function expectSameLook(design: Buffer, built: Buffer, name: string
   writeFileSync(`proof/compare/${name}-2-built.png`, built)
   writeFileSync(`proof/compare/${name}-3-difference.png`, Buffer.from(result.diff, 'base64'))
   info.annotations.push({ type: 'difference', description: `${result.percent.toFixed(2)}%` })
-  console.log(`${name}: ${result.percent.toFixed(2)}% different (limit ${LIMIT}%)`)
   expect(result.percent, `${name}: see proof/compare`).toBeLessThanOrEqual(LIMIT)
 }

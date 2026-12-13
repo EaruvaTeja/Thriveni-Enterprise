@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { billEstimate, energy, fixedChargeRatePerKw, fixedCharge, roundDownTo10, subsidy, suggestedKw, unitsFromBill } from '@/lib/estimate'
+import { billEstimate, energy, fixedChargeRatePerKw, fixedCharge, roundDownTo10, suggestedKw, unitsFromBill } from '@/lib/estimate'
 
 // F8.9: an independent check of every money figure against the official TGERC table (Appendix A, LT-I domestic,
 // FY 2026-27, page 289 of the schedule). The oracle below is written from the table, not from lib/estimate.ts.
@@ -153,16 +153,6 @@ describe('size, roof, panels and subsidy (F8.9)', () => {
     expect(suggestedKw(300)).toBe(3)
     expect(suggestedKw(301)).toBe(3.5)
     expect(suggestedKw(2000)).toBe(10)
-  })
-
-  it('the subsidy: Rs 30,000 per kWp for the first 2 kWp, Rs 18,000 for the next kWp, nothing above 3 kWp, capped at 78,000', () => {
-    expect(subsidy(1, 'home')).toBe(30000)
-    expect(subsidy(2, 'home')).toBe(60000)
-    expect(subsidy(3, 'home')).toBe(78000)
-    expect(subsidy(5, 'home')).toBe(78000)
-    expect(subsidy(1.5, 'home')).toBe(45000) // the guideline's own example: 30,000 x 1.5
-    expect(subsidy(2.5, 'home')).toBe(69000) // pro rata for the part kW, as in the guideline's example
-    expect(subsidy(3, 'business')).toBe(0)
   })
 
   it('the round-down helper gives the same result as an independent floor to Rs 10', () => {

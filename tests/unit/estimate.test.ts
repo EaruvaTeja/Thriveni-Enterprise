@@ -93,35 +93,6 @@ describe('Solar Calculator pure functions (estimate.ts)', () => {
     expect(suggestedKw(1000)).toBe(10)
   })
 
-  it('calculates government solar subsidies accurately', () => {
-    expect(subsidy(1, 'home')).toBe(30000)
-    expect(subsidy(1.5, 'home')).toBe(45000)
-    expect(subsidy(2, 'home')).toBe(60000)
-    expect(subsidy(2.5, 'home')).toBe(69000)
-    expect(subsidy(3, 'home')).toBe(78000)
-    expect(subsidy(5, 'home')).toBe(78000)
-    expect(subsidy(3, 'business')).toBe(0)
-  })
-
-  it('generates exact estimates matching test specifications', () => {
-    const res1 = estimate(100, 1, 'home')
-    expect(res1.savingPerMonth).toBe(252.5)
-    expect(res1.savingPerYear).toBe(3030)
-    expect(res1.subsidyAmount).toBe(30000)
-    expect(res1.roofArea).toBe(108)
-
-    const res2 = estimate(300, 3, 'home')
-    expect(res2.savingPerMonth).toBe(1790)
-    expect(res2.savingPerYear).toBe(21480)
-    expect(res2.subsidyAmount).toBe(78000)
-    expect(res2.roofArea).toBe(324)
-
-    const res3 = estimate(300, 2, 'home')
-    expect(res3.savingPerMonth).toBe(1537.5)
-    expect(res3.savingPerYear).toBe(18450)
-    expect(res3.subsidyAmount).toBe(60000)
-  })
-
   // Plan 11.6: every row of the test table.
   const table: Array<{ units: number; kw: number; month: number; year: number; subsidy: number; roof: number }> = [
     { units: 100, kw: 1, month: 252.5, year: 3030, subsidy: 30000, roof: 108 },

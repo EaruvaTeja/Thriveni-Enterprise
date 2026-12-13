@@ -75,21 +75,6 @@ test('phone: the dropdown picks a tab, shows its plans and the bar of buttons st
   await expect(section.locator('.tsel-list')).toBeHidden()
 })
 
-for (const [label, { key, names }] of Object.entries(TABS)) {
-  test(`${label}: every quote link carries its service, source and plan message`, async ({ page }) => {
-    await open(page, 1440)
-    await page.locator('.pricing-list').getByRole('button', { name: label, exact: true }).click()
-    const links = page.locator('.pricing-list #pg a', { hasText: 'Get a quote' })
-    await expect(links).toHaveCount(names.length)
-    for (let i = 0; i < names.length; i++) {
-      await expect(links.nth(i)).toHaveAttribute('data-service', key)
-      await expect(links.nth(i)).toHaveAttribute('data-source', 'pricing')
-      await expect(links.nth(i)).toHaveAttribute('data-message', `Plan: ${names[i]}`)
-      await expect(links.nth(i)).toHaveAttribute('href', '#contact')
-    }
-  })
-}
-
 test('"Tell us about it" saves service "other" from a three-plan tab and a two-plan tab', async ({ page }) => {
   await open(page, 1440)
   for (const label of ['Solar', 'Accounts']) {

@@ -222,7 +222,6 @@ describe('connection load section (F8.7)', () => {
 
   it('does not reuse the class of the floating quick-links bar (the section must not be fixed to the screen)', async () => {
     const html = await render({ tariffVerified: true, subsidyVerified: true })
-    expect(html).not.toMatch(/class="fc"/)
     expect(html).not.toMatch(/class="[^"]*\bfc\b[^"]*"/)
   })
 

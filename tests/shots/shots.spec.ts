@@ -6,8 +6,7 @@ for (const path of ['/', '/styleguide']) {
     test(`picture of ${path} at ${width}px`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 })
-      const response = await page.goto(path, { waitUntil: 'networkidle' })
-      test.skip(response?.status() === 404, 'page not built')
+      await page.goto(path, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(800)
       const name = path === '/' ? 'home' : path.slice(1)

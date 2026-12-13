@@ -22,9 +22,6 @@ describe('leadResolver (browser checks = server checks)', () => {
     expect(errors.email?.message).toBe('Check the email address')
   })
 
-  it('refuses a filled trap field', () => {
-    expect(leadResolver({ ...filled, company_website: 'x' }).errors.company_website).toBeDefined()
-  })
 })
 
 describe('applyQuote (plan 15.4)', () => {

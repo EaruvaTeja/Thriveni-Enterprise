@@ -37,25 +37,6 @@ test('WhatsApp opens the chat in a new tab with the agreed text', async ({ page 
   expect(decodeURIComponent(href)).toBe(decodeURIComponent(designWhatsApp))
 })
 
-test('at 320 px the floating buttons never cover the footer copyright line', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto('/', { waitUntil: 'networkidle' })
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-  await page.waitForTimeout(400)
-  const group = page.locator('.fc')
-  // F21 E-A15: no skip. If the group is hidden at the page end, this fails and shows it.
-  await expect(group, 'the floating group is on screen at the page end').toBeVisible()
-  const groupBox = await group.boundingBox()
-  const copyright = await page.locator('.fcopy').boundingBox()
-  expect(copyright).not.toBeNull()
-  const overlaps =
-    groupBox!.x < copyright!.x + copyright!.width &&
-    groupBox!.x + groupBox!.width > copyright!.x &&
-    groupBox!.y < copyright!.y + copyright!.height &&
-    groupBox!.y + groupBox!.height > copyright!.y
-  expect(overlaps, 'the copyright line is clear of the floating buttons').toBe(false)
-})
-
 test('at 320 px no footer link or text is covered by the floating buttons at the page end', async ({ page }) => {
   // PLAN 16.2: the buttons must not cover any link or the footer's copyright line. Checks every footer link and text box.
   await page.setViewportSize({ width: 320, height: 640 })

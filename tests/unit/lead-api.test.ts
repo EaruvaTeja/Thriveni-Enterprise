@@ -193,12 +193,6 @@ describe('the script call', () => {
     expect(submissions).toEqual([SUBMISSION, SUBMISSION])
   })
 
-  it('a missing script address and Turnstile secret are UPSTREAM and nothing is called', async () => {
-    const fetchImpl = scriptReply({ ok: true })
-    expect(await handleLeadRequest(request(), { fetchImpl, scriptUrl: undefined, scriptKey: KEY })).toEqual({ status: 502, body: { ok: false, code: 'UPSTREAM' } })
-    expect(fetchImpl).not.toHaveBeenCalled()
-  })
-
   it('a missing script address is UPSTREAM even after the Turnstile token passes (F2 fix: the guard itself is tested)', async () => {
     // The secret and the token check are set up and pass, so only the script-settings guard can refuse this request.
     const fetchImpl = scriptReply({ ok: true })
