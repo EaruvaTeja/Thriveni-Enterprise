@@ -29,6 +29,8 @@ export function FloatingButtons({ prefix = '' }: { prefix?: string } = {}) {
     return () => {
       window.removeEventListener(POPUP_CLOSED_EVENT, onClosed)
       window.clearTimeout(hide)
+      timers.current.forEach((id) => window.clearTimeout(id))
+      timers.current = []
     }
   }, [])
 
@@ -41,7 +43,11 @@ export function FloatingButtons({ prefix = '' }: { prefix?: string } = {}) {
     dot.className = 'fc-rp'
     dot.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`
     btn.appendChild(dot)
-    timers.current.push(window.setTimeout(() => dot.remove(), RIPPLE_MS))
+    const id = window.setTimeout(() => {
+      dot.remove()
+      timers.current = timers.current.filter((t) => t !== id)
+    }, RIPPLE_MS)
+    timers.current.push(id)
   }
 
   return (

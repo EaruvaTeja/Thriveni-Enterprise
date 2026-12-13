@@ -163,7 +163,6 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
 
   if (status === 'success') {
     const first = doneName.trim().split(/\s+/)[0]
-    const label = (SERVICE_LABELS[service as keyof typeof SERVICE_LABELS] ?? 'your enquiry').toLowerCase()
     const shown = `+91 ${donePhone.slice(0, 5)} ${donePhone.slice(5)}`
     return (
       <div className="ok" role="status" tabIndex={-1} ref={okRef}>
@@ -180,7 +179,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ variant = 'full', idPrefix =
           <a className="btn btn-p" href={PHONE_TEL}>
             Call {PHONE_DISPLAY.replace(/ /g, ' ')}
           </a>
-          <a className="btn btn-s" href={whatsappUrl({ ...EMPTY_FORM, name: doneName, service: service || '' })} target="_blank" rel="noopener noreferrer" data-service-label={label}>
+          <a className="btn btn-s" href={whatsappUrl({ ...EMPTY_FORM, name: doneName, service: service || '' })} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
         </div>

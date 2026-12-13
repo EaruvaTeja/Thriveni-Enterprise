@@ -14,7 +14,7 @@
    Nothing here changes it. (T19.1 forced four or two columns to avoid a card alone on a row; Teja reversed that on
    5 December 2026 so the page matches design/pricing.html.) */
 
-/* "Bill in ₹" is off until the home tariff is confirmed (solarConfig.tariffVerified). Shown greyed, not hidden,
+/* "Bill in ₹" is disabled unless allowBillInput is true (home and inside the tariff year). Shown greyed, not hidden,
    so the switch looks like the design's. */
 .te4 #calculator .seg button:disabled {
   opacity: 0.5;

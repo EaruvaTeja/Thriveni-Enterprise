@@ -50,7 +50,6 @@ export const CalculatorSection: React.FC = () => {
   // Typed text is a draft until the box is left or Enter is pressed (T6.1.2): "3" on the way to "300" is not clamped to 50.
   const [draft, setDraft] = useState<string | null>(null)
   const [flash, setFlash] = useState(false)
-  const gvh = useRef<HTMLDivElement>(null)
 
   const subsidyOpen = useSyncExternalStore(
     noSubscribe,
@@ -218,7 +217,7 @@ export const CalculatorSection: React.FC = () => {
             <input
               id="rg"
               type="range"
-              aria-label="Electricity use"
+              aria-label={effectiveBy === 'bill' ? '₹ a month' : 'Electricity use'}
               aria-describedby="ll"
               min={r.min}
               max={r.max}
@@ -262,7 +261,7 @@ export const CalculatorSection: React.FC = () => {
           </div>
 
           {showSubsidy && home && (
-            <div className={`gv${flash ? ' flash' : ''}`} id="gvh" ref={gvh} onAnimationEnd={() => setFlash(false)}>
+            <div className={`gv${flash ? ' flash' : ''}`} id="gvh" onAnimationEnd={() => setFlash(false)}>
               <span className="bd">{GOV.badge}</span>
               <h3>{GOV.title}</h3>
               <div className="sl">

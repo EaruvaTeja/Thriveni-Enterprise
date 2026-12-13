@@ -1,6 +1,6 @@
 /*
  * T11: the finalised designs (design/services.html, pricing.html, about.html, contact.html) as one stylesheet.
- * Generated from those files: every selector is prefixed with .te4 (the wrapper in components/v4/frame.tsx) so
+ * Generated from those files: every selector is prefixed with .te4 except the #about and #contact rules, which are scoped by id (the wrapper in components/sections/sections.tsx) so
  * nothing reaches the hero, the footer or the old Tailwind pages; :root/body became .te4; html rules and
  * duplicate rules were dropped; fonts point to the app's next/font variables. Edit this file directly from now on.
  * Differences from the designs: only one h1 on the page (the hero's), so page titles here are h2.
@@ -310,7 +310,6 @@
 .te4 .tsel-o[aria-selected=true] .tsel-d{background:var(--gd);border-color:var(--gd);box-shadow:0 0 0 3px rgba(98,206,143,.3)}
 }
 /* ==== about final ==== */
-.te4 h2{margin:0;font:700 clamp(2.1rem,4.8vw,3.5rem)/1.02 var(--d);letter-spacing:-.045em;text-wrap:balance}
 .te4 .ab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .te4 .at h2{margin-bottom:22px}
 .te4 .big-p{margin:0;max-width:34em;font-size:1.15rem;line-height:1.6}
@@ -549,7 +548,6 @@
 }
 
 /* ==== added in T11 ==== */
-.te4 .sugg{margin:10px 0 0;color:var(--soft);font:500 .85rem/1.3 var(--m)}
 .te4 fieldset.nofs{border:0;padding:0;margin:0;min-width:0}
 
 /* F8.7: Fixed monthly charge section (approved deviation 13, Docs/CHECKS.md 8c). Not in the design. Pixel line heights

@@ -10,7 +10,6 @@ import { ClickRing } from '@/components/effects/click-ring'
 import { SERVICES } from '@/content/services'
 
 // Markup copied from design/hero.html (plan 7.1): same tags, ids and class names.
-// The drawing, contour map and motion are filled in by T3.1.2, T3.1.3 and T3.2.
 // The initial state is the design's state after its first selection: "Construction".
 
 // One list for the whole site: content/services.ts (plan 10, T5.1.1).
@@ -91,7 +90,7 @@ export const Hero: React.FC = () => {
               {PHONE_DISPLAY}
             </a>
           </code>
-          <button id="copy" type="button">
+          <button id="copy" type="button" aria-live="polite">
             Copy
           </button>
         </div>
