@@ -49,7 +49,6 @@ export const SOLAR_GOV = {
   ],
   points: [
     'Up to 300 units of free electricity a month from your own roof',
-    'Low-interest loans, around 7%, with no collateral, for systems up to 3 kW',
     'We help with the application, approval and net metering',
   ],
   eligible: ['You own the house', 'Valid electricity connection', 'No other solar subsidy'],

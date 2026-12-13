@@ -7,7 +7,7 @@ export const PHONE_TEL = 'tel:+919704618853'
 export const FOOTER_TAGLINE =
   'Thriveni is a Hyderabad team for rooftop solar, construction, drawings, accounts and websites.'
 
-// Plan 16.3. [CONFIRM this number is on WhatsApp]
+// Plan 16.3. Teja confirmed this number is on WhatsApp (F22, 13 December 2026).
 export const WHATSAPP_NUMBER = '919704618853'
 // Plan 15.1: shown as a plain email link in the contact section.
 export const EMAIL_ADDRESS = 'thrivenienterprise@gmail.com'

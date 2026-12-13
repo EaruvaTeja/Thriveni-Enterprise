@@ -18,7 +18,7 @@ export interface AboutFact {
 
 export const ABOUT_FACTS: AboutFact[] = []
 
-// ---- T11: the finalised About page (design/about.html). [CONFIRM] Teja approves this wording before launch. ----
+// ---- T11: the finalised About page (design/about.html). Wording approved by Teja (F22, 13 December 2026). ----
 export const ABOUT_PAGE = {
   kicker: 'Who we are',
   title: 'About',
