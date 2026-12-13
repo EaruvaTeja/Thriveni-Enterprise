@@ -124,7 +124,7 @@ export default function StyleguideView() {
             <Button size="header">Header Button</Button>
           </div>
           <div className="bg-[var(--white)] p-6 rounded-2xl border border-[var(--line)] inline-block">
-            <Tabs tabs={tabOptions} activeTab={activeTab} onChange={setActiveTab} />
+            <Tabs tabs={tabOptions} activeTab={activeTab} onChange={setActiveTab} label="Service tabs" />
           </div>
         </div>
 

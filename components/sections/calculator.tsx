@@ -69,6 +69,8 @@ export const CalculatorSection: React.FC = () => {
   if (!solarConfig.enabled) return null
 
   const home = who === 'home'
+  // F22 C-01: savings wording and the energy-charge note are for home only (business is not modelled here).
+  const showSavingsHome = showSavings && home
   // A home can enter its bill, as in the design. Business stays on units (approved deviation 8): a business roof must not be sized from the home tariff.
   // The bill input works with the tariff year's rates: it is off once that year has ended. The flag itself does not turn it off (unit test: flags off).
   const allowBillInput = home && tariffOpen
@@ -136,7 +138,7 @@ export const CalculatorSection: React.FC = () => {
         <div>
           <h2>How much solar does your roof need?</h2>
           <p className="lead">
-            {showSavings
+            {showSavingsHome
               ? 'Tell us how much power you use. We will suggest a size and show what it could save.'
               : 'Tell us how much power you use. We will suggest a size for your roof.'}
           </p>
@@ -446,7 +448,7 @@ export const CalculatorSection: React.FC = () => {
           >
             Get an exact quote
           </a>
-          <p className="fine">{showSavings ? (loadKw === null ? NOTES.estimateOnly : NOTES.estimateOnlyWithFixed) : NOTES.estimateOnlySize}</p>
+          <p className="fine">{showSavingsHome ? (loadKw === null ? NOTES.estimateOnly : NOTES.estimateOnlyWithFixed) : NOTES.estimateOnlySize}</p>
           <p className="fine" data-deviation="checked-date">{NOTES.infoChecked}</p>
         </div>
       </div>

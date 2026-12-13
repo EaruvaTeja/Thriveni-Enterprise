@@ -12,6 +12,8 @@ export interface TabsProps {
   activeTab: string
   onChange: (id: string) => void
   className?: string
+  // F22 C-20: the name of this tab list, so each use is announced with its own name.
+  label?: string
 }
 
 /* Press feedback from plan 6.4: a green circle from the press point, 650 ms, removed afterwards. */
@@ -27,11 +29,27 @@ function ripple(clip: HTMLElement | null, x: number, y: number) {
   window.setTimeout(() => dot.remove(), 650)
 }
 
-export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className = '' }) => {
+export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className = '', label = 'Tabs' }) => {
+  // F22 C-20: arrows, Home and End move between tabs and select them, and only the selected tab is in the Tab order.
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const list = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    const index = list.indexOf(document.activeElement as HTMLButtonElement)
+    if (index < 0) return
+    let next = -1
+    if (event.key === 'ArrowRight') next = (index + 1) % list.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + list.length) % list.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = list.length - 1
+    if (next < 0) return
+    event.preventDefault()
+    list[next].focus()
+    onChange(tabs[next].id)
+  }
   return (
     <div
       role="tablist"
-      aria-label="Service tabs"
+      aria-label={label}
+      onKeyDown={onKeyDown}
       className={`inline-flex max-w-full flex-wrap items-center gap-1.5 p-1 bg-[var(--paper)] rounded-full border border-[var(--line)] ${className}`}
     >
       {tabs.map((tab) => {
@@ -41,6 +59,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             key={tab.id}
             role="tab"
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onPointerDown={(event) =>
               ripple(
