@@ -1,0 +1,22 @@
+.te4 #pricing.pricing-experience {
+  padding: 0;
+}
+
+.te4 #pricing .pricing-subsection {
+  padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 56px);
+}
+
+.te4 #pricing #calculator {
+  scroll-margin-top: 72px;
+}
+
+/* The plan grid is the design's own rule in te4.css: .pg { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px }.
+   Nothing here changes it. (T19.1 forced four or two columns to avoid a card alone on a row; Teja reversed that on
+   5 December 2026 so the page matches design/pricing.html.) */
+
+/* "Bill in ₹" is disabled unless allowBillInput is true (home and inside the tariff year). Shown greyed, not hidden,
+   so the switch looks like the design's. */
+.te4 #calculator .seg button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
