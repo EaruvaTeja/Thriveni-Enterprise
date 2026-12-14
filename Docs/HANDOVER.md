@@ -13,7 +13,7 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 | Last updated | 13 December 2026, by Claude (F23 launch readiness: checks run and recorded in `Docs/F23-READINESS.md`, branch `task/F23-launch-readiness`) |
 | Head of `Final-production` | `0af4112` (PR #81, F22 repo review, merged by Teja) |
 | Current part | F23 launch readiness: partly done. Lighthouse performance 80 and 83 (target 95) is not met; the rest is waiting for Teja (see the record). Not launched |
-| Next action | Teja: (1) confirm the Netlify production variables (names in PLAN 22); (2) client check of claims, prices, hours and WhatsApp number; (3) real phone checks; (4) decide on Lighthouse (accept at launch, or a speed sub-task); (5) decide on the WhatsApp accessible-name change in the frozen floating buttons; (6) rollback read-through (PLAN 26). Then F24: Teja merges the F23 pull request, then the launch steps in PLAN 26 |
+| Next action | Teja: (1) confirm the Netlify production variables (names in PLAN 22); (2) client check of claims, prices, hours and WhatsApp number; (3) real phone checks; (4) Lighthouse accepted by Teja for launch (14 December 2026); re-measure on the live site after launch; (5) decide on the WhatsApp accessible-name change in the frozen floating buttons; (6) rollback read-through (PLAN 26). Then F24: Teja merges the F23 pull request, then the launch steps in PLAN 26 |
 | Task branch | `task/F23-launch-readiness` (pull request opened from this branch) |
 | Blocked by | Teja's items above. Teja: the R13 decision (lint warning, see PROGRESS F14) |
 
