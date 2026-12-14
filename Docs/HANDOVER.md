@@ -10,12 +10,12 @@ No keys, URLs of scripts, sheet IDs or customer data in this file.
 
 | | |
 | --- | --- |
-| Last updated | 13 December 2026, by Claude (F23 launch readiness: checks run and recorded in `Docs/F23-READINESS.md`, branch `task/F23-launch-readiness`) |
-| Head of `Final-production` | `0af4112` (PR #81, F22 repo review, merged by Teja) |
-| Current part | F23 launch readiness: partly done. Lighthouse performance 80 and 83 (target 95) is not met; the rest is waiting for Teja (see the record). Not launched |
-| Next action | Teja: (1) confirm the Netlify production variables (names in PLAN 22); (2) client check of claims, prices, hours and WhatsApp number; (3) real phone checks; (4) Lighthouse accepted by Teja for launch (14 December 2026); re-measure on the live site after launch; (5) decide on the WhatsApp accessible-name change in the frozen floating buttons; (6) rollback read-through (PLAN 26). Then F24: Teja merges the F23 pull request, then the launch steps in PLAN 26 |
-| Task branch | `task/F23-launch-readiness` (pull request opened from this branch) |
-| Blocked by | Teja's items above. Teja: the R13 decision (lint warning, see PROGRESS F14) |
+| Last updated | 14 December 2026, by Claude (launch recorded) |
+| Head of `Final-production` | Launch: pull request #83 merged into `main` on 14 December 2026, with a merge commit. Docs changes after launch go to `Final-production` |
+| Current part | Launched on 14 December 2026. F24 done by Teja. Launch checks passed: test enquiry reached the sheet and inbox (client and customer), mobile and desktop look right, `/styleguide` returns 404, sitemap and robots.txt are live. Lighthouse performance accepted at 80 to 83 for launch (14 December 2026) |
+| Next action | Teja: check analytics Realtime shows the visit; submit `sitemap.xml` in Search Console; archive the old Apps Script deployment after 48 good hours; decide on making the repo private (after the 48-hour check, see DEVELOPER section 16) |
+| Task branch | none open |
+| Blocked by | Nothing |
 
 **Start the next chat with this message** (after the F23 pull request is merged and Teja's items are answered):
 

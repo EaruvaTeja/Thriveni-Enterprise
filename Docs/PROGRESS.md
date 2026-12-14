@@ -40,7 +40,7 @@
 | F21 | Test review, final | parts 1, 2 and 3 merged (#77, #78, #79); no decisions pending (see 'F21 part 3') | per PLAN 24.4 | `task/F21-part-3` (#79) | | Freeze of the suite follows the gate in PLAN 24.4 |
 | F22 | Repo review | complete, 0 open findings; PR #81 ready for Teja to merge | no | `task/F22-repo-review` | | |
 | F23 | Launch readiness | partly done: checks run; Lighthouse performance not met (80 to 83); items waiting for Teja listed in `Docs/F23-READINESS.md` | no | `task/F23-launch-readiness` | 13 Dec 2026 | Waiting for Teja: Netlify variables, client check, real phones, Lighthouse decision, floating-button label decision, rollback read-through |
-| F24 | Launch | todo | | | | Teja merges to `main` |
+| F24 | Launch | launched 14 December 2026: PR #83 merged into `main` (merge commit `bf581eb`). Test enquiry reached the sheet and inbox; mobile and desktop look right; `/styleguide` 404; sitemap and robots.txt live. Lighthouse accepted at 80 to 83 | no | `main` | 14 Dec 2026 | Open for Teja: analytics Realtime, Search Console sitemap, old script archive after 48 hours, repo visibility decision |
 
 **Head checked in F1:** `c2a500a` (pull request #43, the version 5 docs, merged on 7 December 2026; same tree as the passing PR head `671beaa`). **Check results recorded in F1 on `c2a500a`** (7 December 2026): lint 0 errors, 6 warnings (5 come from local sandbox files that are not in the repo, 1 is a real warning, finding R13); typecheck clean; unit 209 passed (27 files); build clean; end-to-end 270 passed; design comparison 39 passed, highest 0.19% (limit 0.3%).
 
@@ -1568,4 +1568,11 @@ Date: 13 December 2026. Record: `Docs/F23-READINESS.md` (each item of PLAN 25 "B
 - **Closed by Teja on 13 December 2026:** the retention figure and postal address (PLAN 27, "ignore and mark done"); the two comment-only markers (`content/work.ts`, `content/site.ts`).
 - **Waiting for Teja:** Netlify production variables (names only in docs); client check of claims, prices, hours and WhatsApp number; real phone checks; rollback read-through (PLAN 26).
 - **Corrected:** PLAN F2 row said "Not started"; F2 was reviewed and merged in PR #45.
+
+## F24 launch (14 December 2026)
+
+- Merged PR #84 (Lighthouse decision, docs) into `Final-production`, then PR #83 (`Release: new website`) into `main` with a merge commit (`bf581eb`).
+- Checks reported by Teja: a real test enquiry from the form reached the client and customer (sheet and inbox); the site looks right on mobile and desktop; `sitemap.xml` and `robots.txt` load; `/styleguide` returns 404 on the live site.
+- Lighthouse on the live site (mobile): performance 80 to 83 (accepted for launch), accessibility, best practices and SEO 100 (from the sandbox run; live numbers from PageSpeed Insights are with Teja).
+- Still for Teja: check the Realtime analytics report; submit `sitemap.xml` in Search Console; archive the old Apps Script deployment after 48 good hours; decide on making the repository private after that (DEVELOPER section 16).
 
